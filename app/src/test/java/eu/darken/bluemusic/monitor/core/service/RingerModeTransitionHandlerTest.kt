@@ -11,13 +11,17 @@ import eu.darken.bluemusic.monitor.core.audio.RingerMode
 import eu.darken.bluemusic.monitor.core.audio.RingerModeEvent
 import eu.darken.bluemusic.monitor.core.audio.VolumeBand
 import eu.darken.bluemusic.monitor.core.audio.VolumeLimitEnforcer
+import eu.darken.bluemusic.monitor.core.audio.VolumeMode
 import eu.darken.bluemusic.monitor.core.audio.VolumeTool
 import eu.darken.bluemusic.monitor.core.modules.volume.VolumeObservationGate
 import io.kotest.matchers.shouldBe
+import io.mockk.Runs
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
+import io.mockk.just
 import io.mockk.mockk
+import io.mockk.slot
 import io.mockk.verify
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -165,7 +169,7 @@ class RingerModeTransitionHandlerTest : BaseTest() {
 
     @Test
     fun `notification suppression is released even when updateDevice throws`() = runTest {
-        setActiveDevice(notificationVolume = 0.6f)
+        setActiveDevice(notificationVolume = 0.6f, volumeObserving = true)
         coEvery { deviceRepo.updateDevice(any(), any()) } throws RuntimeException("DB error")
 
         try {
@@ -205,6 +209,7 @@ class RingerModeTransitionHandlerTest : BaseTest() {
                     address = nonOwnerAddr,
                     ringVolume = 0.5f,
                     notificationVolume = 0.6f,
+                    volumeObserving = true,
                     isEnabled = true,
                 ),
             ),
@@ -215,6 +220,7 @@ class RingerModeTransitionHandlerTest : BaseTest() {
                     address = ownerAddr,
                     ringVolume = 0.5f,
                     notificationVolume = 0.6f,
+                    volumeObserving = true,
                     isEnabled = true,
                 ),
             ),
@@ -257,6 +263,7 @@ class RingerModeTransitionHandlerTest : BaseTest() {
                     address = budL,
                     ringVolume = 0.5f,
                     notificationVolume = 0.6f,
+                    volumeObserving = true,
                     isEnabled = true,
                 ),
             ),
@@ -267,6 +274,7 @@ class RingerModeTransitionHandlerTest : BaseTest() {
                     address = budR,
                     ringVolume = 0.5f,
                     notificationVolume = 0.6f,
+                    volumeObserving = true,
                     isEnabled = true,
                 ),
             ),
@@ -286,6 +294,8 @@ class RingerModeTransitionHandlerTest : BaseTest() {
         notificationVolume: Float? = null,
         volumeLimit: Boolean = false,
         notificationVolumeMax: Float? = null,
+        volumeObserving: Boolean = false,
+        volumeLock: Boolean = false,
     ) {
         devicesFlow.value = listOf(
             ManagedDevice(
@@ -298,6 +308,8 @@ class RingerModeTransitionHandlerTest : BaseTest() {
                     notificationVolume = notificationVolume,
                     volumeLimit = volumeLimit,
                     notificationVolumeMax = notificationVolumeMax,
+                    volumeObserving = volumeObserving,
+                    volumeLock = volumeLock,
                     isEnabled = true,
                 ),
             )
@@ -347,6 +359,115 @@ class RingerModeTransitionHandlerTest : BaseTest() {
         handler.handle(RingerModeEvent(oldMode = RingerMode.SILENT, newMode = RingerMode.NORMAL))
 
         coVerify(exactly = 1) {
+            volumeTool.changeVolume(
+                streamId = AudioStream.Id.STREAM_NOTIFICATION,
+                targetLevel = 3,
+                visible = false,
+            )
+        }
+    }
+
+    @Test
+    fun `observing off - VIBRATE is not saved`() = runTest {
+        setActiveDevice(notificationVolume = 0.6f)
+
+        handler.handle(RingerModeEvent(oldMode = RingerMode.NORMAL, newMode = RingerMode.VIBRATE))
+
+        coVerify(exactly = 0) { deviceRepo.updateDevice(any(), any()) }
+    }
+
+    @Test
+    fun `observing off - NORMAL is not saved but notification is re-applied`() = runTest {
+        setActiveDevice(notificationVolume = 0.6f)
+        every {
+            volumeTool.resolveBoundedLevel(AudioStream.Id.STREAM_NOTIFICATION, 0.6f, null, null)
+        } returns 4
+
+        handler.handle(RingerModeEvent(oldMode = RingerMode.VIBRATE, newMode = RingerMode.NORMAL))
+
+        coVerify(exactly = 0) { deviceRepo.updateDevice(any(), any()) }
+        coVerify(exactly = 1) {
+            volumeTool.changeVolume(
+                streamId = AudioStream.Id.STREAM_NOTIFICATION,
+                targetLevel = 4,
+                visible = false,
+            )
+        }
+        observationGate.isSuppressed(AudioStream.Id.STREAM_NOTIFICATION) shouldBe false
+    }
+
+    @Test
+    fun `observing overridden by volume lock - ringer change is not saved`() = runTest {
+        setActiveDevice(volumeObserving = true, volumeLock = true)
+
+        handler.handle(RingerModeEvent(oldMode = RingerMode.NORMAL, newMode = RingerMode.VIBRATE))
+
+        coVerify(exactly = 0) { deviceRepo.updateDevice(any(), any()) }
+    }
+
+    @Test
+    fun `observing on - VIBRATE is saved as the vibrate sentinel`() = runTest {
+        setActiveDevice(volumeObserving = true)
+        val update = slot<(DeviceConfigEntity) -> DeviceConfigEntity>()
+        coEvery { deviceRepo.updateDevice(address, capture(update)) } just Runs
+
+        handler.handle(RingerModeEvent(oldMode = RingerMode.NORMAL, newMode = RingerMode.VIBRATE))
+
+        coVerify(exactly = 1) { deviceRepo.updateDevice(address, any()) }
+        val updated = update.captured(DeviceConfigEntity(address = address, ringVolume = 0.5f))
+        updated.ringVolume shouldBe VolumeMode.LEGACY_VIBRATE_VALUE
+        coVerify(exactly = 0) { volumeTool.changeVolume(any<AudioStream.Id>(), any<Int>(), any<Boolean>()) }
+    }
+
+    @Test
+    fun `earbud group - only the observing member is saved, first member stays notification source`() = runTest {
+        val budL = "AA:BB:CC:DD:EE:01"
+        val budR = "AA:BB:CC:DD:EE:02"
+
+        fun bud(addr: String, notificationVolume: Float, volumeObserving: Boolean) = ManagedDevice(
+            isConnected = true,
+            device = SourceDeviceWrapper(
+                address = addr,
+                alias = "Buds3 Pro",
+                name = "Buds3 Pro",
+                deviceType = SourceDevice.Type.HEADPHONES,
+                isConnected = true,
+            ),
+            config = DeviceConfigEntity(
+                address = addr,
+                ringVolume = 0.5f,
+                notificationVolume = notificationVolume,
+                volumeObserving = volumeObserving,
+                isEnabled = true,
+            ),
+        )
+
+        devicesFlow.value = listOf(
+            bud(budL, notificationVolume = 0.6f, volumeObserving = false),
+            bud(budR, notificationVolume = 0.2f, volumeObserving = true),
+        )
+        ownerRegistry.onDeviceConnected(budL, "Buds3 Pro", SourceDevice.Type.HEADPHONES, 1000L, 0L)
+        ownerRegistry.onDeviceConnected(budR, "Buds3 Pro", SourceDevice.Type.HEADPHONES, 1002L, 1L)
+
+        every {
+            volumeTool.resolveBoundedLevel(AudioStream.Id.STREAM_NOTIFICATION, 0.6f, any(), any())
+        } returns 9
+        every {
+            volumeTool.resolveBoundedLevel(AudioStream.Id.STREAM_NOTIFICATION, 0.2f, any(), any())
+        } returns 3
+
+        handler.handle(RingerModeEvent(oldMode = RingerMode.VIBRATE, newMode = RingerMode.NORMAL))
+
+        coVerify(exactly = 0) { deviceRepo.updateDevice(budL, any()) }
+        coVerify(exactly = 1) { deviceRepo.updateDevice(budR, any()) }
+        coVerify(exactly = 1) {
+            volumeTool.changeVolume(
+                streamId = AudioStream.Id.STREAM_NOTIFICATION,
+                targetLevel = 9,
+                visible = false,
+            )
+        }
+        coVerify(exactly = 0) {
             volumeTool.changeVolume(
                 streamId = AudioStream.Id.STREAM_NOTIFICATION,
                 targetLevel = 3,
