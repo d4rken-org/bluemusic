@@ -71,6 +71,12 @@ class RingerModeTransitionHandler @Inject constructor(
         } else null
         try {
             for (device in eligibleDevices) {
+                if (!device.volumeObservingEffective) {
+                    log(TAG, VERBOSE) {
+                        "Not saving ringer change for ${device.label} (observing=${device.volumeObserving}, lock=${device.volumeLock})"
+                    }
+                    continue
+                }
                 deviceRepo.updateDevice(device.address) {
                     it.updateVolume(AudioStream.Type.RINGTONE, volumeMode)
                 }
