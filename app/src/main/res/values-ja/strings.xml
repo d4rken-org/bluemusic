@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">切断時に音量を保存</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">このデバイスが切断されたときに、現在の音量レベルを取得して保存します。</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">デバイスによっては、音量を読み取る前にシステムがオーディオルーティングを切り替えることがあります。保存された値が設定した値と一致しない場合は、代わりに「音量変化を監視する」を有効にしてみてください。</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">別のデバイスが切断されたときに音量を復元</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">このアプリに追加された別のデバイスが切断されて、このデバイスに音声が戻ってきた場合、このデバイスの音量を再び設定します。</string>
     <string name="devices_device_config_volume_lock_label">音量固定</string>
     <string name="devices_device_config_volume_lock_desc">このデバイスが接続されている間は、このアプリ以外による音量の変更はすべて元に戻されます。</string>
     <string name="devices_device_config_volume_lock_override_desc">ボリュームロックが現在この機能を上書きしています。</string>

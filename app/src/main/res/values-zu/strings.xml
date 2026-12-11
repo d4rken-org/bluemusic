@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Londoloza ivolumu uma inqumeka</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Thatha futhi ulondoloze amazinga amavolumu angaleso sikhathi uma le divayisi inqumeka.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Kudivayisi ezithile, uhlelo lushintsha ukuhamba komsindo ngaphambi kokuba sikwazi ukufunda ivolumu. Uma amanani agciniwe engafani nalokho owakusetha, zama ukuvula \"Buka izinguquko zeVolumu\" esikhundleni salokho.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Buyisela ivolumu lapho enye idivayisi inqamula ukuxhumana</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Uma umsindo ubuyela kule divayisi ngenxa yokuthi enye idivayisi engeziwe kule app inqamula ukuxhumana, setha futhi amavolumu aleli divayisi.</string>
     <string name="devices_device_config_volume_lock_label">Ukuvala ivolumu</string>
     <string name="devices_device_config_volume_lock_desc">Noma yiziphi izinguquko zamavolumu ezingenziwanga ngalolu hlelo zizobuyiselwa ngenkathi le divayisi ixhunyiwe.</string>
     <string name="devices_device_config_volume_lock_override_desc">Ukukhiya kwamazwi manje kweqile lesi sici.</string>

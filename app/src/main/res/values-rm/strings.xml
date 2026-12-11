@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Salvar il volum tar la disconnexiun</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Capitar e salvar ils nivels da volum actuals cura che quest apparat sa disconnecta.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Sin tscherts apparats, il sistem commuta il direcziun d\'audio avant ch\'ins po ledscher ils volums. Sch\'ils valurs memorizads na correspundan betg a quai che vus avais fixà, empruvegia d\'activar \"Observar midadas dal volum\" en substitut.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Restituir il volum cura che in auter apparat sa deconnectescha</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Sche l\'audio turna sin questa apparat perquai che in auter apparat aschunta a questa app sa deconnectescha, stabilescha puspè ils volums da quest apparat.</string>
     <string name="devices_device_config_volume_lock_label">Bloccar il volum</string>
     <string name="devices_device_config_volume_lock_desc">Tut las midadas da volum betg fatgas tras questa app vegnan revocadas cura che quest apparat è connectà.</string>
     <string name="devices_device_config_volume_lock_override_desc">Il blocco dal volumen surpassa actualmain questa funcziun.</string>

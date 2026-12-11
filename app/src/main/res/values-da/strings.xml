@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Gem volume ved frakobling</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Fang og gem de nuværende lydniveauer når denne enhed frakobles.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">På nogle enheder skifter systemet lydrouting, før vi kan aflæse lydstyrken. Hvis de gemte værdier ikke stemmer overens med det, du har indstillet, kan du prøve at aktivere \"Observer lydstyrkeændringer\" i stedet.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Gendan lydstyrke, når en anden enhed afbrydes</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Hvis lyden vender tilbage til denne enhed, fordi en anden enhed, der er tilføjet i appen, afbrydes, indstilles lydstyrkerne for denne enhed igen.</string>
     <string name="devices_device_config_volume_lock_label">Lydstyrkelås</string>
     <string name="devices_device_config_volume_lock_desc">Alle lydstyrkeændringer ikke lavet gennem denne app vil blive tilbageført mens denne enhed er tilsluttet.</string>
     <string name="devices_device_config_volume_lock_override_desc">Lydstyrkelås tilsidesætter i øjeblikket denne funktion.</string>

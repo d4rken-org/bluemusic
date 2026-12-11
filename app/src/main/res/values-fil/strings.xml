@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">I-save ang volume sa pag-disconnect</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Kunin at i-save ang kasalukuyang antas ng volume kapag nag-disconnect ang device na ito.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Sa ilang mga device, binabago ng system ang audio routing bago pa namin mabasa ang mga volume. Kung ang mga naka-save na value ay hindi tumutugma sa iyong itinakda, subukang i-enable ang \"Obserbahan ang mga pagbabago sa volume\" sa halip.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Ibalik ang volume kapag nadiskonekta ang ibang device</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Kung bumalik sa device na ito ang audio dahil nadiskonekta ang ibang device na idinagdag sa app na ito, itakda ulit ang volume ng device na ito.</string>
     <string name="devices_device_config_volume_lock_label">Lock ang volume</string>
     <string name="devices_device_config_volume_lock_desc">Ang anumang pagbabago ng volume na hindi ginawa sa pamamagitan ng app na ito ay ibabalik habang nakakonekta ang device na ito.</string>
     <string name="devices_device_config_volume_lock_override_desc">Kasalukuyang nino-override ng volume lock ang feature na ito.</string>

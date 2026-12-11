@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">ဖြတ်တောက်သောအခါ အသံ သိမ်းဆည်းမည်</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">ဤကိရိယာ ဖြတ်တောက်သောအခါ လက်ရှိ အသံအဆင့်များကို ဖမ်းယူ၍ သိမ်းဆည်းမည်။</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">စက်အချို့တွင်၊ ကျွန်ုပ်တို့ အသံနှုန်းများ ဖတ်ရှုနိုင်မီ စနစ်သည် အသံဖြတ်သန်းမှုကို ပြောင်းလဲသွားတတ်သည်။ သိမ်းဆည်းထားသောတန်ဖိုးများသည် သင်သတ်မှတ်ထားသည့်နှင့် မကိုက်ညီပါက \"အသံနှုန်း ပြောင်းလဲမှုများ စောင့်ကြည့်ရန်\" ကို ဖွင့်ကြည့်ပါ။</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">အခြားစက်ပစ္စည်း ဖြတ်တောက်သွားသည့်အခါ အသံအတိုးအကျယ် ပြန်ထားရန်</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">ဤအက်ပ်သို့ ထည့်ထားသော အခြားစက်ပစ္စည်းတစ်ခု ဖြတ်တောက်သဖြင့် ဤစက်ပစ္စည်းသို့ အသံ ပြန်ရောက်လာပါက ဤစက်ပစ္စည်း၏ အသံအတိုးအကျယ်များကို ထပ်မံသတ်မှတ်ပါမည်။</string>
     <string name="devices_device_config_volume_lock_label">အသံ သော့ခတ်</string>
     <string name="devices_device_config_volume_lock_desc">ဤကိရိယာ ချိတ်ဆက်နေစဉ် ဤအပ်မှတစ်ဆင့် မဟုတ်သော အသံပြောင်းလဲမှုများ ပြန်ထူးထားမည်။</string>
     <string name="devices_device_config_volume_lock_override_desc">အသံအတိုးအကျယ် လော့ခ်သည် လောလောဆယ် ဤအင်္ဂါရပ်ကို အစားထိုးနေသည်။</string>

@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Stoor volume by ontkoppeling</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Vang en stoor die huidige volumevlakke wanneer hierdie toestel ontkoppel word.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Op sommige toestelle skakel die stelsel oudioroeteer oor voordat ons die volumes kan lees. As die gestoorde waardes nie ooreenstem met wat jy gestel het nie, probeer eerder \"Waarneem volumeveranderings\" aktiveer.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Herstel volume wanneer ’n ander toestel ontkoppel</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">As oudio terugkeer na hierdie toestel omdat ’n ander toestel wat by hierdie app gevoeg is ontkoppel, stel hierdie toestel se volumes weer in.</string>
     <string name="devices_device_config_volume_lock_label">Volume-slot</string>
     <string name="devices_device_config_volume_lock_desc">Enige volumeveranderinge wat nie deur hierdie program gemaak is nie, sal teruggestel word terwyl hierdie toestel gekoppel is.</string>
     <string name="devices_device_config_volume_lock_override_desc">Volumeslot oorheers tans hierdie funksie.</string>

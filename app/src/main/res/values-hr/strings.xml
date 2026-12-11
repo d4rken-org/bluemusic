@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Spremi glasnoću pri odspajanju</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Zabilježi i spremi trenutne razine glasnoće kada se ovaj uređaj odspoji.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Na nekim uređajima, sustav prebacuje audio usmjeravanje prije nego što možemo očitati glasnoće. Ako spremljene vrijednosti ne odgovaraju onome što ste postavili, pokušajte umjesto toga omogućiti „Prati promjene glasnoće\".</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Vrati glasnoću kad se drugi uređaj odspoji</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Ako se zvuk ponovno prebaci na ovaj uređaj jer se drugi uređaj dodan u ovu aplikaciju odspoji, glasnoću ovog uređaja treba ponovno postaviti.</string>
     <string name="devices_device_config_volume_lock_label">Zaključavanje glasnoće</string>
     <string name="devices_device_config_volume_lock_desc">Bilo kakve promjene u glasnoći napravljene kroz aplikaciju će biti vraćene dok je ovaj uređaj povezan.</string>
     <string name="devices_device_config_volume_lock_override_desc">Zaključavanje glasnoće trenutno nadjačava ovu značajku.</string>

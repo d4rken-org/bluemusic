@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Dema veqetandê dengê tomar bike</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Astên dengê niha bigire û tomar bike dema ev cîhaz veçê dibe.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Li ser hin amûran, pergal rêhevaliya dengê berî ku em karibin qebareyan bixwînin diguheze. Eger nirxên tomarkirî bi yên ku we danîbûn re nekin yek, li şûna wan hewl bidin ku \"Guhertinên qebareyan bişopîne\" çalak bikin.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Dema ku amûrekî din diqete, dengê vegerîne</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Heke deng ji ber qutbûna amûrekî din ku di vê sepanê de hatiye zêdekirin vegere vê amûrê, dengên vê amûrê dîsa saz bike.</string>
     <string name="devices_device_config_volume_lock_label">Kilîda dengê</string>
     <string name="devices_device_config_volume_lock_desc">Her guherîna dengê ku ne ji vê bernameê hatibe kirin dema ev cîhaz bi hestek be were vegerandin.</string>
     <string name="devices_device_config_volume_lock_override_desc">Kilîda dengbêjiyê niha vê taybetmendiyê derbas dike.</string>

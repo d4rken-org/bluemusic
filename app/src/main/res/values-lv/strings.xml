@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Saglabāt skaļumu atvienojot</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Uztvert un saglabāt pašreizējos skaļuma līmeņus, kad šī ierīce atvienojas.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Dažās ierīcēs sistēma pārslēdz audio maršrutēšanu, pirms mēs varam nolasīt skaļumus. Ja saglabātās vērtības neatbilst tam, ko biji iestatījis, mēģini tā vietā iespējot \"Novērot skaļuma izmaiņas\".</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Atjaunot skaļumu, kad atvienojas cita ierīce</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Ja audio atkal tiek nosūtīts uz šo ierīci, jo atvienojas cita šajā lietotnē pievienota ierīce, vēlreiz iestatīt šīs ierīces skaļumu.</string>
     <string name="devices_device_config_volume_lock_label">Skaļuma bloktāze</string>
     <string name="devices_device_config_volume_lock_desc">Jebkādas skaļuma izmaiņas, kas nav veiktas caur šo lietotni, tiks atatstatas atpakaļ, kamēr šī ierīce ir pievienota.</string>
     <string name="devices_device_config_volume_lock_override_desc">Skaļuma bloķēšana pašlaik ignorē šo funkciju.</string>

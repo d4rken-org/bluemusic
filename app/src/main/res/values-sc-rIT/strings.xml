@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Sàlva su volume a disconnessione</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Càptura e sàlva sos livèllos de volume attuales cando su dispositivu si disconnèttet.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">In calicunu dispositivu, su sistema cambiat su rutamentu de s\'àudio prima chi nois podimus lèghere sos volumes. Si sos valores salvados non currispondent a cussos chi ti ses postu, proa a abilitare \"Observa sos cambios de volume\" in su logu suu.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Ripristina su su volumen cando un\'àteru dispositivu si disconnetat</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Si su àudio torrat a custu dispositivu ca un\'àteru dispositivu zuntu a s\'app si disconnetat, torra a impostare sos volumes de custu dispositivu.</string>
     <string name="devices_device_config_volume_lock_label">Bloccu de volume</string>
     <string name="devices_device_config_volume_lock_desc">Calsiasi cambiu de volume non fatu tramite s\'app serrà reversìdu mentre custu dispositivu est connètidu.</string>
     <string name="devices_device_config_volume_lock_override_desc">Su blocu de volume annullat custu funtzionamentu in custu momentu.</string>

@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">断开连接时保存音量</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">当此设备断开连接时捕获并保存当前音量级别。</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">在某些设备上，系统会在我们读取音量之前切换音频路由。如果保存的值与您设置的不符，请尝试改为启用\"监听音量变化\"。</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">其他已添加到本应用的设备断开连接时恢复音量</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">如果因为其他已添加到本应用的设备断开连接而重新由此设备播放音频，则重新设置此设备的音量。</string>
     <string name="devices_device_config_volume_lock_label">音量锁定</string>
     <string name="devices_device_config_volume_lock_desc">此设备连接时，非此应用进行的音量更改将被还原。</string>
     <string name="devices_device_config_volume_lock_override_desc">音量锁定当前覆盖了此功能。</string>

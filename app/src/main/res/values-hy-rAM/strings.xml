@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Պահպանել ծավալը անջատելիս</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Գրանցել և պահպանել ընթացիկ ծավալի մակարդակները, երբ այս սարքն անջատվում է:</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Որոշ սարքերում համակարգը փոխում է ձայնի երթուղավորումը նախքան մենք ծավալները կարդալ կարողանանք: Եթե պահված արժեքները չեն համապատասխանում ձեր կարգավորածին, փոխարենը փորձեք միացնել «Հետևել ծավալի փոփոխություններին»:</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Վերականգնել ձայնի ուժգնությունը, երբ մեկ այլ սարք անջատվում է</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Եթե այս սարքին ձայնը վերադառնում է, քանի որ հավելվածին ավելացված մեկ այլ սարք անջատվում է, նորից կիրառել այս սարքի ձայնի ուժգնությունները։</string>
     <string name="devices_device_config_volume_lock_label">Ծավալի կողպեք</string>
     <string name="devices_device_config_volume_lock_desc">Ծավալի բոլոր փոփոխությունները, որոնք կատարված չեն այս հավելվածի կողմից, կվերականգնվեն, մինչ այս սարքը կապակցված է:</string>
     <string name="devices_device_config_volume_lock_override_desc">Ձայնի կողպեքն այժմ գերակայում է այս գործառույթի նկատմամբ:</string>

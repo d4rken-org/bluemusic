@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Konservi volumenon ĉe malkonekto</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Kapti kaj konservi la aktualajn volumenajn nivelojn kiam ĉi tiu aparato malkonektas.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Sur iuj aparatoj, la sistemo ŝanĝas la sonvojon antaŭ ol ni povas legi la volumojn. Se la konservitaj valoroj ne kongruas kun tio, kion vi agordis, provu anstataŭe aktivigi \"Observi volumŝanĝojn\".</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Restarigi sonon kiam alia aparato malkonektiĝas</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Se la sono revenas al ĉi tiu aparato ĉar alia aparato aldonita al ĉi tiu aplikaĵo malkonektiĝas, agordu la sonniveloj de ĉi tiu aparato denove.</string>
     <string name="devices_device_config_volume_lock_label">Volumena ŝloso</string>
     <string name="devices_device_config_volume_lock_desc">Ĉiuj volumenŝanĝoj nefaritaj per ĉi tiu apo estos malfaritaj dum ĉi tiu aparato estas konektita.</string>
     <string name="devices_device_config_volume_lock_override_desc">Volumŝloso aktuale superregas ĉi tiun funkcion.</string>

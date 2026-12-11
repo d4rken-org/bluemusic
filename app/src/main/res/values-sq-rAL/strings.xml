@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Ruaj volumin në shkëputje</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Kap dhe ruaj nivelet aktuale të volumit kur kjo pajisje shkëputet.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Në disa pajisje, sistemi ndryshon drejtimin e audios para se të mund të lexojmë volumet. Nëse vlerat e ruajtura nuk përputhen me ato që keni vendosur, provoni të aktivizoni \"Vëzhgo ndryshimet e volumit\" Në vend.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Rivendos volumin kur një pajisje tjetër shkëputet</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Nëse audio kthehet te kjo pajisje sepse një pajisje tjetër e shtuar në këtë aplikacion shkëputet, vendos sërish volumet e kësaj pajisjeje.</string>
     <string name="devices_device_config_volume_lock_label">Zbritje e volumit</string>
     <string name="devices_device_config_volume_lock_desc">Çdo ndryshim i volumit jo i bërë përmes këtij aplikacioni do të kthehet ndërsa kjo pajisje lidhet.</string>
     <string name="devices_device_config_volume_lock_override_desc">Bllokimi i volumit aktualisht mbishkruan këtë funksion.</string>

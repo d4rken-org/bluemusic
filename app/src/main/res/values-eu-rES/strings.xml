@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Gorde bolumena deskonektatzean</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Hartu eta gorde uneko bolumen mailak gailu hau deskonektatzen denean.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Zenbait gailutan, sistemak audio bideraketa aldatzen du bolumenak irakurri aurretik. Gordetako balioak ezarritakoarekin bat ez badatoz, saiatu \"Begiratu bolumen aldaketak\" gaituz.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Leheneratu bolumena beste gailu bat deskonektatzen denean</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Aplikazio honetan gehitutako beste gailu bat deskonektatzen denean audioa gailu honetara itzultzen bada, ezarri berriz gailu honen bolumenak.</string>
     <string name="devices_device_config_volume_lock_label">Bolumen blokeoa</string>
     <string name="devices_device_config_volume_lock_desc">Aplikazio honek ez dituen bolumen aldaketak atzera egingo dira gailu hau konektatuta dagoen bitartean.</string>
     <string name="devices_device_config_volume_lock_override_desc">Bolumen blokeoak gaur egun funtzio hau gainidazten du.</string>

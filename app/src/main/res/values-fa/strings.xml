@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">ذخیره صدا حین قطع اتصال</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">سطح صدای فعلی را حین قطع اتصال این دستگاه ذخیره کن.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">در برخی دستگاه‌ها، سیستم مسیریابی صدا را قبل از اینکه بتوانیم حجم‌ها را بخوانیم تغییر می‌دهد. اگر مقادیر ذخیره‌شده با آنچه تنظیم کرده بودید مطابقت ندارد، به جای آن «مشاهده تغییرات حجم» را فعال کنید.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">بازیابی صدا وقتی دستگاه دیگری قطع می‌شود</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">اگر صدا به این دستگاه برگشت، چون دستگاه دیگری که به این برنامه اضافه شده قطع شده، صداهای این دستگاه را دوباره تنظیم کن.</string>
     <string name="devices_device_config_volume_lock_label">قفل صدا</string>
     <string name="devices_device_config_volume_lock_desc">هرگونه تغییر صدایی که توسط این برنامه انجام نشده، حین اتصال این دستگاه برگشت داده خواهد شد.</string>
     <string name="devices_device_config_volume_lock_override_desc">قفل صدا در حال حاضر این ویژگی را لغو می‌کند.</string>

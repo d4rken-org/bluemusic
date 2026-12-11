@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Захаваць гучнасць пры адключэнні</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Зафіксаваць і захоўваць бягучыя ўзроўні гучнасці пры адключэнні гэтай прылады.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">На некаторых прыладах сістэма перамыкае аўдыёмаршрутызацыю да таго, як мы можам прачытаць гучнасць. Калі захаваныя значэнні не адпавядаюць таму, што вы ўсталявалі, паспрабуйце ўключыць «Сачыць за змяненнямі гучнасці».</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Аднаўляць гучнасць пры адключэнні іншай прылады</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Калі гук вяртаецца на гэту прыладу, бо адключылася іншая прылада, дададзеная ў праграму, зноў задаць гучнасць гэтай прылады.</string>
     <string name="devices_device_config_volume_lock_label">Блакіроўка гучнасці</string>
     <string name="devices_device_config_volume_lock_desc">Любыя змены гучнасці, зробленыя не чараз гэты дадатак, будуць адменены, пакуль гэта прылада падключана.</string>
     <string name="devices_device_config_volume_lock_override_desc">Блакіроўка гучнасці цяпер перавызначае гэтую функцыю.</string>

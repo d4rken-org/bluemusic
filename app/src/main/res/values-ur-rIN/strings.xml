@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">ڈسکنیکٹ پر والیوم محفوظ کریں</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">جب یہ ڈیوائس ڈسکنیکٹ ہو تو موجودہ والیوم لیولز کیپچر کریں اور محفوظ کریں۔</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">کچھ آلات پر، سسٹم آڈیو روٹنگ کو اس سے پہلے بدل دیتا ہے جب ہم والیوم پڑھ سکیں۔ اگر محفوظ کی گئی قدریں آپ کی مقررہ قدروں سے میل نہیں کھاتیں، تو اس کے بجائے \"والیوم میں تبدیلیاں مشاہدہ کریں\" کو فعال کرنے کی کوشش کریں۔</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">اگر کوئی دوسرا ڈیوائس جو اس ایپ میں شامل ہے ڈِسکنیکٹ ہو جائے تو آواز کو بحال کریں</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">اگر کسی دوسرے ڈیوائس کے ڈِسکنیکٹ ہونے کی وجہ سے اس ڈیوائس پر آڈیو واپس آ جائے جو اس ایپ میں شامل ہے تو اس ڈیوائس کے والیوم دوبارہ سیٹ کریں۔</string>
     <string name="devices_device_config_volume_lock_label">والیوم لاک</string>
     <string name="devices_device_config_volume_lock_desc">جب یہ ڈیوائس منسلک ہو تو اس ایپ کے علاوہ کئی گئی کوئی بھی والیوم تبدیلی واپس کر دی جائے گی۔</string>
     <string name="devices_device_config_volume_lock_override_desc">والیوم لاک فی الحال اس فیچر کو اوور رائڈ کر رہا ہے۔</string>

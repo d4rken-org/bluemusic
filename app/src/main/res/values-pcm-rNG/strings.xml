@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Save volume on disconnect</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Capture and save di current volume levels when dis device disconnect.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">For some devices, di system go switch audio routing before we fit read di volumes. If di values wey dem save no match wetin you set before, try make you on \"Observe volume changes\" instead.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Restore volume wen another device disconnect</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">If sound come back to dis device because another device wey dem add for this app disconnect, set di volume for dis device again.</string>
     <string name="devices_device_config_volume_lock_label">Volume lock</string>
     <string name="devices_device_config_volume_lock_desc">Any volume changes wey dis app no make go revert while dis device dey connected.</string>
     <string name="devices_device_config_volume_lock_override_desc">Volume lock dey override dis feature for now.</string>

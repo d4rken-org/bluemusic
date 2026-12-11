@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Bağlantı kesildiğinde sesi kaydet</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Bu cihaz bağlantısı kesildiğinde mevcut ses seviyelerini yakala ve kaydet.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Bazı cihazlarda sistem, sesleri okuyabilmemizden önce ses yönlendirmesini değiştirir. Kaydedilen değerler ayarladığınızla eşleşmiyorsa bunun yerine \"Ses değişikliklerini gözlemle\" seçeneğini etkinleştirmeyi deneyin.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Başka bir cihazın bağlantısı kesildiğinde ses seviyesini geri yükle</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Bu uygulamaya eklenmiş başka bir cihazın bağlantısı kesildiği için ses bu cihaza geri dönerse, bu cihazın ses seviyelerini yeniden ayarla.</string>
     <string name="devices_device_config_volume_lock_label">Ses kilidi</string>
     <string name="devices_device_config_volume_lock_desc">Bu uygulama üzerinden yapılmayan ses değişiklikleri bu cihaz bağlıyken geri döndürülecektir.</string>
     <string name="devices_device_config_volume_lock_override_desc">Ses kilidi şu anda bu özelliği geçersiz kılıyor.</string>

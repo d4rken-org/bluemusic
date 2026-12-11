@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Uložiť hlasitosť pri odpojení</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Zachyť a ulož aktuálne úrovne hlasitosti pri odpojení tohto zariadenia.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Na niektorých zariadeniach systém prepína smerovanie zvuku skôr, ako stihneme načítať hlasitosti. Ak uložené hodnoty nezodpovedajú tomu, čo ste nastavili, skúste radšej zapnúť \"Sledovať zmeny hlasitosti\".</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Obnoviť hlasitosť, keď sa iné zariadenie odpojí</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Ak sa zvuk vráti k tomuto zariadeniu, pretože sa odpojí iné zariadenie pridané do tejto aplikácie, znovu nastaviť hlasitosti tohto zariadenia.</string>
     <string name="devices_device_config_volume_lock_label">Uzamknutie hlasitosti</string>
     <string name="devices_device_config_volume_lock_desc">Všetky zmeny hlasitosti, ktoré neboli vykonané touto aplikáciou sa zrušia po pripojení zariadenia.</string>
     <string name="devices_device_config_volume_lock_override_desc">Uzamknutie hlasitosti momentálne potláča túto funkciu.</string>

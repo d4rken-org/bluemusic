@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Зачувај јачина на звук при исклучување</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Сними ги и зачувај ги тековните нивоа на јачина на звук кога уредот се исклучува.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">На некои уреди, системот го менува аудио рутирањето пред да можеме да ги прочитаме јачините. Ако зачуваните вредности не се совпаѓаат со тоа што го поставивте, обидете се да го овозможите „Набљудувај промени на јачина“ наместо тоа.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Врати ја јачината при повторно поврзување</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Ако аудиото се врати на овој уред затоа што друг уред додаден во апликацијата се исклучи, повторно постави ги јачините на овој уред.</string>
     <string name="devices_device_config_volume_lock_label">Гласот е заклучен</string>
     <string name="devices_device_config_volume_lock_desc">Сите промени на гласот што не се направени преку оваа апликација ќе бидат вратени додека е поврзан овој уред.</string>
     <string name="devices_device_config_volume_lock_override_desc">Заклучувањето на јачина на звук моментално го прескокнува овој функционал.</string>

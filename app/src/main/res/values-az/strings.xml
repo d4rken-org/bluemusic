@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Bağlantı kəsildikdə səsi saxla</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Bu cihazın bağlantısı kəsildikdə mövcud səs səviyyələrini tutub saxlayın.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Bəzi cihazlarda sistem səs yolunu biz səviyyələri oxuya bilməzdən əvvəl dəyişir. Əgər saxlanılmış dəyərlər təyin etdiklərinizlə uyğun gəlmirsə, bunun əvəzinə \"Səs dəyişikliklərini izlə\" seçimini aktivləşdirməyə çalışın.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Başqa cihaz bağlantısı kəsiləndə səsi bərpa et</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Bu tətbiqə əlavə edilmiş başqa cihaz bağlantısı kəsildikdə audio bu cihaza qayıdarsa, bu cihazın səs səviyyələrini yenidən təyin et.</string>
     <string name="devices_device_config_volume_lock_label">Səs kilidi</string>
     <string name="devices_device_config_volume_lock_desc">Bu tətbiq üzərindən edilməyən istənilən səs dəyişiklikləri bu cihazla bağlantı qurularkən geri qaytarılacaqdır.</string>
     <string name="devices_device_config_volume_lock_override_desc">Səs kilidi hazırda bu funksiyanı ləğv edir.</string>

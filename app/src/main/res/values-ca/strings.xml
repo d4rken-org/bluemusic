@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Desa el volum en desconnectar</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Captura i desa els nivells de volum actuals quan es desconnecta aquest dispositiu.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">En alguns dispositius, el sistema canvia l\'enrutament d\'àudio abans que puguem llegir els volums. Si els valors desats no coincideixen amb els que havíeu configurat, proveu d\'activar \"Observa els canvis de volum\".</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Restaura el volum quan es desconnecti un altre dispositiu</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Si l’àudio torna a aquest dispositiu perquè es desconnecta un altre dispositiu afegit a l’aplicació, torna a establir els volums d’aquest dispositiu.</string>
     <string name="devices_device_config_volume_lock_label">Bloqueig de volum</string>
     <string name="devices_device_config_volume_lock_desc">Qualsevol canvi de volum que no s\'hagi fet a través d\'aquesta aplicació es revertirà mentre aquest dispositiu estigui connectat.</string>
     <string name="devices_device_config_volume_lock_override_desc">El bloqueig de volum substitueix actualment aquesta funció.</string>

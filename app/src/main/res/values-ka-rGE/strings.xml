@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">ხმის შენახვა გათიშვისას</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">შეინახოს ხმის მიმდინარე დონეები ამ მოწყობილობის გათიშვისას.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">ზოგიერთ მოწყობილობაზე სისტემა ცვლის აუდიო მარშრუტს სანამ ჩვენ ვოლუმებს წავიკითხავთ. თუ შენახული მნიშვნელობები არ ემთხვევა იმას, რაც დააყენეთ, სცადეთ სამაგიეროდ \"ვოლუმის ცვლილებების დაკვირვება\" ჩართვა.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">ხმის აღდგენა, როცა სხვა მოწყობილობა გაითიშება</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">თუ ხმა ამ მოწყობილობაზე უბრუნდება იმის გამო, რომ აპში დამატებული სხვა მოწყობილობა გაითიშა, ამ მოწყობილობის ხმის დონეები თავიდან დაყენდება.</string>
     <string name="devices_device_config_volume_lock_label">ხმის ჩაკეტვა</string>
     <string name="devices_device_config_volume_lock_desc">ამ აპის გარეშე განხორციელებული ნებისმიერი ხმის ცვლილება გაუქმდება სანამ ეს მოწყობილობა დაკავშირებულია.</string>
     <string name="devices_device_config_volume_lock_override_desc">მოცულობის დაბლოკვა ამჟამად უგულებელყოფს ამ ფუნქციას.</string>

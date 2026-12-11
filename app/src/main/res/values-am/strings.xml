@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">በደረጩቦት ክምፅ አክብቢ</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">ይህ መሣሪያ ቢየወጥ የውት ድምፅ መፅረግዎችን ካፐረ እና አክብቢ።</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">በአንዳንድ መሳሪያዎች ላይ፣ ድምጽን ማንበብ ከምንችልበት ጊዜ በፊት ስርዓቱ የድምጽ አቅጣጫን ይቀይራል። የተቀመጡ እሴቶች ካዘጋጁት ጋር ካልተዛመዱ፣ ምትክ \"የድምጽ ለውጦችን ተመልከት\" ማስቻልን ይሞክሩ።</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">ሌላ መሳሪያ ሲቋረጥ ድምጹን መልስ</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">በዚህ መተግበሪያ ላይ የተጨመረ ሌላ መሳሪያ ሲቋረጥ ኦዲዮ ወደዚህ መሳሪያ ከተመለሰ፣ የዚህን መሳሪያ ድምጾች እንደገና አዘጋጅ።</string>
     <string name="devices_device_config_volume_lock_label">የድምፅ መዘጋያ</string>
     <string name="devices_device_config_volume_lock_desc">ይህ አፕሊኬሰን ካልመኃ የተደረጉት የድምፅ ለውጦች ይህ መሣሪያ ሲጸራ እንዳለ ይመለሳካል።</string>
     <string name="devices_device_config_volume_lock_override_desc">የድምፅ ቁልፍ በአሁኑ ጊዜ ይህን ባህሪ ይሽራል።</string>

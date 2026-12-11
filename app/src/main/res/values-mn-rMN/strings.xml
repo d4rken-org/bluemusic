@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Салгаах үед дууг хадгалах</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Энэ төхөөрөмжий салгахад одоохийн дууны түвшийг бариж хадгалах.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Зарим төхөөрөмж дээр систем нь биднийг дуу хоолойн түвшинг уншихаас өмнө аудио чиглүүлэлтийг солидог. Хадгалагдсан утга нь тохируулсан утгатай таарахгүй байвал, оронд нь \"Дуу хоолойн өөрчлөлтийг ажиглах\" функцийг идэвхжүүлж үзнэ үү.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Нөгөө төхөөрөмж салсны дараа дуу чангарлыг сэргээх</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Энэ аппд нэмэгдсэн нөгөө төхөөрөмж салбал, аудио дахин энэ төхөөрөмж рүү орвол энэ төхөөрөмжийн дуу чангарлыг дахин тохируулна.</string>
     <string name="devices_device_config_volume_lock_label">Дууны түгжийн цооц</string>
     <string name="devices_device_config_volume_lock_desc">Энэ төхөөрөмжий холбогдсон байхад энэ аппаас бус дууны өөрчлөлтийг буцаан тохиргуулана.</string>
     <string name="devices_device_config_volume_lock_override_desc">Дууны түгжээ одоо энэ функцийг дарж байна.</string>
