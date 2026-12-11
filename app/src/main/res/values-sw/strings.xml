@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Hifadhi sauti unapotengana</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Piga picha na uhifadhi viwango vya sasa vya sauti kifaa hiki kinapotengana.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Kwenye baadhi ya vifaa, mfumo hubadilisha njia ya sauti kabla hatujasoma viwango vya sauti. Ikiwa thamani zilizohifadhiwa hazilingani na ulichoweka, jaribu kuwasha \"Angalia mabadiliko ya sauti\" badala yake.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Rejesha sauti wakati kifaa kingine kinapotenganishwa</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Sauti ikirudi kwenye kifaa hiki kwa sababu kifaa kingine kilichoongezwa kwenye programu hii kimetenganishwa, weka upya sauti za kifaa hiki.</string>
     <string name="devices_device_config_volume_lock_label">Kufuli la sauti</string>
     <string name="devices_device_config_volume_lock_desc">Mabadiliko yoyote ya sauti ambayo hayakufanywa kupitia programu hii yatafutwa wakati kifaa hiki kimeunganishwa.</string>
     <string name="devices_device_config_volume_lock_override_desc">Kufuli cha sauti kwa sasa kinazidi kipengele hiki.</string>

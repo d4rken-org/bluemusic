@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Salvează volumul la deconectare</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Capturează și salvează nivelurile curente de volum când se deconectează acest dispozitiv.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Pe unele dispozitive, sistemul schimba rutarea audio inainte ca noi sa putem citi volumele. Daca valorile salvate nu corespund cu ce ai setat, incearca sa activezi \"Observa modificarile de volum\" in schimb.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Restabilește volumul la deconectarea altui dispozitiv</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Dacă sunetul revine pe acest dispozitiv pentru că se deconectează alt dispozitiv adăugat în aplicație, setează din nou volumele acestui dispozitiv.</string>
     <string name="devices_device_config_volume_lock_label">Blocare volum</string>
     <string name="devices_device_config_volume_lock_desc">Orice schimbări de volum care nu sunt făcute prin această aplicație vor fi revenite cât timp acest dispozitiv este conectat.</string>
     <string name="devices_device_config_volume_lock_override_desc">Blocarea volumului suprascrie în prezent această funcție.</string>

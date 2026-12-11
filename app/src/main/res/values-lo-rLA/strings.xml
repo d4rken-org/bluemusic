@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">ບັນທຶກລະດັບສຽງເມື່ອຕັດການຕ່ອ</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">ຈັບຖ຺ ແລະບັນທຶກລະດັບສຽງປັຈຈຸບັນເມື່ອອຸປະກອນນີ້ຕັດການຕ່ອ.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">ໃນບາງອຸປະກອນ, ລະບົບຈະສະຫຼັບເສັ້ນທາງສຽງກ່ອນທີ່ພວກເຮົາຈະສາມາດອ່ານລະດັບສຽງໄດ້. ຖ້າຄ່າທີ່ບັນທຶກໄວ້ບໍ່ກົງກັບສິ່ງທີ່ທ່ານຕັ້ງໄວ້, ລອງເປີດໃຊ້ \"ສັງເກດການປ່ຽນແປງລະດັບສຽງ\" ແທນ.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">ຟື້ນຟູລະດັບສຽງເມື່ອອຸປະກອນອື່ນຕັດການເຊື່ອມຕໍ່</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">ຫາກສຽງກັບມາຫາອຸປະກອນນີ້ ເນື່ອງຈາກອຸປະກອນອື່ນທີ່ເພີ່ມເຂົ້າແອັບນີ້ຕັດການເຊື່ອມຕໍ່, ໃຫ້ຕັ້ງລະດັບສຽງຂອງອຸປະກອນນີ້ຄືນໃໝ່.</string>
     <string name="devices_device_config_volume_lock_label">ການຖົງລະດັບສຽງ</string>
     <string name="devices_device_config_volume_lock_desc">ການປ່ຽນແປງລະດັບສຽງທີ່ບໍ່ໄດ້ທຳຜ່ານແອັບນີ້ຈະຖືກກູ້ຄືນໃນຂະທີ່ອຸປະກອນນີ້ຕ່ອອຍູ່.</string>
     <string name="devices_device_config_volume_lock_override_desc">ການລັອກລະດັບສຽງກຳລັງແທນທີ່ຄຸນສົມບັດນີ້ຢູ່.</string>

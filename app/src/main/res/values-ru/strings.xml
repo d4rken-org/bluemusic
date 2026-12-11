@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Сохранить громкость при отключении</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Захватить и сохранить текущие уровни громкости при отключении этого устройства.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">На некоторых устройствах система переключает маршрутизацию звука до того, как мы успеваем считать уровни громкости. Если сохранённые значения не совпадают с теми, что вы установили, попробуйте вместо этого включить «Отслеживать изменения громкости».</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Восстанавливать громкость при отключении другого устройства</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Если звук возвращается на это устройство из-за отключения другого устройства, добавленного в приложение, заново применить громкость этого устройства.</string>
     <string name="devices_device_config_volume_lock_label">Блокировка громкости</string>
     <string name="devices_device_config_volume_lock_desc">Любые изменения громкости, не сделанные через это приложение, будут возвращены, к умолчаниям, пока это устройство подключено.</string>
     <string name="devices_device_config_volume_lock_override_desc">Блокировка громкости в данный момент переопределяет эту функцию.</string>

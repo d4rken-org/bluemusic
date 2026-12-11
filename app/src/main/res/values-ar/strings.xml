@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">حفظ الصوت عند قطع الاتصال</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">التقط واحفظ مستويات الصوت الحالية عند قطع اتصال هذا الجهاز.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">في بعض الأجهزة، يقوم النظام بتبديل توجيه الصوت قبل أن نتمكن من قراءة مستويات الصوت. إذا كانت القيم المحفوظة لا تتطابق مع ما قمت بضبطه، فحاول تفعيل \"مراقبة تغييرات الصوت\" بدلاً من ذلك.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">استعادة مستوى الصوت عند قطع اتصال جهاز آخر</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">إذا عاد الصوت إلى هذا الجهاز لأن جهازًا آخر مضافًا إلى التطبيق انقطع اتصاله، فستُعاد ضبط مستويات هذا الجهاز.</string>
     <string name="devices_device_config_volume_lock_label">قفل الصوت</string>
     <string name="devices_device_config_volume_lock_desc">سيتم التراجع عن أي تغييرات في مستوى الصوت لم تُجرَ عبر هذا التطبيق أثناء اتصال هذا الجهاز.</string>
     <string name="devices_device_config_volume_lock_override_desc">قفل الصوت يتجاوز هذه الميزة حاليًا.</string>

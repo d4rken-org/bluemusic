@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">斷線時儲存音量</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">當此裝置斷線時，捕捉並儲存目前的音量設定。</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">在某些裝置上，系統會在我們讀取音量之前切換音訊路由。如果儲存的數值與您設定的不符，請改為嘗試啟用「觀察音量變化」。</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">其他裝置斷開連線時還原音量</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">如果因為另一個已加入此應用程式的裝置斷開連線，音訊回到這部裝置，就重新設定這部裝置的音量。</string>
     <string name="devices_device_config_volume_lock_label">音量鎖定</string>
     <string name="devices_device_config_volume_lock_desc">在該裝置連線時，任何未透過這個應用程式進行的音量變更都將被還原。</string>
     <string name="devices_device_config_volume_lock_override_desc">音量鎖定目前覆蓋了此功能。</string>

@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Lagre volum ved frakobling</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Fang og lagre gjeldende volumnivåer når denne enheten kobles fra.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">På noen enheter bytter systemet lydrouting før vi kan lese volumene. Hvis de lagrede verdiene ikke stemmer overens med det du hadde angitt, kan du prøve å aktivere «Observer volumendringer» i stedet.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Gjenopprett volum når et annet apparat kobles fra</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Hvis lyden kommer tilbake til denne enheten fordi et annet apparat som er lagt til i denne appen kobles fra, angi volumene for denne enheten på nytt.</string>
     <string name="devices_device_config_volume_lock_label">Volumlås</string>
     <string name="devices_device_config_volume_lock_desc">Eventuelle volumendringer som ikke gjøres gjennom denne appen, blir tilbakestilt mens denne enheten er tilkoblet.</string>
     <string name="devices_device_config_volume_lock_override_desc">Volumelås overstyrer for øyeblikket denne funksjonen.</string>

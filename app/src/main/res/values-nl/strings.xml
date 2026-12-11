@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Volume opslaan bij verbreking</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Leg de huidige volumeniveaus vast en sla ze op wanneer dit apparaat de verbinding verbreekt.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Op sommige apparaten schakelt het systeem de audio-routing om voordat we de volumes kunnen uitlezen. Als de opgeslagen waarden niet overeenkomen met wat je had ingesteld, probeer dan in plaats daarvan \"Volumewijzigingen observeren\" in te schakelen.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Volume terugzetten wanneer een ander apparaat loskoppelt</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Als het geluid weer naar dit apparaat gaat omdat een ander apparaat dat aan deze app is toegevoegd loskoppelt, stel dan de volumes van dit apparaat opnieuw in.</string>
     <string name="devices_device_config_volume_lock_label">Volumevergrendeling</string>
     <string name="devices_device_config_volume_lock_desc">Alle volumewijzigingen die niet via deze app worden gemaakt, worden ongedaan gemaakt terwijl dit apparaat is aangesloten.</string>
     <string name="devices_device_config_volume_lock_override_desc">Volumevergrendeling overschrijft deze functie momenteel.</string>

@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Αποθήκευση έντασης κατά την αποσύνδεση</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Καταγραφή και αποθήκευση των τρεχουσών επιπέδων έντασης όταν αποσυνδεθεί αυτή η συσκευή.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Σε ορισμένες συσκευές, το σύστημα αλλάζει τη δρομολόγηση ήχου πριν μπορέσουμε να διαβάσουμε τις εντάσεις. Αν οι αποθηκευμένες τιμές δεν αντιστοιχούν σε αυτό που είχατε ορίσει, δοκιμάστε να ενεργοποιήσετε την επιλογή \"Παρακολούθηση αλλαγών έντασης\" αντ\'αυτού.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Επαναφορά έντασης όταν αποσυνδέεται άλλη συσκευή</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Αν ο ήχος επιστρέψει σε αυτή τη συσκευή επειδή αποσυνδέεται άλλη συσκευή που έχει προστεθεί σε αυτή την εφαρμογή, οι εντάσεις αυτής της συσκευής ορίζονται ξανά.</string>
     <string name="devices_device_config_volume_lock_label">Κλείδωμα έντασης</string>
     <string name="devices_device_config_volume_lock_desc">Οποιεσδήποτε αλλαγές έντασης που δεν έχουν γίνει μέσω αυτής της εφαρμογής, θα επανέλθουν όσο αυτή η συσκευή είναι συνδεδεμένη.</string>
     <string name="devices_device_config_volume_lock_override_desc">Το κλείδωμα έντασης παρακάμπτει αυτήν τη λειτουργία αυτή τη στιγμή.</string>

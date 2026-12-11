@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Lưu âm lượng khi ngắt kết nối</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Chụp và lưu mức âm lượng hiện tại khi thiết bị này ngắt kết nối.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Trên một số thiết bị, hệ thống chuyển đổi định tuyến âm thanh trước khi chúng tôi có thể đọc âm lượng. Nếu các giá trị đã lưu không khớp với những gì bạn đã đặt, hãy thử bật \"Theo dõi thay đổi âm lượng\" thay thế.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Khôi phục âm lượng khi thiết bị khác ngắt kết nối</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Nếu âm thanh chuyển trở lại thiết bị này vì một thiết bị khác đã thêm vào ứng dụng này ngắt kết nối, hãy đặt lại âm lượng của thiết bị này.</string>
     <string name="devices_device_config_volume_lock_label">Khóa âm lượng</string>
     <string name="devices_device_config_volume_lock_desc">Mọi thay đổi âm lượng không được thực hiện thông qua ứng dụng này sẽ được hoàn nguyên trong khi thiết bị này được kết nối.</string>
     <string name="devices_device_config_volume_lock_override_desc">Khóa âm lượng hiện đang ghi đè tính năng này.</string>

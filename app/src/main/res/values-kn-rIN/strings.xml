@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">ಸಂಪರ್ಕ ಕೆಳೆದಾಗ ವಾಲ್ಯೂಮ್ ಉಳಿಸಿ</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">ಈ ಸಾಧನ ಸಂಪರ್ಕ ಕೆಳೆದಾಗ ప್ರಸ್ತುತ ವಾಲ್ಯೂಮ್ ಮಟ್ಟಗಳನ್ನು ಹಿಡಿದು ಉಳಿಸಿ.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">ಕೆಲವು ಸಾಧನಗಳಲ್ಲಿ, ನಾವು ವಾಲ್ಯೂಮ್‌ಗಳನ್ನು ಓದುವ ಮೊದಲು ಸಿಸ್ಟಮ್ ಆಡಿಯೋ ರೂಟಿಂಗ್ ಅನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ. ಉಳಿಸಿದ ಮೌಲ್ಯಗಳು ನೀವು ಹೊಂದಿಸಿದ್ದಕ್ಕೆ ಹೊಂದಿಕೆಯಾಗದಿದ್ದರೆ, ಬದಲಿಗೆ \"ವಾಲ್ಯೂಮ್ ಬದಲಾವಣೆಗಳನ್ನು ಗಮನಿಸಿ\" ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲು ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">ಬೇರೆ ಸಾಧನ ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಿದಾಗ ವಾಲ್ಯೂಮ್ ಮರುಸ್ಥಾಪಿಸಿ</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">ಈ ಆ್ಯಪ್‌ಗೆ ಸೇರಿಸಲಾದ ಬೇರೆ ಸಾಧನ ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಾಗ ಆಡಿಯೊ ಈ ಸಾಧನಕ್ಕೆ ಮರಳಿದರೆ, ಈ ಸಾಧನದ ವಾಲ್ಯೂಮ್‌ಗಳನ್ನು ಮತ್ತೆ ಹೊಂದಿಸಿ.</string>
     <string name="devices_device_config_volume_lock_label">ವಾಲ್ಯೂಮ್ ಲಾಕ್</string>
     <string name="devices_device_config_volume_lock_desc">ಈ ಸಾಧನ ಜೋಡಿಗೊಂಡಿರುವಾಗ ಈ ಅಪ್ಲಿಕೇಶನ್ ಮೂಲಕ ಮಾಡೞಯದ ಯಾವುದೇ ವಾಲ್ಯೂಮ್ ಬದಲಾವಣೆಗಳನ್ನು ವೆನಕ್ಕೆ ತಿರುಗಿಸಲಾಗುತ್ತದೆ.</string>
     <string name="devices_device_config_volume_lock_override_desc">ವಾಲ್ಯೂಮ್ ಲಾಕ್ ಪ್ರಸ್ತುತ ಈ ವೈಶಿಷ್ಟ್ಯವನ್ನು ಅತಿಕ್ರಮಿಸುತ್ತಿದೆ.</string>

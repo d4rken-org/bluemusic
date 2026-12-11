@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Išsaugoti garsumą atjungus</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Užfiksuoti ir išsaugoti dabartinius garsumo lygius atjungus šį įrenginį.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Kai kuriuose irenginiuose sistema perjungia garso marsrutizavima pries tai, kai spegiame nuskaityti garsuma. Jei issaugotos reiksmes neatitinka to, ka buvote nustaste, pabandykite ijungti Stebeti garsumo pokycus.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Atkurti garsumą, kai kitas įrenginys atsijungia</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Jei garsas vėl pereina į šį įrenginį, nes kitas šiai programai pridėtas įrenginys atsijungia, iš naujo nustatyti šio įrenginio garsumus.</string>
     <string name="devices_device_config_volume_lock_label">Garsumo užraktas</string>
     <string name="devices_device_config_volume_lock_desc">Visi garsumo pokyčiai, neatliekami per šią programą, bus atstatyti kol šis įrenginys prijungtas.</string>
     <string name="devices_device_config_volume_lock_override_desc">Garso užraktas šiuo metu nepaisys šios funkcijos.</string>

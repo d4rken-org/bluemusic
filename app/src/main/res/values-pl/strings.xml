@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Zapisz głośność przy rozłączeniu</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Przechwyć i zapisz aktualne poziomy głośności, gdy to urządzenie się rozłączy.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Na niektórych urządzeniach system przełącza routing audio, zanim zdążymy odczytać głośność. Jeśli zapisane wartości nie zgadzają się z tym, co ustawiłeś, spróbuj zamiast tego włączyć „Obserwuj zmiany głośności”.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Przywróć głośność, gdy inne urządzenie się rozłączy</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Jeśli dźwięk wraca na to urządzenie, ponieważ inne urządzenie dodane do tej aplikacji się rozłącza, ustaw ponownie głośność tego urządzenia.</string>
     <string name="devices_device_config_volume_lock_label">Blokada głośności</string>
     <string name="devices_device_config_volume_lock_desc">Jakiekolwiek zmiany, które nie będą wprowadzane przez aplikację, zostaną cofnięte, gdy urządzenie jest podłączone.</string>
     <string name="devices_device_config_volume_lock_override_desc">Blokada głośności aktualnie zastępuje tę funkcję.</string>

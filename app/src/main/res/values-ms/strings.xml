@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Simpan volum semasa putus sambungan</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Tangkap dan simpan tahap volum semasa apabila peranti ini diputuskan sambungan.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Pada sesetengah peranti, sistem menukar penghalaan audio sebelum kami sempat membaca kelantangan. Jika nilai yang disimpan tidak sepadan dengan apa yang anda tetapkan, cuba aktifkan \"Perhatikan perubahan kelantangan\" sebaliknya.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Pulihkan kelantangan apabila peranti lain memutuskan sambungan</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Jika audio kembali ke peranti ini kerana peranti lain yang ditambahkan ke aplikasi ini memutuskan sambungan, tetapkan semula kelantangan peranti ini.</string>
     <string name="devices_device_config_volume_lock_label">Kunci volum</string>
     <string name="devices_device_config_volume_lock_desc">Sebarang perubahan volum yang tidak dilakukan melalui apl ini akan dikembalikan sementara peranti ini dihubungkan.</string>
     <string name="devices_device_config_volume_lock_override_desc">Kunci kelantangan sedang mengatasi ciri ini.</string>

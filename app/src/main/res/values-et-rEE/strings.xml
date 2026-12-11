@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Salvesta heli ühenduse katkestamisel</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Talleta ja salvesta praegused helitasemed kui selle seadme ühendus katkestatakse.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Mõnedel seadmetel lülitab süsteem helimarsruutimist enne, kui me saame helitugevusi lugeda. Kui salvestatud väärtused ei vasta sellele, mida olite seadnud, proovige selle asemel lubada „Jälgi helitugevuse muutusi\".</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Taasta helitugevus, kui teine seade ühenduse katkestab</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Kui heli naaseb sellesse seadmesse seetõttu, et rakendusse lisatud teine seade ühenduse katkestab, seadista selle seadme helitugevused uuesti.</string>
     <string name="devices_device_config_volume_lock_label">Helitugevuse lukustamine</string>
     <string name="devices_device_config_volume_lock_desc">Kõik selle rakenduse välised heli muudatused tühistatakse, kui seade on ühendatud.</string>
     <string name="devices_device_config_volume_lock_override_desc">Helitugevuse lukk tühistab praegu selle funktsiooni.</string>

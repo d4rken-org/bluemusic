@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">विच्छेद हुँदा भोल्युम सुरक्षित गर्नुहोस्</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">यो उपकरण विच्छेद हुँदा हालको भोल्युम स्तरहरू कैद गरी सुरक्षित गर्नुहोस्।</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">केही यन्त्रहरूमा, प्रणालीले हामीले भोल्युम पढ्न सक्नु अघि नै अडियो राउटिङ बदल्छ। यदि सुरक्षित गरिएका मानहरू तपाईंले सेट गर्नुभएको कुरासँग मेल खाँदैन भने, यसको सट्टा \"भोल्युम परिवर्तनहरू अवलोकन गर्नुहोस्\" सक्षम गर्ने प्रयास गर्नुहोस्।</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">अर्को यन्त्र डिस्कनेक्ट हुँदा भोल्युम पुनर्स्थापना गर्नुहोस्</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">यो एपमा थपिएको अर्को यन्त्र डिस्कनेक्ट भएपछि अडियो यो यन्त्रमा फर्किएमा, यस यन्त्रका भोल्युमहरू फेरि सेट गर्नुहोस्।</string>
     <string name="devices_device_config_volume_lock_label">भोल्युम लक</string>
     <string name="devices_device_config_volume_lock_desc">यो उपकरण जडान भएको बेला यस एपबाट नगरिएका कुनै पनि भोल्युम परिवर्तनहरू फिर्ता हुनेछन्।</string>
     <string name="devices_device_config_volume_lock_override_desc">भोल्युम लक हाल यो सुविधालाई ओभरराइड गर्दैछ।</string>

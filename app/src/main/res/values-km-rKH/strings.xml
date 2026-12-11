@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">រក្សាតុកកម្រិតសំឡេងពេលផ្តាច់</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">ចាប្យក ហើយរក្សាតុកកម្រិតសំឡេងបច្ចុប្បន្នពេលឧបករណ៍នេះផ្តាច់។</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">នៅលើឧបករណ៍មួយចំនួន ប្រព័ន្ធប្តូរការដឹកជញ្ជូនសំឡេងមុនពេលយើងអាចអានកម្រិតសំឡេងបាន។ ប្រសិនបើតម្លៃដែលបានរក្សាទុកមិនត្រូវគ្នានឹងអ្វីដែលអ្នកបានកំណត់ សូមសាកល្បងបើកដំណើរការ \"ការសង្កេតការផ្លាស់ប្តូរកម្រិតសំឡេង\" ជំនួសវិញ។</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">បង្វែរកម្រិតសំឡេងមកវិញនៅពេលឧបករណ៍ផ្សេងត្រូវផ្ដាច់</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">ប្រសិនបើសំឡេងត្រឡប់មកឧបករណ៍នេះវិញ ដោយសារឧបករណ៍ផ្សេងទៀតដែលបានបន្ថែមទៅក្នុងកម្មវិធីនេះត្រូវផ្ដាច់ សូមកំណត់កម្រិតសំឡេងរបស់ឧបករណ៍នេះឡើងវិញ។</string>
     <string name="devices_device_config_volume_lock_label">ចាក់សោកម្រិតសំឡេង</string>
     <string name="devices_device_config_volume_lock_desc">ការផ្លាស់ប្តូរកម្រិតសំឡេងណាមួយដែលមិនធ្វើតាមរយៈស្រងកម្មវិធីនេះ នឹងត្រូវបានដំណើរការពេលឧបករណ៍នេះភ្ជាប់។</string>
     <string name="devices_device_config_volume_lock_override_desc">ការចាក់សោសំឡេងបច្ចុប្បន្នបដិសេធមុខងារនេះ។</string>

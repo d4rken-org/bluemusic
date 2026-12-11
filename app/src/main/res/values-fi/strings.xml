@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Tallenna äänenvoimakkuus yhteyden katketessa</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Tallenna nykyiset äänenvoimakkuustasot, kun tämä laite katkaistaan.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Joissakin laitteissa järjestelmä vaihtaa äänireititystä ennen kuin voimme lukea äänenvoimakkuudet. Jos tallennetut arvot eivät vastaa asettamiasi, kokeile ottaa käyttöön \"Tarkkaile äänenvoimakkuuden muutoksia\".</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Palauta äänenvoimakkuus, kun toinen laite katkaisee yhteyden</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Jos ääni palaa tähän laitteeseen, koska toinen tähän sovellukseen lisätty laite katkaisee yhteyden, aseta tämän laitteen äänenvoimakkuudet uudelleen.</string>
     <string name="devices_device_config_volume_lock_label">Äänenvoimakkuuden lukitus</string>
     <string name="devices_device_config_volume_lock_desc">Kaikki äänenvoimakkuusmuutokset, joita ei tehdä tämän sovelluksen kautta, kumotaan kun tämä laite on yhdistettynä.</string>
     <string name="devices_device_config_volume_lock_override_desc">Äänenvoimakkuuden lukitus ohittaa tällä hetkellä tämän ominaisuuden.</string>

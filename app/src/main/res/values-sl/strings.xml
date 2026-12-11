@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Shrani glasnost ob odključitvi</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Zabeleži in shrani trenutne ravni glasnosti, ko se ta naprava odključi.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Na nekaterih napravah sistem preklopi zvočno usmerjanje, preden uspemo prebrati glasnosti. Če shranjene vrednosti ne ustrezajo tistemu, kar ste nastavili, poskusite namesto tega omogočiti »Opazuj spremembe glasnosti«.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Obnovi glasnost, ko se druga naprava odklopi</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Če se zvok vrne na to napravo, ker se druga naprava, dodana v to aplikacijo, odklopi, ponovno nastavi glasnosti za to napravo.</string>
     <string name="devices_device_config_volume_lock_label">Zaklepanje glasnosti</string>
     <string name="devices_device_config_volume_lock_desc">Vse spremembe glasnosti, ki niso bile narejene prek te aplikacije, bodo vrnjene, medtem ko je ta naprava priklopljena.</string>
     <string name="devices_device_config_volume_lock_override_desc">Zaklepanje glasnosti trenutno preglasi to funkcijo.</string>

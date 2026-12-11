@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">บันทึกระดับเสียงเมื่อตัดการเชื่อมต่อ</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">บันทึกและจัดเก็บระดับเสียงปัจจุบันเมื่ออุปกรณ์นี้ตัดการเชื่อมต่อ</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">ในบางอุปกรณ์ ระบบจะเปลี่ยนเส้นทางเสียงก่อนที่เราจะอ่านค่าระดับเสียงได้ หากค่าที่บันทึกไว้ไม่ตรงกับที่คุณตั้งไว้ ให้ลองเปิดใช้ \"สังเกตการเปลี่ยนแปลงระดับเสียง\" แทน</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">คืนค่าระดับเสียงเมื่อมีอุปกรณ์อื่นตัดการเชื่อมต่อ</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">หากเสียงกลับมาที่อุปกรณ์นี้เพราะอุปกรณ์อื่นที่เพิ่มไว้ในแอปตัดการเชื่อมต่อ ให้ตั้งระดับเสียงของอุปกรณ์นี้ใหม่</string>
     <string name="devices_device_config_volume_lock_label">ล็อกระดับเสียง</string>
     <string name="devices_device_config_volume_lock_desc">การเปลี่ยนแปลงระดับเสียงที่ไม่ได้ทำผ่านแอปนี้จะถูกย้อนกลับขณะที่อุปกรณ์นี้เชื่อมต่ออยู่</string>
     <string name="devices_device_config_volume_lock_override_desc">การล็อกระดับเสียงกำลังแทนที่ฟีเจอร์นี้อยู่</string>

@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Ажыратылганда үндү сактоо</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Бул түзмөк ажыратылганда учурдагы үн деңгээлдерин тартып алып сактоо.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Кээ бир түзмөктөрдө, система үн маршрутизациясын биз үндүктүн деңгээлин окуй алганга чейин которуп салат. Эгер сакталган маанилер сиз коюп кеткен маанилерге дал келбесе, анын ордуна \"Үн өзгөрүүлөрүн байкоо\" функциясын иштетип көрүңүз.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Башка түзмөк ажыраганда үндү калыбына келтирүү</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Кошулган башка түзмөк ажырап, бул түзмөккө кайра аудио келсе, бул түзмөктүн үн деңгээлдерин кайра орнотуу.</string>
     <string name="devices_device_config_volume_lock_label">Үн кулпусу</string>
     <string name="devices_device_config_volume_lock_desc">Бул колдонмо аркылуу менен жасалбаган үн өзгөртүүлөрү бул түзмөк туташып турганда кайтарылып берилет.</string>
     <string name="devices_device_config_volume_lock_override_desc">Үн кулпусу азыр бул функцияны жокко чыгарат.</string>

@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">שמור עוצמה בניתוק</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">צלם ושמור את רמות העוצמה הנוכחיות כאשר מכשיר זה מתנתק.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">במכשירים מסוימים, המערכת מחליפה את ניתוב השמע לפני שאנחנו יכולים לקרוא את עוצמות הקול. אם הערכים השמורים לא תואמים למה שהגדרת, נסה להפעיל במקום זאת את \"צפה בשינויי עוצמת קול\".</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">שחזור עוצמת הקול כשמכשיר אחר מתנתק</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">אם השמע חוזר למכשיר הזה כי מכשיר אחר שנוסף לאפליקציה מתנתק, עוצמות הקול של המכשיר הזה יוגדרו שוב.</string>
     <string name="devices_device_config_volume_lock_label">נעילת ווליום</string>
     <string name="devices_device_config_volume_lock_desc">כל שינויי עוצמה שלא בוצעו דרך אפליקציה זו יוחזרו כאשר המכשיר מחובר.</string>
     <string name="devices_device_config_volume_lock_override_desc">נעילת עוצמת הקול מבטלת כרגע תכונה זו.</string>

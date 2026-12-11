@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Зберігати гучність при відключенні</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Захоплювати та зберігати поточні рівні гучності при відключенні цього пристрою.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">На деяких пристроях система перемикає маршрутизацію аудіо до того, як ми можемо зчитати рівні гучності. Якщо збережені значення не відповідають тому, що ви встановили, спробуйте натомість увімкнути «Спостерігати за змінами гучності».</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Відновлювати гучність, коли відключається інший пристрій</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Якщо аудіо знову переходить на цей пристрій, коли відключається інший пристрій, доданий до застосунку, знову встановити для цього пристрою його рівні гучності.</string>
     <string name="devices_device_config_volume_lock_label">Блокування гучності</string>
     <string name="devices_device_config_volume_lock_desc">Будь-які зміни гучності, зроблені не через цей додаток, будуть скасовані, поки пристрій під\'єднаний.</string>
     <string name="devices_device_config_volume_lock_override_desc">Блокування гучності наразі перевизначає цю функцію.</string>

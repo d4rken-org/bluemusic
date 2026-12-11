@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">డిస్‌కనెక్ట్ అయినప్పుడు వాల్యూమ్ సేవ్ చేయి</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">ఈ పరికరం డిస్‌కనెక్ట్ అయినప్పుడు ప్రస్తుత వాల్యూమ్ స్థాయిలను క్యాప్చర్ చేసి సేవ్ చేయండి.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">కొన్ని పరికరాలలో, మేము వాల్యూమ్‌లు చదవడానికి ముందే సిస్టమ్ ఆడియో రూటింగ్‌ను మారుస్తుంది. సేవ్ చేసిన విలువలు మీరు సెట్ చేసినవానితో సరిపోలకపోతే, బదులుగా \"వాల్యూమ్ మార్పులను గమనించు\" ని ప్రారంభించడానికి ప్రయత్నించండి.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">మరో పరికరం డిస్కనెక్ట్ అయినప్పుడు వాల్యూమ్‌ను పునరుద్ధరించు</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">ఈ యాప్‌కు జోడించిన మరో పరికరం డిస్కనెక్ట్ అవ్వడం వల్ల ఈ పరికరానికి ఆడియో తిరిగి వస్తే, ఈ పరికరం వాల్యూమ్‌లను మళ్లీ సెట్ చేయి.</string>
     <string name="devices_device_config_volume_lock_label">వాల్యూమ్ లాక్</string>
     <string name="devices_device_config_volume_lock_desc">ఈ పరికరం కనెక్ట్ అయి ఉన్నప్పుడు ఈ యాప్ ద్వారా చేయని ఏదైనా వాల్యూమ్ మార్పులు రద్దు చేయబడతాయి.</string>
     <string name="devices_device_config_volume_lock_override_desc">వాల్యూమ్ లాక్ ప్రస్తుతం ఈ ఫీచర్‌ను ఓవర్‌రైడ్ చేస్తోంది.</string>

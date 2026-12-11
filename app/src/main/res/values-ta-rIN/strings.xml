@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">தொடர்பு துணிக்கத்தில் ஒலி அளவை சேமி</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">இந்த சாதனம் தொடர்பு துணிக்கப்படும்போது தற்போதுள்ள ஒலி அளவுகளைக் குறித்து சேமிக்கும்.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">சில சாதனங்களில், நாங்கள் ஒலி அளவுகளை படிக்கும் முன்பே கணினி ஆடியோ ரூட்டிங்கை மாற்றிவிடும். சேமிக்கப்பட்ட மதிப்புகள் நீங்கள் அமைத்தவற்றுடன் பொருந்தவில்லை என்றால், பதிலாக \"ஒலி அளவு மாற்றங்களை கவனி\" என்பதை இயக்க முயற்சிக்கவும்.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">வேறொரு சாதனம் துண்டிக்கப்படும்போது ஒலியளவை மீட்டமை</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">இந்த ஆப்பில் சேர்க்கப்பட்ட வேறொரு சாதனம் துண்டிக்கப்பட்டதால் இந்தச் சாதனத்திற்கு ஆடியோ திரும்பி வந்தால், இந்தச் சாதனத்தின் ஒலியளவுகளை மீண்டும் அமை.</string>
     <string name="devices_device_config_volume_lock_label">ஒலி பூட்டு</string>
     <string name="devices_device_config_volume_lock_desc">இந்த சாதனம் இணைக்கப்பட்டிருக்கும்போது இந்த ஆப் அன்றி மாற்றப்பட்ட ஒலி மாற்றங்கள் உதாரணமாக மாற்றப்படும்.</string>
     <string name="devices_device_config_volume_lock_override_desc">தொகுதி பூட்டு தற்போது இந்த அம்சத்தை மேலெழுதுகிறது.</string>

@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Запази силата на звука при изключване</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Запазва текущите нива на звука при прекъсване на връзката с това устройство.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">При някои устройства системата превключва аудио маршрутизацията, преди да успеем да прочетем нивата на звука. Ако запазените стойности не съвпадат с това, което сте задали, опитайте да активирате „Наблюдаване на промените в звука“ вместо това.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Възстановяване на силата на звука, когато друго устройство се разедини</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Ако звукът се върне към това устройство, защото друго устройство, добавено към това приложение, се разедини, задай отново силата на звука за това устройство.</string>
     <string name="devices_device_config_volume_lock_label">Заключване на звука</string>
     <string name="devices_device_config_volume_lock_desc">Всякакви промени в силата на звука, направени извън приложението, ще бъдат отменени докато устройството е свързано.</string>
     <string name="devices_device_config_volume_lock_override_desc">Заключването на силата на звука в момента замества тази функция.</string>

@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">විසන්ධිය හදී හඩ සුරකින්න</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">මෙම උපාංගය විසන්ධි වූ විට වත්මන් හඩ මට්ටම් ග්‍රහණය කර සුරකින්න.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">සමහර උපාංගවල, ශ්‍රව්‍ය මාර්ගගත කිරීම අප විසින් ශබ්ද මට්ටම් කියවීමට පෙර පද්ධතිය මාරු කරයි. සුරකින ලද අගයන් ඔබ සකසා ඇති ඒවාට නොගැළපේ නම්, ඒ වෙනුවට \"ශබ්ද මට්ටම් වෙනස්කම් නිරීක්ෂණය කරන්න\" සක්‍රීය කිරීමට උත්සාහ කරන්න.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">වෙනත් උපාංගයක් විසන්නේ නම් හඬ නැවත ප්‍රතිෂ්ඨාපනය කරන්න</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">මෙම යෙදුමට එක් කළ වෙනත් උපාංගයක් විසන්ධි වීම නිසා මෙම උපාංගයට නැවත ශ්‍රව්‍යය ලැබුණොත්, මෙම උපාංගයේ හඬ මට්ටම් නැවත සකසන්න.</string>
     <string name="devices_device_config_volume_lock_label">හඩ අගුලන්න</string>
     <string name="devices_device_config_volume_lock_desc">මෙම යෙදුම හරහා නොකළ ඕනෑම හඩ වෙනස්කමක් මෙම උපාංගය සම්බන්ධ වී ඇති ඕනෑම දිනෙ ආපසු හැරෙනු ඇත.</string>
     <string name="devices_device_config_volume_lock_override_desc">වර්තමානයේ ශබ්ද අගුල මෙම විශේෂාංගය ඉක්මවා යයි.</string>

@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Spara volym vid frånkoppling</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Fånga och spara aktuella volymnivåer när denna enhet kopplas från.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">På vissa enheter växlar systemet ljuddirigering innan vi hinner läsa volymerna. Om de sparade värdena inte stämmer med vad du hade ställt in, prova att aktivera \"Observera volymändringar\" istället.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Återställ volymen när en annan enhet kopplas från</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Om ljudet återgår till den här enheten för att en annan enhet som lagts till i appen kopplas från, ställ in den här enhetens volymer igen.</string>
     <string name="devices_device_config_volume_lock_label">Volymlås</string>
     <string name="devices_device_config_volume_lock_desc">Alla volymförändringar som inte görs via denna app kommer att återställas medan denna enhet är ansluten.</string>
     <string name="devices_device_config_volume_lock_override_desc">Volymspärr åsidosätter den här funktionen för tillfället.</string>

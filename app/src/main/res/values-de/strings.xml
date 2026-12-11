@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Bluetooth Lautstärke</string>
+    <string name="app_name">Bluetooth-Lautstärke-Manager</string>
     <string name="app_name_short">BLM</string>
     <string name="app_name_upgraded_template">%1$s %2$s</string>
     <string name="general_error_label">Fehler</string>
@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Lautstärke beim Trennen speichern</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Aktuelle Lautstärkepegel erfassen und speichern, wenn dieses Gerät getrennt wird.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Auf manchen Geräten wechselt das System das Audio-Routing, bevor wir die Lautstärken auslesen können. Falls die gespeicherten Werte nicht mit deinen Einstellungen übereinstimmen, versuche stattdessen „Lautstärkeänderungen beobachten“ zu aktivieren.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Lautstärke wiederherstellen, wenn ein anderes Gerät getrennt wird</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Wenn Audio auf dieses Gerät zurückkommt, weil ein anderes, in dieser App hinzugefügtes Gerät getrennt wird, werden die Lautstärken dieses Geräts erneut gesetzt.</string>
     <string name="devices_device_config_volume_lock_label">Lautstärkesperre</string>
     <string name="devices_device_config_volume_lock_desc">Alle nicht über diese App vorgenommenen Lautstärkeänderungen werden zurückgesetzt, während dieses Gerät verbunden ist.</string>
     <string name="devices_device_config_volume_lock_override_desc">Lautstärkesperre überschreibt diese Funktion derzeit.</string>

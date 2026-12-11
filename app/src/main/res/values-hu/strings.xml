@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Hangerő mentése lecsatlakozáskor</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Rögzíti és menti az aktuális hangerőszinteket, amikor az eszköz lecsatlakozik.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Egyes eszközökön a rendszer az audió útvonalat még azelőtt váltja, mielőtt le tudnánk olvasni a hangerőket. Ha a mentett értékek nem egyeznek meg azzal, amit beállítottál, próbáld meg ehelyett bekapcsolni a Hangerőváltozások figyelése lehetőséget.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Hangerő visszaállítása, amikor egy másik eszköz lecsatlakozik</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Ha a hang azért tér vissza erre az eszközre, mert az alkalmazáshoz adott másik eszköz lecsatlakozik, állítsd újra ennek az eszköznek a hangerejét.</string>
     <string name="devices_device_config_volume_lock_label">Hangerő zárolás</string>
     <string name="devices_device_config_volume_lock_desc">Minden hangerőváltozás, amit nem ezen az alkalmazáson keresztül csináltak, visszaállításra kerül, amíg ez az eszköz csatlakoztatva van.</string>
     <string name="devices_device_config_volume_lock_override_desc">A hangerőzár jelenleg felülbírálja ezt a funkciót.</string>

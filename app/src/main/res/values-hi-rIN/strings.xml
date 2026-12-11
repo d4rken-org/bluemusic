@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">डिस्कनेक्ट पर वॉल्यूम सेव करें</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">इस डिवाइस के डिस्कनेक्ट होने पर वर्तमान वॉल्यूम स्तर कैप्चर करें और सेव करें।</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">कुछ डिवाइस पर, सिस्टम ऑडियो रूटिंग बदल देता है इससे पहले कि हम वॉल्यूम पढ़ सकें। अगर सेव की गई वैल्यू वो नहीं है जो आपने सेट की थी, तो इसके बजाय \"वॉल्यूम परिवर्तन देखें\" को सक्षम करने का प्रयास करें।</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">किसी दूसरे डिवाइस के डिस्कनेक्ट होने पर वॉल्यूम पुनर्स्थापित करें</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">अगर इस ऐप में जुड़ा कोई दूसरा डिवाइस डिस्कनेक्ट होने पर ऑडियो इस डिवाइस पर वापस आता है, तो इस डिवाइस के वॉल्यूम फिर से सेट करें।</string>
     <string name="devices_device_config_volume_lock_label">वॉल्यूम लॉक</string>
     <string name="devices_device_config_volume_lock_desc">इस उपकरण के माध्यम से नहीं किए गए किसी भी मात्रा परिवर्तन को वापस कर दिया जाएगा, जबकि यह उपकरण जुड़ा हुआ है।</string>
     <string name="devices_device_config_volume_lock_override_desc">वॉल्यूम लॉक अभी इस सुविधा को ओवरराइड कर रहा है।</string>

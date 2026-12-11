@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">डिस्कनेक्ट झाल्यावर व्हॉल्युम जतन करा</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">हे डिव्हाइस डिस्कनेक्ट झाल्यावर सध्याच्या व्हॉल्युम पातळी कॅप्चर करा आणि जतन करा.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">काही डिव्हाइसवर, आम्ही व्हॉल्यूम वाचण्यापूर्वी सिस्टम ऑडिओ रूटिंग बदलते. जर जतन केलेली मूल्ये तुम्ही सेट केलेल्याशी जुळत नसतील, तर त्याऐवजी \"व्हॉल्यूम बदल निरीक्षण करा\" सक्षम करण्याचा प्रयत्न करा.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">दुसरे डिव्हाइस डिस्कनेक्ट झाल्यावर व्हॉल्यूम पुनर्संचयित करा</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">या अॅपमध्ये जोडलेले दुसरे डिव्हाइस डिस्कनेक्ट झाल्यामुळे जर ऑडिओ या डिव्हाइसवर परत आला, तर या डिव्हाइसचे व्हॉल्यूम पुन्हा सेट करा.</string>
     <string name="devices_device_config_volume_lock_label">व्हॉल्युम लॉक</string>
     <string name="devices_device_config_volume_lock_desc">या अॅपद्वारे न केलेले कोणतेही व्हॉल्युम बदल हे डिव्हाइस कनेक्ट असताना परत केले जातील.</string>
     <string name="devices_device_config_volume_lock_override_desc">व्हॉल्युम लॉक सध्या या वैशिष्ट्याला ओव्हरराइड करत आहे.</string>

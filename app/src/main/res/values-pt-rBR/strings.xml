@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Salvar volume ao desconectar</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Captura e salva os níveis de volume atuais quando este dispositivo se desconecta.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Em alguns dispositivos, o sistema alterna o roteamento de áudio antes de conseguirmos ler os volumes. Se os valores salvos não corresponderem ao que você havia definido, tente ativar \"Observar mudanças de volume\" em vez disso.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Restaurar o volume quando outro dispositivo desconectar</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Se o áudio voltar para este dispositivo porque outro dispositivo adicionado a este app se desconectar, defina novamente os volumes deste dispositivo.</string>
     <string name="devices_device_config_volume_lock_label">Bloqueio de volume</string>
     <string name="devices_device_config_volume_lock_desc">Qualquer alteração de volume não feita através deste aplicativo será revertida enquanto este dispositivo estiver conectado.</string>
     <string name="devices_device_config_volume_lock_override_desc">O bloqueio de volume está substituindo este recurso no momento.</string>

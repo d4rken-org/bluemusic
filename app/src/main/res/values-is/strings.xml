@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Vista hljóðstyrk við aftengingu</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Fanga og vista núverandi hljóðstyrk þgar þetta tæki aftengist.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Á sumum tækjum skiptir kerfið um hljóðleiðir áður en við getum lesið hljóðstyrkinn. Ef vistuð gildi passa ekki við það sem þú stillir, prófaðu að virkja \"Fylgjast með hljóðstyrksbreytingum\" í staðinn.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Endurheimta hljóðstyrk þegar annað tæki aftengist</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Ef hljóðið færist aftur yfir á þetta tæki því annað tæki sem bætt var við þetta forrit aftengist, eru hljóðstyrkir þessa tækis stilltir aftur.</string>
     <string name="devices_device_config_volume_lock_label">Hljóðstyrkslás</string>
     <string name="devices_device_config_volume_lock_desc">Allar hljóðstyrksbreytingar sem þetta forrit gerir ekki verða afturkallaðar meðan þetta tæki er tengt.</string>
     <string name="devices_device_config_volume_lock_override_desc">Hljóðstyrkslás hnekkir þessum eiginleika eins og er.</string>

@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">Simpan volume saat putus</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">Tangkap dan simpan level volume saat ini ketika perangkat ini memutus sambungan.</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">Di beberapa perangkat, sistem mengalihkan perutean audio sebelum kami dapat membaca volume. Jika nilai yang disimpan tidak sesuai dengan yang telah Anda atur, coba aktifkan \"Amati perubahan volume\" sebagai gantinya.</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">Pulihkan volume saat perangkat lain terputus</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">Jika audio kembali ke perangkat ini karena perangkat lain yang ditambahkan ke aplikasi ini terputus, atur ulang volume perangkat ini.</string>
     <string name="devices_device_config_volume_lock_label">Kunci volume</string>
     <string name="devices_device_config_volume_lock_desc">Perubahan volume yang tidak buat melalui aplikasi ini akan dikembalikan ketika perangkat ini tersambung.</string>
     <string name="devices_device_config_volume_lock_override_desc">Kunci volume saat ini menimpa fitur ini.</string>

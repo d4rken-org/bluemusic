@@ -59,6 +59,8 @@
     <string name="devices_device_config_volume_save_on_disconnect_label">ডিসকনেক্টে ভলিউম সংরক্ষণ করুন</string>
     <string name="devices_device_config_volume_save_on_disconnect_desc">ডিভাইস ডিসকনেক্ট হলে বর্তমান ভলিউম স্তর জাপতিয়ে রাখুন।</string>
     <string name="devices_device_config_volume_save_on_disconnect_hint">কিছু ডিভাইসে, আমরা ভলিউম পড়ার আগেই সিস্টেম অডিও রাউটিং পরিবর্তন করে ফেলে। যদি সংরক্ষিত মান আপনার সেট করা মানের সাথে না মেলে, তাহলে পরিবর্তে \"ভলিউম পরিবর্তন পর্যবেক্ষণ করুন\" চালু করার চেষ্টা করুন।</string>
+    <string name="devices_device_config_volume_restore_on_regain_label">অন্য একটি ডিভাইসের সংযোগ বিচ্ছিন্ন হলে ভলিউম ফিরিয়ে আনুন</string>
+    <string name="devices_device_config_volume_restore_on_regain_desc">অ্যাপে যোগ করা অন্য কোনো ডিভাইসের সংযোগ বিচ্ছিন্ন হওয়ার কারণে এই ডিভাইসে অডিও ফিরে এলে, এই ডিভাইসের ভলিউম আবার সেট করুন।</string>
     <string name="devices_device_config_volume_lock_label">ভলিউম লক</string>
     <string name="devices_device_config_volume_lock_desc">ডিভাইস সংযুক্ত থাকাকালীন এই অ্যাপের বাইরে করা যেকোনো ভলিউম পরিবর্তন পূরবাত্রবাদ হবে।</string>
     <string name="devices_device_config_volume_lock_override_desc">ভলিউম লক বর্তমানে এই ফিচারটি ওভাররাইড করছে।</string>
