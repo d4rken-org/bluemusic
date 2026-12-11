@@ -1,1 +1,1 @@
-Gestion volumes Bluetooth
+Gestion de volume Bluetooth

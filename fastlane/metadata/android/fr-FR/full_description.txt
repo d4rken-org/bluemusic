@@ -1,21 +1,21 @@
-Le gestionnaire de volume Bluetooth peut réagir aux périphériques Bluetooth qui se connectent et se déconnectent.
+L’appli **Gestionnaire de volume Bluetooth** peut réagir aux périphériques Bluetooth qui se connectent et se déconnectent.
 
-**Fonctionnalités :**
+**Fonctions :**
 * Régler le volume de la musique, des appels, des sonneries et des notifications.  
-* Égaliseur par appareil avec préréglages et boost de volume  
+* Égaliseur par appareil avec préréglages et amplification du volume  
 * Envoyer les commandes « Lecture » ou » Suivant » aux médias.  
 * Ouvrir une appli précise.  
 * Garder l’écran allumé.  
 * Empêcher le changement du volume.  
 * Restaurer les niveaux précédents du son après déconnexion.  
 
-Pas de pub, pas de suivi. Open-source.  
-Certaines fonctionnalités supplémentaires nécessitent une mise à niveau payante pour soutenir le développement.
+Pas de pub, pas de suivi. À code source ouvert.  
+Certaines fonctions supplémentaires nécessitent une mise à niveau payante pour soutenir le développement.
 
 **Autorisations :**
 * **Internet** – pour les rapports de bugs optionnels  
-* « Bluetooth » pour fonctionner avec les périphériques Bluetooth.  
-* « Modifier les paramètres du son » pour régler le volume.  
+* **Bluetooth** – pour fonctionner avec les périphériques Bluetooth.  
+* **Modifier les paramètres du son** – pour régler le volume.  
 * **Démarrage** – pour restaurer les paramètres après un redémarrage  
-* « WAKE_LOCK » pour corriger un bogue sur les appareils Samsung et garder l’écran allumé si nécessaire.  
+* **Maintien actif** – pour corriger un bogue sur les appareils Samsung et garder l’écran allumé si nécessaire.  
 * **Fenêtre d’alerte système** – pour lancer automatiquement des applis (Android 10 uniquement)
