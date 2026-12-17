@@ -1,1 +1,1 @@
-Configuration séparée du volume voix et musique pour les périphériques Bluetooth
+Réglage du volume des appels et de la musique pour chaque appareil Bluetooth.
