@@ -46,7 +46,6 @@ import eu.darken.bluemusic.common.navigation.Nav
 import eu.darken.bluemusic.common.navigation.NavigationDestination
 import eu.darken.bluemusic.common.settings.SettingsBaseItem
 import eu.darken.bluemusic.common.settings.SettingsCategoryHeader
-import eu.darken.bluemusic.common.settings.SettingsDivider
 import eu.darken.bluemusic.upgrade.ui.brandTitleText
 import eu.darken.bluemusic.upgrade.ui.brandTitleTwoTone
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -147,7 +146,6 @@ fun SettingsIndexScreen(
                     subtitle = stringResource(R.string.general_settings_desc),
                     onClick = { onNavigateTo(Nav.Settings.General) },
                 )
-                SettingsDivider()
             }
 
             item {
@@ -157,7 +155,6 @@ fun SettingsIndexScreen(
                     subtitle = stringResource(R.string.devices_settings_desc),
                     onClick = { onNavigateTo(Nav.Settings.Devices) },
                 )
-                SettingsDivider()
             }
 
             item {
@@ -167,7 +164,6 @@ fun SettingsIndexScreen(
                     subtitle = stringResource(R.string.backup_restore_settings_desc),
                     onClick = { onNavigateTo(Nav.Settings.BackupRestore) },
                 )
-                SettingsDivider()
             }
 
             item { SettingsCategoryHeader(stringResource(R.string.settings_category_other_label)) }
@@ -189,7 +185,6 @@ fun SettingsIndexScreen(
                     // being auto-navigated straight back out.
                     onClick = { onNavigateTo(Nav.Main.Upgrade(manage = true)) },
                 )
-                SettingsDivider()
             }
 
             item {
@@ -199,7 +194,6 @@ fun SettingsIndexScreen(
                     subtitle = stringResource(R.string.settings_support_description),
                     onClick = { onNavigateTo(Nav.Settings.Support) },
                 )
-                SettingsDivider()
             }
 
             item {
@@ -210,7 +204,6 @@ fun SettingsIndexScreen(
                     onClick = { onOpenUrl(BlueMusicLinks.CHANGELOG) },
                     onLongClick = onCopyVersion,
                 )
-                SettingsDivider()
             }
 
             item {
@@ -220,7 +213,6 @@ fun SettingsIndexScreen(
                     subtitle = stringResource(R.string.settings_acknowledgements_description),
                     onClick = { onNavigateTo(Nav.Settings.Acks) },
                 )
-                SettingsDivider()
             }
 
             item {
@@ -230,7 +222,6 @@ fun SettingsIndexScreen(
                     subtitle = stringResource(R.string.settings_privacy_policy_desc),
                     onClick = { onOpenUrl(BlueMusicLinks.PRIVACY_POLICY) },
                 )
-                SettingsDivider()
             }
 
             item {

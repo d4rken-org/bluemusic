@@ -68,7 +68,6 @@ import eu.darken.bluemusic.common.debug.recorder.ui.RecorderActivity
 import eu.darken.bluemusic.common.debug.recorder.ui.RecorderConsentDialog
 import eu.darken.bluemusic.common.error.ErrorEventHandler
 import eu.darken.bluemusic.common.settings.SettingsCategoryHeader
-import eu.darken.bluemusic.common.settings.SettingsDivider
 import eu.darken.bluemusic.common.settings.SettingsPreferenceItem
 
 private sealed interface SupportDialog {
@@ -258,7 +257,6 @@ fun SupportScreen(
                     subtitle = stringResource(R.string.settings_support_wiki_description),
                     onClick = { onOpenUrl(BlueMusicLinks.WIKI) },
                 )
-                SettingsDivider()
             }
 
             item {
@@ -268,7 +266,6 @@ fun SupportScreen(
                     subtitle = stringResource(R.string.settings_support_issue_tracker_description),
                     onClick = { onOpenUrl(BlueMusicLinks.ISSUES) },
                 )
-                SettingsDivider()
             }
 
             item {
@@ -278,7 +275,6 @@ fun SupportScreen(
                     subtitle = stringResource(R.string.settings_support_discord_description),
                     onClick = { onOpenUrl("https://discord.gg/PZR7M8p") },
                 )
-                SettingsDivider()
             }
 
             item {
@@ -288,7 +284,6 @@ fun SupportScreen(
                     subtitle = stringResource(R.string.settings_support_contact_desc),
                     onClick = onContactDeveloper,
                 )
-                SettingsDivider()
             }
 
             item { SettingsCategoryHeader(stringResource(R.string.settings_category_other_label)) }
@@ -308,7 +303,6 @@ fun SupportScreen(
                     },
                     onClick = onDebugLogToggle,
                 )
-                SettingsDivider()
             }
 
             if (state.sessions.isNotEmpty()) {
@@ -334,7 +328,6 @@ fun SupportScreen(
 
             if (BuildConfigWrap.DEBUG) {
                 item {
-                    SettingsDivider()
                     SettingsPreferenceItem(
                         icon = Icons.Filled.Equalizer,
                         title = "EQ Sessions",

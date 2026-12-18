@@ -31,7 +31,6 @@ import eu.darken.bluemusic.common.compose.PreviewWrapper
 import eu.darken.bluemusic.common.compose.horizontalCutoutPadding
 import eu.darken.bluemusic.common.compose.navigationBarBottomPadding
 import eu.darken.bluemusic.common.error.ErrorEventHandler
-import eu.darken.bluemusic.common.settings.SettingsDivider
 import eu.darken.bluemusic.common.settings.SettingsSwitchItem
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
@@ -103,7 +102,6 @@ fun DevicesSettingsScreen(
                     checked = state.isEnabled,
                     onCheckedChange = { onToggleEnabled(it) }
                 )
-                SettingsDivider()
             }
             item {
                 SettingsSwitchItem(
@@ -113,7 +111,6 @@ fun DevicesSettingsScreen(
                     checked = state.restoreOnBoot,
                     onCheckedChange = { onToggleRestoreOnBoot(it) }
                 )
-                SettingsDivider()
             }
         }
     }

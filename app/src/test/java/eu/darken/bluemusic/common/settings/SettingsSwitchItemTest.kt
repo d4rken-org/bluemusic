@@ -1,19 +1,25 @@
 package eu.darken.bluemusic.common.settings
 
+import android.content.Context
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.Notifications
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
+import androidx.test.core.app.ApplicationProvider
+import eu.darken.bluemusic.R
 import eu.darken.bluemusic.common.compose.PreviewWrapper
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.shouldBe
@@ -24,7 +30,7 @@ class SettingsSwitchItemTest : BaseComposeRobolectricTest() {
 
     private val changes = mutableListOf<Boolean>()
 
-    private fun setContent(checked: Boolean, enabled: Boolean = true) {
+    private fun setContent(checked: Boolean, enabled: Boolean = true, requiresUpgrade: Boolean = false) {
         composeRule.setContent {
             PreviewWrapper {
                 SettingsSwitchItem(
@@ -34,6 +40,7 @@ class SettingsSwitchItemTest : BaseComposeRobolectricTest() {
                     checked = checked,
                     onCheckedChange = { changes += it },
                     enabled = enabled,
+                    requiresUpgrade = requiresUpgrade,
                 )
             }
         }
@@ -84,6 +91,27 @@ class SettingsSwitchItemTest : BaseComposeRobolectricTest() {
 
         composeRule.runOnIdle {
             changes.shouldBeEmpty()
+        }
+    }
+
+    @Test
+    fun `a locked row is a plain button that hands the tap on instead of a switch`() {
+        setContent(checked = true, requiresUpgrade = true)
+
+        composeRule.onAllNodes(isToggleable()).assertCountEquals(0)
+
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val badge = "${context.getString(R.string.common_upgrade_required_label)}, " +
+            context.getString(R.string.upgrade_badge_label)
+        val buttonRole = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)
+        val row = hasClickAction() and buttonRole and
+            hasText("Extra notification") and
+            hasText("Shows a second notification") and
+            hasContentDescription(badge)
+        composeRule.onNode(row).assertIsEnabled().performClick()
+
+        composeRule.runOnIdle {
+            changes shouldBe listOf(false)
         }
     }
 }

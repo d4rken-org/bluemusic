@@ -26,7 +26,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import eu.darken.bluemusic.common.compose.Preview2
 import eu.darken.bluemusic.common.compose.PreviewWrapper
@@ -60,11 +59,12 @@ fun SettingsBaseItem(
 
         onLongClick != null -> Modifier.combinedClickable(
             enabled = enabled,
+            role = Role.Button,
             onClick = onClick,
             onLongClick = onLongClick,
         )
 
-        else -> Modifier.clickable(enabled = enabled, onClick = onClick)
+        else -> Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick)
     }
     Column(
         modifier = modifier
@@ -72,7 +72,7 @@ fun SettingsBaseItem(
             .then(interaction)
             .padding(horizontal = 16.dp, vertical = 16.dp),
     ) {
-        val contentAlpha = if (enabled) 1f else 0.5f
+        val contentAlpha = if (enabled) 1f else 0.38f
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (icon != null) {
@@ -80,7 +80,7 @@ fun SettingsBaseItem(
                     imageVector = icon,
                     contentDescription = null,
                     modifier = Modifier.size(24.dp),
-                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f * contentAlpha),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha),
                 )
             }
 
@@ -99,8 +99,6 @@ fun SettingsBaseItem(
                         style = MaterialTheme.typography.bodyLarge.copy(hyphens = Hyphens.Auto),
                         fontWeight = FontWeight.Normal,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = contentAlpha),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
                     )
                 }
@@ -117,17 +115,13 @@ fun SettingsBaseItem(
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f * contentAlpha),
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha),
                 modifier = Modifier.padding(top = 6.dp),
             )
         }
 
         if (value != null) {
-            val valueColor = if (enabled) {
-                MaterialTheme.colorScheme.primary
-            } else {
-                MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f * contentAlpha)
-            }
+            val valueColor = MaterialTheme.colorScheme.primary.copy(alpha = contentAlpha)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -143,7 +137,7 @@ fun SettingsBaseItem(
                     textAlign = TextAlign.End,
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                if (showValueArrow) {
+                if (showValueArrow && enabled && !requiresUpgrade) {
                     Icon(
                         imageVector = Icons.Filled.ArrowDropDown,
                         contentDescription = null,
@@ -182,7 +176,7 @@ private fun SettingsBaseItemPreview() {
             )
             SettingsBaseItem(
                 title = "Disabled item",
-                subtitle = "Content is drawn at half opacity",
+                subtitle = "Content is dimmed",
                 enabled = false,
                 onClick = {},
                 icon = Icons.TwoTone.Settings,

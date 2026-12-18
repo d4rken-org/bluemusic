@@ -30,12 +30,13 @@ fun SettingsSwitchItem(
         subtitle = subtitle,
         enabled = enabled,
         requiresUpgrade = requiresUpgrade,
-        checked = checked,
+        // A locked row is a button that leads to the upgrade, not a switch
+        checked = if (requiresUpgrade) null else checked,
         trailingContent = {
             CompactSwitch(
-                checked = checked,
+                checked = checked && !requiresUpgrade,
                 onCheckedChange = null,
-                enabled = enabled,
+                enabled = enabled && !requiresUpgrade,
                 modifier = Modifier.padding(start = 16.dp),
             )
         }
@@ -58,7 +59,7 @@ private fun SettingsSwitchItemPreview() {
                 icon = Icons.TwoTone.Settings,
                 title = "Locked setting",
                 subtitle = "Needs the upgrade",
-                checked = false,
+                checked = true,
                 onCheckedChange = {},
                 requiresUpgrade = true,
             )

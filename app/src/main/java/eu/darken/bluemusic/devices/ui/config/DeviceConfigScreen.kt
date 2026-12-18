@@ -673,7 +673,6 @@ fun DeviceConfigScreen(
                                 icon = Icons.TwoTone.Tune,
                                 onClick = { onAction(ConfigAction.OnEditAutoplayKeycodesClicked) },
                                 requiresUpgrade = !state.isProVersion,
-                                showValueArrow = state.isProVersion,
                             )
                         }
 
@@ -691,7 +690,6 @@ fun DeviceConfigScreen(
                             icon = Icons.AutoMirrored.TwoTone.Launch,
                             onClick = { onAction(ConfigAction.OnLaunchAppClicked) },
                             requiresUpgrade = !state.isProVersion,
-                            showValueArrow = state.isProVersion,
                         )
 
                         SettingsSwitchItem(
@@ -718,7 +716,6 @@ fun DeviceConfigScreen(
                             icon = Icons.TwoTone.Notifications,
                             onClick = { onAction(ConfigAction.OnEditConnectionAlertClicked) },
                             requiresUpgrade = !state.isProVersion,
-                            showValueArrow = state.isProVersion,
                         )
 
                         Spacer(modifier = Modifier.height(8.dp))
