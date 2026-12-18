@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name_upgrade_postfix">Pro</string>
-    <string name="upgrade_badge_label">PRO</string>
     <string name="upgrade_feature_requires_pro">Nécessite GVB Pro</string>
     <string name="upgrade_prompt_title">Passer à GVB Pro</string>
     <string name="upgrade_prompt_body">GVB Pro offre de meilleurs résultats, plus de fonctions et d’options pour les utilisateurs expérimentés.</string>

@@ -1,9 +1,12 @@
 package eu.darken.bluemusic.common.compose
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.Stars
 import androidx.compose.material3.Icon
@@ -12,27 +15,57 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.sp
 import eu.darken.bluemusic.R
+
+private const val ICON_ONLY_FONT_SCALE = 1.5f
 
 @Composable
 fun UpgradeBadge(modifier: Modifier = Modifier) {
+    val label = stringResource(R.string.upgrade_badge_label)
+    val description = stringResource(R.string.common_upgrade_required_label)
+    val density = LocalDensity.current
+    val badgeModifier = modifier.clearAndSetSemantics { contentDescription = "$description, $label" }
+
+    if (density.fontScale >= ICON_ONLY_FONT_SCALE) {
+        Icon(
+            imageVector = Icons.TwoTone.Stars,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = badgeModifier.size(with(density) { 18.sp.toDp() }),
+        )
+        return
+    }
+
     Row(
-        modifier = modifier,
+        modifier = badgeModifier
+            .background(MaterialTheme.colorScheme.primaryContainer, CircleShape)
+            .padding(
+                start = with(density) { 3.sp.toDp() },
+                end = with(density) { 7.sp.toDp() },
+                top = with(density) { 2.sp.toDp() },
+                bottom = with(density) { 2.sp.toDp() },
+            ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             imageVector = Icons.TwoTone.Stars,
-            contentDescription = stringResource(R.string.common_upgrade_required_label),
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(16.dp),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+            modifier = Modifier.size(with(density) { 14.sp.toDp() }),
         )
-        Spacer(modifier = Modifier.width(2.dp))
+        Spacer(modifier = Modifier.width(with(density) { 3.sp.toDp() }))
         Text(
-            text = stringResource(R.string.upgrade_badge_label),
-            color = MaterialTheme.colorScheme.primary,
+            text = label,
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
             style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.SemiBold,
             maxLines = 1,
         )
     }
@@ -41,6 +74,14 @@ fun UpgradeBadge(modifier: Modifier = Modifier) {
 @Preview2
 @Composable
 private fun UpgradeBadgePreview() {
+    PreviewWrapper {
+        UpgradeBadge()
+    }
+}
+
+@Preview(showBackground = true, name = "Icon only", fontScale = ICON_ONLY_FONT_SCALE)
+@Composable
+private fun UpgradeBadgeLargeFontPreview() {
     PreviewWrapper {
         UpgradeBadge()
     }
