@@ -11,6 +11,11 @@ import androidx.compose.ui.unit.dp
 import eu.darken.bluemusic.common.compose.Preview2
 import eu.darken.bluemusic.common.compose.PreviewWrapper
 
+/**
+ * With [requiresUpgrade] the switch still shows the stored state, drawn disabled. A locked row that
+ * is on can only be turned off; a locked row that is off is a button for [onUpgrade] and never
+ * turns on.
+ */
 @Composable
 fun SettingsSwitchItem(
     icon: ImageVector,
@@ -21,20 +26,21 @@ fun SettingsSwitchItem(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     requiresUpgrade: Boolean = false,
+    onUpgrade: (() -> Unit)? = null,
 ) {
+    val upgradeButton = requiresUpgrade && !checked
     SettingsBaseItem(
         icon = icon,
         title = title,
-        onClick = { onCheckedChange(!checked) },
+        onClick = { if (upgradeButton) onUpgrade?.invoke() else onCheckedChange(!checked) },
         modifier = modifier,
         subtitle = subtitle,
         enabled = enabled,
         requiresUpgrade = requiresUpgrade,
-        // A locked row is a button that leads to the upgrade, not a switch
-        checked = if (requiresUpgrade) null else checked,
+        checked = if (upgradeButton) null else checked,
         trailingContent = {
             CompactSwitch(
-                checked = checked && !requiresUpgrade,
+                checked = checked,
                 onCheckedChange = null,
                 enabled = enabled && !requiresUpgrade,
                 modifier = Modifier.padding(start = 16.dp),
@@ -58,8 +64,16 @@ private fun SettingsSwitchItemPreview() {
             SettingsSwitchItem(
                 icon = Icons.TwoTone.Settings,
                 title = "Locked setting",
-                subtitle = "Needs the upgrade",
+                subtitle = "Still on, a tap turns it off",
                 checked = true,
+                onCheckedChange = {},
+                requiresUpgrade = true,
+            )
+            SettingsSwitchItem(
+                icon = Icons.TwoTone.Settings,
+                title = "Locked setting",
+                subtitle = "Off, a tap opens the upgrade",
+                checked = false,
                 onCheckedChange = {},
                 requiresUpgrade = true,
             )

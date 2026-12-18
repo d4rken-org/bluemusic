@@ -65,6 +65,7 @@ class DeviceConfigViewModelTest : BaseTest() {
         deviceRepo = mockk<DeviceRepo>(relaxed = true).apply {
             every { devices } returns MutableStateFlow(listOf(device))
             coEvery { isManaged(address) } returns true
+            coEvery { getConfig(address) } returns device.config
         }
         navCtrl = mockk(relaxed = true)
         return DeviceConfigViewModel(
@@ -206,6 +207,56 @@ class DeviceConfigViewModelTest : BaseTest() {
         advanceUntilIdle()
 
         coVerify { deviceRepo.updateDevice(address, any()) }
+    }
+
+    private fun DeviceConfigEntity.allGatedFeaturesOn() = copy(
+        volumeLock = true,
+        volumeRateLimiter = true,
+        autoplay = true,
+        showHomeScreen = true,
+        eqEnabled = true,
+    )
+
+    @Test
+    fun `a free user can turn off every gated feature that is still on`() = runTest {
+        val on = device.copy(config = device.config.allGatedFeaturesOn())
+        val vm = viewModel(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)), device = on)
+        val updates = mutableListOf<(DeviceConfigEntity) -> DeviceConfigEntity>()
+        coEvery { deviceRepo.updateDevice(address, capture(updates)) } returns Unit
+
+        listOf(
+            ConfigAction.OnToggleVolumeLock,
+            ConfigAction.OnToggleVolumeRateLimiter,
+            ConfigAction.OnToggleAutoPlay,
+            ConfigAction.OnToggleShowHomeScreen,
+            ConfigAction.OnToggleEq,
+        ).forEach { vm.handleAction(it) }
+        advanceUntilIdle()
+
+        updates.size shouldBe 5
+        // Without a Pro check none of them may turn anything on, whatever the row looks like by then.
+        val allOff = DeviceConfigEntity(address = address)
+        updates.forEach { it(allOff) shouldBe allOff }
+
+        val after = updates.fold(on.config) { config, update -> update(config) }
+        after.volumeLock shouldBe false
+        after.volumeRateLimiter shouldBe false
+        after.autoplay shouldBe false
+        after.showHomeScreen shouldBe false
+        after.eqEnabled shouldBe false
+    }
+
+    @Test
+    fun `a free user's upgrade tap opens the upgrade`() = runTest {
+        val vm = viewModel(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
+
+        val event = async { vm.events.first() }
+        runCurrent()
+        vm.handleAction(ConfigAction.OnUpgradeClicked)
+        advanceUntilIdle()
+
+        event.await() shouldBe ConfigEvent.RequiresPro
+        coVerify(exactly = 0) { deviceRepo.updateDevice(any(), any()) }
     }
 
 }

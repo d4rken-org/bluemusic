@@ -18,7 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
@@ -31,7 +32,9 @@ fun UpgradeBadge(modifier: Modifier = Modifier) {
     val label = stringResource(R.string.upgrade_badge_label)
     val description = stringResource(R.string.common_upgrade_required_label)
     val density = LocalDensity.current
-    val badgeModifier = modifier.clearAndSetSemantics { contentDescription = "$description, $label" }
+    // Text, not a content description: merged into a row, a description would replace the row's own
+    // text for TalkBack instead of being read between title and description.
+    val badgeModifier = modifier.clearAndSetSemantics { text = AnnotatedString("$description, $label") }
 
     if (density.fontScale >= ICON_ONLY_FONT_SCALE) {
         Icon(

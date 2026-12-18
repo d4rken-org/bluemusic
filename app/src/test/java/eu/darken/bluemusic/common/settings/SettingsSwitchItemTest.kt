@@ -13,7 +13,6 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.performClick
@@ -29,8 +28,14 @@ import testhelpers.compose.BaseComposeRobolectricTest
 class SettingsSwitchItemTest : BaseComposeRobolectricTest() {
 
     private val changes = mutableListOf<Boolean>()
+    private var upgrades = 0
 
-    private fun setContent(checked: Boolean, enabled: Boolean = true, requiresUpgrade: Boolean = false) {
+    private fun setContent(
+        checked: Boolean,
+        enabled: Boolean = true,
+        requiresUpgrade: Boolean = false,
+        withUpgradeHandler: Boolean = true,
+    ) {
         composeRule.setContent {
             PreviewWrapper {
                 SettingsSwitchItem(
@@ -41,6 +46,7 @@ class SettingsSwitchItemTest : BaseComposeRobolectricTest() {
                     onCheckedChange = { changes += it },
                     enabled = enabled,
                     requiresUpgrade = requiresUpgrade,
+                    onUpgrade = if (withUpgradeHandler) ({ upgrades++ }) else null,
                 )
             }
         }
@@ -74,7 +80,6 @@ class SettingsSwitchItemTest : BaseComposeRobolectricTest() {
 
         composeRule.onAllNodes(isToggleable()).assertCountEquals(1)
 
-        val switchRole = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)
         val row = isToggleable() and switchRole and
             hasText("Extra notification") and
             hasText("Shows a second notification")
@@ -94,24 +99,59 @@ class SettingsSwitchItemTest : BaseComposeRobolectricTest() {
         }
     }
 
+    private val buttonRole = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)
+    private val switchRole = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)
+
+    private val badgeText: String
+        get() {
+            val context = ApplicationProvider.getApplicationContext<Context>()
+            return "${context.getString(R.string.common_upgrade_required_label)}, " +
+                context.getString(R.string.upgrade_badge_label)
+        }
+
     @Test
-    fun `a locked row is a plain button that hands the tap on instead of a switch`() {
-        setContent(checked = true, requiresUpgrade = true)
+    fun `a locked row that is off is a button that opens the upgrade and never turns on`() {
+        setContent(checked = false, requiresUpgrade = true)
 
         composeRule.onAllNodes(isToggleable()).assertCountEquals(0)
+        composeRule.onNode(hasClickAction() and buttonRole).assertIsEnabled().performClick()
 
-        val context = ApplicationProvider.getApplicationContext<Context>()
-        val badge = "${context.getString(R.string.common_upgrade_required_label)}, " +
-            context.getString(R.string.upgrade_badge_label)
-        val buttonRole = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)
-        val row = hasClickAction() and buttonRole and
-            hasText("Extra notification") and
-            hasText("Shows a second notification") and
-            hasContentDescription(badge)
-        composeRule.onNode(row).assertIsEnabled().performClick()
+        composeRule.runOnIdle {
+            upgrades shouldBe 1
+            changes.shouldBeEmpty()
+        }
+    }
+
+    @Test
+    fun `a locked row that is off never turns on without an upgrade handler`() {
+        setContent(checked = false, requiresUpgrade = true, withUpgradeHandler = false)
+
+        composeRule.onNode(hasClickAction() and buttonRole).performClick()
+
+        composeRule.runOnIdle {
+            changes.shouldBeEmpty()
+        }
+    }
+
+    @Test
+    fun `a locked row that is on is a switch that turns it off once`() {
+        setContent(checked = true, requiresUpgrade = true)
+
+        composeRule.onAllNodes(isToggleable()).assertCountEquals(1)
+        composeRule.onNode(isToggleable() and switchRole).assertIsOn().assertIsEnabled().performClick()
 
         composeRule.runOnIdle {
             changes shouldBe listOf(false)
+            upgrades shouldBe 0
         }
+    }
+
+    @Test
+    fun `TalkBack reads a locked row as title, badge, description`() {
+        setContent(checked = false, requiresUpgrade = true)
+
+        val texts = composeRule.onNode(hasClickAction()).fetchSemanticsNode()
+            .config[SemanticsProperties.Text].map { it.text }
+        texts shouldBe listOf("Extra notification", badgeText, "Shows a second notification")
     }
 }

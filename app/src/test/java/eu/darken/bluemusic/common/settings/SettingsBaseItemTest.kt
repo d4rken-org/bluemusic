@@ -9,8 +9,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.getBoundsInRoot
-import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
@@ -51,6 +54,7 @@ class SettingsBaseItemTest : BaseComposeRobolectricTest() {
         showValueArrow: Boolean = true,
         layoutDirection: LayoutDirection = LayoutDirection.Ltr,
         fontScale: Float? = null,
+        withTrailing: Boolean = false,
     ) {
         composeRule.setContent {
             val density = LocalDensity.current
@@ -69,6 +73,11 @@ class SettingsBaseItemTest : BaseComposeRobolectricTest() {
                         showValueArrow = showValueArrow,
                         enabled = enabled,
                         requiresUpgrade = requiresUpgrade,
+                        trailingContent = if (withTrailing) {
+                            { CompactSwitch(checked = true, onCheckedChange = null) }
+                        } else {
+                            null
+                        },
                     )
                 }
             }
@@ -77,7 +86,7 @@ class SettingsBaseItemTest : BaseComposeRobolectricTest() {
 
     private fun rowBounds() = composeRule.onNodeWithTag(ROW).getBoundsInRoot()
     private fun textBounds(text: String) = composeRule.onNodeWithText(text, useUnmergedTree = true).getBoundsInRoot()
-    private fun badgeBounds() = composeRule.onNode(hasContentDescription(badgeDescription), useUnmergedTree = true)
+    private fun badgeBounds() = composeRule.onNode(hasText(badgeDescription), useUnmergedTree = true)
         .getBoundsInRoot()
 
     private infix fun Dp.shouldBeAbout(expected: Dp) {
@@ -148,6 +157,51 @@ class SettingsBaseItemTest : BaseComposeRobolectricTest() {
 
         val badge = badgeBounds()
         badge.width shouldBeAbout badge.height
+    }
+
+    @Test
+    fun `a plain row is not announced as a button`() {
+        setContent()
+
+        composeRule.onNodeWithTag(ROW).fetchSemanticsNode().config
+            .getOrNull(SemanticsProperties.Role) shouldBe null
+    }
+
+    @Test
+    fun `a locked row is announced as a button`() {
+        setContent(requiresUpgrade = true)
+
+        composeRule.onNodeWithTag(ROW).fetchSemanticsNode().config
+            .getOrNull(SemanticsProperties.Role) shouldBe Role.Button
+    }
+
+    /** Vertical center of each line-1 element minus the center of the title's first line, in px. */
+    private fun offsetsFromFirstTitleLine(title: String): List<Float> {
+        val layouts = mutableListOf<TextLayoutResult>()
+        val titleNode = composeRule.onNodeWithText(title, useUnmergedTree = true)
+        titleNode.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) shouldBe true }
+        val layout = layouts.single()
+        if (title == LONG_GERMAN_TITLE) layout.lineCount shouldBeGreaterThan 1
+        val lineCenter = titleNode.fetchSemanticsNode().positionInRoot.y + (layout.getLineTop(0) + layout.getLineBottom(0)) / 2
+        return listOf(
+            composeRule.onNodeWithTag(SETTINGS_ICON_TAG, useUnmergedTree = true),
+            composeRule.onNode(hasText(badgeDescription), useUnmergedTree = true),
+            composeRule.onNodeWithTag(SETTINGS_TRAILING_TAG, useUnmergedTree = true),
+        ).map { it.fetchSemanticsNode().boundsInRoot.center.y - lineCenter }
+    }
+
+    @Test
+    fun `icon, badge and switch center on the first line of a wrapped title`() {
+        setContent(title = LONG_GERMAN_TITLE, requiresUpgrade = true, fontScale = 2f, withTrailing = true)
+
+        offsetsFromFirstTitleLine(LONG_GERMAN_TITLE).forEach { it shouldBe (0f plusOrMinus composeRule.density.density) }
+    }
+
+    @Test
+    fun `icon, badge and switch center on a short title`() {
+        setContent(requiresUpgrade = true, withTrailing = true)
+
+        offsetsFromFirstTitleLine(TITLE).forEach { it shouldBe (0f plusOrMinus composeRule.density.density) }
     }
 
     companion object {

@@ -42,6 +42,7 @@ class VolumeLimitToggleTest : BaseTest() {
         managed: Boolean = true,
     ): DeviceRepo = mockk<DeviceRepo>(relaxed = true).apply {
         coEvery { isManaged(address) } returns managed
+        coEvery { getConfig(address) } returns config.takeIf { managed }
         every { devices } returns MutableStateFlow(listOf(managedDevice(config)))
     }
 
@@ -73,15 +74,31 @@ class VolumeLimitToggleTest : BaseTest() {
 
     @Test
     fun `a pro user flips the flag`() = runTest {
-        val repo = deviceRepo()
         val upgradeRepo = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = true)))
+        val update = slot<(DeviceConfigEntity) -> DeviceConfigEntity>()
+
+        val off = DeviceConfigEntity(address = address)
+        val offRepo = deviceRepo(off).apply { coEvery { updateDevice(address, capture(update)) } returns Unit }
+        offRepo.toggleVolumeLimit(address, upgradeRepo) shouldBe ToggleResult.SUCCESS
+        update.captured(off).volumeLimit shouldBe true
+
+        val on = DeviceConfigEntity(address = address, volumeLimit = true)
+        val onRepo = deviceRepo(on).apply { coEvery { updateDevice(address, capture(update)) } returns Unit }
+        onRepo.toggleVolumeLimit(address, upgradeRepo) shouldBe ToggleResult.SUCCESS
+        update.captured(on).volumeLimit shouldBe false
+    }
+
+    // Decided again under the device lock: without a Pro check, a tap never turns it on.
+    @Test
+    fun `a free tap never turns it on even if the row changed meanwhile`() = runTest {
+        val repo = deviceRepo(DeviceConfigEntity(address = address, volumeLimit = true))
+        val upgradeRepo = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
         val update = slot<(DeviceConfigEntity) -> DeviceConfigEntity>()
         coEvery { repo.updateDevice(address, capture(update)) } returns Unit
 
         repo.toggleVolumeLimit(address, upgradeRepo) shouldBe ToggleResult.SUCCESS
 
-        update.captured(DeviceConfigEntity(address = address)).volumeLimit shouldBe true
-        update.captured(DeviceConfigEntity(address = address, volumeLimit = true)).volumeLimit shouldBe false
+        update.captured(DeviceConfigEntity(address = address, volumeLimit = false)).volumeLimit shouldBe false
     }
 
     @Test

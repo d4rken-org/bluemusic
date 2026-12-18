@@ -527,6 +527,7 @@ fun DeviceConfigScreen(
                             icon = Icons.TwoTone.Lock,
                             onCheckedChange = { onAction(ConfigAction.OnToggleVolumeLock) },
                             requiresUpgrade = !state.isProVersion,
+                            onUpgrade = { onAction(ConfigAction.OnUpgradeClicked) },
                         )
 
                         SettingsSwitchItem(
@@ -594,6 +595,7 @@ fun DeviceConfigScreen(
                             icon = Icons.TwoTone.Speed,
                             onCheckedChange = { onAction(ConfigAction.OnToggleVolumeRateLimiter) },
                             requiresUpgrade = !state.isProVersion,
+                            onUpgrade = { onAction(ConfigAction.OnUpgradeClicked) },
                         )
 
                         AnimatedVisibility(visible = device.volumeRateLimiterOverridden) {
@@ -653,6 +655,7 @@ fun DeviceConfigScreen(
                             icon = Icons.TwoTone.PlayArrow,
                             onCheckedChange = { onAction(ConfigAction.OnToggleAutoPlay) },
                             requiresUpgrade = !state.isProVersion,
+                            onUpgrade = { onAction(ConfigAction.OnUpgradeClicked) },
                         )
 
                         if (device.autoplay) {
@@ -699,6 +702,7 @@ fun DeviceConfigScreen(
                             icon = Icons.TwoTone.Home,
                             onCheckedChange = { onAction(ConfigAction.OnToggleShowHomeScreen) },
                             requiresUpgrade = !state.isProVersion,
+                            onUpgrade = { onAction(ConfigAction.OnUpgradeClicked) },
                         )
 
                         if (hasApiLevel(Build.VERSION_CODES.M)) {

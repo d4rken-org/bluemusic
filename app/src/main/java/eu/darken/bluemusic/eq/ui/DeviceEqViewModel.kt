@@ -13,11 +13,12 @@ import eu.darken.bluemusic.common.flow.SingleEventFlow
 import eu.darken.bluemusic.common.navigation.NavigationController
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.isProForUi
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.core.DeviceConfigSaver
 import eu.darken.bluemusic.devices.core.DeviceRepo
 import eu.darken.bluemusic.devices.core.ManagedDevice
+import eu.darken.bluemusic.devices.core.ToggleResult
+import eu.darken.bluemusic.devices.core.toggleProFeature
 import eu.darken.bluemusic.devices.core.observeDevice
 import eu.darken.bluemusic.eq.core.EqCapabilities
 import eu.darken.bluemusic.eq.core.EqCoordinator
@@ -119,13 +120,12 @@ class DeviceEqViewModel @AssistedInject constructor(
      * switch.
      */
     fun onToggleEq() = launch {
-        if (!upgradeRepo.isProForUi()) {
+        val result = deviceRepo.toggleProFeature(deviceAddress, upgradeRepo, isOn = { it.eqEnabled }) { config, on ->
+            config.copy(eqEnabled = on)
+        }
+        if (result == ToggleResult.NOT_PRO) {
             log(tag) { "onToggleEq(): Not pro" }
             events.emit(Event.RequiresPro)
-            return@launch
-        }
-        deviceRepo.updateDevice(deviceAddress) { oldConfig ->
-            oldConfig.copy(eqEnabled = !oldConfig.eqEnabled)
         }
     }
 

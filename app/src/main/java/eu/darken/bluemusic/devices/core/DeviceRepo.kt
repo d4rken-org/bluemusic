@@ -119,6 +119,10 @@ class DeviceRepo @Inject constructor(
             }
         }
 
+    suspend fun getConfig(address: DeviceAddr): DeviceConfigEntity? = withContext(dispatcherProvider.IO) {
+        deviceDatabase.devices.getDevice(address)
+    }
+
     suspend fun isManaged(address: DeviceAddr): Boolean =
         deviceDatabase.devices.getDevice(address) != null
 
