@@ -1,9 +1,9 @@
 package eu.darken.bluemusic.common.settings
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.Settings
-import androidx.compose.material3.Switch
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -18,7 +18,9 @@ fun SettingsSwitchItem(
     subtitle: String?,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    requiresUpgrade: Boolean = false,
 ) {
     SettingsBaseItem(
         icon = icon,
@@ -26,11 +28,15 @@ fun SettingsSwitchItem(
         onClick = { onCheckedChange(!checked) },
         modifier = modifier,
         subtitle = subtitle,
+        enabled = enabled,
+        requiresUpgrade = requiresUpgrade,
+        checked = checked,
         trailingContent = {
-            Switch(
+            CompactSwitch(
                 checked = checked,
-                onCheckedChange = onCheckedChange,
-                modifier = Modifier.padding(start = 16.dp)
+                onCheckedChange = null,
+                enabled = enabled,
+                modifier = Modifier.padding(start = 16.dp),
             )
         }
     )
@@ -40,13 +46,22 @@ fun SettingsSwitchItem(
 @Composable
 private fun SettingsSwitchItemPreview() {
     PreviewWrapper {
-        SettingsSwitchItem(
-            icon = Icons.TwoTone.Settings,
-            title = "Settings",
-            subtitle = "General settings",
-            checked = true,
-            onCheckedChange = {},
-            modifier = Modifier,
-        )
+        Column {
+            SettingsSwitchItem(
+                icon = Icons.TwoTone.Settings,
+                title = "Settings",
+                subtitle = "General settings",
+                checked = true,
+                onCheckedChange = {},
+            )
+            SettingsSwitchItem(
+                icon = Icons.TwoTone.Settings,
+                title = "Locked setting",
+                subtitle = "Needs the upgrade",
+                checked = false,
+                onCheckedChange = {},
+                requiresUpgrade = true,
+            )
+        }
     }
 }
