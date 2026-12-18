@@ -34,6 +34,9 @@ import eu.darken.bluemusic.eq.ui.EqStatus
 import eu.darken.bluemusic.eq.ui.deriveEqStatus
 import eu.darken.bluemusic.main.core.GeneralSettings
 import eu.darken.bluemusic.monitor.core.BackgroundActivityGuard
+import eu.darken.bluemusic.monitor.core.companion.CompanionAudioAccess
+import eu.darken.bluemusic.monitor.core.companion.LinkRequest
+import eu.darken.bluemusic.monitor.core.companion.needsLink
 import eu.darken.bluemusic.monitor.core.audio.AudioStream
 import eu.darken.bluemusic.monitor.core.audio.VolumeBand
 import eu.darken.bluemusic.monitor.core.audio.VolumeLimitEnforcer
@@ -74,6 +77,7 @@ class DashboardViewModel @Inject constructor(
     private val reviewTool: ReviewTool,
     private val eqAppResolver: EqAppResolver,
     private val backgroundActivityGuard: BackgroundActivityGuard,
+    private val companionAudioAccess: CompanionAudioAccess,
     eqCoordinator: EqCoordinator,
     eqEligibility: EqEligibility,
     dispatcherProvider: DispatcherProvider,
@@ -93,9 +97,45 @@ class DashboardViewModel @Inject constructor(
                 delay(1000)
             }
         },
-        generalSettings.isBatteryOptimizationHintDismissed.flow
-    ) { _, isDismissed ->
-        permissionHelper.getBatteryOptimizationHint(isDismissed)
+        generalSettings.isBatteryOptimizationHintDismissed.flow,
+        devicesFlow,
+        devicesSettings.isEnabled.flow,
+    ) { _, isDismissed, devices, isMonitoringEnabled ->
+        val isRequired = isMonitoringEnabled && batteryExemptionRequired(devices)
+        BatteryHint(
+            hint = permissionHelper.getBatteryOptimizationHint(isDismissed = isDismissed && !isRequired),
+            isRequired = isRequired,
+        )
+    }
+
+    /**
+     * On Android 17 a write from the background only applies with audio control. A linked device's
+     * presence gives that; the phone speaker has nothing to link, and some devices can't link at all,
+     * which leaves the battery exemption.
+     */
+    private fun batteryExemptionRequired(devices: List<ManagedDevice>): Boolean {
+        if (!companionAudioAccess.isAudioHardeningApplicable) return false
+        if (!companionAudioAccess.isSupported && devices.any { it.isEnabled }) return true
+        return devices.any { device ->
+            device.type == SourceDevice.Type.PHONE_SPEAKER && device.isEnabled &&
+                (device.volumeLock || device.volumeObserving || device.volumeRateLimiter ||
+                    device.hasEffectiveVolumeLimit || device.volumeSaveOnDisconnect)
+        }
+    }
+
+    private data class BatteryHint(
+        val hint: PermissionHelper.PermissionHint,
+        val isRequired: Boolean,
+    )
+
+    @Volatile private var pendingLinkRequestId: Long? = null
+
+    init {
+        launch {
+            companionAudioAccess.linkFailures.collect { failure ->
+                if (failure.requestId == pendingLinkRequestId) eventChannel.send(DashboardEvent.CompanionLinkFailed)
+            }
+        }
     }
 
     private val overlayPermissionHintFlow = combine(
@@ -177,12 +217,14 @@ class DashboardViewModel @Inject constructor(
         devicesFlow,
         appRepo.apps,
         ownerRegistry.ownerSnapshots,
-    ) { devices, appInfos, ownerSnapshot ->
+        companionAudioAccess.linkStates,
+    ) { devices, appInfos, ownerSnapshot, linkStates ->
         val appInfoMap = appInfos.associateBy { it.packageName }
         val ownerAddresses = ownerSnapshot.ownerAddresses.toSet()
         devices.map { device ->
             DeviceWithApps(
                 device = device,
+                needsCompanionLink = linkStates[device.address].needsLink,
                 launchApps = device.launchPkgs.mapNotNull { pkgName ->
                     appInfoMap[pkgName]
                 },
@@ -232,8 +274,9 @@ class DashboardViewModel @Inject constructor(
             hasBluetoothPermission = bluetoothState.hasPermission,
             devicesWithApps = devicesWithApps,
             lockedDevices = lockedDevices,
-            showBatteryOptimizationHint = batteryHint.shouldShow,
-            batteryOptimizationIntent = batteryHint.intent,
+            showBatteryOptimizationHint = batteryHint.hint.shouldShow,
+            batteryOptimizationIntent = batteryHint.hint.intent,
+            isBatteryOptimizationRequired = batteryHint.isRequired,
             showAndroid10AppLaunchHint = overlayHint.shouldShow,
             android10AppLaunchIntent = overlayHint.intent,
             showNotificationPermissionHint = notificationHint.shouldShow,
@@ -246,7 +289,7 @@ class DashboardViewModel @Inject constructor(
                 isMonitoringEnabled &&
                 bluetoothState.hasPermission &&
                 bluetoothState.isEnabled &&
-                !batteryHint.shouldShow &&
+                !batteryHint.hint.shouldShow &&
                 !overlayHint.shouldShow &&
                 !dndHint.shouldShow &&
                 !notificationHint.shouldShow &&
@@ -262,6 +305,8 @@ class DashboardViewModel @Inject constructor(
         val launchApps: List<AppInfo> = emptyList(),
         /** Per stream travel the sliders may offer, already resolved across the owner group. */
         val volumeBands: Map<AudioStream.Type, VolumeBand> = emptyMap(),
+        /** Android 17: the device needs a companion link before BlueMusic can set its volumes. */
+        val needsCompanionLink: Boolean = false,
     )
 
     /** What the equalizer is doing, and which device it is doing it for. */
@@ -279,6 +324,7 @@ class DashboardViewModel @Inject constructor(
         val isLoading: Boolean = false,
         val showBatteryOptimizationHint: Boolean = false,
         val batteryOptimizationIntent: Intent? = null,
+        val isBatteryOptimizationRequired: Boolean = false,
         val showAndroid10AppLaunchHint: Boolean = false,
         val android10AppLaunchIntent: Intent? = null,
         val showNotificationPermissionHint: Boolean = false,
@@ -308,6 +354,18 @@ class DashboardViewModel @Inject constructor(
         reviewTool.reviewNow(activity)
     }
 
+    /** The consent screen of [requestId] returned; [launchFailed] when it could not even be shown. */
+    fun onCompanionLinkResult(requestId: Long, launchFailed: Boolean) = launch {
+        // pendingLinkRequestId stays set: CDM can report the failure after the consent screen returned.
+        companionAudioAccess.finishLink(requestId)
+        if (launchFailed) eventChannel.send(DashboardEvent.CompanionLinkFailed)
+    }
+
+    /** Associations can change outside BlueMusic (system settings), and there is no listener for that. */
+    fun refreshCompanionLinks() {
+        companionAudioAccess.refresh()
+    }
+
     fun reviewDismiss() = launch {
         log(tag) { "reviewDismiss()" }
         reviewTool.dismiss()
@@ -333,6 +391,18 @@ class DashboardViewModel @Inject constructor(
                     if (permission != null) {
                         eventChannel.send(DashboardEvent.RequestPermission(permission))
                     }
+                }
+            }
+
+            is DashboardAction.LinkCompanion -> {
+                when (val request = companionAudioAccess.link(action.addr)) {
+                    is LinkRequest.Consent -> {
+                        pendingLinkRequestId = request.requestId
+                        eventChannel.send(DashboardEvent.LaunchCompanionConsent(request))
+                    }
+
+                    LinkRequest.Failed -> eventChannel.send(DashboardEvent.CompanionLinkFailed)
+                    LinkRequest.Busy, LinkRequest.Cancelled -> Unit
                 }
             }
 

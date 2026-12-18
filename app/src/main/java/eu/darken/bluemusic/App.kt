@@ -22,6 +22,8 @@ import eu.darken.bluemusic.main.core.CurriculumVitae
 import eu.darken.bluemusic.main.core.GeneralSettings
 import eu.darken.bluemusic.main.ui.widget.WidgetManager
 import eu.darken.bluemusic.monitor.core.audio.VolumeTool
+import eu.darken.bluemusic.monitor.core.companion.AudioAccessGuard
+import eu.darken.bluemusic.monitor.core.companion.CompanionAudioAccess
 import eu.darken.bluemusic.monitor.core.service.MonitorControl
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -48,10 +50,15 @@ class App : Application(), Configuration.Provider {
     @Inject lateinit var deviceRepo: DeviceRepo
     @Inject lateinit var upgradeRepo: UpgradeRepo
     @Inject lateinit var bluetoothRepo: BluetoothRepo
+    @Inject lateinit var companionAudioAccess: CompanionAudioAccess
+    @Inject lateinit var audioAccessGuard: AudioAccessGuard
 
     override fun onCreate() {
         super.onCreate()
         if (BuildConfig.DEBUG) Logging.install(LogCatLogger())
+
+        companionAudioAccess.start()
+        audioAccessGuard.start()
 
         appScope.launch {
             curriculumVitae.updateAppLaunch()

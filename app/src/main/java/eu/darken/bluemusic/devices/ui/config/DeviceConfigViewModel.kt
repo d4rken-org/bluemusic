@@ -13,6 +13,9 @@ import eu.darken.bluemusic.common.flow.SingleEventFlow
 import eu.darken.bluemusic.common.navigation.Nav
 import eu.darken.bluemusic.common.navigation.NavigationController
 import eu.darken.bluemusic.common.permissions.PermissionHelper
+import eu.darken.bluemusic.monitor.core.companion.CompanionAudioAccess
+import eu.darken.bluemusic.monitor.core.companion.LinkRequest
+import eu.darken.bluemusic.monitor.core.companion.needsLink
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
 import eu.darken.bluemusic.common.upgrade.isProForUi
@@ -44,10 +47,13 @@ class DeviceConfigViewModel @AssistedInject constructor(
     dispatcherProvider: DispatcherProvider,
     navCtrl: NavigationController,
     private val permissionHelper: PermissionHelper,
+    private val companionAudioAccess: CompanionAudioAccess,
 ) : ViewModel4(dispatcherProvider, logTag("Devices", "Config", "VM"), navCtrl) {
 
     data class State(
         val device: ManagedDevice,
+        /** Android 17: the device needs a companion link before BlueMusic can set its volumes. */
+        val needsCompanionLink: Boolean = false,
         val isProVersion: Boolean = false,
         val isLoading: Boolean = true,
         val error: String? = null,
@@ -69,7 +75,8 @@ class DeviceConfigViewModel @AssistedInject constructor(
         deviceRepo.observeDevice(deviceAddress).filterNotNull(),
         appRepo.apps,
         eqCapabilities.capabilities,
-    ) { upgradeInfo, device, appInfos, eqCaps ->
+        companionAudioAccess.linkStates,
+    ) { upgradeInfo, device, appInfos, eqCaps, linkStates ->
         val appInfoMap = appInfos.associateBy { it.packageName }
         
         // For backward compatibility, show first app if any
@@ -83,6 +90,7 @@ class DeviceConfigViewModel @AssistedInject constructor(
         
         State(
             device = device,
+            needsCompanionLink = linkStates[device.address].needsLink,
             isProVersion = upgradeInfo.isPro,
             launchAppLabel = launchAppLabel,
             launchAppLabels = launchAppLabels,
@@ -92,6 +100,27 @@ class DeviceConfigViewModel @AssistedInject constructor(
 
     private suspend fun currentState(): State = state.filterNotNull().first()
 
+    @Volatile private var pendingLinkRequestId: Long? = null
+
+    init {
+        launch {
+            companionAudioAccess.linkFailures.collect { failure ->
+                if (failure.requestId == pendingLinkRequestId) events.emit(ConfigEvent.CompanionLinkFailed)
+            }
+        }
+    }
+
+    /** The consent screen of [requestId] returned; [launchFailed] when it could not even be shown. */
+    fun onCompanionLinkResult(requestId: Long, launchFailed: Boolean) = launch {
+        // pendingLinkRequestId stays set: CDM can report the failure after the consent screen returned.
+        companionAudioAccess.finishLink(requestId)
+        if (launchFailed) events.emit(ConfigEvent.CompanionLinkFailed)
+    }
+
+    fun refreshCompanionLinks() {
+        companionAudioAccess.refresh()
+    }
+
     fun handleAction(action: ConfigAction) = launch {
         log(tag) { "handleAction: $action" }
         when (action) {
@@ -99,6 +128,18 @@ class DeviceConfigViewModel @AssistedInject constructor(
                 if (!action.confirmed) {
                     // Show delete confirmation dialog
                     events.emit(ConfigEvent.ShowDeleteDialog)
+                }
+            }
+
+            is ConfigAction.OnLinkCompanion -> {
+                when (val request = companionAudioAccess.link(deviceAddress)) {
+                    is LinkRequest.Consent -> {
+                        pendingLinkRequestId = request.requestId
+                        events.emit(ConfigEvent.LaunchCompanionConsent(request))
+                    }
+
+                    LinkRequest.Failed -> events.emit(ConfigEvent.CompanionLinkFailed)
+                    LinkRequest.Busy, LinkRequest.Cancelled -> Unit
                 }
             }
 

@@ -21,6 +21,7 @@ import eu.darken.bluemusic.monitor.core.audio.RingerTool
 import eu.darken.bluemusic.monitor.core.audio.RouteVerdict
 import eu.darken.bluemusic.monitor.core.audio.VolumeMode
 import eu.darken.bluemusic.monitor.core.audio.VolumeTool
+import eu.darken.bluemusic.monitor.core.companion.BackgroundAudioControl
 import eu.darken.bluemusic.monitor.core.audio.levelToPercentage
 import eu.darken.bluemusic.monitor.core.audio.percentageToLevel
 import eu.darken.bluemusic.monitor.core.audio.routeVerdict
@@ -35,6 +36,7 @@ class VolumeDisconnectModule @Inject constructor(
     private val volumeTool: VolumeTool,
     private val ringerTool: RingerTool,
     private val deviceRepo: DeviceRepo,
+    private val backgroundAudioControl: BackgroundAudioControl,
 ) : ConnectionModule {
 
     override val tag: String
@@ -63,6 +65,12 @@ class VolumeDisconnectModule @Inject constructor(
         val disconnectResult = event.disconnectResult
         if (disconnectResult != null && !disconnectResult.wasInOwnerGroup) {
             log(TAG, VERBOSE) { "Device ${device.label} was not in owner group, skipping disconnect save" }
+            return
+        }
+
+        // The hardware level isn't the user's target if Android ignored BlueMusic's writes this session.
+        if (!backgroundAudioControl.canControlSession(device)) {
+            log(TAG, INFO) { "Skipping disconnect save for ${device.label}: no background audio control" }
             return
         }
 

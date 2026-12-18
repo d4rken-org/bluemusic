@@ -3,7 +3,18 @@ package eu.darken.bluemusic.devices.ui.dashboard
 import android.content.Intent
 import android.provider.Settings
 import android.widget.Toast
+import android.app.Activity
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import eu.darken.bluemusic.common.debug.logging.Logging.Priority.WARN
+import kotlinx.coroutines.launch
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
@@ -95,11 +106,46 @@ fun DevicesScreenHost(vm: DashboardViewModel = hiltViewModel()) {
         log(vm.tag, INFO) { "Permission granted: $isGranted" }
     }
 
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val linkFailedMessage = stringResource(R.string.companion_link_failed_message)
+    var pendingLinkRequestId by rememberSaveable { mutableStateOf<Long?>(null) }
+
+    val companionLinkLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        val requestId = pendingLinkRequestId ?: return@rememberLauncherForActivityResult
+        pendingLinkRequestId = null
+        val launchFailed = result.resultCode != Activity.RESULT_OK &&
+            result.data?.hasExtra(ActivityResultContracts.StartIntentSenderForResult.EXTRA_SEND_INTENT_EXCEPTION) == true
+        vm.onCompanionLinkResult(requestId, launchFailed)
+    }
+
+    LifecycleResumeEffect(Unit) {
+        vm.refreshCompanionLinks()
+        onPauseOrDispose { }
+    }
+
     LaunchedEffect(Unit) {
         vm.events.collect { event ->
             when (event) {
                 is DashboardEvent.RequestPermission -> {
                     permissionLauncher.launch(event.permission)
+                }
+
+                is DashboardEvent.LaunchCompanionConsent -> {
+                    pendingLinkRequestId = event.consent.requestId
+                    try {
+                        companionLinkLauncher.launch(IntentSenderRequest.Builder(event.consent.intentSender).build())
+                    } catch (e: Exception) {
+                        log(vm.tag, WARN) { "Launching the companion consent failed: $e" }
+                        pendingLinkRequestId = null
+                        vm.onCompanionLinkResult(event.consent.requestId, launchFailed = true)
+                    }
+                }
+
+                is DashboardEvent.CompanionLinkFailed -> scope.launch {
+                    snackbarHostState.showSnackbar(linkFailedMessage)
                 }
             }
         }
@@ -108,6 +154,7 @@ fun DevicesScreenHost(vm: DashboardViewModel = hiltViewModel()) {
     state?.let { state ->
         DevicesScreen(
             state = state,
+            snackbarHostState = snackbarHostState,
             onAddDevice = { vm.navTo(Nav.Main.DiscoverDevices) },
             onDeviceConfig = { vm.navTo(Nav.Main.DeviceConfig(it)) },
             onDeviceAction = { vm.action(it) },
@@ -125,6 +172,7 @@ fun DevicesScreenHost(vm: DashboardViewModel = hiltViewModel()) {
 @Composable
 fun DevicesScreen(
     state: DashboardViewModel.State,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     onAddDevice: () -> Unit,
     onDeviceConfig: (addr: DeviceAddr) -> Unit,
     onDeviceAction: (DashboardAction) -> Unit,
@@ -144,6 +192,12 @@ fun DevicesScreen(
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        snackbarHost = {
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier.navigationBarsPadding(),
+            )
+        },
         topBar = {
             ManagedDevicesTopBar(
                 scrollBehavior = scrollBehavior,
@@ -213,6 +267,7 @@ fun DevicesScreen(
                 item {
                     BatteryOptimizationHintCard(
                         intent = state.batteryOptimizationIntent,
+                        isRequired = state.isBatteryOptimizationRequired,
                         onDismiss = { onDeviceAction(DashboardAction.DismissBatteryOptimizationHint) }
                     )
                 }
@@ -284,6 +339,11 @@ fun DevicesScreen(
                                 ?.takeIf { it.address == deviceWithApps.device.address }
                                 ?.status,
                             volumeBands = deviceWithApps.volumeBands,
+                            onLinkCompanion = if (deviceWithApps.needsCompanionLink) {
+                                { onDeviceAction(DashboardAction.LinkCompanion(deviceWithApps.device.address)) }
+                            } else {
+                                null
+                            },
                         )
                     }
                 }
