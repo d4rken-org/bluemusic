@@ -2,13 +2,10 @@ package eu.darken.bluemusic.main.ui.settings.general
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -16,7 +13,6 @@ import androidx.compose.material.icons.twotone.Palette
 import androidx.compose.material.icons.twotone.Translate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -27,14 +23,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import eu.darken.bluemusic.R
 import eu.darken.bluemusic.common.compose.Preview2
 import eu.darken.bluemusic.common.compose.PreviewWrapper
-import eu.darken.bluemusic.common.compose.UpgradeBadge
 import eu.darken.bluemusic.common.compose.horizontalCutoutPadding
 import eu.darken.bluemusic.common.compose.navigationBarBottomPadding
 import eu.darken.bluemusic.common.error.ErrorEventHandler
@@ -42,6 +36,7 @@ import eu.darken.bluemusic.common.settings.EnumSelectorDialog
 import eu.darken.bluemusic.common.settings.SettingsCategoryHeader
 import eu.darken.bluemusic.common.settings.SettingsDivider
 import eu.darken.bluemusic.common.settings.SettingsPreferenceItem
+import eu.darken.bluemusic.common.theming.LocalIsDynamicColorActive
 import eu.darken.bluemusic.common.theming.ThemeColor
 import eu.darken.bluemusic.common.theming.ThemeMode
 import eu.darken.bluemusic.common.theming.ThemeStyle
@@ -105,18 +100,7 @@ fun GeneralSettingsScreen(
         contentWindowInsets = WindowInsets.statusBars
     ) { paddingValues ->
         val navBarPadding = navigationBarBottomPadding()
-        val isMaterialYou = state.themeState.style == ThemeStyle.MATERIAL_YOU
-        val proTitleBadge: @Composable (String) -> Unit = { title ->
-            Row {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                UpgradeBadge()
-            }
-        }
+        val isMaterialYou = LocalIsDynamicColorActive.current
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -133,13 +117,10 @@ fun GeneralSettingsScreen(
                 SettingsPreferenceItem(
                     icon = Icons.TwoTone.Palette,
                     title = stringResource(R.string.ui_theme_mode_setting_label),
-                    titleContent = if (!state.isUpgraded) {
-                        { proTitleBadge(stringResource(R.string.ui_theme_mode_setting_label)) }
-                    } else {
-                        null
-                    },
+                    requiresUpgrade = !state.isUpgraded,
                     subtitle = stringResource(R.string.ui_theme_mode_setting_explanation),
-                    value = if (state.isUpgraded) state.themeState.mode.label.get(context) else null,
+                    value = state.themeState.mode.label.get(context),
+                    showValueArrow = state.isUpgraded,
                     onClick = { onThemeRowClicked(GeneralSettingsDialog.THEME_MODE) },
                 )
                 SettingsDivider()
@@ -149,13 +130,10 @@ fun GeneralSettingsScreen(
                 SettingsPreferenceItem(
                     icon = Icons.TwoTone.Palette,
                     title = stringResource(R.string.ui_theme_style_setting_label),
-                    titleContent = if (!state.isUpgraded) {
-                        { proTitleBadge(stringResource(R.string.ui_theme_style_setting_label)) }
-                    } else {
-                        null
-                    },
+                    requiresUpgrade = !state.isUpgraded,
                     subtitle = stringResource(R.string.ui_theme_style_setting_explanation),
-                    value = if (state.isUpgraded) state.themeState.style.label.get(context) else null,
+                    value = state.themeState.style.label.get(context),
+                    showValueArrow = state.isUpgraded,
                     onClick = { onThemeRowClicked(GeneralSettingsDialog.THEME_STYLE) },
                 )
                 SettingsDivider()
@@ -165,17 +143,14 @@ fun GeneralSettingsScreen(
                 SettingsPreferenceItem(
                     icon = Icons.TwoTone.Palette,
                     title = stringResource(R.string.ui_theme_color_setting_label),
-                    titleContent = if (!state.isUpgraded) {
-                        { proTitleBadge(stringResource(R.string.ui_theme_color_setting_label)) }
-                    } else {
-                        null
-                    },
+                    requiresUpgrade = !state.isUpgraded,
                     subtitle = if (isMaterialYou) {
                         stringResource(R.string.ui_theme_color_material_you_note)
                     } else {
                         stringResource(R.string.ui_theme_color_setting_explanation)
                     },
-                    value = if (state.isUpgraded && !isMaterialYou) state.themeState.color.label.get(context) else null,
+                    value = if (isMaterialYou) null else state.themeState.color.label.get(context),
+                    showValueArrow = state.isUpgraded,
                     onClick = { onThemeRowClicked(GeneralSettingsDialog.THEME_COLOR) },
                 )
                 SettingsDivider()

@@ -48,7 +48,6 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -64,6 +63,8 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -77,12 +78,13 @@ import eu.darken.bluemusic.common.compose.horizontalCutoutPadding
 import eu.darken.bluemusic.common.compose.navigationBarBottomPadding
 import eu.darken.bluemusic.common.hasApiLevel
 import eu.darken.bluemusic.common.navigation.Nav
+import eu.darken.bluemusic.common.settings.CompactSwitch
+import eu.darken.bluemusic.common.settings.SettingsPreferenceItem
+import eu.darken.bluemusic.common.settings.SettingsSwitchItem
 import eu.darken.bluemusic.devices.core.DeviceAddr
-import eu.darken.bluemusic.devices.ui.config.components.ClickablePreference
 import eu.darken.bluemusic.devices.ui.config.components.DeviceHeaderCard
 import eu.darken.bluemusic.devices.ui.config.components.DeviceStatusCard
 import eu.darken.bluemusic.devices.ui.config.components.SectionHeader
-import eu.darken.bluemusic.devices.ui.config.components.SwitchPreference
 import eu.darken.bluemusic.devices.ui.config.components.VolumeLimitCard
 import eu.darken.bluemusic.devices.ui.config.components.volumeLimitSummaries
 import eu.darken.bluemusic.devices.ui.config.dialogs.ConnectionAlertDialog
@@ -429,42 +431,42 @@ fun DeviceConfigScreen(
                             modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)
                         )
 
-                        SwitchPreference(
+                        SettingsSwitchItem(
                             title = stringResource(R.string.devices_device_config_music_volume_label),
-                            description = stringResource(R.string.devices_device_config_music_volume_desc),
-                            isChecked = device.getVolume(AudioStream.Type.MUSIC) != null,
+                            subtitle = stringResource(R.string.devices_device_config_music_volume_desc),
+                            checked = device.getVolume(AudioStream.Type.MUSIC) != null,
                             icon = AudioStream.Type.MUSIC.icon,
                             onCheckedChange = { onAction(ConfigAction.OnToggleVolume(AudioStream.Type.MUSIC)) }
                         )
 
-                        SwitchPreference(
+                        SettingsSwitchItem(
                             title = stringResource(R.string.devices_device_config_call_volume_label),
-                            description = stringResource(R.string.devices_device_config_call_volume_desc),
-                            isChecked = device.getVolume(AudioStream.Type.CALL) != null,
+                            subtitle = stringResource(R.string.devices_device_config_call_volume_desc),
+                            checked = device.getVolume(AudioStream.Type.CALL) != null,
                             icon = AudioStream.Type.CALL.icon,
                             onCheckedChange = { onAction(ConfigAction.OnToggleVolume(AudioStream.Type.CALL)) }
                         )
 
-                        SwitchPreference(
+                        SettingsSwitchItem(
                             title = stringResource(R.string.devices_device_config_ring_volume_label),
-                            description = stringResource(R.string.devices_device_config_ring_volume_desc),
-                            isChecked = device.getVolume(AudioStream.Type.RINGTONE) != null,
+                            subtitle = stringResource(R.string.devices_device_config_ring_volume_desc),
+                            checked = device.getVolume(AudioStream.Type.RINGTONE) != null,
                             icon = AudioStream.Type.RINGTONE.icon,
                             onCheckedChange = { onAction(ConfigAction.OnToggleVolume(AudioStream.Type.RINGTONE)) }
                         )
 
-                        SwitchPreference(
+                        SettingsSwitchItem(
                             title = stringResource(R.string.devices_device_config_notification_volume_label),
-                            description = stringResource(R.string.devices_device_config_notification_volume_desc),
-                            isChecked = device.getVolume(AudioStream.Type.NOTIFICATION) != null,
+                            subtitle = stringResource(R.string.devices_device_config_notification_volume_desc),
+                            checked = device.getVolume(AudioStream.Type.NOTIFICATION) != null,
                             icon = AudioStream.Type.NOTIFICATION.icon,
                             onCheckedChange = { onAction(ConfigAction.OnToggleVolume(AudioStream.Type.NOTIFICATION)) }
                         )
 
-                        SwitchPreference(
+                        SettingsSwitchItem(
                             title = stringResource(R.string.devices_device_config_alarm_volume_label),
-                            description = stringResource(R.string.devices_device_config_alarm_volume_desc),
-                            isChecked = device.getVolume(AudioStream.Type.ALARM) != null,
+                            subtitle = stringResource(R.string.devices_device_config_alarm_volume_desc),
+                            checked = device.getVolume(AudioStream.Type.ALARM) != null,
                             icon = AudioStream.Type.ALARM.icon,
                             onCheckedChange = { onAction(ConfigAction.OnToggleVolume(AudioStream.Type.ALARM)) }
                         )
@@ -518,20 +520,19 @@ fun DeviceConfigScreen(
                             modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)
                         )
 
-                        SwitchPreference(
+                        SettingsSwitchItem(
                             title = stringResource(R.string.devices_device_config_volume_lock_label),
-                            description = stringResource(R.string.devices_device_config_volume_lock_desc),
-                            isChecked = device.volumeLock,
+                            subtitle = stringResource(R.string.devices_device_config_volume_lock_desc),
+                            checked = device.volumeLock,
                             icon = Icons.TwoTone.Lock,
                             onCheckedChange = { onAction(ConfigAction.OnToggleVolumeLock) },
-                            requiresPro = true,
-                            isProVersion = state.isProVersion
+                            requiresUpgrade = !state.isProVersion,
                         )
 
-                        SwitchPreference(
+                        SettingsSwitchItem(
                             title = stringResource(R.string.devices_device_config_volume_observe_label),
-                            description = stringResource(R.string.devices_device_config_volume_observe_desc),
-                            isChecked = device.volumeObserving,
+                            subtitle = stringResource(R.string.devices_device_config_volume_observe_desc),
+                            checked = device.volumeObserving,
                             icon = Icons.TwoTone.Visibility,
                             onCheckedChange = { onAction(ConfigAction.OnToggleVolumeObserving) }
                         )
@@ -540,10 +541,10 @@ fun DeviceConfigScreen(
                             FeatureOverriddenByVolumeLockCard()
                         }
 
-                        SwitchPreference(
+                        SettingsSwitchItem(
                             title = stringResource(R.string.devices_device_config_volume_save_on_disconnect_label),
-                            description = stringResource(R.string.devices_device_config_volume_save_on_disconnect_desc),
-                            isChecked = device.volumeSaveOnDisconnect,
+                            subtitle = stringResource(R.string.devices_device_config_volume_save_on_disconnect_desc),
+                            checked = device.volumeSaveOnDisconnect,
                             icon = Icons.TwoTone.PowerOff,
                             onCheckedChange = { onAction(ConfigAction.OnToggleVolumeSaveOnDisconnect) }
                         )
@@ -578,22 +579,21 @@ fun DeviceConfigScreen(
                             }
                         }
 
-                        SwitchPreference(
+                        SettingsSwitchItem(
                             title = stringResource(R.string.devices_device_config_volume_restore_on_regain_label),
-                            description = stringResource(R.string.devices_device_config_volume_restore_on_regain_desc),
-                            isChecked = device.volumeRestoreOnRegain,
+                            subtitle = stringResource(R.string.devices_device_config_volume_restore_on_regain_desc),
+                            checked = device.volumeRestoreOnRegain,
                             icon = Icons.TwoTone.Restore,
                             onCheckedChange = { onAction(ConfigAction.OnToggleVolumeRestoreOnRegain) }
                         )
 
-                        SwitchPreference(
+                        SettingsSwitchItem(
                             title = stringResource(R.string.devices_device_config_volume_rate_limiter_label),
-                            description = stringResource(R.string.devices_device_config_volume_rate_limiter_desc),
-                            isChecked = device.volumeRateLimiter,
+                            subtitle = stringResource(R.string.devices_device_config_volume_rate_limiter_desc),
+                            checked = device.volumeRateLimiter,
                             icon = Icons.TwoTone.Speed,
                             onCheckedChange = { onAction(ConfigAction.OnToggleVolumeRateLimiter) },
-                            requiresPro = true,
-                            isProVersion = state.isProVersion
+                            requiresUpgrade = !state.isProVersion,
                         )
 
                         AnimatedVisibility(visible = device.volumeRateLimiterOverridden) {
@@ -601,9 +601,9 @@ fun DeviceConfigScreen(
                         }
 
                         if (device.volumeRateLimiter) {
-                            ClickablePreference(
+                            SettingsPreferenceItem(
                                 title = stringResource(R.string.devices_device_config_volume_rate_limit_increase_duration_label),
-                                description = stringResource(
+                                subtitle = stringResource(
                                     R.string.devices_device_config_volume_rate_limit_increase_duration_desc,
                                     device.volumeRateLimitIncreaseMs
                                 ),
@@ -611,9 +611,9 @@ fun DeviceConfigScreen(
                                 onClick = { onAction(ConfigAction.OnEditVolumeRateLimitIncreaseClicked) }
                             )
 
-                            ClickablePreference(
+                            SettingsPreferenceItem(
                                 title = stringResource(R.string.devices_device_config_volume_rate_limit_decrease_duration_label),
-                                description = stringResource(
+                                subtitle = stringResource(
                                     R.string.devices_device_config_volume_rate_limit_decrease_duration_desc,
                                     device.volumeRateLimitDecreaseMs
                                 ),
@@ -622,45 +622,44 @@ fun DeviceConfigScreen(
                             )
                         }
 
-                        SwitchPreference(
+                        SettingsSwitchItem(
                             title = stringResource(R.string.devices_device_config_keep_awake_label),
-                            description = stringResource(R.string.devices_device_config_keep_awake_desc),
-                            isChecked = device.keepAwake,
+                            subtitle = stringResource(R.string.devices_device_config_keep_awake_desc),
+                            checked = device.keepAwake,
                             icon = Icons.TwoTone.BatteryFull,
                             onCheckedChange = { onAction(ConfigAction.OnToggleKeepAwake) }
                         )
 
-                        SwitchPreference(
+                        SettingsSwitchItem(
                             title = stringResource(R.string.devices_device_config_nudge_volume_label),
-                            description = stringResource(R.string.devices_device_config_nudge_volume_description),
-                            isChecked = device.nudgeVolume,
+                            subtitle = stringResource(R.string.devices_device_config_nudge_volume_description),
+                            checked = device.nudgeVolume,
                             icon = Icons.TwoTone.GraphicEq,
                             onCheckedChange = { onAction(ConfigAction.OnToggleNudgeVolume) }
                         )
 
-                        SwitchPreference(
+                        SettingsSwitchItem(
                             title = stringResource(R.string.devices_device_config_visible_adjustments_label),
-                            description = stringResource(R.string.devices_device_config_visible_adjustments_desc),
-                            isChecked = device.visibleAdjustments,
+                            subtitle = stringResource(R.string.devices_device_config_visible_adjustments_desc),
+                            checked = device.visibleAdjustments,
                             icon = Icons.TwoTone.Visibility,
                             onCheckedChange = { onAction(ConfigAction.OnToggleVisibleAdjustments) }
                         )
 
-                        SwitchPreference(
+                        SettingsSwitchItem(
                             title = stringResource(R.string.devices_device_config_autoplay_label),
-                            description = stringResource(R.string.devices_device_config_autoplay_desc),
-                            isChecked = device.autoplay,
+                            subtitle = stringResource(R.string.devices_device_config_autoplay_desc),
+                            checked = device.autoplay,
                             icon = Icons.TwoTone.PlayArrow,
                             onCheckedChange = { onAction(ConfigAction.OnToggleAutoPlay) },
-                            requiresPro = true,
-                            isProVersion = state.isProVersion
+                            requiresUpgrade = !state.isProVersion,
                         )
 
                         if (device.autoplay) {
                             val codes = device.autoplayKeycodes
-                            ClickablePreference(
+                            SettingsPreferenceItem(
                                 title = stringResource(R.string.devices_device_config_autoplay_keycodes_label),
-                                description = when {
+                                value = when {
                                     codes.isEmpty() -> stringResource(R.string.devices_device_config_autoplay_keycodes_none_set)
                                     codes.size > 3 -> pluralStringResource(
                                         R.plurals.devices_indicator_auto_count,
@@ -673,15 +672,16 @@ fun DeviceConfigScreen(
                                 },
                                 icon = Icons.TwoTone.Tune,
                                 onClick = { onAction(ConfigAction.OnEditAutoplayKeycodesClicked) },
-                                requiresPro = true,
-                                isProVersion = state.isProVersion
+                                requiresUpgrade = !state.isProVersion,
+                                showValueArrow = state.isProVersion,
                             )
                         }
 
-                        ClickablePreference(
+                        SettingsPreferenceItem(
                             title = stringResource(R.string.devices_device_config_launch_app_label),
-                            description = when {
-                                state.launchAppLabels.isEmpty() -> stringResource(R.string.devices_device_config_launch_app_desc)
+                            subtitle = stringResource(R.string.devices_device_config_launch_app_desc),
+                            value = when {
+                                state.launchAppLabels.isEmpty() -> null
                                 state.launchAppLabels.size == 1 -> state.launchAppLabels.first()
                                 else -> stringResource(
                                     R.string.devices_device_config_launch_app_multiple_desc,
@@ -690,36 +690,35 @@ fun DeviceConfigScreen(
                             },
                             icon = Icons.AutoMirrored.TwoTone.Launch,
                             onClick = { onAction(ConfigAction.OnLaunchAppClicked) },
-                            requiresPro = true,
-                            isProVersion = state.isProVersion
+                            requiresUpgrade = !state.isProVersion,
+                            showValueArrow = state.isProVersion,
                         )
 
-                        SwitchPreference(
+                        SettingsSwitchItem(
                             title = stringResource(R.string.devices_device_config_show_home_screen_label),
-                            description = stringResource(R.string.devices_device_config_show_home_screen_desc),
-                            isChecked = device.showHomeScreen,
+                            subtitle = stringResource(R.string.devices_device_config_show_home_screen_desc),
+                            checked = device.showHomeScreen,
                             icon = Icons.TwoTone.Home,
                             onCheckedChange = { onAction(ConfigAction.OnToggleShowHomeScreen) },
-                            requiresPro = true,
-                            isProVersion = state.isProVersion
+                            requiresUpgrade = !state.isProVersion,
                         )
 
                         if (hasApiLevel(Build.VERSION_CODES.M)) {
-                            ClickablePreference(
+                            SettingsPreferenceItem(
                                 title = stringResource(R.string.devices_device_config_dnd_on_connect_label),
-                                description = getDndModeDescription(device.dndMode),
+                                value = getDndModeDescription(device.dndMode),
                                 icon = Icons.TwoTone.DoNotDisturb,
                                 onClick = { onAction(ConfigAction.OnEditDndModeClicked) }
                             )
                         }
 
-                        ClickablePreference(
+                        SettingsPreferenceItem(
                             title = stringResource(R.string.devices_device_config_connection_alert_label),
-                            description = getConnectionAlertDescription(device.connectionAlertType),
+                            value = getConnectionAlertDescription(device.connectionAlertType),
                             icon = Icons.TwoTone.Notifications,
                             onClick = { onAction(ConfigAction.OnEditConnectionAlertClicked) },
-                            requiresPro = true,
-                            isProVersion = state.isProVersion
+                            requiresUpgrade = !state.isProVersion,
+                            showValueArrow = state.isProVersion,
                         )
 
                         Spacer(modifier = Modifier.height(8.dp))
@@ -741,23 +740,23 @@ fun DeviceConfigScreen(
                             modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)
                         )
 
-                        ClickablePreference(
+                        SettingsPreferenceItem(
                             title = stringResource(R.string.devices_device_config_reaction_delay_label),
-                            description = "${device.actionDelay.toMillis()} ms",
+                            value = "${device.actionDelay.toMillis()} ms",
                             icon = Icons.TwoTone.Timer,
                             onClick = { onAction(ConfigAction.OnEditReactionDelayClicked) }
                         )
 
-                        ClickablePreference(
+                        SettingsPreferenceItem(
                             title = stringResource(R.string.devices_device_config_adjustment_delay_label),
-                            description = "${device.adjustmentDelay.toMillis()} ms",
+                            value = "${device.adjustmentDelay.toMillis()} ms",
                             icon = Icons.TwoTone.Tune,
                             onClick = { onAction(ConfigAction.OnEditAdjustmentDelayClicked) }
                         )
 
-                        ClickablePreference(
+                        SettingsPreferenceItem(
                             title = stringResource(R.string.devices_device_config_monitoring_duration_label),
-                            description = "${device.monitoringDuration.toMillis()} ms",
+                            value = "${device.monitoringDuration.toMillis()} ms",
                             icon = Icons.TwoTone.Update,
                             onClick = { onAction(ConfigAction.OnEditMonitoringDurationClicked) }
                         )
@@ -791,24 +790,31 @@ private fun EqualizerCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Column {
+            val title = stringResource(R.string.devices_device_config_equalizer_label)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(end = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                SectionHeader(
-                    title = stringResource(R.string.devices_device_config_equalizer_label),
-                    modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)
-                )
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    SectionHeader(
+                        title = title,
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .padding(top = 8.dp, bottom = 4.dp)
+                    )
 
-                if (!isProVersion) UpgradeBadge()
+                    if (!isProVersion) UpgradeBadge()
+                }
 
-                Spacer(modifier = Modifier.weight(1f))
-
-                Switch(
+                CompactSwitch(
                     checked = isEnabled,
                     onCheckedChange = { onToggle() },
+                    modifier = Modifier.semantics { contentDescription = title },
                 )
             }
 

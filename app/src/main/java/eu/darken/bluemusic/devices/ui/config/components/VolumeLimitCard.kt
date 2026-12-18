@@ -13,7 +13,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -30,6 +29,7 @@ import eu.darken.bluemusic.R
 import eu.darken.bluemusic.common.compose.Preview2
 import eu.darken.bluemusic.common.compose.PreviewWrapper
 import eu.darken.bluemusic.common.compose.UpgradeBadge
+import eu.darken.bluemusic.common.settings.CompactSwitch
 import eu.darken.bluemusic.devices.core.ManagedDevice
 import eu.darken.bluemusic.devices.core.normalizeVolumeLimitMax
 import eu.darken.bluemusic.devices.core.normalizeVolumeLimitMin
@@ -70,24 +70,31 @@ fun VolumeLimitCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Column {
+            val title = stringResource(R.string.devices_device_config_volume_limit_label)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(end = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                SectionHeader(
-                    title = stringResource(R.string.devices_device_config_volume_limit_label),
-                    modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)
-                )
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    SectionHeader(
+                        title = title,
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .padding(top = 8.dp, bottom = 4.dp)
+                    )
 
-                if (!isProVersion) UpgradeBadge()
+                    if (!isProVersion) UpgradeBadge()
+                }
 
-                Spacer(modifier = Modifier.weight(1f))
-
-                Switch(
+                CompactSwitch(
                     checked = isEnabled,
                     onCheckedChange = { onToggle() },
+                    modifier = Modifier.semantics { contentDescription = title },
                 )
             }
 
