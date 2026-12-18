@@ -486,6 +486,7 @@ fun DeviceConfigScreen(
                     boostGain = device.eqBoostGain,
                     onCardClick = { onAction(ConfigAction.OnEqClicked) },
                     onToggle = { onAction(ConfigAction.OnToggleEq) },
+                    onUpgrade = { onAction(ConfigAction.OnUpgradeClicked) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -500,6 +501,7 @@ fun DeviceConfigScreen(
                     summaries = device.volumeLimitSummaries(),
                     onCardClick = { onAction(ConfigAction.OnVolumeLimitClicked) },
                     onToggle = { onAction(ConfigAction.OnToggleVolumeLimit) },
+                    onUpgrade = { onAction(ConfigAction.OnUpgradeClicked) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -783,6 +785,7 @@ private fun EqualizerCard(
     boostGain: Int?,
     onCardClick: () -> Unit,
     onToggle: () -> Unit,
+    onUpgrade: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -815,6 +818,8 @@ private fun EqualizerCard(
                 CompactSwitch(
                     checked = isEnabled,
                     onCheckedChange = { onToggle() },
+                    requiresUpgrade = !isProVersion,
+                    onUpgrade = onUpgrade,
                     modifier = Modifier.semantics { contentDescription = title },
                 )
             }
@@ -922,6 +927,7 @@ private fun EqualizerCardPreview() {
                 boostGain = 300,
                 onCardClick = {},
                 onToggle = {},
+                onUpgrade = {},
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -934,6 +940,7 @@ private fun EqualizerCardPreview() {
                 boostGain = null,
                 onCardClick = {},
                 onToggle = {},
+                onUpgrade = {},
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -946,6 +953,7 @@ private fun EqualizerCardPreview() {
                 boostGain = 900,
                 onCardClick = {},
                 onToggle = {},
+                onUpgrade = {},
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -959,6 +967,7 @@ private fun EqualizerCardPreview() {
                 boostGain = 300,
                 onCardClick = {},
                 onToggle = {},
+                onUpgrade = {},
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)

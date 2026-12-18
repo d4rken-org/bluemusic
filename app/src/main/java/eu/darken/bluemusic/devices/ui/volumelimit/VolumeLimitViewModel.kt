@@ -13,6 +13,7 @@ import eu.darken.bluemusic.common.flow.SingleEventFlow
 import eu.darken.bluemusic.common.navigation.NavigationController
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
+import eu.darken.bluemusic.common.upgrade.isProForUi
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.core.DeviceConfigSaver
 import eu.darken.bluemusic.devices.core.DeviceRepo
@@ -82,6 +83,10 @@ class VolumeLimitViewModel @AssistedInject constructor(
     fun onToggleLimit() = launch {
         val result = deviceRepo.toggleVolumeLimit(deviceAddress, upgradeRepo)
         if (result == ToggleResult.NOT_PRO) events.emit(Event.RequiresPro)
+    }
+
+    fun onUpgrade() = launch {
+        if (!upgradeRepo.isProForUi()) events.emit(Event.RequiresPro)
     }
 
     fun onLimitChanged(type: AudioStream.Type, min: Float?, max: Float?) {

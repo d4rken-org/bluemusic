@@ -16,6 +16,7 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
@@ -23,6 +24,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
@@ -83,6 +85,32 @@ class VolumeLimitViewModelTest : BaseTest() {
             dispatcherProvider = TestDispatcherProvider(UnconfinedTestDispatcher(testScheduler)),
             navCtrl = navCtrl,
         )
+    }
+
+    @Test
+    fun `a free user's upgrade tap opens the upgrade`() = runTest {
+        val vm = viewModel(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
+
+        val event = async { vm.events.first() }
+        runCurrent()
+        vm.onUpgrade()
+        advanceUntilIdle()
+
+        event.await() shouldBe VolumeLimitViewModel.Event.RequiresPro
+    }
+
+    @Test
+    fun `a free user can turn the limit off`() = runTest {
+        val on = DeviceConfigEntity(address = address, isEnabled = true, volumeLimit = true)
+        val vm = viewModel(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)), device = device.copy(config = on))
+        val updates = mutableListOf<(DeviceConfigEntity) -> DeviceConfigEntity>()
+        coEvery { deviceRepo.getConfig(address) } returns on
+        coEvery { deviceRepo.updateDevice(address, capture(updates)) } returns Unit
+
+        vm.onToggleLimit()
+        advanceUntilIdle()
+
+        updates.single()(on).volumeLimit shouldBe false
     }
 
     @Test

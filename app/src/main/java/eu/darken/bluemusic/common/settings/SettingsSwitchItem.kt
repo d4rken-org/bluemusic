@@ -42,7 +42,8 @@ fun SettingsSwitchItem(
             CompactSwitch(
                 checked = checked,
                 onCheckedChange = null,
-                enabled = enabled && !requiresUpgrade,
+                enabled = enabled,
+                requiresUpgrade = requiresUpgrade,
                 modifier = Modifier.padding(start = 16.dp),
             )
         }

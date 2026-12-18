@@ -123,6 +123,20 @@ class DeviceEqViewModelTest : BaseTest() {
     }
 
     @Test
+    fun `a free user's upgrade tap opens the upgrade`() = runTest {
+        val repo = toggleRepo(DeviceConfigEntity(address = address), mutableListOf())
+        val free = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
+        val vm = viewModel(repo, DeviceConfigSaver(backgroundScope, repo), upgradeRepo = free)
+
+        val event = async { vm.events.first() }
+        runCurrent()
+        vm.onUpgrade()
+        advanceUntilIdle()
+
+        event.await() shouldBe DeviceEqViewModel.Event.RequiresPro
+    }
+
+    @Test
     fun `a free user turning the equalizer on is sent to the upgrade`() = runTest {
         val off = DeviceConfigEntity(address = address, eqEnabled = false)
         val updates = mutableListOf<(DeviceConfigEntity) -> DeviceConfigEntity>()

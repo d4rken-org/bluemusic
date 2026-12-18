@@ -62,6 +62,7 @@ fun VolumeLimitCard(
     summaries: List<VolumeLimitSummary>,
     onCardClick: () -> Unit,
     onToggle: () -> Unit,
+    onUpgrade: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -94,6 +95,8 @@ fun VolumeLimitCard(
                 CompactSwitch(
                     checked = isEnabled,
                     onCheckedChange = { onToggle() },
+                    requiresUpgrade = !isProVersion,
+                    onUpgrade = onUpgrade,
                     modifier = Modifier.semantics { contentDescription = title },
                 )
             }
@@ -213,6 +216,7 @@ private fun VolumeLimitCardPreview() {
                 ),
                 onCardClick = {},
                 onToggle = {},
+                onUpgrade = {},
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -225,6 +229,7 @@ private fun VolumeLimitCardPreview() {
                 ),
                 onCardClick = {},
                 onToggle = {},
+                onUpgrade = {},
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -236,6 +241,7 @@ private fun VolumeLimitCardPreview() {
                 summaries = emptyList(),
                 onCardClick = {},
                 onToggle = {},
+                onUpgrade = {},
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)

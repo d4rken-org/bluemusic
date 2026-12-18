@@ -1,5 +1,6 @@
 package eu.darken.bluemusic.eq.ui
 
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -16,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
@@ -44,7 +44,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -59,6 +58,7 @@ import eu.darken.bluemusic.common.compose.horizontalCutoutPadding
 import eu.darken.bluemusic.common.compose.navigationBarBottomPadding
 import eu.darken.bluemusic.common.error.ErrorEventHandler
 import eu.darken.bluemusic.common.navigation.Nav
+import eu.darken.bluemusic.common.settings.proLockedToggleable
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.ui.config.components.SectionHeader
 import eu.darken.bluemusic.eq.core.EqCapabilities
@@ -96,6 +96,7 @@ fun DeviceEqScreenHost(
             state = it,
             onNavigateBack = { vm.navUp() },
             onToggleEq = { vm.onToggleEq() },
+            onUpgrade = { vm.onUpgrade() },
             onLevelsChanged = { levels -> vm.onLevelsChanged(levels) },
             onLevelsCommitted = { levels -> vm.onLevelsCommitted(levels) },
             onPresetSelected = { preset -> vm.applyPreset(preset) },
@@ -111,6 +112,7 @@ fun DeviceEqScreen(
     state: DeviceEqViewModel.State,
     onNavigateBack: () -> Unit,
     onToggleEq: () -> Unit,
+    onUpgrade: () -> Unit,
     onLevelsChanged: (List<Int>) -> Unit,
     onLevelsCommitted: (List<Int>) -> Unit,
     onPresetSelected: (EqPresets.Id) -> Unit,
@@ -183,6 +185,7 @@ fun DeviceEqScreen(
                     eqEnabled = state.device.eqEnabled,
                     isProVersion = state.isProVersion,
                     onToggleEq = onToggleEq,
+                    onUpgrade = onUpgrade,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
@@ -432,7 +435,7 @@ private fun UnsupportedCard() {
 }
 
 /**
- * The whole row is one toggle target, so the switch itself takes no click of its own: two
+ * The whole row is one tap target, so the switch itself takes no click of its own: two
  * accessibility actions for the same thing would only be read out twice.
  */
 @Composable
@@ -440,6 +443,7 @@ private fun EnableCard(
     eqEnabled: Boolean,
     isProVersion: Boolean,
     onToggleEq: () -> Unit,
+    onUpgrade: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -449,10 +453,13 @@ private fun EnableCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .toggleable(
-                    value = eqEnabled,
-                    role = Role.Switch,
-                    onValueChange = { onToggleEq() },
+                .proLockedToggleable(
+                    checked = eqEnabled,
+                    requiresUpgrade = !isProVersion,
+                    indication = LocalIndication.current,
+                    onCheckedChange = { onToggleEq() },
+                    onUpgrade = onUpgrade,
+                    upgradeLabel = stringResource(R.string.general_upgrade_action),
                 )
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -478,6 +485,7 @@ private fun EnableCard(
             Switch(
                 checked = eqEnabled,
                 onCheckedChange = null,
+                enabled = isProVersion,
             )
         }
     }
@@ -594,6 +602,7 @@ private fun DeviceEqScreenPreview() {
             state = previewState(),
             onNavigateBack = {},
             onToggleEq = {},
+            onUpgrade = {},
             onLevelsChanged = {},
             onLevelsCommitted = {},
             onPresetSelected = {},
@@ -617,6 +626,7 @@ private fun DeviceEqScreenMultipleAppsPreview() {
             ),
             onNavigateBack = {},
             onToggleEq = {},
+            onUpgrade = {},
             onLevelsChanged = {},
             onLevelsCommitted = {},
             onPresetSelected = {},
@@ -634,6 +644,7 @@ private fun DeviceEqScreenWaitingPreview() {
             state = previewState(status = EqStatus.Waiting),
             onNavigateBack = {},
             onToggleEq = {},
+            onUpgrade = {},
             onLevelsChanged = {},
             onLevelsCommitted = {},
             onPresetSelected = {},
@@ -656,6 +667,7 @@ private fun DeviceEqScreenNoControlPreview() {
             ),
             onNavigateBack = {},
             onToggleEq = {},
+            onUpgrade = {},
             onLevelsChanged = {},
             onLevelsCommitted = {},
             onPresetSelected = {},
@@ -673,6 +685,7 @@ private fun DeviceEqScreenDisabledPreview() {
             state = previewState(eqEnabled = false, levels = null, boostGain = null, status = null),
             onNavigateBack = {},
             onToggleEq = {},
+            onUpgrade = {},
             onLevelsChanged = {},
             onLevelsCommitted = {},
             onPresetSelected = {},
@@ -690,6 +703,7 @@ private fun DeviceEqScreenFreePreview() {
             state = previewState(eqEnabled = false, levels = null, boostGain = null, isProVersion = false, status = null),
             onNavigateBack = {},
             onToggleEq = {},
+            onUpgrade = {},
             onLevelsChanged = {},
             onLevelsCommitted = {},
             onPresetSelected = {},
@@ -707,6 +721,7 @@ private fun DeviceEqScreenUnsupportedPreview() {
             state = previewState(capabilities = null, eqEnabled = false, levels = null, boostGain = null, status = null),
             onNavigateBack = {},
             onToggleEq = {},
+            onUpgrade = {},
             onLevelsChanged = {},
             onLevelsCommitted = {},
             onPresetSelected = {},
