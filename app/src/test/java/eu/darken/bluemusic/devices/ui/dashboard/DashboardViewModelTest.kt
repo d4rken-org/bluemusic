@@ -33,6 +33,10 @@ import eu.darken.bluemusic.monitor.core.audio.VolumeLimitEnforcer
 import eu.darken.bluemusic.monitor.core.audio.VolumeMode
 import eu.darken.bluemusic.monitor.core.audio.VolumeModeTool
 import eu.darken.bluemusic.monitor.core.audio.VolumeTool
+import eu.darken.bluemusic.monitor.core.companion.CompanionAudioAccess
+import eu.darken.bluemusic.monitor.core.companion.CompanionLinkState
+import eu.darken.bluemusic.monitor.core.companion.LinkFailure
+import eu.darken.bluemusic.monitor.core.companion.LinkRequest
 import eu.darken.bluemusic.monitor.core.ownership.AudioStreamOwnerRegistry
 import io.kotest.matchers.shouldBe
 import io.mockk.coEvery
@@ -43,6 +47,7 @@ import io.mockk.mockk
 import io.mockk.slot
 import io.mockk.verify
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.filterNotNull
@@ -97,8 +102,19 @@ class DashboardViewModelTest : BaseTest() {
     private lateinit var lockedDevices: DataStoreValue<Set<DeviceAddr>>
     private lateinit var monitoringEnabled: DataStoreValue<Boolean>
 
+    private lateinit var companionAudioAccess: CompanionAudioAccess
+    private lateinit var linkStates: MutableStateFlow<Map<DeviceAddr, CompanionLinkState>>
+    private lateinit var linkFailures: MutableSharedFlow<LinkFailure>
+
     @BeforeEach
     fun setup() {
+        linkStates = MutableStateFlow(emptyMap())
+        companionAudioAccess = mockk(relaxed = true)
+        every { companionAudioAccess.linkStates } returns linkStates
+        linkFailures = MutableSharedFlow(extraBufferCapacity = 4)
+        every { companionAudioAccess.linkFailures } returns linkFailures
+        every { companionAudioAccess.isAudioHardeningApplicable } returns false
+        every { companionAudioAccess.isSupported } returns false
         permissionHelper = mockk(relaxed = true)
         deviceRepo = mockk(relaxed = true)
         upgradeRepo = mockk(relaxed = true)
@@ -204,6 +220,7 @@ class DashboardViewModelTest : BaseTest() {
             coEvery { resolved(any()) } answers { firstArg() }
         },
         backgroundActivityGuard = mockk(relaxed = true),
+        companionAudioAccess = companionAudioAccess,
         eqCoordinator = eqCoordinator,
         eqEligibility = eqEligibility,
         dispatcherProvider = TestDispatcherProvider(UnconfinedTestDispatcher(testScheduler)),
@@ -728,4 +745,117 @@ class DashboardViewModelTest : BaseTest() {
                 volumeModeTool.apply(any(), any(), any(), any(), any(), any(), any())
             }
         }
+
+    @Test
+    fun `an unlinked device offers the companion link`() = runTest(UnconfinedTestDispatcher()) {
+        devicesFlow.value = listOf(device())
+        linkStates.value = mapOf("AA:BB:CC:DD:EE:FF" to CompanionLinkState.UNLINKED)
+
+        viewModel().state.filterNotNull().first().devicesWithApps.single().needsCompanionLink shouldBe true
+    }
+
+    @Test
+    fun `a device whose presence can't be observed offers the link again`() = runTest(UnconfinedTestDispatcher()) {
+        devicesFlow.value = listOf(device())
+        linkStates.value = mapOf("AA:BB:CC:DD:EE:FF" to CompanionLinkState.OBSERVE_FAILED)
+
+        viewModel().state.filterNotNull().first().devicesWithApps.single().needsCompanionLink shouldBe true
+    }
+
+    @Test
+    fun `a link failure reported after the consent screen returned still shows`() =
+        runTest(UnconfinedTestDispatcher()) {
+            coEvery { companionAudioAccess.link(any()) } returns LinkRequest.Consent(7L, mockk())
+            val vm = viewModel()
+            val events = mutableListOf<DashboardEvent>()
+            backgroundScope.launch { vm.events.collect { events.add(it) } }
+
+            vm.action(DashboardAction.LinkCompanion("AA:BB:CC:DD:EE:FF"))
+            vm.onCompanionLinkResult(7L, launchFailed = false)
+            linkFailures.emit(LinkFailure(7L, "discovery timed out"))
+
+            events.last() shouldBe DashboardEvent.CompanionLinkFailed
+        }
+
+    @Test
+    fun `a linked device offers no link`() = runTest(UnconfinedTestDispatcher()) {
+        devicesFlow.value = listOf(device())
+        linkStates.value = mapOf("AA:BB:CC:DD:EE:FF" to CompanionLinkState.LINKED)
+
+        viewModel().state.filterNotNull().first().devicesWithApps.single().needsCompanionLink shouldBe false
+    }
+
+    private fun speakerWithVolumeLock(): ManagedDevice = speakerDevice().let {
+        it.copy(config = it.config.copy(volumeLock = true))
+    }
+
+    @Test
+    fun `android 17 - a speaker that saves on disconnect makes the battery card mandatory`() =
+        runTest(UnconfinedTestDispatcher()) {
+            every { companionAudioAccess.isAudioHardeningApplicable } returns true
+            every { companionAudioAccess.isSupported } returns true
+            val speaker = speakerDevice().let { it.copy(config = it.config.copy(volumeSaveOnDisconnect = true)) }
+            devicesFlow.value = listOf(device(), speaker)
+
+            viewModel().state.filterNotNull().first().isBatteryOptimizationRequired shouldBe true
+        }
+
+    @Test
+    fun `android 17 - a speaker with a volume lock makes the dismissed battery card mandatory`() =
+        runTest(UnconfinedTestDispatcher()) {
+            every { companionAudioAccess.isAudioHardeningApplicable } returns true
+            every { companionAudioAccess.isSupported } returns true
+            val dismissed = slot<Boolean>()
+            every { permissionHelper.getBatteryOptimizationHint(capture(dismissed)) } returns
+                    PermissionHelper.PermissionHint(shouldShow = true)
+            devicesFlow.value = listOf(device(), speakerWithVolumeLock())
+
+            val state = viewModel().state.filterNotNull().first()
+
+            state.isBatteryOptimizationRequired shouldBe true
+            dismissed.captured shouldBe false
+        }
+
+    @Test
+    fun `android 17 - a speaker without background features keeps the dismissal`() =
+        runTest(UnconfinedTestDispatcher()) {
+            every { companionAudioAccess.isAudioHardeningApplicable } returns true
+            every { companionAudioAccess.isSupported } returns true
+            val dismissed = slot<Boolean>()
+            every { permissionHelper.getBatteryOptimizationHint(capture(dismissed)) } returns
+                    PermissionHelper.PermissionHint(shouldShow = false)
+            devicesFlow.value = listOf(device(), speakerDevice())
+
+            val state = viewModel().state.filterNotNull().first()
+
+            state.isBatteryOptimizationRequired shouldBe false
+            dismissed.captured shouldBe true
+        }
+
+    @Test
+    fun `android 17 without companion support - any enabled device makes the battery card mandatory`() =
+        runTest(UnconfinedTestDispatcher()) {
+            every { companionAudioAccess.isAudioHardeningApplicable } returns true
+            every { companionAudioAccess.isSupported } returns false
+            devicesFlow.value = listOf(device())
+
+            viewModel().state.filterNotNull().first().isBatteryOptimizationRequired shouldBe true
+        }
+
+    @Test
+    fun `below android 17 the battery card stays optional`() = runTest(UnconfinedTestDispatcher()) {
+        devicesFlow.value = listOf(device(), speakerWithVolumeLock())
+
+        viewModel().state.filterNotNull().first().isBatteryOptimizationRequired shouldBe false
+    }
+
+    @Test
+    fun `with monitoring off the battery card stays optional`() = runTest(UnconfinedTestDispatcher()) {
+        every { companionAudioAccess.isAudioHardeningApplicable } returns true
+        every { companionAudioAccess.isSupported } returns false
+        every { monitoringEnabled.flow } returns MutableStateFlow(false)
+        devicesFlow.value = listOf(device())
+
+        viewModel().state.filterNotNull().first().isBatteryOptimizationRequired shouldBe false
+    }
 }

@@ -45,7 +45,18 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
+import android.app.Activity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.SnackbarHost
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import eu.darken.bluemusic.common.debug.logging.Logging.Priority.WARN
+import eu.darken.bluemusic.common.debug.logging.log
+import eu.darken.bluemusic.devices.ui.companion.CompanionLinkBanner
+import kotlinx.coroutines.launch
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -134,10 +145,43 @@ fun DeviceConfigScreenHost(
     val notificationPolicyRingtoneMessage = stringResource(R.string.devices_device_config_notification_policy_required_ringtone)
     val notificationPolicyNotificationMessage = stringResource(R.string.devices_device_config_notification_policy_required_notification)
     val notificationPolicyDndMessage = stringResource(R.string.devices_device_config_notification_policy_required_dnd)
+    val linkFailedMessage = stringResource(R.string.companion_link_failed_message)
+    val scope = rememberCoroutineScope()
+    var pendingLinkRequestId by rememberSaveable { mutableStateOf<Long?>(null) }
+
+    val companionLinkLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        val requestId = pendingLinkRequestId ?: return@rememberLauncherForActivityResult
+        pendingLinkRequestId = null
+        val launchFailed = result.resultCode != Activity.RESULT_OK &&
+            result.data?.hasExtra(ActivityResultContracts.StartIntentSenderForResult.EXTRA_SEND_INTENT_EXCEPTION) == true
+        vm.onCompanionLinkResult(requestId, launchFailed)
+    }
+
+    LifecycleResumeEffect(Unit) {
+        vm.refreshCompanionLinks()
+        onPauseOrDispose { }
+    }
 
     LaunchedEffect(vm.events) {
         vm.events.collect { event ->
             when (event) {
+                is ConfigEvent.LaunchCompanionConsent -> {
+                    pendingLinkRequestId = event.consent.requestId
+                    try {
+                        companionLinkLauncher.launch(IntentSenderRequest.Builder(event.consent.intentSender).build())
+                    } catch (e: Exception) {
+                        log(vm.tag, WARN) { "Launching the companion consent failed: $e" }
+                        pendingLinkRequestId = null
+                        vm.onCompanionLinkResult(event.consent.requestId, launchFailed = true)
+                    }
+                }
+
+                is ConfigEvent.CompanionLinkFailed -> scope.launch {
+                    snackbarHostState.showSnackbar(linkFailedMessage)
+                }
+
                 is ConfigEvent.ShowDeleteDialog -> showDeleteDialog = true
                 is ConfigEvent.ShowRenameDialog -> showRenameDialog = event.currentName
                 is ConfigEvent.ShowMonitoringDurationDialog -> showMonitoringDurationDialog = event.currentValue
@@ -415,6 +459,15 @@ fun DeviceConfigScreen(
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp)
                 )
+            }
+
+            if (state.needsCompanionLink) {
+                item {
+                    CompanionLinkBanner(
+                        onClick = { onAction(ConfigAction.OnLinkCompanion) },
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+                }
             }
 
             // Volume Controls Section

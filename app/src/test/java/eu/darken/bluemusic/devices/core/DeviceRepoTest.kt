@@ -1,0 +1,161 @@
+package eu.darken.bluemusic.devices.core
+
+import eu.darken.bluemusic.bluetooth.core.BluetoothRepo
+import eu.darken.bluemusic.bluetooth.core.SourceDevice
+import eu.darken.bluemusic.bluetooth.core.SourceDeviceWrapper
+import eu.darken.bluemusic.common.BuildWrap
+import eu.darken.bluemusic.devices.core.database.DeviceConfigDao
+import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
+import eu.darken.bluemusic.devices.core.database.DeviceDatabase
+import io.kotest.matchers.shouldBe
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.mockkObject
+import io.mockk.unmockkObject
+import io.mockk.verify
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
+import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.Test
+import testhelpers.coroutine.TestDispatcherProvider
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class DeviceRepoTest {
+
+    private val address = "AA:BB:CC:DD:EE:FF"
+
+    private class FakeDao : DeviceConfigDao {
+        val table = MutableStateFlow<Map<String, DeviceConfigEntity>>(emptyMap())
+        override fun getAllDevices(): Flow<List<DeviceConfigEntity>> = table.map { it.values.toList() }
+        override suspend fun getAllDevicesOnce(): List<DeviceConfigEntity> = table.value.values.toList()
+        /** When set, the next getDevice pauses here after reading the row. */
+        var afterRead: CompletableDeferred<Unit>? = null
+
+        override suspend fun getDevice(address: String): DeviceConfigEntity? {
+            val row = table.value[address]
+            afterRead?.let { gate ->
+                afterRead = null
+                gate.await()
+            }
+            return row
+        }
+        override fun observeDevice(address: String): Flow<DeviceConfigEntity?> = table.map { it[address] }
+        override suspend fun updateDevice(device: DeviceConfigEntity) {
+            table.value = table.value + (device.address to device)
+        }
+
+        override suspend fun deleteDevice(device: DeviceConfigEntity) = deleteByAddress(device.address)
+        override suspend fun deleteByAddress(address: String) {
+            table.value = table.value - address
+        }
+
+        override suspend fun updateLastConnected(address: String, timestamp: Long) = Unit
+    }
+
+    private val dao = FakeDao()
+    private val bluetoothRepo = mockk<BluetoothRepo>(relaxed = true)
+
+    @AfterEach
+    fun teardown() {
+        unmockkObject(BuildWrap.VERSION)
+    }
+
+    private fun fakeSdk(level: Int) {
+        mockkObject(BuildWrap.VERSION)
+        every { BuildWrap.VERSION.SDK_INT } returns level
+        every { BuildWrap.VERSION.CODENAME } returns "REL"
+    }
+
+    private fun TestScope.repo(): DeviceRepo {
+        val database = mockk<DeviceDatabase>().apply { every { devices } returns dao }
+        every { bluetoothRepo.state } returns MutableStateFlow(
+            BluetoothRepo.State(
+                isEnabled = true,
+                hasPermission = true,
+                devices = setOf(
+                    SourceDeviceWrapper(
+                        address = address,
+                        alias = "Headphones",
+                        name = "Headphones",
+                        deviceType = SourceDevice.Type.HEADPHONES,
+                        isConnected = true,
+                    )
+                ),
+            )
+        )
+        return DeviceRepo(
+            appScope = backgroundScope,
+            deviceDatabase = database,
+            bluetoothRepo = bluetoothRepo,
+            dispatcherProvider = TestDispatcherProvider(UnconfinedTestDispatcher(testScheduler)),
+        )
+    }
+
+    @Test
+    fun `an update for a missing device doesn't create it`() = runTest(UnconfinedTestDispatcher()) {
+        val repo = repo()
+
+        repo.updateDevice(address) { it.copy(musicVolume = 0.5f) }
+
+        dao.table.value shouldBe emptyMap()
+    }
+
+    @Test
+    fun `an update queued behind a delete doesn't bring the device back`() = runTest(UnconfinedTestDispatcher()) {
+        dao.updateDevice(DeviceConfigEntity(address = address, musicVolume = 0.3f))
+        val repo = repo()
+
+        repo.deleteDevice(address)
+        repo.updateDevice(address) { it.copy(musicVolume = 0.5f) }
+
+        dao.table.value shouldBe emptyMap()
+    }
+
+    @Test
+    fun `a delete waits for an update that already read the row`() = runTest(UnconfinedTestDispatcher()) {
+        dao.updateDevice(DeviceConfigEntity(address = address, musicVolume = 0.3f))
+        val repo = repo()
+        val gate = CompletableDeferred<Unit>()
+        dao.afterRead = gate
+
+        val update = launch { repo.updateDevice(address) { it.copy(musicVolume = 0.5f) } }
+        val delete = launch { repo.deleteDevice(address) }
+        runCurrent()
+        gate.complete(Unit)
+        joinAll(update, delete)
+
+        dao.table.value shouldBe emptyMap()
+    }
+
+    @Test
+    fun `an update of an existing device is stored`() = runTest(UnconfinedTestDispatcher()) {
+        dao.updateDevice(DeviceConfigEntity(address = address, musicVolume = 0.3f))
+        val repo = repo()
+
+        repo.updateDevice(address) { it.copy(musicVolume = 0.5f) }
+
+        dao.table.value[address]?.musicVolume shouldBe 0.5f
+    }
+
+    @Test
+    fun `android 12+ - rename stores a BlueMusic label and leaves the system alias alone`() =
+        runTest(UnconfinedTestDispatcher()) {
+            fakeSdk(37)
+            dao.updateDevice(DeviceConfigEntity(address = address))
+            val repo = repo()
+
+            repo.renameDevice(address, "Running buds")
+
+            dao.table.value[address]?.customName shouldBe "Running buds"
+            verify(exactly = 0) { bluetoothRepo.renameDevice(any(), any()) }
+        }
+}

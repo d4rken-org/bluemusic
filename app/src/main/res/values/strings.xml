@@ -368,6 +368,12 @@
     <string name="battery_optimization_hint_title">Battery optimization</string>
     <string name="battery_optimization_hint_message">Battery optimizations are enabled and may prevent proper operation. Consider disabling them.</string>
     <string name="battery_optimization_fix_action">Disable optimizations</string>
+    <string name="battery_optimization_required_message">Android 17 blocks volume changes from apps running in the background. Turn off battery optimization for BlueMusic so it can keep applying your volumes.</string>
+    <string name="companion_link_banner_title">Link for background volume</string>
+    <string name="companion_link_banner_message">Android 17 blocks volume changes from apps running in the background. Link this device so BlueMusic can keep setting its volumes. Tap to link.</string>
+    <string name="companion_link_failed_message">Couldn\'t link the device. Make sure Bluetooth is on and the device is nearby, then try again.</string>
+    <string name="companion_link_notification_title">%s needs a link</string>
+    <string name="companion_link_notification_message">Android 17 blocks volume changes from apps running in the background. Open BlueMusic and link this device so it can keep setting its volumes.</string>
     <string name="android10_applaunch_hint_title">Display over apps permission</string>
     <string name="android10_applaunch_hint_message">Android 10+ needs a special permission to launch apps, show the home screen, or wake the screen from the background on connect. Grant "Display over other apps" permission.</string>
     <string name="android10_applaunch_oem_hint">Some manufacturers need a second permission on top of this one. If it still doesn\'t work after granting, look for a background pop-up or background launch setting in your phone\'s app permissions.</string>

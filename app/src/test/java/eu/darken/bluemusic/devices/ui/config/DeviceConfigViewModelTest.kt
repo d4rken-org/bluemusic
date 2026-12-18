@@ -18,7 +18,9 @@ import io.mockk.verify
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
+import eu.darken.bluemusic.monitor.core.companion.CompanionAudioAccess
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
@@ -86,6 +88,10 @@ class DeviceConfigViewModelTest : BaseTest() {
             dispatcherProvider = TestDispatcherProvider(UnconfinedTestDispatcher(testScheduler)),
             navCtrl = navCtrl,
             permissionHelper = mockk(relaxed = true),
+            companionAudioAccess = mockk<CompanionAudioAccess>(relaxed = true).apply {
+                every { linkStates } returns MutableStateFlow(emptyMap())
+                every { linkFailures } returns emptyFlow()
+            },
         )
     }
 

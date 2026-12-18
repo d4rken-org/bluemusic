@@ -20,6 +20,8 @@ sealed interface DashboardAction {
 
     data object DismissBatteryOptimizationHint : DashboardAction
 
+    data class LinkCompanion(val addr: DeviceAddr) : DashboardAction
+
     data object DismissAndroid10AppLaunchHint : DashboardAction
 
     data object DismissNotificationPermissionHint : DashboardAction
