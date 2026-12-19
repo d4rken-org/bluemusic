@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">제거</string>
     <string name="devices_device_config_remove_device_confirmation">관리 디바이스에서 %s를 제거하시겠습니까?</string>
     <string name="devices_device_config_rename_device_action">이름 변경</string>
-    <string name="devices_device_config_enabled_label">활성화됨</string>
-    <string name="devices_device_config_enabled_desc">연결 시 이 기기에 반응</string>
     <string name="devices_device_config_equalizer_label">이퀄라이저</string>
     <string name="devices_device_config_equalizer_desc">이 기기의 이퀄라이저 밴드와 볼륨 부스트를 조정할 수 있어요. Android 시스템 이퀄라이저를 지원하는 음악 앱에서만 작동해요.</string>
     <string name="devices_device_config_equalizer_boost_label">볼륨 부스트: %1$s</string>

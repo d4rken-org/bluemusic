@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Pozabi</string>
     <string name="devices_device_config_remove_device_confirmation">Pozabi %s iz upravljanih naprav?</string>
     <string name="devices_device_config_rename_device_action">Preimenuj</string>
-    <string name="devices_device_config_enabled_label">Omogočeno</string>
-    <string name="devices_device_config_enabled_desc">Reagiraj na to napravo ob priklopu</string>
     <string name="devices_device_config_equalizer_label">Izenačevalnik</string>
     <string name="devices_device_config_equalizer_desc">Prilagodi pasove izenačevalnika in ojačanje glasnosti za to napravo. Deluje samo z glasbenimi aplikacijami, ki podpirajo Androidov sistemski izenačevalnik.</string>
     <string name="devices_device_config_equalizer_boost_label">Ojačanje glasnosti: %1$s</string>

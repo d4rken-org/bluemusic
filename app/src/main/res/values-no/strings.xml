@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Glem</string>
     <string name="devices_device_config_remove_device_confirmation">Glem %s fra administrerte enheter?</string>
     <string name="devices_device_config_rename_device_action">Gi nytt navn</string>
-    <string name="devices_device_config_enabled_label">Aktivert</string>
-    <string name="devices_device_config_enabled_desc">Reager på denne enheten når den kobles til</string>
     <string name="devices_device_config_equalizer_label">Equalizer</string>
     <string name="devices_device_config_equalizer_desc">Juster equalizerbånd og volumforsterkning for denne enheten. Fungerer bare med musikkapper som støtter Androids systemequalizer.</string>
     <string name="devices_device_config_equalizer_boost_label">Volumforsterkning: %1$s</string>

@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">שכח</string>
     <string name="devices_device_config_remove_device_confirmation">לשכוח את %s מהמכשירים המנוהלים?</string>
     <string name="devices_device_config_rename_device_action">שנה שם</string>
-    <string name="devices_device_config_enabled_label">מופעל</string>
-    <string name="devices_device_config_enabled_desc">הגב למכשיר זה כאשר הוא מחובר</string>
     <string name="devices_device_config_equalizer_label">אקוולייזר</string>
     <string name="devices_device_config_equalizer_desc">כוונן את רצועות האקולייזר והגברת עוצמת הקול עבור מכשיר זה. פועל רק עם אפליקציות מוזיקה שתומכות באקולייזר המערכת של Android.</string>
     <string name="devices_device_config_equalizer_boost_label">הגברת עוצמת קול: %1$s</string>

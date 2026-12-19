@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">ភ្លេច</string>
     <string name="devices_device_config_remove_device_confirmation">ភ្លេច %s ពីឧបករណ៍ដែលបានគ្រប់គ្រង?</string>
     <string name="devices_device_config_rename_device_action">ប្តូរឈ្មោះ</string>
-    <string name="devices_device_config_enabled_label">បានបើក</string>
-    <string name="devices_device_config_enabled_desc">ប្រតិកម្មទៅកាន់ឧបករណ៍នេះពេលភ្ជាប់</string>
     <string name="devices_device_config_equalizer_label">តម្រង់ស្វនិង</string>
     <string name="devices_device_config_equalizer_desc">កែសម្រួលបន្ទះ equalizer និងការបង្កើនកម្រិតសំឡេងសម្រាប់ឧបករណ៍នេះ។ ដំណើរការតែជាមួយកម្មវិធីតន្ត្រីដែលគាំទ្រ equalizer ប្រព័ន្ធរបស់ Android ប៉ុណ្ណោះ។</string>
     <string name="devices_device_config_equalizer_boost_label">ការបង្កើនកម្រិតសំឡេង៖ %1$s</string>

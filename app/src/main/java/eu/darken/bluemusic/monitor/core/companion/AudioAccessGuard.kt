@@ -54,7 +54,9 @@ class AudioAccessGuard @Inject constructor(
             companionAudioAccess.linkStates,
             companionAudioAccess.isSynced,
             devicesSettings.isEnabled.flow,
-        ) { devices, linkStates, isSynced, isMonitoringEnabled ->
+            // A linked device leaving can take the system's temporary battery exemption with it.
+            companionAudioAccess.presenceChanges,
+        ) { devices, linkStates, isSynced, isMonitoringEnabled, _ ->
             Snapshot(devices, linkStates, isSynced, isMonitoringEnabled)
         }
             .filter { it.isSynced }
@@ -78,11 +80,9 @@ class AudioAccessGuard @Inject constructor(
         // Pins each connection's starting state, see BackgroundAudioControl.canControlSession.
         devices.filter { it.isActive }.forEach { backgroundAudioControl.canControlSession(it) }
 
-        // Linked, controllable anyway (battery exemption), or no longer managed at all (deleted).
-        val controllable = devices.filter { it.address in notified && backgroundAudioControl.canControl(it) }
+        // Linked, or no longer managed at all (deleted). A battery exemption can be temporary, so it clears nothing.
         val noLinkNeeded = linkStates.filterValues { !it.needsLink }.keys +
-            notified.keys.filter { it !in linkStates } +
-            controllable.map { it.address }
+            notified.keys.filter { it !in linkStates }
         noLinkNeeded.filter { it !in settled || it in notified }.forEach { address ->
             notifications.clearLinkNeeded(address)
             notified.remove(address)

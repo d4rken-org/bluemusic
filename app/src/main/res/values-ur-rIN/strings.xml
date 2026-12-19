@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">بھول جائیں</string>
     <string name="devices_device_config_remove_device_confirmation">%s کو منظم ڈیوائسز سے بھول جائیں؟</string>
     <string name="devices_device_config_rename_device_action">نام بدلیں</string>
-    <string name="devices_device_config_enabled_label">فعال</string>
-    <string name="devices_device_config_enabled_desc">اس ڈیوائس کے منسلک ہونے پر ردعمل ظاہر کریں</string>
     <string name="devices_device_config_equalizer_label">ایکولائزر</string>
     <string name="devices_device_config_equalizer_desc">اس ڈیوائس کے لیے ایکولائزر بینڈز اور آواز کی بلندی کو سیٹ کریں۔ صرف ان موسیقی ایپس کے ساتھ کام کرتا ہے جو Android کے نظام ایکولائزر کو سپورٹ کرتے ہیں۔</string>
     <string name="devices_device_config_equalizer_boost_label">والیوم بوسٹ: %1$s</string>

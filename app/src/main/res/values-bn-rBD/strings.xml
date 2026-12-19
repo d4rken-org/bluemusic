@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">ভুলে যান</string>
     <string name="devices_device_config_remove_device_confirmation">পরিচালিত ডিভাইস থেকে %s ভুলে যাবেন?</string>
     <string name="devices_device_config_rename_device_action">নাম পরিবর্তন</string>
-    <string name="devices_device_config_enabled_label">সক্রিয়</string>
-    <string name="devices_device_config_enabled_desc">ডিভাইস সংযুক্ত হলে রিয়াক্ট করুন</string>
     <string name="devices_device_config_equalizer_label">ইকোয়ালাইজার</string>
     <string name="devices_device_config_equalizer_desc">এই ডিভাইসের জন্য ইকুয়ালাইজার ব্যান্ড এবং ভলিউম বুস্ট সামঞ্জস্য করুন। শুধুমাত্র Android এর সিস্টেম ইকুয়ালাইজার সাপোর্ট করে এমন সঙ্গীত অ্যাপের সাথে কাজ করে।</string>
     <string name="devices_device_config_equalizer_boost_label">ভলিউম বুস্ট: %1$s</string>

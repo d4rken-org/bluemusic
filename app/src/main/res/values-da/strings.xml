@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Glem</string>
     <string name="devices_device_config_remove_device_confirmation">Glem %s fra administrerede enheder?</string>
     <string name="devices_device_config_rename_device_action">Omdøb</string>
-    <string name="devices_device_config_enabled_label">Aktiveret</string>
-    <string name="devices_device_config_enabled_desc">Reager på denne enhed når den tilsluttes</string>
     <string name="devices_device_config_equalizer_label">Equalizer</string>
     <string name="devices_device_config_equalizer_desc">Juster equalizerbånd og lydstyrkeforstærkning for denne enhed. Virker kun med musikapps, der understøtter Androids systemequalizer.</string>
     <string name="devices_device_config_equalizer_boost_label">Lydstyrkeforstærkning: %1$s</string>

@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Vergessen</string>
     <string name="devices_device_config_remove_device_confirmation">%s aus verwalteten Geräten vergessen?</string>
     <string name="devices_device_config_rename_device_action">Umbenennen</string>
-    <string name="devices_device_config_enabled_label">Aktiviert</string>
-    <string name="devices_device_config_enabled_desc">Auf dieses Gerät reagieren, wenn es verbunden ist</string>
     <string name="devices_device_config_equalizer_label">Equalizer</string>
     <string name="devices_device_config_equalizer_desc">Passe Equalizer-Bänder und Lautstärkeverstärkung für dieses Gerät an. Funktioniert nur mit Musik-Apps, die Androids System-Equalizer unterstützen.</string>
     <string name="devices_device_config_equalizer_boost_label">Lautstärkeverstärkung: %1$s</string>

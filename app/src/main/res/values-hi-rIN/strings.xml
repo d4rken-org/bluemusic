@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">भूल जाएं</string>
     <string name="devices_device_config_remove_device_confirmation">प्रबंधित डिवाइस से %s को भूल जाएं?</string>
     <string name="devices_device_config_rename_device_action">नाम बदलें</string>
-    <string name="devices_device_config_enabled_label">सक्षम</string>
-    <string name="devices_device_config_enabled_desc">कनेक्ट होने पर इस डिवाइस पर प्रतिक्रिया करें</string>
     <string name="devices_device_config_equalizer_label">इक्वलाइज़र</string>
     <string name="devices_device_config_equalizer_desc">इस डिवाइस के लिए इक्वलाइज़र बैंड और वॉल्यूम बूस्ट को समायोजित करें। यह केवल उन म्यूज़िक ऐप्स के साथ काम करता है जो Android के सिस्टम इक्वलाइज़र को सपोर्ट करते हैं।</string>
     <string name="devices_device_config_equalizer_boost_label">वॉल्यूम बूस्ट: %1$s</string>

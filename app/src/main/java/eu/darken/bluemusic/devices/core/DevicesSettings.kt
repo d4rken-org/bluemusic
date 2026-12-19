@@ -58,6 +58,12 @@ class DevicesSettings @Inject constructor(
         onErrorFallbackToDefault = BuildConfigWrap.BUILD_TYPE == BuildConfigWrap.BuildType.RELEASE,
     )
 
+    /** Addresses whose optional companion link prompt the user dismissed on the dashboard. */
+    val companionLinkDismissed = dataStore.createValue(
+        "devices.companion.link.dismissed", emptySet<String>(), json,
+        onErrorFallbackToDefault = BuildConfigWrap.BUILD_TYPE == BuildConfigWrap.BuildType.RELEASE,
+    )
+
     suspend fun currentEnabledState(): EnabledState = enabledState.first()
 
     /**

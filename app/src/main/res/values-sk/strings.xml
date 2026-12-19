@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Zabudnúť</string>
     <string name="devices_device_config_remove_device_confirmation">Zabudnúť %s zo spravovaných zariadení?</string>
     <string name="devices_device_config_rename_device_action">Premenovať</string>
-    <string name="devices_device_config_enabled_label">Povolené</string>
-    <string name="devices_device_config_enabled_desc">Reagovať na toto zariadenie pri pripojení</string>
     <string name="devices_device_config_equalizer_label">Ekvalizér</string>
     <string name="devices_device_config_equalizer_desc">Nastaviť pásy ekvalizéra a zosilnenie hlasitosti pre toto zariadenie. Funguje iba s hudobnými aplikáciami, ktoré podporujú systémový ekvalizér systému Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Zosilnenie hlasitosti: %1$s</string>

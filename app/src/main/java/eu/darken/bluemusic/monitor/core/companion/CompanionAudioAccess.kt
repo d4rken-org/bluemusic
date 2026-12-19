@@ -4,6 +4,7 @@ import android.content.IntentSender
 import eu.darken.bluemusic.bluetooth.core.speaker.FakeSpeakerDevice
 import eu.darken.bluemusic.common.coroutine.AppScope
 import eu.darken.bluemusic.common.coroutine.DispatcherProvider
+import eu.darken.bluemusic.common.datastore.value
 import eu.darken.bluemusic.common.debug.logging.Logging.Priority.ERROR
 import eu.darken.bluemusic.common.debug.logging.Logging.Priority.INFO
 import eu.darken.bluemusic.common.debug.logging.Logging.Priority.WARN
@@ -29,6 +30,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.retryWhen
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -37,6 +39,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
@@ -48,8 +51,8 @@ import kotlin.time.Duration.Companion.seconds
 
 /**
  * Keeps one presence-observed companion association per managed Bluetooth device. While an associated
- * device is present the system binds [BlueMusicCompanionService], which is what lets volume writes from
- * the background apply on Android 17 (see [AUDIO_HARDENING_API]).
+ * device is present the system binds [BlueMusicCompanionService], which may start the monitor from the
+ * background and, on Android 17, lets its volume writes apply (see [AUDIO_HARDENING_API]).
  */
 @Singleton
 class CompanionAudioAccess @Inject constructor(
@@ -76,6 +79,9 @@ class CompanionAudioAccess @Inject constructor(
     /** Presence observation as requested by this process; absent means unknown. */
     private val observing = mutableMapOf<Int, Boolean>()
 
+    /** Candidates of the last successful sync; null before the first one. Guarded by [syncLock]. */
+    private var lastCandidates: List<CompanionCandidate>? = null
+
     private val refreshRequests = MutableSharedFlow<Unit>(
         extraBufferCapacity = 1,
         onBufferOverflow = BufferOverflow.DROP_OLDEST,
@@ -95,6 +101,23 @@ class CompanionAudioAccess @Inject constructor(
 
     /** True once [linkStates] reflects a successful read of the associations. */
     val isSynced: StateFlow<Boolean> = _isSynced.asStateFlow()
+
+    private val _presenceChanges = MutableStateFlow(0L)
+
+    /** Counts presence events of associated devices, plus a delayed repeat of each. */
+    val presenceChanges: StateFlow<Long> = _presenceChanges.asStateFlow()
+
+    /**
+     * An associated device appeared or disappeared. With REQUEST_COMPANION_RUN_IN_BACKGROUND the system adds or
+     * removes its own battery exemption around these events, so a repeat follows once that has settled.
+     */
+    fun onPresenceChanged() {
+        _presenceChanges.update { it + 1 }
+        appScope.launch {
+            delay(PRESENCE_SETTLE_DELAY)
+            _presenceChanges.update { it + 1 }
+        }
+    }
 
     /** There is no association change listener, so associations removed in system settings need a re-read. */
     fun refresh() {
@@ -145,21 +168,48 @@ class CompanionAudioAccess @Inject constructor(
         associationsState.value = read
 
         val plan = planCompanionSync(current, read)
-        val removed = apply(plan)
+        val removed = apply(plan, read)
         val remaining = if (removed.isEmpty()) read else read.filterNot { it.id in removed }
         associationsState.value = remaining
         _linkStates.value = linkStatesFor(current, remaining, observeFailed.value)
+        lastCandidates = current
         _isSynced.value = true
+        pruneDismissals(current, _linkStates.value)
+    }
+
+    /** Hides the optional link prompt of [address] on the dashboard until it gets linked or its device is removed. */
+    suspend fun dismissLinkPrompt(address: DeviceAddr) {
+        log(TAG) { "dismissLinkPrompt($address)" }
+        devicesSettings.companionLinkDismissed.update { it + address }
+    }
+
+    private suspend fun pruneDismissals(
+        candidates: List<CompanionCandidate>,
+        states: Map<DeviceAddr, CompanionLinkState>,
+    ) {
+        try {
+            val dismissed = devicesSettings.companionLinkDismissed.value()
+            val stale = staleDismissals(dismissed, candidates, states)
+            if (stale.isEmpty()) return
+            log(TAG) { "Clearing link prompt dismissals of $stale" }
+            devicesSettings.companionLinkDismissed.update { it - stale }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            log(TAG, WARN) { "Clearing link prompt dismissals failed: ${e.asLog()}" }
+        }
     }
 
     /** Returns the ids that were disassociated. */
-    private fun apply(plan: CompanionSyncPlan): Set<Int> {
+    private fun apply(plan: CompanionSyncPlan, associations: List<CompanionAssociation>): Set<Int> {
+        val byId = associations.associateBy { it.id }
         val removed = mutableSetOf<Int>()
         val failed = observeFailed.value.toMutableSet()
         plan.remove.forEach { id ->
             log(TAG, INFO) { "Removing association $id, no managed device uses its address anymore" }
             try {
-                gateway.stopObserving(id)
+                gateway.stopObserving(byId.getValue(id))
+                observing[id] = false
             } catch (e: Exception) {
                 log(TAG, WARN) { "stopObserving($id) failed: ${e.asLog()}" }
             }
@@ -174,7 +224,7 @@ class CompanionAudioAccess @Inject constructor(
         }
         plan.observe.filter { observing[it] != true || it in failed }.forEach { id ->
             try {
-                gateway.startObserving(id)
+                gateway.startObserving(byId.getValue(id))
                 observing[id] = true
                 failed.remove(id)
                 log(TAG, INFO) { "Observing presence of association $id" }
@@ -186,7 +236,7 @@ class CompanionAudioAccess @Inject constructor(
         }
         plan.unobserve.filter { observing[it] != false }.forEach { id ->
             try {
-                gateway.stopObserving(id)
+                gateway.stopObserving(byId.getValue(id))
                 observing[id] = false
                 failed.remove(id)
                 log(TAG, INFO) { "Stopped observing association $id, its device is not monitored" }
@@ -196,6 +246,72 @@ class CompanionAudioAccess @Inject constructor(
         }
         observeFailed.value = failed
         return removed
+    }
+
+    /** Removes every association of [address]; false if one of them couldn't be read or removed. */
+    suspend fun unlink(address: DeviceAddr): Boolean {
+        if (!isSupported) return false
+        log(TAG, INFO) { "unlink($address)" }
+        val removedAll = withContext(dispatcherProvider.IO) {
+            syncLock.withLock {
+                val fresh = try {
+                    gateway.associations()
+                } catch (e: Exception) {
+                    log(TAG, ERROR) { "unlink($address): reading associations failed: ${e.asLog()}" }
+                    return@withLock false
+                }
+                val matching = fresh.filter { it.address.equals(address, ignoreCase = true) }
+                val candidates = lastCandidates
+                val isMonitored = candidates
+                    ?.firstOrNull { it.address.equals(address, ignoreCase = true) }
+                    ?.observe == true
+                var removedAll = true
+                val removed = mutableSetOf<Int>()
+                val failed = observeFailed.value.toMutableSet()
+                matching.forEach { association ->
+                    try {
+                        gateway.stopObserving(association)
+                        observing[association.id] = false
+                    } catch (e: Exception) {
+                        log(TAG, WARN) { "stopObserving(${association.id}) failed: ${e.asLog()}" }
+                    }
+                    try {
+                        gateway.disassociate(association.id)
+                        observing.remove(association.id)
+                        failed.remove(association.id)
+                        removed.add(association.id)
+                        log(TAG, INFO) { "Unlinked association ${association.id}" }
+                    } catch (e: Exception) {
+                        removedAll = false
+                        log(TAG, ERROR) { "disassociate(${association.id}) failed: ${e.asLog()}" }
+                        if (isMonitored) reobserve(association, failed)
+                    }
+                }
+                observeFailed.value = failed
+                // The follow-up refresh can fail to read, which would leave the removed link on screen.
+                if (candidates != null) {
+                    val remaining = fresh.filterNot { it.id in removed }
+                    associationsState.value = remaining
+                    _linkStates.value = linkStatesFor(candidates, remaining, failed)
+                }
+                removedAll
+            }
+        }
+        refresh()
+        return removedAll
+    }
+
+    /** An association that stays after a failed unlink goes back to being observed. */
+    private fun reobserve(association: CompanionAssociation, failed: MutableSet<Int>) {
+        try {
+            gateway.startObserving(association)
+            observing[association.id] = true
+            failed.remove(association.id)
+            log(TAG, INFO) { "Observing presence of association ${association.id} again" }
+        } catch (e: Exception) {
+            failed.add(association.id)
+            log(TAG, ERROR) { "startObserving(${association.id}) failed: ${e.asLog()}" }
+        }
     }
 
     private val requestIds = AtomicLong()
@@ -287,6 +403,8 @@ class CompanionAudioAccess @Inject constructor(
 
         /** Releases a request whose consent screen never reported back, e.g. after the host went away. */
         private val LINK_COMPLETION_TIMEOUT = 5.minutes
+
+        private val PRESENCE_SETTLE_DELAY = 5.seconds
     }
 }
 
@@ -351,6 +469,16 @@ internal fun planCompanionSync(
         }
     }
     return CompanionSyncPlan(observe = observe, unobserve = unobserve, remove = remove)
+}
+
+/** A dismissal ends once its device is linked, so a later unlink prompts again, or no longer managed. */
+internal fun staleDismissals(
+    dismissed: Set<DeviceAddr>,
+    candidates: List<CompanionCandidate>,
+    states: Map<DeviceAddr, CompanionLinkState>,
+): Set<DeviceAddr> {
+    val managed = candidates.map { it.address }.toSet()
+    return dismissed.filter { it !in managed || states[it] == CompanionLinkState.LINKED }.toSet()
 }
 
 internal fun linkStatesFor(

@@ -1,5 +1,8 @@
 package eu.darken.bluemusic.devices.ui.config
 
+import eu.darken.bluemusic.devices.ui.config.components.DeviceConfigMenu
+import eu.darken.bluemusic.devices.ui.config.components.DeviceDisabledBanner
+import eu.darken.bluemusic.devices.ui.companion.CompanionLinkedInfo
 import android.os.Build
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
@@ -94,12 +97,12 @@ import eu.darken.bluemusic.common.settings.SettingsPreferenceItem
 import eu.darken.bluemusic.common.settings.SettingsSwitchItem
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.ui.config.components.DeviceHeaderCard
-import eu.darken.bluemusic.devices.ui.config.components.DeviceStatusCard
 import eu.darken.bluemusic.devices.ui.config.components.SectionHeader
 import eu.darken.bluemusic.devices.ui.config.components.VolumeLimitCard
 import eu.darken.bluemusic.devices.ui.config.components.volumeLimitSummaries
 import eu.darken.bluemusic.devices.ui.config.dialogs.ConnectionAlertDialog
 import eu.darken.bluemusic.devices.ui.config.dialogs.DeleteDeviceDialog
+import eu.darken.bluemusic.devices.ui.config.dialogs.UnlinkCompanionDialog
 import eu.darken.bluemusic.devices.ui.config.dialogs.DndModeDialog
 import eu.darken.bluemusic.devices.ui.config.dialogs.RenameDialog
 import eu.darken.bluemusic.devices.ui.config.dialogs.TimingDialog
@@ -129,6 +132,7 @@ fun DeviceConfigScreenHost(
     val context = LocalContext.current
 
     var showDeleteDialog by remember { mutableStateOf(false) }
+    var showUnlinkCompanionDialog by remember { mutableStateOf(false) }
     var showRenameDialog by remember { mutableStateOf<String?>(null) }
     var showMonitoringDurationDialog by remember { mutableStateOf<Duration?>(null) }
     var showReactionDelayDialog by remember { mutableStateOf<Duration?>(null) }
@@ -146,6 +150,7 @@ fun DeviceConfigScreenHost(
     val notificationPolicyNotificationMessage = stringResource(R.string.devices_device_config_notification_policy_required_notification)
     val notificationPolicyDndMessage = stringResource(R.string.devices_device_config_notification_policy_required_dnd)
     val linkFailedMessage = stringResource(R.string.companion_link_failed_message)
+    val unlinkFailedMessage = stringResource(R.string.companion_link_unlink_failed_message)
     val scope = rememberCoroutineScope()
     var pendingLinkRequestId by rememberSaveable { mutableStateOf<Long?>(null) }
 
@@ -180,6 +185,12 @@ fun DeviceConfigScreenHost(
 
                 is ConfigEvent.CompanionLinkFailed -> scope.launch {
                     snackbarHostState.showSnackbar(linkFailedMessage)
+                }
+
+                is ConfigEvent.ShowUnlinkCompanionDialog -> showUnlinkCompanionDialog = true
+
+                is ConfigEvent.CompanionUnlinkFailed -> scope.launch {
+                    snackbarHostState.showSnackbar(unlinkFailedMessage)
                 }
 
                 is ConfigEvent.ShowDeleteDialog -> showDeleteDialog = true
@@ -321,6 +332,14 @@ fun DeviceConfigScreenHost(
             )
         }
 
+        if (showUnlinkCompanionDialog) {
+            UnlinkCompanionDialog(
+                isRequired = state.isCompanionLinkRequired,
+                onConfirm = { vm.handleAction(ConfigAction.OnConfirmUnlinkCompanion) },
+                onDismiss = { showUnlinkCompanionDialog = false },
+            )
+        }
+
         if (showAutoplayKeycodesDialog) {
             AutoplayKeycodesDialog(
                 currentKeycodes = state.device.autoplayKeycodes,
@@ -423,6 +442,14 @@ fun DeviceConfigScreen(
                         )
                     }
                 },
+                actions = {
+                    DeviceConfigMenu(
+                        isEnabled = device.isEnabled,
+                        onRename = { onAction(ConfigAction.OnRenameClicked) },
+                        onToggleEnabled = { onAction(ConfigAction.OnToggleEnabled) },
+                        onForget = { onAction(ConfigAction.DeleteDevice()) },
+                    )
+                },
                 scrollBehavior = scrollBehavior
             )
         },
@@ -440,34 +467,40 @@ fun DeviceConfigScreen(
         ) {
             // Device Header Card
             item {
+                val hasBanners = !device.isEnabled || state.needsCompanionLink || state.isCompanionLinked
                 DeviceHeaderCard(
                     device = device,
-                    onRenameClick = { onAction(ConfigAction.OnRenameClicked) },
-                    onDeleteClick = { onAction(ConfigAction.DeleteDevice()) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    content = if (hasBanners) {
+                        {
+                            if (!device.isEnabled) {
+                                DeviceDisabledBanner(onEnable = { onAction(ConfigAction.OnToggleEnabled) })
+                            }
+                            if (state.needsCompanionLink) {
+                                CompanionLinkBanner(
+                                    isRequired = state.isCompanionLinkRequired,
+                                    onClick = { onAction(ConfigAction.OnLinkCompanion) },
+                                    onLearnMore = { onAction(ConfigAction.OnOpenCompanionLinkDocs) },
+                                    onUnlink = if (state.hasCompanionAssociation) {
+                                        { onAction(ConfigAction.OnUnlinkCompanion) }
+                                    } else {
+                                        null
+                                    },
+                                )
+                            } else if (state.isCompanionLinked) {
+                                CompanionLinkedInfo(
+                                    isRequired = state.isCompanionLinkRequired,
+                                    onUnlink = { onAction(ConfigAction.OnUnlinkCompanion) },
+                                    onLearnMore = { onAction(ConfigAction.OnOpenCompanionLinkDocs) },
+                                )
+                            }
+                        }
+                    } else {
+                        null
+                    },
                 )
-            }
-
-            // Device Status Card
-            item {
-                DeviceStatusCard(
-                    device = device,
-                    onToggleEnabled = { onAction(ConfigAction.OnToggleEnabled) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
-                )
-            }
-
-            if (state.needsCompanionLink) {
-                item {
-                    CompanionLinkBanner(
-                        onClick = { onAction(ConfigAction.OnLinkCompanion) },
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    )
-                }
             }
 
             // Volume Controls Section

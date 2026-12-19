@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">අමතක කරන්න</string>
     <string name="devices_device_config_remove_device_confirmation">%s කළමනා උපාංගයන්ගෙන් අමතක කරන්නද?</string>
     <string name="devices_device_config_rename_device_action">නම් කරන්න</string>
-    <string name="devices_device_config_enabled_label">සබල කර ඇත</string>
-    <string name="devices_device_config_enabled_desc">සම්බන්ධ වූ විට මෙම උපාංගයට ප්‍රතිචාර දක්වන්න</string>
     <string name="devices_device_config_equalizer_label">ශ්‍රව්‍ය සමකාරකය</string>
     <string name="devices_device_config_equalizer_desc">මෙම උපාංගය සඳහා සමකාරකයේ කලාප සහ හඬ පරිමාව වැඩි කිරීම සකසන්න. Android හි පද්ධති සමකාරකයට සහාය දක්වන සංගීත යෙදුම් සමඟ පමණක් ක්‍රියා කරයි.</string>
     <string name="devices_device_config_equalizer_boost_label">හඬ පරිමාව වැඩි කිරීම: %1$s</string>

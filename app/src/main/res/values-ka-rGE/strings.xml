@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">დავიწყება</string>
     <string name="devices_device_config_remove_device_confirmation">დავიწყოთ %s მართვადი მოწყობილობებიდან?</string>
     <string name="devices_device_config_rename_device_action">გადარქმევა</string>
-    <string name="devices_device_config_enabled_label">ჩართული</string>
-    <string name="devices_device_config_enabled_desc">რეაგირება ამ მოწყობილობაზე დაკავშირებისას</string>
     <string name="devices_device_config_equalizer_label">ეკვალაიზერი</string>
     <string name="devices_device_config_equalizer_desc">გააკორექტირე ეკვალაიზერის ზოლები და ხმის გაძლიერება ამ მოწყობილობისთვის. მხოლოდ მუშაობს მუსიკის აპებთან, რომლებიც მხარს უჭერენ Android-ის სისტემის ეკვალაიზერს.</string>
     <string name="devices_device_config_equalizer_boost_label">ხმის გაძლიერება: %1$s</string>
