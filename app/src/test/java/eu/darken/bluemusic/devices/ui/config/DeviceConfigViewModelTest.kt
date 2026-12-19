@@ -60,6 +60,7 @@ class DeviceConfigViewModelTest : BaseTest() {
     )
 
     private lateinit var deviceRepo: DeviceRepo
+    private lateinit var companionAudioAccess: CompanionAudioAccess
     private lateinit var navCtrl: NavigationController
 
     /** How often the fake equalizer probe was entered. */
@@ -102,7 +103,8 @@ class DeviceConfigViewModelTest : BaseTest() {
                 every { linkStates } returns MutableStateFlow(links)
                 every { linkFailures } returns emptyFlow()
                 every { isAudioHardeningApplicable } returns isLinkRequired
-            },
+                coEvery { unlink(any()) } returns true
+            }.also { companionAudioAccess = it },
             webpageTool = webpageTool,
         )
     }
@@ -320,5 +322,50 @@ class DeviceConfigViewModelTest : BaseTest() {
         advanceUntilIdle()
 
         verify { webpageTool.open(BlueMusicLinks.COMPANION_LINK) }
+    }
+
+    @Test
+    fun `unlink asks for confirmation first`() = runTest {
+        val vm = viewModel(
+            fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = true)),
+            links = mapOf(address to CompanionLinkState.LINKED),
+        )
+
+        val event = async { vm.events.first() }
+        runCurrent()
+        vm.handleAction(ConfigAction.OnUnlinkCompanion)
+        advanceUntilIdle()
+
+        event.await() shouldBe ConfigEvent.ShowUnlinkCompanionDialog
+        coVerify(exactly = 0) { companionAudioAccess.unlink(any()) }
+    }
+
+    @Test
+    fun `confirming the unlink removes the link of this device`() = runTest {
+        val vm = viewModel(
+            fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = true)),
+            links = mapOf(address to CompanionLinkState.LINKED),
+        )
+
+        vm.handleAction(ConfigAction.OnConfirmUnlinkCompanion)
+        advanceUntilIdle()
+
+        coVerify(exactly = 1) { companionAudioAccess.unlink(address) }
+    }
+
+    @Test
+    fun `a failed unlink is reported`() = runTest {
+        val vm = viewModel(
+            fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = true)),
+            links = mapOf(address to CompanionLinkState.LINKED),
+        )
+        coEvery { companionAudioAccess.unlink(address) } returns false
+
+        val event = async { vm.events.first() }
+        runCurrent()
+        vm.handleAction(ConfigAction.OnConfirmUnlinkCompanion)
+        advanceUntilIdle()
+
+        event.await() shouldBe ConfigEvent.CompanionUnlinkFailed
     }
 }

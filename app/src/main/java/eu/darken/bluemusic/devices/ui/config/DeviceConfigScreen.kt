@@ -102,6 +102,7 @@ import eu.darken.bluemusic.devices.ui.config.components.VolumeLimitCard
 import eu.darken.bluemusic.devices.ui.config.components.volumeLimitSummaries
 import eu.darken.bluemusic.devices.ui.config.dialogs.ConnectionAlertDialog
 import eu.darken.bluemusic.devices.ui.config.dialogs.DeleteDeviceDialog
+import eu.darken.bluemusic.devices.ui.config.dialogs.UnlinkCompanionDialog
 import eu.darken.bluemusic.devices.ui.config.dialogs.DndModeDialog
 import eu.darken.bluemusic.devices.ui.config.dialogs.RenameDialog
 import eu.darken.bluemusic.devices.ui.config.dialogs.TimingDialog
@@ -131,6 +132,7 @@ fun DeviceConfigScreenHost(
     val context = LocalContext.current
 
     var showDeleteDialog by remember { mutableStateOf(false) }
+    var showUnlinkCompanionDialog by remember { mutableStateOf(false) }
     var showRenameDialog by remember { mutableStateOf<String?>(null) }
     var showMonitoringDurationDialog by remember { mutableStateOf<Duration?>(null) }
     var showReactionDelayDialog by remember { mutableStateOf<Duration?>(null) }
@@ -148,6 +150,7 @@ fun DeviceConfigScreenHost(
     val notificationPolicyNotificationMessage = stringResource(R.string.devices_device_config_notification_policy_required_notification)
     val notificationPolicyDndMessage = stringResource(R.string.devices_device_config_notification_policy_required_dnd)
     val linkFailedMessage = stringResource(R.string.companion_link_failed_message)
+    val unlinkFailedMessage = stringResource(R.string.companion_link_unlink_failed_message)
     val scope = rememberCoroutineScope()
     var pendingLinkRequestId by rememberSaveable { mutableStateOf<Long?>(null) }
 
@@ -182,6 +185,12 @@ fun DeviceConfigScreenHost(
 
                 is ConfigEvent.CompanionLinkFailed -> scope.launch {
                     snackbarHostState.showSnackbar(linkFailedMessage)
+                }
+
+                is ConfigEvent.ShowUnlinkCompanionDialog -> showUnlinkCompanionDialog = true
+
+                is ConfigEvent.CompanionUnlinkFailed -> scope.launch {
+                    snackbarHostState.showSnackbar(unlinkFailedMessage)
                 }
 
                 is ConfigEvent.ShowDeleteDialog -> showDeleteDialog = true
@@ -320,6 +329,14 @@ fun DeviceConfigScreenHost(
                 onDismiss = {
                     showDeleteDialog = false
                 }
+            )
+        }
+
+        if (showUnlinkCompanionDialog) {
+            UnlinkCompanionDialog(
+                isRequired = state.isCompanionLinkRequired,
+                onConfirm = { vm.handleAction(ConfigAction.OnConfirmUnlinkCompanion) },
+                onDismiss = { showUnlinkCompanionDialog = false },
             )
         }
 
@@ -469,6 +486,8 @@ fun DeviceConfigScreen(
                                 )
                             } else if (state.isCompanionLinked) {
                                 CompanionLinkedInfo(
+                                    isRequired = state.isCompanionLinkRequired,
+                                    onUnlink = { onAction(ConfigAction.OnUnlinkCompanion) },
                                     onLearnMore = { onAction(ConfigAction.OnOpenCompanionLinkDocs) },
                                 )
                             }

@@ -167,6 +167,12 @@ class DeviceConfigViewModel @AssistedInject constructor(
                 webpageTool.open(BlueMusicLinks.COMPANION_LINK)
             }
 
+            is ConfigAction.OnUnlinkCompanion -> events.emit(ConfigEvent.ShowUnlinkCompanionDialog)
+
+            is ConfigAction.OnConfirmUnlinkCompanion -> {
+                if (!companionAudioAccess.unlink(deviceAddress)) events.emit(ConfigEvent.CompanionUnlinkFailed)
+            }
+
             is ConfigAction.OnConfirmDelete -> {
                 if (action.confirmed) {
                     // Delete the device and navigate back
