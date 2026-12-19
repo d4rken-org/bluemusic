@@ -1,7 +1,7 @@
 package eu.darken.bluemusic.devices.core
 
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.isProForUi
+import eu.darken.bluemusic.common.upgrade.hasProAccess
 import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
 
 enum class ToggleResult { SUCCESS, NOT_PRO, NOT_MANAGED }
@@ -19,7 +19,7 @@ suspend fun DeviceRepo.toggleProFeature(
     set: (DeviceConfigEntity, Boolean) -> DeviceConfigEntity,
 ): ToggleResult {
     if (getConfig(address) == null) return ToggleResult.NOT_MANAGED
-    if (!upgradeRepo.isProForUi()) return ToggleResult.NOT_PRO
+    if (!upgradeRepo.hasProAccess()) return ToggleResult.NOT_PRO
 
     updateDevice(address) { set(it, !isOn(it)) }
     return ToggleResult.SUCCESS

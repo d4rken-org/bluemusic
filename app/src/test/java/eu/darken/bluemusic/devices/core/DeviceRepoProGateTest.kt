@@ -83,29 +83,35 @@ class DeviceRepoProGateTest : BaseTest() {
         repo.devices.first().single().config shouldBe allProOn
     }
 
-    // A paying user's settings must not drop out while billing is still connecting after a cold start.
     @Test
-    fun `while billing is unsettled the stored settings run`() = runTest {
+    fun `while billing is unsettled the free behaviour applies`() = runTest {
         val repo = deviceRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = false)))
 
-        repo.devices.first().single().config shouldBe allProOn
+        repo.devices.first().single().config shouldBe allProOn.withoutProFeatures()
     }
 
     @Test
-    fun `on a billing error the stored settings run`() = runTest {
+    fun `a billing error the repo reports as not Pro applies the free behaviour`() = runTest {
         val repo = deviceRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true, error = RuntimeException())))
 
+        repo.devices.first().single().config shouldBe allProOn.withoutProFeatures()
+    }
+
+    @Test
+    fun `grace the repo reports as Pro keeps the stored settings`() = runTest {
+        val repo = deviceRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = false)))
+
         repo.devices.first().single().config shouldBe allProOn
     }
 
     @Test
-    fun `billing settling as free switches the features off`() = runTest {
+    fun `billing settling as Pro switches the features on`() = runTest {
         val infos = fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = false))
         val repo = deviceRepo(infos)
 
-        repo.devices.first().single().config shouldBe allProOn
-        infos.value = FakeUpgradeInfo(isPro = false, isSettled = true)
         repo.devices.first().single().config shouldBe allProOn.withoutProFeatures()
+        infos.value = FakeUpgradeInfo(isPro = true, isSettled = true)
+        repo.devices.first().single().config shouldBe allProOn
     }
 
     @Test

@@ -144,6 +144,29 @@ class UpgradeRepoFossPersistTest : BaseTest() {
     }
 
     @Test
+    fun `an undecodable stored record keeps Pro, no record is free`() = runTest {
+        val dataStore = PreferenceDataStoreFactory.create(
+            scope = newStoreScope(),
+            produceFile = { File(tempDir, "record_check.preferences_pb") },
+        )
+        val cache = FossCache(dataStore, SerializationModule().json())
+        cache.hasUpgradeRecord() shouldBe false
+
+        dataStore.edit { prefs -> prefs[stringPreferencesKey("foss.upgrade")] = "{ not valid json }" }
+        cache.hasUpgradeRecord() shouldBe true
+
+        val repo = UpgradeRepoFoss(
+            scope = backgroundScope,
+            fossCache = cache,
+            webpageTool = mockk<WebpageTool>(relaxed = true),
+        )
+        repo.upgradeInfo.first().apply {
+            isPro shouldBe true
+            error shouldNotBe null
+        }
+    }
+
+    @Test
     fun `an undecodable record counts as absent when fallback is enabled`() = runTest {
         // FossCache enables onErrorFallbackToDefault only on RELEASE builds, so persistUpgrade's
         // "an undecodable record counts as absent" caveat is release-only. This validates the

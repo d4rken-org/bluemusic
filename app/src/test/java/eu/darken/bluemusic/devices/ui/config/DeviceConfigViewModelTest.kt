@@ -147,10 +147,10 @@ class DeviceConfigViewModelTest : BaseTest() {
     }
 
     @Test
-    fun `rows stay unlocked while the pro status is unknown`() = runTest {
+    fun `rows stay locked while the pro status is unknown`() = runTest {
         val vm = viewModel(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = false)))
 
-        vm.state.filterNotNull().first().isProVersion shouldBe true
+        vm.state.filterNotNull().first().isProVersion shouldBe false
     }
 
     @Test

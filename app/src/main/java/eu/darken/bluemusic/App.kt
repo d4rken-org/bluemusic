@@ -17,7 +17,6 @@ import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.bluetooth.core.SourceDevice
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.allowsProFeatures
 import eu.darken.bluemusic.devices.core.DeviceRepo
 import eu.darken.bluemusic.main.core.CurriculumVitae
 import eu.darken.bluemusic.main.core.GeneralSettings
@@ -97,10 +96,9 @@ class App : Application(), Configuration.Provider {
             widgetManager.hasWidgets
                 .flatMapLatest { hasWidgets ->
                     if (!hasWidgets) return@flatMapLatest emptyFlow()
-                    // Settling counts as a change: unknown and Pro both render unlocked, but a widget
-                    // left locked by an earlier process needs the settled answer to redraw.
+                    // Settling counts as a change, so a widget drawn before billing answered redraws.
                     upgradeRepo.upgradeInfo
-                        .map { it.isSettled to it.allowsProFeatures }
+                        .map { it.isSettled to it.isPro }
                         .distinctUntilChanged()
                 }
                 .collect { widgetManager.refreshWidgets() }

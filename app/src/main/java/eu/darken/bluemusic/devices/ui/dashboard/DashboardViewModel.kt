@@ -17,7 +17,7 @@ import eu.darken.bluemusic.common.permissions.PermissionHelper
 import eu.darken.bluemusic.common.review.ReviewTool
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.isProForUi
+import eu.darken.bluemusic.common.upgrade.hasProAccess
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.core.DeviceLimits
 import eu.darken.bluemusic.devices.core.DeviceRepo
@@ -57,10 +57,8 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
-import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
 
 @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
 @HiltViewModel
@@ -342,14 +340,11 @@ class DashboardViewModel @Inject constructor(
     }
 
     // The upgrade icon is rendered off the passively collected state, which reports non-Pro while
-    // billing is still settling. Wait briefly for the settled answer so an actual Pro user lands on
-    // the status view instead of an acquisition screen that immediately navigates back out. Routed
-    // on ownership, not on the feature gate: an unknown status unlocks features, it doesn't own one.
+    // billing is still settling. Through the gate, so an actual Pro user lands on the status view
+    // instead of an acquisition screen that immediately navigates back out.
     fun onUpgradeClicked() = launch {
         log(tag) { "onUpgradeClicked()" }
-        val info = withTimeoutOrNull(3.seconds) { upgradeRepo.upgradeInfo.first { it.isSettled || it.isPro } }
-            ?: upgradeRepo.upgradeInfo.first()
-        navTo(Nav.Main.Upgrade(manage = info.isPro))
+        navTo(Nav.Main.Upgrade(manage = upgradeRepo.hasProAccess()))
     }
 
     // Play's in-app review flow needs the hosting Activity, which never belongs in a [DashboardAction]
@@ -450,7 +445,7 @@ class DashboardViewModel @Inject constructor(
                     return@launch
                 }
 
-                if (devices.size >= DeviceLimits.FREE_DEVICE_LIMIT && !upgradeRepo.isProForUi()) {
+                if (devices.size >= DeviceLimits.FREE_DEVICE_LIMIT && !upgradeRepo.hasProAccess()) {
                     navTo(Nav.Main.Upgrade())
                     return@launch
                 }

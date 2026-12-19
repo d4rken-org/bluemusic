@@ -21,6 +21,7 @@ import eu.darken.bluemusic.upgrade.core.billing.BillingManager.Companion.tryMapU
 import eu.darken.bluemusic.upgrade.core.billing.OfferUnavailableBillingException
 import eu.darken.bluemusic.upgrade.core.billing.Sku
 import eu.darken.bluemusic.upgrade.core.billing.SkuDetails
+import eu.darken.bluemusic.upgrade.core.billing.isBillingUnavailable
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -60,9 +61,11 @@ class BillingConnection(
         val subSnapshot: Collection<Purchase>? = null,
         val overlay: List<OverlayEntry> = emptyList(),
         val eventGen: Long = 0L,
-        // Whether the LATEST query verified both product types. Retained snapshots of a failed type
-        // still count for ownership, but not as proof that nothing is owned.
-        val lastQueryComplete: Boolean = false,
+        // The LATEST refresh had both product types answer. Only then can the merged view prove that
+        // something is NOT owned: a partial refresh mixes a fresh answer with an older one (or none),
+        // so it counts as a failed lookup. That a complete "no purchase" stands through later
+        // failures is kept outside, in UpgradeRepoGplay's cache.
+        val lastLookupComplete: Boolean = false,
     ) {
 
         internal fun withEvent(
@@ -91,9 +94,9 @@ class BillingConnection(
             )
             val isComplete = clearedTypes.size == 2
             return copy(
-                lastQueryComplete = isComplete,
                 iapSnapshot = iap ?: iapSnapshot,
                 subSnapshot = sub ?: subSnapshot,
+                lastLookupComplete = isComplete,
                 // A successful per-type query is authoritative for that type: overlay entries it
                 // could have seen (gen <= start) are superseded by its result. Entries of a FAILED
                 // type survive, as do events that arrived after the query started. Untyped entries
@@ -159,17 +162,18 @@ class BillingConnection(
     // served a stale failure. Consumed by a single persistent collector chain.
     val purchaseFailures: Flow<BillingResult> = failureChannel.receiveAsFlow()
 
-    val purchases: Flow<Collection<Purchase>> = state
-        .mapNotNull { current -> current.takeIf { it.isSettled }?.merged() }
+    // The merged view plus whether it can prove absence, from the SAME committed state: a separate
+    // completeness flow could pair with a different commit.
+    data class Ownership(
+        val purchases: Collection<Purchase>,
+        val isComplete: Boolean,
+    )
+
+    val purchases: Flow<Ownership> = state
+        .mapNotNull { current ->
+            current.takeIf { it.isSettled }?.let { Ownership(it.merged(), it.lastLookupComplete) }
+        }
         .setupCommonEventHandlers(TAG) { "purchases" }
-
-    // The same committed purchases, plus whether both product types were verified, in ONE value so
-    // the two can never be observed out of step.
-    data class Snapshot(val purchases: Collection<Purchase>, val isComplete: Boolean)
-
-    val snapshot: Flow<Snapshot> = state
-        .mapNotNull { current -> current.takeIf { it.isSettled }?.let { Snapshot(it.merged(), it.lastQueryComplete) } }
-        .setupCommonEventHandlers(TAG) { "snapshot" }
 
     // Called synchronously from the PurchasesUpdatedListener on Play's callback thread:
     // exactly-once per callback, ordered, and atomic with the fresh emission. Success and failure
@@ -311,7 +315,9 @@ class BillingConnection(
                 },
                 isComplete = isComplete,
                 occurredAt = committedAt,
-                partialError = iap.exceptionOrNull() ?: sub.exceptionOrNull(),
+                partialError = listOfNotNull(iap.exceptionOrNull(), sub.exceptionOrNull()).let { errors ->
+                    errors.firstOrNull { it.isBillingUnavailable() } ?: errors.firstOrNull()
+                },
             )
         }
     }
@@ -567,7 +573,9 @@ class BillingConnection(
             return when {
                 found.isNotEmpty() -> found.sortedByDescending { it.purchaseTime }
                 else -> {
-                    (iap.exceptionOrNull() ?: sub.exceptionOrNull())?.let { throw it }
+                    // BILLING_UNAVAILABLE first: it is definitive, a sibling's network error is not.
+                    val errors = listOfNotNull(iap.exceptionOrNull(), sub.exceptionOrNull())
+                    (errors.firstOrNull { it.isBillingUnavailable() } ?: errors.firstOrNull())?.let { throw it }
                     emptyList()
                 }
             }

@@ -41,11 +41,16 @@ class UpgradeRepoFossTest : BaseTest() {
 
     // Real dispatchers, not a test scheduler: the shareIn sharing coroutine and the collectors have
     // to actually interleave here, and the whole point is that a failure settles instead of hanging.
-    private fun createRepo(appScope: CoroutineScope, upgradeValue: DataStoreValue<FossUpgrade?>) = UpgradeRepoFoss(
+    private fun createRepo(
+        appScope: CoroutineScope,
+        upgradeValue: DataStoreValue<FossUpgrade?>,
+        hasRecord: suspend () -> Boolean = { false },
+    ) = UpgradeRepoFoss(
         scope = appScope,
         fossCache = mockk<FossCache>().apply {
             every { upgrade } returns upgradeValue
             every { upgradeStrict } returns upgradeValue
+            coEvery { hasUpgradeRecord() } coAnswers { hasRecord() }
         },
         webpageTool = mockk(),
     )
@@ -86,6 +91,74 @@ class UpgradeRepoFossTest : BaseTest() {
                     isPro shouldBe false
                     // The UI must be able to render this: an unsettled error is an endless spinner.
                     isSettled shouldBe true
+                }
+            }
+        } finally {
+            scope.cancel()
+        }
+    }
+
+    @Test
+    fun `a failing read keeps Pro when an unlock record is stored, even one that doesn't decode`(): Unit = runBlocking {
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            val repo = createRepo(
+                scope,
+                createUpgradeValue(flow { throw IOException("cache broken") }),
+                hasRecord = { true },
+            )
+
+            withTimeout(10_000) {
+                repo.upgradeInfo.first().apply {
+                    isPro shouldBe true
+                    error.shouldBeInstanceOf<IOException>()
+                }
+            }
+        } finally {
+            scope.cancel()
+        }
+    }
+
+    @Test
+    fun `a stored unlock record beats an earlier free read when a later read fails`(): Unit = runBlocking {
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            val repo = createRepo(
+                scope,
+                createUpgradeValue(flow {
+                    emit(null)
+                    throw IOException("cache broken later")
+                }),
+                hasRecord = { true },
+            )
+
+            withTimeout(10_000) {
+                val infos = repo.upgradeInfo.take(2).toList()
+                infos[0].isPro shouldBe false
+                infos[1].apply {
+                    isPro shouldBe true
+                    error.shouldBeInstanceOf<IOException>()
+                }
+            }
+        } finally {
+            scope.cancel()
+        }
+    }
+
+    @Test
+    fun `a failing read with a failing record check is free`(): Unit = runBlocking {
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            val repo = createRepo(
+                scope,
+                createUpgradeValue(flow { throw IOException("cache broken") }),
+                hasRecord = { throw IOException("store broken too") },
+            )
+
+            withTimeout(10_000) {
+                repo.upgradeInfo.first().apply {
+                    isPro shouldBe false
+                    error.shouldBeInstanceOf<IOException>().message shouldBe "cache broken"
                 }
             }
         } finally {

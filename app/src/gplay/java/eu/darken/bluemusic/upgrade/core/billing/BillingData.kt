@@ -8,12 +8,15 @@ import eu.darken.bluemusic.upgrade.core.billing.client.isRelevant
  * Play's purchase state, split by what it may be used for. [purchases] is the entitlement carrier
  * and PURCHASED-only by construction, so no consumer can grant Pro (or stamp the grace cache) from
  * a payment Play is still processing; [pendingPurchases] keeps that payment visible to the UI.
+ * [isComplete]: both product types answered, so a missing purchase is really missing. Without it
+ * the data only proves what it contains. [isCurrent]: the purchases listed are a current answer,
+ * not snapshots kept from an earlier lookup or a connection that is gone.
  */
 data class BillingData(
     val purchases: Collection<Purchase>,
     val pendingPurchases: Collection<Purchase> = emptyList(),
-    // False when a product type couldn't be verified: then an empty [purchases] proves nothing.
     val isComplete: Boolean = true,
+    val isCurrent: Boolean = true,
 ) {
 
     companion object {
@@ -21,10 +24,15 @@ data class BillingData(
         // consumer) is what keeps "pending never grants Pro" a property of the type. Anything
         // that is neither PURCHASED nor PENDING is dropped — it is not an entitlement and not a
         // payment in progress.
-        fun from(raw: Collection<Purchase>, isComplete: Boolean = true): BillingData {
+        fun from(raw: Collection<Purchase>, isComplete: Boolean, isCurrent: Boolean): BillingData {
             val relevant = raw.filter { it.isRelevant }
             val (purchased, pending) = relevant.partition { it.isPurchased }
-            return BillingData(purchases = purchased, pendingPurchases = pending, isComplete = isComplete)
+            return BillingData(
+                purchases = purchased,
+                pendingPurchases = pending,
+                isComplete = isComplete,
+                isCurrent = isCurrent,
+            )
         }
     }
 }

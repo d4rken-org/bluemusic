@@ -9,8 +9,8 @@ import java.time.Instant
 /**
  * Default fixture for anything reading [UpgradeRepo.upgradeInfo].
  *
- * `isSettled` defaults to true and `error` is a real (null) field: an unsettled or error-carrying
- * fixture makes the Pro gates fail open, which silently turns a "denied" assertion green.
+ * `isSettled` defaults to true: the Pro gates wait for a settled answer, so an unsettled fixture
+ * stalls every gate for its full timeout.
  */
 data class FakeUpgradeInfo(
     override val isPro: Boolean = false,
@@ -22,7 +22,7 @@ data class FakeUpgradeInfo(
 
 /**
  * Hot upgrade info source. The gates suspend waiting for a later emission, so a finite `flowOf`
- * would complete instead of waiting and push them down their fail-open path.
+ * would complete instead of waiting.
  */
 fun fakeUpgradeInfos(
     initial: UpgradeRepo.Info = FakeUpgradeInfo(),

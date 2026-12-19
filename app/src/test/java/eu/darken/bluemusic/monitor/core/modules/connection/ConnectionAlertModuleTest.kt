@@ -60,8 +60,7 @@ class ConnectionAlertModuleTest : BaseTest() {
         val module = ConnectionAlertModule(alertTool, mockUpgradeRepo(infos))
 
         val handling = launch { module.handle(DeviceEvent.Connected(device())) }
-        // runCurrent, not advanceUntilIdle: let the gate suspend inside the reconciliation window
-        // WITHOUT burning through its timeout, otherwise this would pass via the fail-open path.
+        // runCurrent, not advanceUntilIdle: the gate has to be waiting when the answer lands.
         runCurrent()
         infos.value = FakeUpgradeInfo(isPro = true, isSettled = true)
         handling.join()
@@ -70,15 +69,26 @@ class ConnectionAlertModuleTest : BaseTest() {
     }
 
     @Test
-    fun `an unsettled window that never resolves does not block the alert`() = runTest {
+    fun `an unsettled window that never resolves skips the alert`() = runTest {
         val alertTool = mockk<AlertTool>(relaxed = true)
-        // Never settles: the gate must fail open rather than silently drop a paying user's alert.
         val repo = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = false)))
         val module = ConnectionAlertModule(alertTool, repo)
 
         module.handle(DeviceEvent.Connected(device()))
         advanceUntilIdle()
 
-        verify { alertTool.playAlert(AlertType.VIBRATION, any()) }
+        verify(exactly = 0) { alertTool.playAlert(any(), any()) }
+    }
+
+    @Test
+    fun `an outage that the repo reports as not Pro skips the alert`() = runTest {
+        val alertTool = mockk<AlertTool>(relaxed = true)
+        val infos = fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, error = IllegalStateException("Play unreachable")))
+        val module = ConnectionAlertModule(alertTool, mockUpgradeRepo(infos))
+
+        module.handle(DeviceEvent.Connected(device()))
+        advanceUntilIdle()
+
+        verify(exactly = 0) { alertTool.playAlert(any(), any()) }
     }
 }

@@ -10,8 +10,7 @@ import eu.darken.bluemusic.common.flow.SingleEventFlow
 import eu.darken.bluemusic.common.navigation.NavigationController
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.allowsProFeatures
-import eu.darken.bluemusic.common.upgrade.isProForUi
+import eu.darken.bluemusic.common.upgrade.hasProAccess
 import eu.darken.bluemusic.devices.core.DeviceLimits
 import eu.darken.bluemusic.devices.core.DeviceRepo
 import eu.darken.bluemusic.devices.core.NewDeviceCreator
@@ -55,7 +54,7 @@ class DiscoverViewModel @Inject constructor(
                     )
                 ),
             managedDeviceCount = managed.size,
-            isProVersion = upgradeInfo.allowsProFeatures,
+            isProVersion = upgradeInfo.isPro,
             freeDeviceLimit = DeviceLimits.FREE_DEVICE_LIMIT,
         )
     }.asStateFlow()
@@ -76,9 +75,8 @@ class DiscoverViewModel @Inject constructor(
         launch {
             val currentState = state.filterNotNull().first()
 
-            // Limit first so free users under the limit never pay the gate's wait; the gate itself
-            // reads through isProForUi so a Pro user isn't blocked while billing is still settling.
-            if (currentState.managedDeviceCount >= DeviceLimits.FREE_DEVICE_LIMIT && !upgradeRepo.isProForUi()) {
+            // Limit first so free users under the limit never pay the gate's wait.
+            if (currentState.managedDeviceCount >= DeviceLimits.FREE_DEVICE_LIMIT && !upgradeRepo.hasProAccess()) {
                 events.emit(DiscoverEvent.RequiresUpgrade)
             } else {
                 deviceCreator.createNewdevice(device.address)

@@ -13,8 +13,7 @@ import eu.darken.bluemusic.common.debug.logging.Logging.Priority.WARN
 import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.allowsProAction
-import eu.darken.bluemusic.common.upgrade.allowsProFeatures
+import eu.darken.bluemusic.common.upgrade.hasProAccess
 import eu.darken.bluemusic.monitor.core.modules.ConnectionModule
 import eu.darken.bluemusic.monitor.core.modules.DeviceEvent
 import eu.darken.bluemusic.monitor.core.modules.SettlePolicy
@@ -68,7 +67,7 @@ class AutoplayModule @Inject constructor(
 
     override suspend fun handle(event: DeviceEvent) {
         if (!isApplicable(event)) return
-        if (!upgradeRepo.allowsProAction()) {
+        if (!upgradeRepo.hasProAccess()) {
             log(TAG) { "Skipping autoplay - requires Pro version" }
             return
         }
@@ -89,7 +88,7 @@ class AutoplayModule @Inject constructor(
             // Some Xiaomi devices always have isMusicActive=true, so we have to send the command at least once
             while (true) {
                 // Billing can settle as free while the keys are still going out.
-                if (!upgradeRepo.upgradeInfo.first().allowsProFeatures) {
+                if (!upgradeRepo.upgradeInfo.first().isPro) {
                     log(TAG) { "Stopping autoplay - requires Pro version" }
                     return
                 }

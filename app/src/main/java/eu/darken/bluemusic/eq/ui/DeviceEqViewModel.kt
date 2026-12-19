@@ -13,8 +13,7 @@ import eu.darken.bluemusic.common.flow.SingleEventFlow
 import eu.darken.bluemusic.common.navigation.NavigationController
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.allowsProFeatures
-import eu.darken.bluemusic.common.upgrade.isProForUi
+import eu.darken.bluemusic.common.upgrade.hasProAccess
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.core.DeviceConfigSaver
 import eu.darken.bluemusic.devices.core.DeviceRepo
@@ -111,7 +110,7 @@ class DeviceEqViewModel @AssistedInject constructor(
             presets = capabilities?.let { caps ->
                 eqPresets.presets.map { PresetOption(it.id, it.label, eqPresets.levelsFor(it.curve, caps)) }
             } ?: emptyList(),
-            isProVersion = upgradeInfo.allowsProFeatures,
+            isProVersion = upgradeInfo.isPro,
             status = status,
         )
     }.asStateFlow()
@@ -127,7 +126,7 @@ class DeviceEqViewModel @AssistedInject constructor(
     }
 
     fun onUpgrade() = launch {
-        if (!upgradeRepo.isProForUi()) events.emit(Event.RequiresPro)
+        if (!upgradeRepo.hasProAccess()) events.emit(Event.RequiresPro)
     }
 
     /** Live values while a slider is being dragged: applied to the running effects, not persisted. */

@@ -19,8 +19,7 @@ import eu.darken.bluemusic.common.theming.ThemeStyle
 import eu.darken.bluemusic.common.theming.appliedThemeState
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.allowsProFeatures
-import eu.darken.bluemusic.common.upgrade.isProForUi
+import eu.darken.bluemusic.common.upgrade.hasProAccess
 import eu.darken.bluemusic.main.core.GeneralSettings
 import kotlinx.coroutines.flow.flowOf
 import javax.inject.Inject
@@ -46,7 +45,7 @@ constructor(
         State(
             themeState = themeState,
             showLanguageSwitcher = languageSwitcher,
-            isUpgraded = upgradeInfo.allowsProFeatures,
+            isUpgraded = upgradeInfo.isPro,
         )
     }
         .asStateFlow()
@@ -65,7 +64,7 @@ constructor(
     // to the upgrade screen; the rows themselves already render unlocked while the status is unknown.
     fun onThemeRowClicked(dialog: GeneralSettingsDialog) = launch {
         log(tag) { "onThemeRowClicked($dialog)" }
-        if (!upgradeRepo.isProForUi()) {
+        if (!upgradeRepo.hasProAccess()) {
             navTo(Nav.Main.Upgrade())
             return@launch
         }

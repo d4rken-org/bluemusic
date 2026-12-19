@@ -12,7 +12,6 @@ import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.common.flow.replayingShare
 import eu.darken.bluemusic.common.hasApiLevel
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.allowsProFeatures
 import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
 import eu.darken.bluemusic.devices.core.database.DeviceDatabase
 import kotlinx.coroutines.CoroutineScope
@@ -46,7 +45,7 @@ class DeviceRepo @Inject constructor(
     val devices = combine(
         bluetoothRepo.state,
         flow { emitAll(deviceDatabase.devices.getAllDevices()) },
-        upgradeRepo.upgradeInfo.map { it.allowsProFeatures }.distinctUntilChanged(),
+        upgradeRepo.upgradeInfo.map { it.isPro }.distinctUntilChanged(),
     ) { btState, stored, proAllowed ->
         val managed = if (proAllowed) stored else stored.map { it.withoutProFeatures() }
         val pairedMap = btState.devices.associateBy { it.address }
