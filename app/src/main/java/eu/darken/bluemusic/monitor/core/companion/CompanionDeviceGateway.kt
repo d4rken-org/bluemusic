@@ -80,16 +80,12 @@ class AndroidCompanionDeviceGateway @Inject constructor(
             .addDeviceFilter(BluetoothDeviceFilter.Builder().setAddress(address).build())
             .setSingleDevice(true)
             .build()
+        val failures = ConsentFailureForwarder(callback)
         cdm.associate(request, context.mainExecutor, object : CompanionDeviceManager.Callback() {
             override fun onAssociationPending(intentSender: IntentSender) = callback.onPending(intentSender)
             override fun onAssociationCreated(associationInfo: AssociationInfo) = callback.onCreated(associationInfo.id)
-            override fun onFailure(errorCode: Int, error: CharSequence?) = callback.onFailure(
-                cancelled = errorCode == CompanionDeviceManager.RESULT_USER_REJECTED ||
-                        errorCode == CompanionDeviceManager.RESULT_CANCELED,
-                reason = error?.toString(),
-            )
-
-            override fun onFailure(error: CharSequence?) = callback.onFailure(cancelled = false, reason = error?.toString())
+            override fun onFailure(errorCode: Int, error: CharSequence?) = failures.onFailure(errorCode, error?.toString())
+            override fun onFailure(error: CharSequence?) = failures.onFailure(error?.toString())
         })
     }
 
@@ -103,6 +99,31 @@ class AndroidCompanionDeviceGateway @Inject constructor(
         id = id,
         address = deviceMacAddress?.toString(),
     )
+}
+
+/**
+ * Forwards the first failure of one association request. AOSP android16-release AssociationRequestCallbackProxy
+ * delivers each failure through onFailure(errorCode, error) and then onFailure(error).
+ */
+internal class ConsentFailureForwarder(private val callback: CompanionDeviceGateway.Callback) {
+
+    private var reported = false
+
+    @SuppressLint("InlinedApi")
+    fun onFailure(errorCode: Int, reason: String?) = report(
+        cancelled = errorCode == CompanionDeviceManager.RESULT_USER_REJECTED ||
+                errorCode == CompanionDeviceManager.RESULT_CANCELED,
+        reason = reason,
+    )
+
+    // AOSP CompanionDeviceManager REASON_USER_REJECTED / REASON_CANCELED (@hide; android14-release, android16-release)
+    fun onFailure(reason: String?) = report(cancelled = reason == "user_rejected" || reason == "canceled", reason = reason)
+
+    private fun report(cancelled: Boolean, reason: String?) {
+        if (reported) return
+        reported = true
+        callback.onFailure(cancelled = cancelled, reason = reason)
+    }
 }
 
 /** Android 17: volume and ringer writes from a background service need audio control (BLUEMUSIC-7). */
