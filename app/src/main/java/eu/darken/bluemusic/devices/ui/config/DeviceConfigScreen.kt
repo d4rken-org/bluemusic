@@ -539,6 +539,7 @@ fun DeviceConfigScreen(
                     boostGain = device.eqBoostGain,
                     onCardClick = { onAction(ConfigAction.OnEqClicked) },
                     onToggle = { onAction(ConfigAction.OnToggleEq) },
+                    onUpgrade = { onAction(ConfigAction.OnUpgradeClicked) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -553,6 +554,7 @@ fun DeviceConfigScreen(
                     summaries = device.volumeLimitSummaries(),
                     onCardClick = { onAction(ConfigAction.OnVolumeLimitClicked) },
                     onToggle = { onAction(ConfigAction.OnToggleVolumeLimit) },
+                    onUpgrade = { onAction(ConfigAction.OnUpgradeClicked) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -580,6 +582,7 @@ fun DeviceConfigScreen(
                             icon = Icons.TwoTone.Lock,
                             onCheckedChange = { onAction(ConfigAction.OnToggleVolumeLock) },
                             requiresUpgrade = !state.isProVersion,
+                            onUpgrade = { onAction(ConfigAction.OnUpgradeClicked) },
                         )
 
                         SettingsSwitchItem(
@@ -647,6 +650,7 @@ fun DeviceConfigScreen(
                             icon = Icons.TwoTone.Speed,
                             onCheckedChange = { onAction(ConfigAction.OnToggleVolumeRateLimiter) },
                             requiresUpgrade = !state.isProVersion,
+                            onUpgrade = { onAction(ConfigAction.OnUpgradeClicked) },
                         )
 
                         AnimatedVisibility(visible = device.volumeRateLimiterOverridden) {
@@ -706,6 +710,7 @@ fun DeviceConfigScreen(
                             icon = Icons.TwoTone.PlayArrow,
                             onCheckedChange = { onAction(ConfigAction.OnToggleAutoPlay) },
                             requiresUpgrade = !state.isProVersion,
+                            onUpgrade = { onAction(ConfigAction.OnUpgradeClicked) },
                         )
 
                         if (device.autoplay) {
@@ -726,7 +731,6 @@ fun DeviceConfigScreen(
                                 icon = Icons.TwoTone.Tune,
                                 onClick = { onAction(ConfigAction.OnEditAutoplayKeycodesClicked) },
                                 requiresUpgrade = !state.isProVersion,
-                                showValueArrow = state.isProVersion,
                             )
                         }
 
@@ -744,7 +748,6 @@ fun DeviceConfigScreen(
                             icon = Icons.AutoMirrored.TwoTone.Launch,
                             onClick = { onAction(ConfigAction.OnLaunchAppClicked) },
                             requiresUpgrade = !state.isProVersion,
-                            showValueArrow = state.isProVersion,
                         )
 
                         SettingsSwitchItem(
@@ -754,6 +757,7 @@ fun DeviceConfigScreen(
                             icon = Icons.TwoTone.Home,
                             onCheckedChange = { onAction(ConfigAction.OnToggleShowHomeScreen) },
                             requiresUpgrade = !state.isProVersion,
+                            onUpgrade = { onAction(ConfigAction.OnUpgradeClicked) },
                         )
 
                         if (hasApiLevel(Build.VERSION_CODES.M)) {
@@ -771,7 +775,6 @@ fun DeviceConfigScreen(
                             icon = Icons.TwoTone.Notifications,
                             onClick = { onAction(ConfigAction.OnEditConnectionAlertClicked) },
                             requiresUpgrade = !state.isProVersion,
-                            showValueArrow = state.isProVersion,
                         )
 
                         Spacer(modifier = Modifier.height(8.dp))
@@ -835,6 +838,7 @@ private fun EqualizerCard(
     boostGain: Int?,
     onCardClick: () -> Unit,
     onToggle: () -> Unit,
+    onUpgrade: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -867,6 +871,8 @@ private fun EqualizerCard(
                 CompactSwitch(
                     checked = isEnabled,
                     onCheckedChange = { onToggle() },
+                    requiresUpgrade = !isProVersion,
+                    onUpgrade = onUpgrade,
                     modifier = Modifier.semantics { contentDescription = title },
                 )
             }
@@ -974,6 +980,7 @@ private fun EqualizerCardPreview() {
                 boostGain = 300,
                 onCardClick = {},
                 onToggle = {},
+                onUpgrade = {},
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -986,6 +993,7 @@ private fun EqualizerCardPreview() {
                 boostGain = null,
                 onCardClick = {},
                 onToggle = {},
+                onUpgrade = {},
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -998,6 +1006,7 @@ private fun EqualizerCardPreview() {
                 boostGain = 900,
                 onCardClick = {},
                 onToggle = {},
+                onUpgrade = {},
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -1011,6 +1020,7 @@ private fun EqualizerCardPreview() {
                 boostGain = 300,
                 onCardClick = {},
                 onToggle = {},
+                onUpgrade = {},
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)

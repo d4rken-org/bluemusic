@@ -30,7 +30,6 @@ import eu.darken.bluemusic.common.compose.navigationBarBottomPadding
 import eu.darken.bluemusic.common.error.ErrorEventHandler
 import eu.darken.bluemusic.common.settings.SettingsBaseItem
 import eu.darken.bluemusic.common.settings.SettingsCategoryHeader
-import eu.darken.bluemusic.common.settings.SettingsDivider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
@@ -93,7 +92,6 @@ fun AcknowledgementsScreen(
                     subtitle = "For the lovely icon",
                     onClick = { onOpenUrl("https://twitter.com/250_max") }
                 )
-                SettingsDivider()
             }
 
             item { SettingsCategoryHeader(stringResource(R.string.settings_licenses_label)) }
@@ -104,7 +102,6 @@ fun AcknowledgementsScreen(
                     subtitle = "Android Open Source Project (APACHE 2.0)",
                     onClick = { onOpenUrl("https://source.android.com/source/licenses.html") }
                 )
-                SettingsDivider()
             }
 
             item {
@@ -113,7 +110,6 @@ fun AcknowledgementsScreen(
                     subtitle = "The Kotlin Programming Language. (APACHE 2.0)",
                     onClick = { onOpenUrl("https://github.com/JetBrains/kotlin") }
                 )
-                SettingsDivider()
             }
 
             item {
@@ -122,7 +118,6 @@ fun AcknowledgementsScreen(
                     subtitle = "A fast dependency injector for Android and Java. (APACHE 2.0)",
                     onClick = { onOpenUrl("https://github.com/google/dagger") }
                 )
-                SettingsDivider()
             }
 
 
@@ -133,7 +128,6 @@ fun AcknowledgementsScreen(
                         "materialdesignicons.com (SIL Open Font License 1.1 / Attribution 4.0 International)",
                     onClick = { onOpenUrl("https://github.com/Templarian/MaterialDesign") }
                 )
-                SettingsDivider()
             }
 
             item {
@@ -142,7 +136,6 @@ fun AcknowledgementsScreen(
                     subtitle = "Airbnb's Lottie for Android. (APACHE 2.0)",
                     onClick = { onOpenUrl("https://github.com/airbnb/lottie-android") }
                 )
-                SettingsDivider()
             }
 
             item {

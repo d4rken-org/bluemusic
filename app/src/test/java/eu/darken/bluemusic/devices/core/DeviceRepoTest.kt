@@ -27,6 +27,9 @@ import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Test
 import testhelpers.coroutine.TestDispatcherProvider
+import testhelpers.upgrade.FakeUpgradeInfo
+import testhelpers.upgrade.fakeUpgradeInfos
+import testhelpers.upgrade.mockUpgradeRepo
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DeviceRepoTest {
@@ -97,6 +100,7 @@ class DeviceRepoTest {
             deviceDatabase = database,
             bluetoothRepo = bluetoothRepo,
             dispatcherProvider = TestDispatcherProvider(UnconfinedTestDispatcher(testScheduler)),
+            upgradeRepo = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = true))),
         )
     }
 

@@ -3,6 +3,7 @@ package eu.darken.bluemusic.monitor.core.modules.connection
 import android.media.AudioManager
 import eu.darken.bluemusic.bluetooth.core.SourceDevice
 import eu.darken.bluemusic.bluetooth.core.SourceDeviceWrapper
+import eu.darken.bluemusic.common.upgrade.UpgradeRepo
 import eu.darken.bluemusic.devices.core.ManagedDevice
 import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
 import eu.darken.bluemusic.monitor.core.modules.DeviceEvent
@@ -10,8 +11,13 @@ import eu.darken.bluemusic.monitor.core.modules.SettlePolicy
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import io.mockk.mockk
+import io.mockk.verify
+import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import testhelpers.BaseTest
+import testhelpers.upgrade.FakeUpgradeInfo
+import testhelpers.upgrade.fakeUpgradeInfos
+import testhelpers.upgrade.mockUpgradeRepo
 import java.time.Duration
 
 class AutoplayModuleTest : BaseTest() {
@@ -41,7 +47,20 @@ class AutoplayModuleTest : BaseTest() {
         ),
     )
 
-    private fun module(): AutoplayModule = AutoplayModule(audioManager = mockk(relaxed = true))
+    private val audioManager = mockk<AudioManager>(relaxed = true)
+
+    private fun module(
+        upgradeRepo: UpgradeRepo = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = true))),
+    ): AutoplayModule = AutoplayModule(audioManager = audioManager, upgradeRepo = upgradeRepo)
+
+    @Test
+    fun `a settled free user's stored autoplay sends no keys`() = runTest {
+        val free = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
+
+        module(free).handle(DeviceEvent.Connected(device()))
+
+        verify(exactly = 0) { audioManager.dispatchMediaKeyEvent(any()) }
+    }
 
     @Test
     fun `settlePolicy with positive actionDelay returns AfterDeviceSettlePlus`() {

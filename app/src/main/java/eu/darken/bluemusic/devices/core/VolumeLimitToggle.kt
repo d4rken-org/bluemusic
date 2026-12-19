@@ -1,28 +1,12 @@
 package eu.darken.bluemusic.devices.core
 
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.isProForUi
 import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
 import eu.darken.bluemusic.monitor.core.audio.AudioStream
 import kotlin.math.roundToInt
 
-// The pro check uses the UI gate: a paying user must not be told "not pro" just because billing
-// hasn't settled yet. It only guards enabling — turning the limit off is always allowed, so a free
-// user who restored a backup with it on is never locked into it.
-suspend fun DeviceRepo.toggleVolumeLimit(address: DeviceAddr, upgradeRepo: UpgradeRepo): ToggleResult {
-    if (!isManaged(address)) return ToggleResult.NOT_MANAGED
-
-    // Only a device we can see to be limited is being disabled; anything else counts as enabling.
-    val enabling = getDevice(address)?.volumeLimit != true
-    if (enabling && !upgradeRepo.isProForUi()) return ToggleResult.NOT_PRO
-
-    updateDevice(address) { config ->
-        config.copy(
-            volumeLimit = !config.volumeLimit,
-        )
-    }
-    return ToggleResult.SUCCESS
-}
+suspend fun DeviceRepo.toggleVolumeLimit(address: DeviceAddr, upgradeRepo: UpgradeRepo): ToggleResult =
+    toggleProFeature(address, upgradeRepo, isOn = { it.volumeLimit }) { config, on -> config.copy(volumeLimit = on) }
 
 /**
  * Rejects bounds that no apply path could honour: a bound outside 0..1 or not finite, or a floor

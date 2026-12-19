@@ -174,6 +174,7 @@ internal fun DeviceEqContent() {
             ),
             onNavigateBack = {},
             onToggleEq = {},
+            onUpgrade = {},
             onLevelsChanged = {},
             onLevelsCommitted = {},
             onPresetSelected = {},

@@ -23,6 +23,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -67,6 +69,7 @@ class DeviceConfigViewModelTest : BaseTest() {
         deviceRepo = mockk<DeviceRepo>(relaxed = true).apply {
             every { devices } returns MutableStateFlow(listOf(device))
             coEvery { isManaged(address) } returns true
+            coEvery { getConfig(address) } returns device.config
         }
         navCtrl = mockk(relaxed = true)
         return DeviceConfigViewModel(
@@ -212,6 +215,50 @@ class DeviceConfigViewModelTest : BaseTest() {
         advanceUntilIdle()
 
         coVerify { deviceRepo.updateDevice(address, any()) }
+    }
+
+    private fun DeviceConfigEntity.allGatedFeaturesOn() = copy(
+        volumeLock = true,
+        volumeLimit = true,
+        volumeRateLimiter = true,
+        autoplay = true,
+        showHomeScreen = true,
+        eqEnabled = true,
+    )
+
+    @Test
+    fun `a free user changes no gated feature, on or off`() = runTest {
+        val on = device.copy(config = device.config.allGatedFeaturesOn())
+        val vm = viewModel(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)), device = on)
+
+        val actions = listOf(
+            ConfigAction.OnToggleVolumeLock,
+            ConfigAction.OnToggleVolumeLimit,
+            ConfigAction.OnToggleVolumeRateLimiter,
+            ConfigAction.OnToggleAutoPlay,
+            ConfigAction.OnToggleShowHomeScreen,
+            ConfigAction.OnToggleEq,
+        )
+        val events = async { vm.events.take(actions.size).toList() }
+        runCurrent()
+        actions.forEach { vm.handleAction(it) }
+        advanceUntilIdle()
+
+        events.await() shouldBe List(actions.size) { ConfigEvent.RequiresPro }
+        coVerify(exactly = 0) { deviceRepo.updateDevice(any(), any()) }
+    }
+
+    @Test
+    fun `a free user's upgrade tap opens the upgrade`() = runTest {
+        val vm = viewModel(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
+
+        val event = async { vm.events.first() }
+        runCurrent()
+        vm.handleAction(ConfigAction.OnUpgradeClicked)
+        advanceUntilIdle()
+
+        event.await() shouldBe ConfigEvent.RequiresPro
+        coVerify(exactly = 0) { deviceRepo.updateDevice(any(), any()) }
     }
 
 }

@@ -3,15 +3,15 @@ package eu.darken.bluemusic.common.settings
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.sizeIn
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Switch
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import eu.darken.bluemusic.R
 import eu.darken.bluemusic.common.compose.Preview2
 import eu.darken.bluemusic.common.compose.PreviewWrapper
 import kotlin.math.roundToInt
@@ -20,7 +20,8 @@ import kotlin.math.roundToInt
  * A [Switch] drawn at 75% (39x24dp) so it fits a 24dp title line.
  *
  * With [onCheckedChange] = null it is passive and the parent row must be the toggleable.
- * Otherwise it is its own toggle target and keeps the 48dp minimum touch size.
+ * Otherwise it is its own toggle target and keeps the 48dp minimum touch size; with
+ * [requiresUpgrade] it follows [proLockedToggleable].
  */
 @Composable
 fun CompactSwitch(
@@ -28,12 +29,14 @@ fun CompactSwitch(
     onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    requiresUpgrade: Boolean = false,
+    onUpgrade: (() -> Unit)? = null,
 ) {
     val switch = @Composable {
         Switch(
             checked = checked,
             onCheckedChange = null,
-            enabled = enabled,
+            enabled = enabled && !requiresUpgrade,
             modifier = Modifier.scaledLayout(SWITCH_SCALE),
         )
     }
@@ -42,13 +45,14 @@ fun CompactSwitch(
     } else {
         Box(
             modifier = modifier
-                .toggleable(
-                    value = checked,
-                    interactionSource = null,
+                .proLockedToggleable(
+                    checked = checked,
+                    requiresUpgrade = requiresUpgrade,
                     indication = ripple(bounded = false),
+                    onCheckedChange = onCheckedChange,
+                    onUpgrade = onUpgrade,
+                    upgradeLabel = stringResource(R.string.general_upgrade_action),
                     enabled = enabled,
-                    role = Role.Switch,
-                    onValueChange = onCheckedChange,
                 )
                 .sizeIn(minWidth = 48.dp, minHeight = 48.dp),
             // The visible switch, not its touch area, ends at the container's end padding
@@ -83,6 +87,8 @@ private fun CompactSwitchPreview() {
             CompactSwitch(checked = true, onCheckedChange = {})
             CompactSwitch(checked = false, onCheckedChange = {})
             CompactSwitch(checked = true, onCheckedChange = null, enabled = false)
+            CompactSwitch(checked = true, onCheckedChange = {}, requiresUpgrade = true)
+            CompactSwitch(checked = false, onCheckedChange = {}, requiresUpgrade = true)
         }
     }
 }

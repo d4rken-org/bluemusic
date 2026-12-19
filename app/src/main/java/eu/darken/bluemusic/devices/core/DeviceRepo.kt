@@ -11,12 +11,16 @@ import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.common.flow.replayingShare
 import eu.darken.bluemusic.common.hasApiLevel
+import eu.darken.bluemusic.common.upgrade.UpgradeRepo
+import eu.darken.bluemusic.common.upgrade.allowsProFeatures
 import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
 import eu.darken.bluemusic.devices.core.database.DeviceDatabase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.plus
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -31,16 +35,20 @@ class DeviceRepo @Inject constructor(
     private val deviceDatabase: DeviceDatabase,
     private val bluetoothRepo: BluetoothRepo,
     private val dispatcherProvider: DispatcherProvider,
+    upgradeRepo: UpgradeRepo,
 ) {
 
     private val deviceMutexes = ConcurrentHashMap<DeviceAddr, Mutex>()
 
     private fun mutexFor(address: DeviceAddr): Mutex = deviceMutexes.getOrPut(address) { Mutex() }
 
+    // Without Pro, Pro features read as their free defaults; getConfig and updateDevice use the stored config.
     val devices = combine(
         bluetoothRepo.state,
-        flow { emitAll(deviceDatabase.devices.getAllDevices()) }
-    ) { btState, managed ->
+        flow { emitAll(deviceDatabase.devices.getAllDevices()) },
+        upgradeRepo.upgradeInfo.map { it.allowsProFeatures }.distinctUntilChanged(),
+    ) { btState, stored, proAllowed ->
+        val managed = if (proAllowed) stored else stored.map { it.withoutProFeatures() }
         val pairedMap = btState.devices.associateBy { it.address }
         val mappings = managed
             .mapNotNull { config ->
@@ -118,6 +126,10 @@ class DeviceRepo @Inject constructor(
                 true
             }
         }
+
+    suspend fun getConfig(address: DeviceAddr): DeviceConfigEntity? = withContext(dispatcherProvider.IO) {
+        deviceDatabase.devices.getDevice(address)
+    }
 
     suspend fun isManaged(address: DeviceAddr): Boolean =
         deviceDatabase.devices.getDevice(address) != null

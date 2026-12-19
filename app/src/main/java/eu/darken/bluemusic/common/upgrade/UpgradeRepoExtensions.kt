@@ -15,6 +15,25 @@ private val TAG = logTag("Upgrade", "Repo", "Extensions")
 suspend fun UpgradeRepo.isPro(): Boolean = upgradeInfo.first().isPro
 
 /**
+ * Whether Pro features may run right now. The synchronous form of [isProSettled]'s deny rule: only a
+ * settled, error-free answer without a purchase turns them off, so a paying user is never stripped
+ * while billing is still connecting.
+ */
+val UpgradeRepo.Info.allowsProFeatures: Boolean
+    get() = isPro || !isSettled || error != null
+
+/**
+ * Gate for one-shot background actions that can't be undone, checked when they run. A settled,
+ * error-free answer without a purchase denies at once; anything else goes through [isProSettled].
+ */
+suspend fun UpgradeRepo.allowsProAction(timeout: Duration = 3.seconds): Boolean {
+    val current = upgradeInfo.first()
+    if (current.isPro) return true
+    if (current.isSettled && current.error == null) return false
+    return isProSettled(timeout)
+}
+
+/**
  * Pro check for backend safety-net gates (e.g. a tool's task-submit boundary).
  *
  * Deliberately generous — it prefers to fail open rather than block a paying user:

@@ -16,7 +16,7 @@ import eu.darken.bluemusic.common.theming.ThemeColor
 import eu.darken.bluemusic.common.theming.ThemeMode
 import eu.darken.bluemusic.common.theming.ThemeState
 import eu.darken.bluemusic.common.theming.ThemeStyle
-import eu.darken.bluemusic.common.theming.themeState
+import eu.darken.bluemusic.common.theming.appliedThemeState
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
 import eu.darken.bluemusic.common.upgrade.isProForUi
@@ -38,7 +38,7 @@ constructor(
     val events = SingleEventFlow<GeneralSettingsDialog>()
 
     val state = combine(
-        generalSettings.themeState,
+        generalSettings.appliedThemeState(upgradeRepo),
         flowOf(hasApiLevel(33)),
         upgradeRepo.upgradeInfo,
     ) { themeState, languageSwitcher, upgradeInfo ->

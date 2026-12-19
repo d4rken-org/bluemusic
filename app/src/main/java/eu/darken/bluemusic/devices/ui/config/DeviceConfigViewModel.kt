@@ -21,9 +21,11 @@ import eu.darken.bluemusic.common.upgrade.UpgradeRepo
 import eu.darken.bluemusic.common.upgrade.isProForUi
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.core.DeviceRepo
+import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
 import eu.darken.bluemusic.devices.core.ManagedDevice
 import eu.darken.bluemusic.devices.core.observeDevice
 import eu.darken.bluemusic.devices.core.ToggleResult
+import eu.darken.bluemusic.devices.core.toggleProFeature
 import eu.darken.bluemusic.devices.core.toggleVolumeLimit
 import eu.darken.bluemusic.devices.core.toggleVolumeLock
 import eu.darken.bluemusic.devices.core.updateVolume
@@ -99,6 +101,14 @@ class DeviceConfigViewModel @AssistedInject constructor(
     }.asStateFlow()
 
     private suspend fun currentState(): State = state.filterNotNull().first()
+
+    private suspend fun toggleGated(
+        isOn: (DeviceConfigEntity) -> Boolean,
+        set: (DeviceConfigEntity, Boolean) -> DeviceConfigEntity,
+    ) {
+        val result = deviceRepo.toggleProFeature(deviceAddress, upgradeRepo, isOn, set)
+        if (result == ToggleResult.NOT_PRO) events.emit(ConfigEvent.RequiresPro)
+    }
 
     @Volatile private var pendingLinkRequestId: Long? = null
 
@@ -223,14 +233,8 @@ class DeviceConfigViewModel @AssistedInject constructor(
             // upsell happens there when the switch is flipped.
             is ConfigAction.OnEqClicked -> navTo(Nav.Main.DeviceEq(deviceAddress))
 
-            is ConfigAction.OnToggleEq -> {
-                if (!upgradeRepo.isProForUi()) {
-                    events.emit(ConfigEvent.RequiresPro)
-                } else {
-                    deviceRepo.updateDevice(deviceAddress) { oldConfig ->
-                        oldConfig.copy(eqEnabled = !oldConfig.eqEnabled)
-                    }
-                }
+            is ConfigAction.OnToggleEq -> toggleGated({ it.eqEnabled }) { config, on ->
+                config.copy(eqEnabled = on)
             }
 
             is ConfigAction.OnRename -> {
@@ -242,14 +246,8 @@ class DeviceConfigViewModel @AssistedInject constructor(
                 events.emit(ConfigEvent.ShowRenameDialog(device.label))
             }
 
-            is ConfigAction.OnToggleAutoPlay -> {
-                if (!upgradeRepo.isProForUi()) {
-                    events.emit(ConfigEvent.RequiresPro)
-                } else {
-                    deviceRepo.updateDevice(deviceAddress) { oldConfig ->
-                        oldConfig.copy(autoplay = !oldConfig.autoplay)
-                    }
-                }
+            is ConfigAction.OnToggleAutoPlay -> toggleGated({ it.autoplay }) { config, on ->
+                config.copy(autoplay = on)
             }
 
             is ConfigAction.OnEditAutoplayKeycodesClicked -> {
@@ -278,14 +276,8 @@ class DeviceConfigViewModel @AssistedInject constructor(
                 oldConfig.copy(visibleAdjustments = if (oldConfig.visibleAdjustments == null) false else !oldConfig.visibleAdjustments)
             }
 
-            is ConfigAction.OnToggleShowHomeScreen -> {
-                if (!upgradeRepo.isProForUi()) {
-                    events.emit(ConfigEvent.RequiresPro)
-                } else {
-                    deviceRepo.updateDevice(deviceAddress) { oldConfig ->
-                        oldConfig.copy(showHomeScreen = !oldConfig.showHomeScreen)
-                    }
-                }
+            is ConfigAction.OnToggleShowHomeScreen -> toggleGated({ it.showHomeScreen }) { config, on ->
+                config.copy(showHomeScreen = on)
             }
 
             is ConfigAction.OnToggleVolumeLock -> {
@@ -316,16 +308,13 @@ class DeviceConfigViewModel @AssistedInject constructor(
                 oldConfig.copy(volumeRestoreOnRegain = !oldConfig.volumeRestoreOnRegain)
             }
 
-            is ConfigAction.OnToggleVolumeRateLimiter -> {
-                if (!upgradeRepo.isProForUi()) {
-                    events.emit(ConfigEvent.RequiresPro)
-                } else {
-                    deviceRepo.updateDevice(deviceAddress) { oldConfig ->
-                        oldConfig.copy(
-                            volumeRateLimiter = !oldConfig.volumeRateLimiter,
-                        )
-                    }
-                }
+            is ConfigAction.OnToggleVolumeRateLimiter -> toggleGated({ it.volumeRateLimiter }) { config, on ->
+                config.copy(volumeRateLimiter = on)
+            }
+
+            // A paying user whose billing hasn't settled yet still sees locked rows; they stay put.
+            is ConfigAction.OnUpgradeClicked -> {
+                if (!upgradeRepo.isProForUi()) events.emit(ConfigEvent.RequiresPro)
             }
 
             is ConfigAction.OnToggleVolume -> {

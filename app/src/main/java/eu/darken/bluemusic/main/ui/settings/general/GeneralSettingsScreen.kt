@@ -34,7 +34,6 @@ import eu.darken.bluemusic.common.compose.navigationBarBottomPadding
 import eu.darken.bluemusic.common.error.ErrorEventHandler
 import eu.darken.bluemusic.common.settings.EnumSelectorDialog
 import eu.darken.bluemusic.common.settings.SettingsCategoryHeader
-import eu.darken.bluemusic.common.settings.SettingsDivider
 import eu.darken.bluemusic.common.settings.SettingsPreferenceItem
 import eu.darken.bluemusic.common.theming.LocalIsDynamicColorActive
 import eu.darken.bluemusic.common.theming.ThemeColor
@@ -120,10 +119,8 @@ fun GeneralSettingsScreen(
                     requiresUpgrade = !state.isUpgraded,
                     subtitle = stringResource(R.string.ui_theme_mode_setting_explanation),
                     value = state.themeState.mode.label.get(context),
-                    showValueArrow = state.isUpgraded,
                     onClick = { onThemeRowClicked(GeneralSettingsDialog.THEME_MODE) },
                 )
-                SettingsDivider()
             }
 
             item {
@@ -133,10 +130,8 @@ fun GeneralSettingsScreen(
                     requiresUpgrade = !state.isUpgraded,
                     subtitle = stringResource(R.string.ui_theme_style_setting_explanation),
                     value = state.themeState.style.label.get(context),
-                    showValueArrow = state.isUpgraded,
                     onClick = { onThemeRowClicked(GeneralSettingsDialog.THEME_STYLE) },
                 )
-                SettingsDivider()
             }
 
             item {
@@ -150,10 +145,8 @@ fun GeneralSettingsScreen(
                         stringResource(R.string.ui_theme_color_setting_explanation)
                     },
                     value = if (isMaterialYou) null else state.themeState.color.label.get(context),
-                    showValueArrow = state.isUpgraded,
                     onClick = { onThemeRowClicked(GeneralSettingsDialog.THEME_COLOR) },
                 )
-                SettingsDivider()
             }
 
             onLanguageSwitcher?.let { action ->
@@ -164,7 +157,6 @@ fun GeneralSettingsScreen(
                         subtitle = stringResource(R.string.ui_language_override_desc),
                         onClick = { action.invoke() }
                     )
-                    SettingsDivider()
                 }
             }
         }

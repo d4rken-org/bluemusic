@@ -6,6 +6,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.performClick
@@ -48,6 +49,50 @@ class CompactSwitchTest : BaseComposeRobolectricTest() {
         composeRule.onNode(isToggleable())
             .assertWidthIsAtLeast(48.dp)
             .assertHeightIsAtLeast(48.dp)
+    }
+
+    private var upgrades = 0
+
+    private fun setLocked(checked: Boolean) {
+        composeRule.setContent {
+            PreviewWrapper {
+                CompactSwitch(
+                    checked = checked,
+                    onCheckedChange = { changes += it },
+                    requiresUpgrade = true,
+                    onUpgrade = { upgrades++ },
+                )
+            }
+        }
+    }
+
+    @Test
+    fun `a locked switch that is off opens the upgrade and never turns on`() {
+        setLocked(checked = false)
+
+        composeRule.onAllNodes(isToggleable()).assertCountEquals(0)
+        composeRule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+            .assertWidthIsAtLeast(48.dp)
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+
+        composeRule.runOnIdle {
+            upgrades shouldBe 1
+            changes shouldBe emptyList()
+        }
+    }
+
+    @Test
+    fun `a locked switch that is on is still a button that only opens the upgrade`() {
+        setLocked(checked = true)
+
+        composeRule.onAllNodes(isToggleable()).assertCountEquals(0)
+        composeRule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)).performClick()
+
+        composeRule.runOnIdle {
+            upgrades shouldBe 1
+            changes shouldBe emptyList()
+        }
     }
 
     @Test

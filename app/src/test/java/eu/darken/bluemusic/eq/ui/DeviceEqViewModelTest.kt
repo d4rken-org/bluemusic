@@ -3,6 +3,7 @@ package eu.darken.bluemusic.eq.ui
 import eu.darken.bluemusic.bluetooth.core.SourceDevice
 import eu.darken.bluemusic.bluetooth.core.SourceDeviceWrapper
 import eu.darken.bluemusic.common.navigation.NavigationController
+import eu.darken.bluemusic.common.upgrade.UpgradeRepo
 import eu.darken.bluemusic.devices.core.DeviceConfigSaver
 import eu.darken.bluemusic.devices.core.DeviceRepo
 import eu.darken.bluemusic.devices.core.ManagedDevice
@@ -19,18 +20,23 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import testhelpers.BaseTest
 import testhelpers.coroutine.TestDispatcherProvider
+import testhelpers.upgrade.FakeUpgradeInfo
+import testhelpers.upgrade.fakeUpgradeInfos
 import testhelpers.upgrade.mockUpgradeRepo
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -73,6 +79,7 @@ class DeviceEqViewModelTest : BaseTest() {
         repo: DeviceRepo,
         saver: DeviceConfigSaver,
         dispatcher: CoroutineDispatcher = UnconfinedTestDispatcher(testScheduler),
+        upgradeRepo: UpgradeRepo = mockUpgradeRepo(),
     ) = DeviceEqViewModel(
         deviceAddress = address,
         deviceRepo = repo,
@@ -86,13 +93,68 @@ class DeviceEqViewModelTest : BaseTest() {
             every { sessionState } returns MutableStateFlow(EqSessionState())
         },
         configSaver = saver,
-        upgradeRepo = mockUpgradeRepo(),
+        upgradeRepo = upgradeRepo,
         eqAppResolver = mockk<EqAppResolver>().apply {
             coEvery { resolved(any()) } answers { firstArg() }
         },
         dispatcherProvider = TestDispatcherProvider(dispatcher),
         navCtrl = mockk<NavigationController>(relaxed = true),
     )
+
+    private fun toggleRepo(config: DeviceConfigEntity, updates: MutableList<(DeviceConfigEntity) -> DeviceConfigEntity>) =
+        mockk<DeviceRepo>(relaxed = true).apply {
+            every { devices } returns MutableStateFlow(listOf(device.copy(config = config)))
+            coEvery { getConfig(address) } returns config
+            coEvery { updateDevice(address, capture(updates)) } returns Unit
+        }
+
+    @Test
+    fun `a free user cannot turn the stored equalizer off either`() = runTest {
+        val on = DeviceConfigEntity(address = address, eqEnabled = true)
+        val updates = mutableListOf<(DeviceConfigEntity) -> DeviceConfigEntity>()
+        val repo = toggleRepo(on, updates)
+        val free = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
+        val vm = viewModel(repo, DeviceConfigSaver(backgroundScope, repo), upgradeRepo = free)
+
+        val event = async { vm.events.first() }
+        runCurrent()
+        vm.onToggleEq()
+        advanceUntilIdle()
+
+        event.await() shouldBe DeviceEqViewModel.Event.RequiresPro
+        updates shouldBe emptyList()
+    }
+
+    @Test
+    fun `a free user's upgrade tap opens the upgrade`() = runTest {
+        val repo = toggleRepo(DeviceConfigEntity(address = address), mutableListOf())
+        val free = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
+        val vm = viewModel(repo, DeviceConfigSaver(backgroundScope, repo), upgradeRepo = free)
+
+        val event = async { vm.events.first() }
+        runCurrent()
+        vm.onUpgrade()
+        advanceUntilIdle()
+
+        event.await() shouldBe DeviceEqViewModel.Event.RequiresPro
+    }
+
+    @Test
+    fun `a free user turning the equalizer on is sent to the upgrade`() = runTest {
+        val off = DeviceConfigEntity(address = address, eqEnabled = false)
+        val updates = mutableListOf<(DeviceConfigEntity) -> DeviceConfigEntity>()
+        val repo = toggleRepo(off, updates)
+        val free = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
+        val vm = viewModel(repo, DeviceConfigSaver(backgroundScope, repo), upgradeRepo = free)
+
+        val event = async { vm.events.first() }
+        runCurrent()
+        vm.onToggleEq()
+        advanceUntilIdle()
+
+        event.await() shouldBe DeviceEqViewModel.Event.RequiresPro
+        updates shouldBe emptyList()
+    }
 
     @Test
     fun `a committed curve is stored even when the screen is left right away`() = runTest {

@@ -1,5 +1,6 @@
 package eu.darken.bluemusic.devices.ui.volumelimit
 
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -13,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.twotone.Info
@@ -32,7 +32,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -45,6 +44,7 @@ import eu.darken.bluemusic.common.compose.horizontalCutoutPadding
 import eu.darken.bluemusic.common.compose.navigationBarBottomPadding
 import eu.darken.bluemusic.common.error.ErrorEventHandler
 import eu.darken.bluemusic.common.navigation.Nav
+import eu.darken.bluemusic.common.settings.proLockedToggleable
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.ui.icon
 import eu.darken.bluemusic.monitor.core.audio.AudioStream
@@ -74,6 +74,7 @@ fun VolumeLimitScreenHost(
             state = it,
             onNavigateBack = { vm.navUp() },
             onToggleLimit = { vm.onToggleLimit() },
+            onUpgrade = { vm.onUpgrade() },
             onLimitChange = { type, min, max -> vm.onLimitChanged(type, min, max) },
         )
     }
@@ -84,6 +85,7 @@ fun VolumeLimitScreen(
     state: VolumeLimitViewModel.State,
     onNavigateBack: () -> Unit,
     onToggleLimit: () -> Unit,
+    onUpgrade: () -> Unit,
     onLimitChange: (AudioStream.Type, Float?, Float?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -134,6 +136,7 @@ fun VolumeLimitScreen(
                     isEnabled = device.volumeLimit,
                     isProVersion = state.isProVersion,
                     onToggleLimit = onToggleLimit,
+                    onUpgrade = onUpgrade,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
@@ -174,7 +177,7 @@ fun VolumeLimitScreen(
 }
 
 /**
- * The whole row is one toggle target, so the switch itself takes no click of its own: two
+ * The whole row is one tap target, so the switch itself takes no click of its own: two
  * accessibility actions for the same thing would only be read out twice.
  */
 @Composable
@@ -182,6 +185,7 @@ private fun EnableCard(
     isEnabled: Boolean,
     isProVersion: Boolean,
     onToggleLimit: () -> Unit,
+    onUpgrade: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -191,10 +195,13 @@ private fun EnableCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .toggleable(
-                    value = isEnabled,
-                    role = Role.Switch,
-                    onValueChange = { onToggleLimit() },
+                .proLockedToggleable(
+                    checked = isEnabled,
+                    requiresUpgrade = !isProVersion,
+                    indication = LocalIndication.current,
+                    onCheckedChange = { onToggleLimit() },
+                    onUpgrade = onUpgrade,
+                    upgradeLabel = stringResource(R.string.general_upgrade_action),
                 )
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -221,6 +228,7 @@ private fun EnableCard(
             Switch(
                 checked = isEnabled,
                 onCheckedChange = null,
+                enabled = isProVersion,
             )
         }
     }
@@ -285,6 +293,7 @@ private fun VolumeLimitScreenPreview() {
             state = previewState(),
             onNavigateBack = {},
             onToggleLimit = {},
+            onUpgrade = {},
             onLimitChange = { _, _, _ -> },
         )
     }
@@ -298,6 +307,7 @@ private fun VolumeLimitScreenDisabledPreview() {
             state = previewState(isEnabled = false, isProVersion = false),
             onNavigateBack = {},
             onToggleLimit = {},
+            onUpgrade = {},
             onLimitChange = { _, _, _ -> },
         )
     }
@@ -311,6 +321,7 @@ private fun VolumeLimitScreenNoStreamsPreview() {
             state = previewState(managesStreams = false),
             onNavigateBack = {},
             onToggleLimit = {},
+            onUpgrade = {},
             onLimitChange = { _, _, _ -> },
         )
     }

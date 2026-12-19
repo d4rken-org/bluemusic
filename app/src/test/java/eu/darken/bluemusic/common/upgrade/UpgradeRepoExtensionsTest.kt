@@ -265,4 +265,38 @@ class UpgradeRepoExtensionsTest : BaseTest() {
         }
         repo.isProForUi() shouldBe true
     }
+
+    // region allowsProFeatures / allowsProAction
+
+    @Test
+    fun `pro features run with pro, while unsettled and on an error, never for a settled free user`() {
+        FakeInfo(isPro = true, isSettled = true).allowsProFeatures shouldBe true
+        FakeInfo(isPro = false, isSettled = false).allowsProFeatures shouldBe true
+        FakeInfo(isPro = false, isSettled = true, error = RuntimeException()).allowsProFeatures shouldBe true
+        FakeInfo(isPro = false, isSettled = true).allowsProFeatures shouldBe false
+    }
+
+    @Test
+    fun `a one-shot action is denied at once for a settled free user`() = runTest {
+        val repo = FakeRepo(pro = false, settled = true)
+
+        repo.allowsProAction() shouldBe false
+        repo.refreshCalls shouldBe 0
+        currentTime shouldBe 0
+    }
+
+    @Test
+    fun `a one-shot action is allowed at once for a pro user`() = runTest {
+        FakeRepo(pro = true, settled = true).allowsProAction() shouldBe true
+    }
+
+    @Test
+    fun `a one-shot action waits for billing to settle`() = runTest {
+        val repo = FakeRepo(pro = false, settled = false).apply { onRefresh = { settle(pro = false) } }
+
+        repo.allowsProAction() shouldBe false
+        repo.refreshCalls shouldBe 1
+    }
+
+    // endregion
 }
