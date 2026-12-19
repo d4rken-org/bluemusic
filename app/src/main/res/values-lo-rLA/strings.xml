@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">ລືມ</string>
     <string name="devices_device_config_remove_device_confirmation">ລືມ %s ຈາກອຸປະກອນທີ່ຈັດການບໍ?</string>
     <string name="devices_device_config_rename_device_action">ເປລີ່ຍຊື່</string>
-    <string name="devices_device_config_enabled_label">ເອີນໃຊ້ງານ</string>
-    <string name="devices_device_config_enabled_desc">ຕອບສນອງຕ່ອອຸປະກອນນີ້ເມື່ອຕ່ອ</string>
     <string name="devices_device_config_equalizer_label">ອີຄວາໄລເຊີ</string>
     <string name="devices_device_config_equalizer_desc">ປັບແຕ່ງແຖບອີຄິວອລາຍເຊີ ແລະ ການເພີ່ມສຽງດັງສຳລັບອຸປະກອນນີ້. ໃຊ້ໄດ້ສະເພາະກັບແອັບເພງທີ່ຮອງຮັບອີຄິວອລາຍເຊີລະບົບຂອງ Android ເທົ່ານັ້ນ.</string>
     <string name="devices_device_config_equalizer_boost_label">ການເພີ່ມສຽງດັງ: %1$s</string>

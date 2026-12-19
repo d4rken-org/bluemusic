@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Kalimutan</string>
     <string name="devices_device_config_remove_device_confirmation">Kalimutan ang %s mula sa mga pinamamahalaaang device?</string>
     <string name="devices_device_config_rename_device_action">Palitan ng pangalan</string>
-    <string name="devices_device_config_enabled_label">Pinagana</string>
-    <string name="devices_device_config_enabled_desc">Tumugon sa device na ito kapag nakakonekta</string>
     <string name="devices_device_config_equalizer_label">Equalizer</string>
     <string name="devices_device_config_equalizer_desc">I-tune ang mga band ng equalizer at volume boost para sa device na ito. Gumagana lamang ito sa mga music app na sumusuporta sa system equalizer ng Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Volume boost: %1$s</string>

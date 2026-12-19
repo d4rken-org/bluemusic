@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Quên</string>
     <string name="devices_device_config_remove_device_confirmation">Quên %s khỏi danh sách thiết bị được quản lý?</string>
     <string name="devices_device_config_rename_device_action">Đổi tên</string>
-    <string name="devices_device_config_enabled_label">Được kích hoạt</string>
-    <string name="devices_device_config_enabled_desc">Phản ứng với thiết bị này khi được kết nối</string>
     <string name="devices_device_config_equalizer_label">Bộ cân bằng âm</string>
     <string name="devices_device_config_equalizer_desc">Điều chỉnh các dải bộ cân bằng và tăng âm lượng cho thiết bị này. Chỉ hoạt động với các ứng dụng nhạc hỗ trợ bộ cân bằng hệ thống của Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Tăng âm lượng: %1$s</string>

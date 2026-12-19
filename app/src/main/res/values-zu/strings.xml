@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Libala</string>
     <string name="devices_device_config_remove_device_confirmation">Libala %s ezidivaysini eziphathwayo?</string>
     <string name="devices_device_config_rename_device_action">Phinda uqambe igama</string>
-    <string name="devices_device_config_enabled_label">Kunikwe amandla</string>
-    <string name="devices_device_config_enabled_desc">Phendula kule divayisi uma ixhunyiwe</string>
     <string name="devices_device_config_equalizer_label">I-Equalizer</string>
     <string name="devices_device_config_equalizer_desc">Lungiselela ibhendi ye-equalizer kanye nokukhulisa ivolumu ngalesisitho. Isebenza kuphela ngezinhlelo zokuhlabelela ezisekela i-equalizer yesistimu ye-Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Ukukhulisa ivolumu: %1$s</string>

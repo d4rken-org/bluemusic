@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Elfelejt</string>
     <string name="devices_device_config_remove_device_confirmation">Elfelejted a(z) %s eszközt a kezelt eszközök közül?</string>
     <string name="devices_device_config_rename_device_action">Átnevezés</string>
-    <string name="devices_device_config_enabled_label">Engedélyezve</string>
-    <string name="devices_device_config_enabled_desc">Reagáljon erre az eszközre, amikor csatlakozik</string>
     <string name="devices_device_config_equalizer_label">Hangszínszabályzó</string>
     <string name="devices_device_config_equalizer_desc">Beállíthatod az eszköz hangszínszabályzó-sávjait és hangerő-fokozását. Csak azokkal a zenealkalmazásokkal működik, amelyek támogatják az Android rendszer-hangszínszabályzóját.</string>
     <string name="devices_device_config_equalizer_boost_label">Hangerőfokozás: %1$s</string>

@@ -1,5 +1,8 @@
 package eu.darken.bluemusic.devices.ui.config
 
+import eu.darken.bluemusic.devices.ui.config.components.DeviceConfigMenu
+import eu.darken.bluemusic.devices.ui.config.components.DeviceDisabledBanner
+import eu.darken.bluemusic.devices.ui.companion.CompanionLinkedInfo
 import android.os.Build
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
@@ -94,7 +97,6 @@ import eu.darken.bluemusic.common.settings.SettingsPreferenceItem
 import eu.darken.bluemusic.common.settings.SettingsSwitchItem
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.ui.config.components.DeviceHeaderCard
-import eu.darken.bluemusic.devices.ui.config.components.DeviceStatusCard
 import eu.darken.bluemusic.devices.ui.config.components.SectionHeader
 import eu.darken.bluemusic.devices.ui.config.components.VolumeLimitCard
 import eu.darken.bluemusic.devices.ui.config.components.volumeLimitSummaries
@@ -423,6 +425,14 @@ fun DeviceConfigScreen(
                         )
                     }
                 },
+                actions = {
+                    DeviceConfigMenu(
+                        isEnabled = device.isEnabled,
+                        onRename = { onAction(ConfigAction.OnRenameClicked) },
+                        onToggleEnabled = { onAction(ConfigAction.OnToggleEnabled) },
+                        onForget = { onAction(ConfigAction.DeleteDevice()) },
+                    )
+                },
                 scrollBehavior = scrollBehavior
             )
         },
@@ -440,34 +450,33 @@ fun DeviceConfigScreen(
         ) {
             // Device Header Card
             item {
+                val hasBanners = !device.isEnabled || state.needsCompanionLink || state.isCompanionLinked
                 DeviceHeaderCard(
                     device = device,
-                    onRenameClick = { onAction(ConfigAction.OnRenameClicked) },
-                    onDeleteClick = { onAction(ConfigAction.DeleteDevice()) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    content = if (hasBanners) {
+                        {
+                            if (!device.isEnabled) {
+                                DeviceDisabledBanner(onEnable = { onAction(ConfigAction.OnToggleEnabled) })
+                            }
+                            if (state.needsCompanionLink) {
+                                CompanionLinkBanner(
+                                    isRequired = state.isCompanionLinkRequired,
+                                    onClick = { onAction(ConfigAction.OnLinkCompanion) },
+                                    onLearnMore = { onAction(ConfigAction.OnOpenCompanionLinkDocs) },
+                                )
+                            } else if (state.isCompanionLinked) {
+                                CompanionLinkedInfo(
+                                    onLearnMore = { onAction(ConfigAction.OnOpenCompanionLinkDocs) },
+                                )
+                            }
+                        }
+                    } else {
+                        null
+                    },
                 )
-            }
-
-            // Device Status Card
-            item {
-                DeviceStatusCard(
-                    device = device,
-                    onToggleEnabled = { onAction(ConfigAction.OnToggleEnabled) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
-                )
-            }
-
-            if (state.needsCompanionLink) {
-                item {
-                    CompanionLinkBanner(
-                        onClick = { onAction(ConfigAction.OnLinkCompanion) },
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    )
-                }
             }
 
             // Volume Controls Section

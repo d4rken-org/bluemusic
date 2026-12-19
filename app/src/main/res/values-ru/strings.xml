@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Удалить</string>
     <string name="devices_device_config_remove_device_confirmation">Удалить %s из управляемых устройств?</string>
     <string name="devices_device_config_rename_device_action">Переименовать</string>
-    <string name="devices_device_config_enabled_label">Включено</string>
-    <string name="devices_device_config_enabled_desc">Реагировать на это устройство при подключении</string>
     <string name="devices_device_config_equalizer_label">Эквалайзер</string>
     <string name="devices_device_config_equalizer_desc">Настрой полосы эквалайзера и усиление громкости для этого устройства. Работает только с музыкальными приложениями, поддерживающими системный эквалайзер Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Усиление громкости: %1$s</string>

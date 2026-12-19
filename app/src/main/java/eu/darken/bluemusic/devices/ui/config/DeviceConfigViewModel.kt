@@ -1,5 +1,8 @@
 package eu.darken.bluemusic.devices.ui.config
 
+import eu.darken.bluemusic.monitor.core.companion.CompanionLinkState
+import eu.darken.bluemusic.common.BlueMusicLinks
+import eu.darken.bluemusic.common.WebpageTool
 import android.annotation.SuppressLint
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -51,12 +54,16 @@ class DeviceConfigViewModel @AssistedInject constructor(
     navCtrl: NavigationController,
     private val permissionHelper: PermissionHelper,
     private val companionAudioAccess: CompanionAudioAccess,
+    private val webpageTool: WebpageTool,
 ) : ViewModel4(dispatcherProvider, logTag("Devices", "Config", "VM"), navCtrl) {
 
     data class State(
         val device: ManagedDevice,
-        /** Android 17: the device needs a companion link before BlueMusic can set its volumes. */
+        /** The device can be linked as companion device and isn't. */
         val needsCompanionLink: Boolean = false,
+        /** Android 17: without the link BlueMusic can't set the device's volumes. */
+        val isCompanionLinkRequired: Boolean = false,
+        val isCompanionLinked: Boolean = false,
         val isProVersion: Boolean = false,
         val isLoading: Boolean = true,
         val error: String? = null,
@@ -94,6 +101,8 @@ class DeviceConfigViewModel @AssistedInject constructor(
         State(
             device = device,
             needsCompanionLink = linkStates[device.address].needsLink,
+            isCompanionLinkRequired = companionAudioAccess.isAudioHardeningApplicable,
+            isCompanionLinked = linkStates[device.address] == CompanionLinkState.LINKED,
             isProVersion = upgradeInfo.allowsProFeatures,
             launchAppLabel = launchAppLabel,
             launchAppLabels = launchAppLabels,
@@ -152,6 +161,10 @@ class DeviceConfigViewModel @AssistedInject constructor(
                     LinkRequest.Failed -> events.emit(ConfigEvent.CompanionLinkFailed)
                     LinkRequest.Busy, LinkRequest.Cancelled -> Unit
                 }
+            }
+
+            is ConfigAction.OnOpenCompanionLinkDocs -> {
+                webpageTool.open(BlueMusicLinks.COMPANION_LINK)
             }
 
             is ConfigAction.OnConfirmDelete -> {

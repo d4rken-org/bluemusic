@@ -9,6 +9,7 @@ import eu.darken.bluemusic.common.debug.logging.Logging.Priority.INFO
 import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.devices.core.DeviceRepo
+import eu.darken.bluemusic.devices.core.ManagedDevice
 import eu.darken.bluemusic.devices.core.currentDevices
 import eu.darken.bluemusic.monitor.core.WakeLockManager
 import eu.darken.bluemusic.monitor.core.modules.ConnectionModule
@@ -78,6 +79,17 @@ class KeepAwakeModule @Inject internal constructor(
                 }
             }
         }
+    }
+
+    /**
+     * A monitor session that starts while a keep-awake device is already connected, e.g. after the process was
+     * killed, never sees its Connected event. Holds the wakelock without waking the screen.
+     */
+    suspend fun restoreForSession(devices: Collection<ManagedDevice>) {
+        val keepAwake = devices.filter { it.isActive && it.keepAwake }
+        if (keepAwake.isEmpty()) return
+        log(TAG) { "KeepAwake restored for session: ${keepAwake.map { it.address }}" }
+        wakeLockManager.setWakeLock(true)
     }
 
     @Module @InstallIn(SingletonComponent::class)

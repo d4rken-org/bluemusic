@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">మరచిపో</string>
     <string name="devices_device_config_remove_device_confirmation">నిర్వహించిన పరికరాల నుండి %s ని మరచిపోవాలా?</string>
     <string name="devices_device_config_rename_device_action">పేరు మార్చు</string>
-    <string name="devices_device_config_enabled_label">ప్రారంభించబడిన</string>
-    <string name="devices_device_config_enabled_desc">కనెక్ట్ అయినప్పుడు ఈ పరికరానికి స్పందించు</string>
     <string name="devices_device_config_equalizer_label">ఈక్వలైజర్</string>
     <string name="devices_device_config_equalizer_desc">ఈ పరికరం కోసం ఈక్వలైజర్ బ్యాండ్‌లను సర్దుకుని వాల్యూమ్ బూస్ట్‌ను సెట్ చేయండి. ఆండ్రాయిడ్ సిస్టమ్ ఈక్వలైజర్‌ను సపోర్ట్ చేసే సంగీత అనువర్తనాలతో మాత్రమే పనిచేస్తుంది.</string>
     <string name="devices_device_config_equalizer_boost_label">వాల్యూమ్ బూస్ట్: %1$s</string>

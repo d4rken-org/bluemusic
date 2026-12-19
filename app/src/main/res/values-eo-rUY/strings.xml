@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Forgesi</string>
     <string name="devices_device_config_remove_device_confirmation">Forgesi %s el administrataj aparatoj?</string>
     <string name="devices_device_config_rename_device_action">Renomi</string>
-    <string name="devices_device_config_enabled_label">Ebligita</string>
-    <string name="devices_device_config_enabled_desc">Reagi al ĉi tiu aparato kiam konektita</string>
     <string name="devices_device_config_equalizer_label">Egalizilo</string>
     <string name="devices_device_config_equalizer_desc">Agordi la egalizilan bendojn kaj voluman pliigaĵon por ĉi tiu aparato. Laboras nur kun muzikaj aplikoj, kiuj subtenas la sistema egalizilo de Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Voluma pliigaĵo: %1$s</string>

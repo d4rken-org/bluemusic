@@ -1,72 +1,89 @@
 package eu.darken.bluemusic.devices.ui.companion
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.VolumeUp
-import androidx.compose.material3.Icon
+import androidx.compose.material.icons.outlined.AddLink
+import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import eu.darken.bluemusic.R
+import eu.darken.bluemusic.common.compose.InlineBanner
 import eu.darken.bluemusic.common.compose.Preview2
 import eu.darken.bluemusic.common.compose.PreviewWrapper
 
+/**
+ * Offers the companion link of one device. [isRequired] on Android 17, where unlinked devices lose background volume
+ * control; otherwise the link is optional and [onDismiss] may hide the prompt.
+ */
 @Composable
 fun CompanionLinkBanner(
+    isRequired: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onLearnMore: (() -> Unit)? = null,
+    onDismiss: (() -> Unit)? = null,
 ) {
-    Surface(
+    InlineBanner(
+        icon = Icons.Outlined.AddLink,
+        title = stringResource(R.string.companion_link_banner_title),
+        message = stringResource(
+            if (isRequired) R.string.companion_link_banner_required_message
+            else R.string.companion_link_banner_optional_message
+        ),
+        iconTint = MaterialTheme.colorScheme.tertiary,
+        containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.4f),
         onClick = onClick,
-        color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.4f),
-        shape = RoundedCornerShape(12.dp),
-        modifier = modifier
-            .fillMaxWidth()
-            .semantics(mergeDescendants = true) {},
-    ) {
-        Column(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Outlined.VolumeUp,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.tertiary,
-                    modifier = Modifier
-                        .padding(end = 8.dp)
-                        .size(20.dp),
-                )
-                Text(
-                    text = stringResource(R.string.companion_link_banner_title),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f),
-                )
-            }
-            Text(
-                text = stringResource(R.string.companion_link_banner_message),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-                modifier = Modifier.padding(top = 4.dp),
-            )
-        }
+        onDismiss = onDismiss,
+        actions = onLearnMore?.let { { LearnMoreButton(it) } },
+        modifier = modifier,
+    )
+}
+
+/** Shown on the device config screen once the device is linked. */
+@Composable
+fun CompanionLinkedInfo(
+    onLearnMore: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    InlineBanner(
+        icon = Icons.Outlined.Link,
+        title = stringResource(R.string.companion_link_linked_title),
+        iconTint = MaterialTheme.colorScheme.tertiary,
+        actions = { LearnMoreButton(onLearnMore) },
+        modifier = modifier,
+    )
+}
+
+@Composable
+private fun LearnMoreButton(onClick: () -> Unit) {
+    TextButton(onClick = onClick) {
+        Text(text = stringResource(R.string.general_learn_more_action))
     }
 }
 
 @Preview2
 @Composable
-private fun CompanionLinkBannerPreview() = PreviewWrapper {
-    CompanionLinkBanner(onClick = {})
+private fun CompanionLinkBannerRequiredPreview() = PreviewWrapper {
+    CompanionLinkBanner(isRequired = true, onClick = {})
+}
+
+@Preview2
+@Composable
+private fun CompanionLinkBannerOptionalPreview() = PreviewWrapper {
+    CompanionLinkBanner(isRequired = false, onClick = {}, onDismiss = {})
+}
+
+@Preview2
+@Composable
+private fun CompanionLinkBannerLearnMorePreview() = PreviewWrapper {
+    CompanionLinkBanner(isRequired = true, onClick = {}, onLearnMore = {})
+}
+
+@Preview2
+@Composable
+private fun CompanionLinkedInfoPreview() = PreviewWrapper {
+    CompanionLinkedInfo(onLearnMore = {})
 }

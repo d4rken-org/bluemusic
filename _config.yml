@@ -15,6 +15,7 @@ author: "by Matthias Urhahn"
 include:
   - PRIVACY_POLICY.md
   - CHANGELOG.md
+  - COMPANION_LINK.md
 exclude:
   - buildSrc
   - gradle/wrapper

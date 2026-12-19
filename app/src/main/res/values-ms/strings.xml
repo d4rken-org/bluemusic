@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Lupakan</string>
     <string name="devices_device_config_remove_device_confirmation">Lupakan %s dari peranti terurus?</string>
     <string name="devices_device_config_rename_device_action">Namakan semula</string>
-    <string name="devices_device_config_enabled_label">Didayakan</string>
-    <string name="devices_device_config_enabled_desc">Bertindak balas kepada peranti ini apabila bersambung</string>
     <string name="devices_device_config_equalizer_label">Penyama</string>
     <string name="devices_device_config_equalizer_desc">Laraskan jalur penyama dan penambahan kelantangan untuk peranti ini. Hanya berfungsi dengan apl muzik yang menyokong penyama sistem Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Penambahan kelantangan: %1$s</string>

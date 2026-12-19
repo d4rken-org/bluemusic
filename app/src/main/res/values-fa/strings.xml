@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">فراموش کن</string>
     <string name="devices_device_config_remove_device_confirmation">آیا %s از دستگاه‌های مدیریت‌شده حذف شود؟</string>
     <string name="devices_device_config_rename_device_action">تغییر نام</string>
-    <string name="devices_device_config_enabled_label">فعال</string>
-    <string name="devices_device_config_enabled_desc">هنگام اتصال این دستگاه واکنش نشان بده</string>
     <string name="devices_device_config_equalizer_label">اکوالایزر</string>
     <string name="devices_device_config_equalizer_desc">باندهای اکولایزر و افزایش صدا را برای این دستگاه تنظیم کنید. تنها با برنامه‌های موسیقی که از اکولایزر سیستمی اندروید پشتیبانی می‌کنند کار می‌کند.</string>
     <string name="devices_device_config_equalizer_boost_label">افزایش صدا: %1$s</string>

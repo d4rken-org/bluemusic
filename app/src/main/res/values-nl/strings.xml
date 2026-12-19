@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Vergeten</string>
     <string name="devices_device_config_remove_device_confirmation">%s vergeten uit beheerde apparaten?</string>
     <string name="devices_device_config_rename_device_action">Hernoemen</string>
-    <string name="devices_device_config_enabled_label">Ingeschakeld</string>
-    <string name="devices_device_config_enabled_desc">Reageer op dit apparaat wanneer verbonden</string>
     <string name="devices_device_config_equalizer_label">Equalizer</string>
     <string name="devices_device_config_equalizer_desc">Stel equalizerbanden en volumeverhoging in voor dit apparaat. Werkt alleen met muziek-apps die systeemequalizers ondersteunen.</string>
     <string name="devices_device_config_equalizer_boost_label">Volumeverhoging: %1$s</string>

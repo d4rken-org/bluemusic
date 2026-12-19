@@ -54,7 +54,9 @@ class AudioAccessGuard @Inject constructor(
             companionAudioAccess.linkStates,
             companionAudioAccess.isSynced,
             devicesSettings.isEnabled.flow,
-        ) { devices, linkStates, isSynced, isMonitoringEnabled ->
+            // A linked device leaving can take the system's temporary battery exemption with it.
+            companionAudioAccess.presenceChanges,
+        ) { devices, linkStates, isSynced, isMonitoringEnabled, _ ->
             Snapshot(devices, linkStates, isSynced, isMonitoringEnabled)
         }
             .filter { it.isSynced }

@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Glöm</string>
     <string name="devices_device_config_remove_device_confirmation">Glöm %s från hanterade enheter?</string>
     <string name="devices_device_config_rename_device_action">Döp om</string>
-    <string name="devices_device_config_enabled_label">Aktiverad</string>
-    <string name="devices_device_config_enabled_desc">Reagera på denna enhet när den ansluts</string>
     <string name="devices_device_config_equalizer_label">Equalizer</string>
     <string name="devices_device_config_equalizer_desc">Justera equalizerband och volymförstärkning för den här enheten. Fungerar bara med musikappar som stöder Androids systemequalizer.</string>
     <string name="devices_device_config_equalizer_boost_label">Volymförstärkning: %1$s</string>

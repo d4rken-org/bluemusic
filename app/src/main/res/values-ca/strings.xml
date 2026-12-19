@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Oblida</string>
     <string name="devices_device_config_remove_device_confirmation">Vols oblidar %s dels dispositius gestionats?</string>
     <string name="devices_device_config_rename_device_action">Reanomena</string>
-    <string name="devices_device_config_enabled_label">Activat</string>
-    <string name="devices_device_config_enabled_desc">Reacciona a aquest dispositiu quan es connecti</string>
     <string name="devices_device_config_equalizer_label">Equalitzador</string>
     <string name="devices_device_config_equalizer_desc">Ajusta les bandes de l\'equalizador i la potència de volum per a aquest dispositiu. Només funciona amb aplicacions de música que admeten l\'equalizador del sistema d\'Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Potència de volum: %1$s</string>

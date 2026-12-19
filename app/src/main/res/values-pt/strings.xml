@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Esquecer</string>
     <string name="devices_device_config_remove_device_confirmation">Esquecer %s dos dispositivos geridos?</string>
     <string name="devices_device_config_rename_device_action">Renomear</string>
-    <string name="devices_device_config_enabled_label">Ativado</string>
-    <string name="devices_device_config_enabled_desc">Reagir a este dispositivo quando conectado</string>
     <string name="devices_device_config_equalizer_label">Equalizador</string>
     <string name="devices_device_config_equalizer_desc">Ajusta as bandas do equalizador e o reforço de volume para este dispositivo. Só funciona com apps de música que suportam o equalizador de sistema do Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Reforço de volume: %1$s</string>

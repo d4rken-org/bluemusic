@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Harro</string>
     <string name="devices_device_config_remove_device_confirmation">Harro %s nga pajisjet e menaxhuara?</string>
     <string name="devices_device_config_rename_device_action">Riemëro</string>
-    <string name="devices_device_config_enabled_label">Aktivizuar</string>
-    <string name="devices_device_config_enabled_desc">Reago ndaj kësaj pajisjeje kur lidhet</string>
     <string name="devices_device_config_equalizer_label">Ekualizues</string>
     <string name="devices_device_config_equalizer_desc">Rregullo brezat e ekualizatorit dhe përforcimin e volumit për këtë pajisje. Funksionon vetëm me aplikacione muzike që mbështesin ekualizatorin e sistemit të Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Përforcimi i volumit: %1$s</string>

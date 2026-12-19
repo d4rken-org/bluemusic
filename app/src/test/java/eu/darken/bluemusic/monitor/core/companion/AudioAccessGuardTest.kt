@@ -163,4 +163,18 @@ class AudioAccessGuardTest {
 
         verify(exactly = 1) { notifications.clearLinkNeeded(airpods) }
     }
+
+    @Test
+    fun `an unlinked device is notified once a linked device leaves and takes the exemption along`() {
+        val states = mapOf(airpods to CompanionLinkState.LINKED, car to CompanionLinkState.UNLINKED)
+        every { audioControl.canControl(any()) } returns true
+
+        guard.reconcile(listOf(device(airpods), device(car)), states, isMonitoringEnabled = true)
+        verify(exactly = 0) { notifications.showLinkNeeded(any(), any()) }
+
+        every { audioControl.canControl(any()) } returns false
+        guard.reconcile(listOf(device(airpods, connected = false), device(car)), states, isMonitoringEnabled = true)
+
+        verify(exactly = 1) { notifications.showLinkNeeded(car, any()) }
+    }
 }

@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Διαγραφή</string>
     <string name="devices_device_config_remove_device_confirmation">Να διαγράφει %s από τις διαχειρισμένες συσκευές;</string>
     <string name="devices_device_config_rename_device_action">Μετονομασία</string>
-    <string name="devices_device_config_enabled_label">Ενεργοποιημένο</string>
-    <string name="devices_device_config_enabled_desc">Αντίδραση σε αυτή τη συσκευή όταν συνδέεται</string>
     <string name="devices_device_config_equalizer_label">Ισοσταθμιστής</string>
     <string name="devices_device_config_equalizer_desc">Ρύθμισε τις ζώνες του ισοσταθμιστή και την ενίσχυση έντασης για αυτή τη συσκευή. Λειτουργεί μόνο με εφαρμογές μουσικής που υποστηρίζουν τον ισοσταθμιστή του συστήματος Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Ενίσχυση έντασης: %1$s</string>
