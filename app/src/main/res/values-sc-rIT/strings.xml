@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Ismentica</string>
     <string name="devices_device_config_remove_device_confirmation">Ismentica %s dae sos dispositivos gestidos?</string>
     <string name="devices_device_config_rename_device_action">Rinòmina</string>
-    <string name="devices_device_config_enabled_label">Abilitàdu</string>
-    <string name="devices_device_config_enabled_desc">Reagessi a custu dispositivu cando si connèttet</string>
     <string name="devices_device_config_equalizer_label">Equalizadore</string>
     <string name="devices_device_config_equalizer_desc">Ajusta is bandas de s\'equalizadore e l\'aumento de volume pro custu aparatu. Funtzionat solamente cun aplicatziones de mùsica chi sustentant s\'equalizadore de sistema Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Aumento de volume: %1$s</string>

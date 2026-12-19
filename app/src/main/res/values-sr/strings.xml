@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Заборави</string>
     <string name="devices_device_config_remove_device_confirmation">Заборавити %s са списка управљаних уређаја?</string>
     <string name="devices_device_config_rename_device_action">Преименуј</string>
-    <string name="devices_device_config_enabled_label">Омогућено</string>
-    <string name="devices_device_config_enabled_desc">Реагуј на овај уређај кад је повезан</string>
     <string name="devices_device_config_equalizer_label">Еквалаизер</string>
     <string name="devices_device_config_equalizer_desc">Подеси траке еквалајзера и подсилење звука за овај уређај. Ради само са апликацијама за музику које подржавају системски еквалајзер Андроида.</string>
     <string name="devices_device_config_equalizer_boost_label">Подсилење звука: %1$s</string>

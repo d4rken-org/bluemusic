@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Ahaztu</string>
     <string name="devices_device_config_remove_device_confirmation">Ahaztu %s kudeatutako gailuetatik?</string>
     <string name="devices_device_config_rename_device_action">Izena aldatu</string>
-    <string name="devices_device_config_enabled_label">Gaituta</string>
-    <string name="devices_device_config_enabled_desc">Gailu honi konektatzen denean erantzun</string>
     <string name="devices_device_config_equalizer_label">Ekualizatzailea</string>
     <string name="devices_device_config_equalizer_desc">Doitu ekualizatzailearen bandak eta bolumearen indarra gailu honen arabera. Android-en sistemaren ekualizatzaileak onartzen dituzten musikaren aplikazioekin baino ez du funtzionatzen.</string>
     <string name="devices_device_config_equalizer_boost_label">Bolumearen indarra: %1$s</string>

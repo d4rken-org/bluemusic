@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Lupakan</string>
     <string name="devices_device_config_remove_device_confirmation">Lupakan %s dari perangkat yang dikelola?</string>
     <string name="devices_device_config_rename_device_action">Ubah nama</string>
-    <string name="devices_device_config_enabled_label">Diaktifkan</string>
-    <string name="devices_device_config_enabled_desc">Bereaksi terhadap perangkat ini saat terhubung</string>
     <string name="devices_device_config_equalizer_label">Ekualisir</string>
     <string name="devices_device_config_equalizer_desc">Sesuaikan band ekualisir dan penguatan volume untuk perangkat ini. Hanya berfungsi dengan aplikasi musik yang mendukung ekualisir sistem Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Penguatan volume: %1$s</string>

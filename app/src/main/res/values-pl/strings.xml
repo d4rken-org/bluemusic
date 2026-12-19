@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Zapomnij</string>
     <string name="devices_device_config_remove_device_confirmation">Zapomnieć %s z zarządzanych urządzeń?</string>
     <string name="devices_device_config_rename_device_action">Zmień nazwę</string>
-    <string name="devices_device_config_enabled_label">Włączone</string>
-    <string name="devices_device_config_enabled_desc">Reaguj na to urządzenie po podłączeniu</string>
     <string name="devices_device_config_equalizer_label">Korektor</string>
     <string name="devices_device_config_equalizer_desc">Dostosuj pasma korektora i wzmocnienie głośności dla tego urządzenia. Działa tylko z aplikacjami muzycznymi obsługującymi systemowy korektor Androida.</string>
     <string name="devices_device_config_equalizer_boost_label">Wzmocnienie głośności: %1$s</string>

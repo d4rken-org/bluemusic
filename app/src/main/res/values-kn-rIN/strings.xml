@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">ಮರೆಯಿ</string>
     <string name="devices_device_config_remove_device_confirmation">ನಿರ್ವಹಿತ ಸಾಧನಗಳಿಂದ %s ಅನ್ನು ಮರೆಯಬೇಕೇ?</string>
     <string name="devices_device_config_rename_device_action">ಮರುನಾಮಕರಿಸಿ</string>
-    <string name="devices_device_config_enabled_label">ಸಕ್ರಿಯವಾಗಿದೆ</string>
-    <string name="devices_device_config_enabled_desc">ಜೋಡಿಗೊಂಡಾಗ ಈ ಸಾಧನಕ್ಕೆ ಪ್ರತಿಕ್ರಿಯಿಸಿ</string>
     <string name="devices_device_config_equalizer_label">ಇಕ್ವಲೈಯರ್</string>
     <string name="devices_device_config_equalizer_desc">ಈ ಸಾಧನಕ್ಕೆ ಸಮಾನಕಾರೀ ಬ್ಯಾಂಡ್‌ಗಳು ಮತ್ತು ಸಂಪುಟ ವರ್ಧನೆಯನ್ನು ಟ್ಯೂನ್ ಮಾಡಿ. ಆಂಡ್ರಾಯ್ಡ್‌ನ ವ್ಯವಸ್ಥೆಯ ಸಮಾನಕಾರೀಯನ್ನು ಬೆಂಬಲಿಸುವ ಸಂಗೀತ ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಜೊತೆ ಮಾತ್ರ ಕಾರ್ಯ ಮಾಡುತ್ತದೆ.</string>
     <string name="devices_device_config_equalizer_boost_label">ಸಂಪುಟ ವರ್ಧನೆ: %1$s</string>

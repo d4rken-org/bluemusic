@@ -1,5 +1,8 @@
 package eu.darken.bluemusic.devices.ui.config
 
+import eu.darken.bluemusic.monitor.core.companion.CompanionLinkState
+import eu.darken.bluemusic.common.BlueMusicLinks
+import eu.darken.bluemusic.common.WebpageTool
 import eu.darken.bluemusic.bluetooth.core.SourceDevice
 import eu.darken.bluemusic.bluetooth.core.SourceDeviceWrapper
 import eu.darken.bluemusic.common.navigation.Nav
@@ -42,6 +45,8 @@ class DeviceConfigViewModelTest : BaseTest() {
 
     private val address = "AA:BB:CC:DD:EE:FF"
 
+    private val webpageTool = mockk<WebpageTool>(relaxed = true)
+
     private val device = ManagedDevice(
         isConnected = true,
         device = SourceDeviceWrapper(
@@ -55,6 +60,7 @@ class DeviceConfigViewModelTest : BaseTest() {
     )
 
     private lateinit var deviceRepo: DeviceRepo
+    private lateinit var companionAudioAccess: CompanionAudioAccess
     private lateinit var navCtrl: NavigationController
 
     /** How often the fake equalizer probe was entered. */
@@ -65,6 +71,8 @@ class DeviceConfigViewModelTest : BaseTest() {
         infos: MutableStateFlow<UpgradeRepo.Info>,
         probeGate: CompletableDeferred<Unit>? = null,
         device: ManagedDevice = this@DeviceConfigViewModelTest.device,
+        links: Map<String, CompanionLinkState> = emptyMap(),
+        isLinkRequired: Boolean = false,
     ): DeviceConfigViewModel {
         deviceRepo = mockk<DeviceRepo>(relaxed = true).apply {
             every { devices } returns MutableStateFlow(listOf(device))
@@ -92,9 +100,12 @@ class DeviceConfigViewModelTest : BaseTest() {
             navCtrl = navCtrl,
             permissionHelper = mockk(relaxed = true),
             companionAudioAccess = mockk<CompanionAudioAccess>(relaxed = true).apply {
-                every { linkStates } returns MutableStateFlow(emptyMap())
+                every { linkStates } returns MutableStateFlow(links)
                 every { linkFailures } returns emptyFlow()
-            },
+                every { isAudioHardeningApplicable } returns isLinkRequired
+                coEvery { unlink(any()) } returns true
+            }.also { companionAudioAccess = it },
+            webpageTool = webpageTool,
         )
     }
 
@@ -275,4 +286,101 @@ class DeviceConfigViewModelTest : BaseTest() {
         coVerify(exactly = 0) { deviceRepo.updateDevice(any(), any()) }
     }
 
+    @Test
+    fun `an unlinked device offers the link even after a dashboard dismissal`() = runTest {
+        val vm = viewModel(
+            fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = true)),
+            links = mapOf(address to CompanionLinkState.UNLINKED),
+        )
+
+        val state = vm.state.filterNotNull().first()
+
+        state.needsCompanionLink shouldBe true
+        state.isCompanionLinked shouldBe false
+        state.isCompanionLinkRequired shouldBe false
+        state.hasCompanionAssociation shouldBe false
+    }
+
+    @Test
+    fun `a device whose presence can't be observed offers the link and has an association to remove`() = runTest {
+        val vm = viewModel(
+            fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = true)),
+            links = mapOf(address to CompanionLinkState.OBSERVE_FAILED),
+        )
+
+        val state = vm.state.filterNotNull().first()
+
+        state.needsCompanionLink shouldBe true
+        state.isCompanionLinked shouldBe false
+        state.hasCompanionAssociation shouldBe true
+    }
+
+    @Test
+    fun `a linked device shows its linked state`() = runTest {
+        val vm = viewModel(
+            fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = true)),
+            links = mapOf(address to CompanionLinkState.LINKED),
+            isLinkRequired = true,
+        )
+
+        val state = vm.state.filterNotNull().first()
+
+        state.needsCompanionLink shouldBe false
+        state.isCompanionLinked shouldBe true
+    }
+
+    @Test
+    fun `learn more opens the companion link docs`() = runTest {
+        val vm = viewModel(fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = true)))
+
+        vm.handleAction(ConfigAction.OnOpenCompanionLinkDocs)
+        advanceUntilIdle()
+
+        verify { webpageTool.open(BlueMusicLinks.COMPANION_LINK) }
+    }
+
+    @Test
+    fun `unlink asks for confirmation first`() = runTest {
+        val vm = viewModel(
+            fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = true)),
+            links = mapOf(address to CompanionLinkState.LINKED),
+        )
+
+        val event = async { vm.events.first() }
+        runCurrent()
+        vm.handleAction(ConfigAction.OnUnlinkCompanion)
+        advanceUntilIdle()
+
+        event.await() shouldBe ConfigEvent.ShowUnlinkCompanionDialog
+        coVerify(exactly = 0) { companionAudioAccess.unlink(any()) }
+    }
+
+    @Test
+    fun `confirming the unlink removes the link of this device`() = runTest {
+        val vm = viewModel(
+            fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = true)),
+            links = mapOf(address to CompanionLinkState.LINKED),
+        )
+
+        vm.handleAction(ConfigAction.OnConfirmUnlinkCompanion)
+        advanceUntilIdle()
+
+        coVerify(exactly = 1) { companionAudioAccess.unlink(address) }
+    }
+
+    @Test
+    fun `a failed unlink is reported`() = runTest {
+        val vm = viewModel(
+            fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = true)),
+            links = mapOf(address to CompanionLinkState.LINKED),
+        )
+        coEvery { companionAudioAccess.unlink(address) } returns false
+
+        val event = async { vm.events.first() }
+        runCurrent()
+        vm.handleAction(ConfigAction.OnConfirmUnlinkCompanion)
+        advanceUntilIdle()
+
+        event.await() shouldBe ConfigEvent.CompanionUnlinkFailed
+    }
 }

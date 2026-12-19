@@ -20,6 +20,8 @@ sealed interface ConfigEvent {
     data object NavigateBack : ConfigEvent
     data class LaunchCompanionConsent(val consent: LinkRequest.Consent) : ConfigEvent
     data object CompanionLinkFailed : ConfigEvent
+    data object ShowUnlinkCompanionDialog : ConfigEvent
+    data object CompanionUnlinkFailed : ConfigEvent
     data object RequiresPro : ConfigEvent
     data class RequiresNotificationPolicyAccess(
         val intent: Intent,

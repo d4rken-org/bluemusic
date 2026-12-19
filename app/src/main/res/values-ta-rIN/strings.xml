@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">மறந்துவிடு</string>
     <string name="devices_device_config_remove_device_confirmation">%s-அய் நிர்வகிக்கப்பட்ட சாதனங்களிலிருந்து மறந்துவிடலாமா?</string>
     <string name="devices_device_config_rename_device_action">மறுபெயரிடு</string>
-    <string name="devices_device_config_enabled_label">இயக்கப்பட்ட</string>
-    <string name="devices_device_config_enabled_desc">இந்த சாதனம் இணைக்கப்பட்டால் ப்ரதிகிரியுங்கள்</string>
     <string name="devices_device_config_equalizer_label">ஈக்வலைசர்</string>
     <string name="devices_device_config_equalizer_desc">இந்தச் சாதனத்திற்கான ஈகுவலைசர் பேண்டுகளையும் ஒலியளவு பூஸ்டையும் சரிசெய்யவும். Android இன் சிஸ்டம் ஈகுவலைசரை ஆதரிக்கும் இசைப் பயன்பாடுகளுடன் மட்டுமே இது செயல்படும்.</string>
     <string name="devices_device_config_equalizer_boost_label">ஒலியளவு பூஸ்ட்: %1$s</string>

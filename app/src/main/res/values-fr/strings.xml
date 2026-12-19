@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Oublier</string>
     <string name="devices_device_config_remove_device_confirmation">Retirer « %s » de la liste des appareils gérés ?</string>
     <string name="devices_device_config_rename_device_action">Renommer</string>
-    <string name="devices_device_config_enabled_label">Activé</string>
-    <string name="devices_device_config_enabled_desc">Réagir à ce périphérique quand il se connecte</string>
     <string name="devices_device_config_equalizer_label">Égaliseur</string>
     <string name="devices_device_config_equalizer_desc">Ajuste les bandes de l’égaliseur et le amplification du volume pour cet appareil. Fonctionne uniquement avec les applis musicales qui prennent en charge l’égaliseur système d’Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Amplification du volume : %1$s</string>

@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Unut</string>
     <string name="devices_device_config_remove_device_confirmation">%s cihazını idarə olunan cihazlardan unutmaq istəyirsiniz?</string>
     <string name="devices_device_config_rename_device_action">Yenidən adlandır</string>
-    <string name="devices_device_config_enabled_label">Fəal</string>
-    <string name="devices_device_config_enabled_desc">Bağlantı qurulduqda bu cihaza cavab ver</string>
     <string name="devices_device_config_equalizer_label">Ekvalayzər</string>
     <string name="devices_device_config_equalizer_desc">Bu cihaz üçün ekvalayzerin frekans bandlarını və səs güçləndiricisini ayarlayın. Yalnız Android sisteminin ekvalayzeri dəstəkləyən musiqi tətbiqləri ilə işləyir.</string>
     <string name="devices_device_config_equalizer_boost_label">Səs güçləndiricisi: %1$s</string>

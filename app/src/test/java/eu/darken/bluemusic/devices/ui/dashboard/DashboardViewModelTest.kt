@@ -105,6 +105,8 @@ class DashboardViewModelTest : BaseTest() {
     private lateinit var companionAudioAccess: CompanionAudioAccess
     private lateinit var linkStates: MutableStateFlow<Map<DeviceAddr, CompanionLinkState>>
     private lateinit var linkFailures: MutableSharedFlow<LinkFailure>
+    private lateinit var linksSynced: MutableStateFlow<Boolean>
+    private lateinit var linkDismissed: DataStoreValue<Set<DeviceAddr>>
 
     @BeforeEach
     fun setup() {
@@ -115,6 +117,8 @@ class DashboardViewModelTest : BaseTest() {
         every { companionAudioAccess.linkFailures } returns linkFailures
         every { companionAudioAccess.isAudioHardeningApplicable } returns false
         every { companionAudioAccess.isSupported } returns false
+        linksSynced = MutableStateFlow(false)
+        every { companionAudioAccess.isSynced } returns linksSynced
         permissionHelper = mockk(relaxed = true)
         deviceRepo = mockk(relaxed = true)
         upgradeRepo = mockk(relaxed = true)
@@ -178,6 +182,8 @@ class DashboardViewModelTest : BaseTest() {
         every { generalSettings.isDndAccessHintDismissed } returns dndHintDismissed
         every { generalSettings.isSpeakerHintDismissed } returns speakerHintDismissed
         every { devicesSettings.lockedDevices } returns lockedDevices
+        linkDismissed = stubSetValue(emptySet())
+        every { devicesSettings.companionLinkDismissed } returns linkDismissed
         every { devicesSettings.isEnabled } returns monitoringEnabled
 
         // Default: hint helpers report shouldShow=false unless test sets up otherwise.
@@ -857,5 +863,117 @@ class DashboardViewModelTest : BaseTest() {
         devicesFlow.value = listOf(device())
 
         viewModel().state.filterNotNull().first().isBatteryOptimizationRequired shouldBe false
+    }
+
+    @Test
+    fun `below android 17 a dismissed link prompt stays hidden on the dashboard`() =
+        runTest(UnconfinedTestDispatcher()) {
+            devicesFlow.value = listOf(device())
+            linkStates.value = mapOf("AA:BB:CC:DD:EE:FF" to CompanionLinkState.UNLINKED)
+            every { linkDismissed.flow } returns MutableStateFlow(setOf("AA:BB:CC:DD:EE:FF"))
+
+            val item = viewModel().state.filterNotNull().first().devicesWithApps.single()
+
+            item.needsCompanionLink shouldBe false
+            item.isCompanionLinkRequired shouldBe false
+        }
+
+    @Test
+    fun `android 17 - a dismissal from an older version can't hide the required link`() =
+        runTest(UnconfinedTestDispatcher()) {
+            every { companionAudioAccess.isAudioHardeningApplicable } returns true
+            devicesFlow.value = listOf(device())
+            linkStates.value = mapOf("AA:BB:CC:DD:EE:FF" to CompanionLinkState.UNLINKED)
+            every { linkDismissed.flow } returns MutableStateFlow(setOf("AA:BB:CC:DD:EE:FF"))
+
+            val item = viewModel().state.filterNotNull().first().devicesWithApps.single()
+
+            item.needsCompanionLink shouldBe true
+            item.isCompanionLinkRequired shouldBe true
+        }
+
+    @Test
+    fun `dismissing a link prompt delegates to companion access`() = runTest(UnconfinedTestDispatcher()) {
+        viewModel().action(DashboardAction.DismissCompanionLink("AA:BB:CC:DD:EE:FF"))
+
+        coVerify { companionAudioAccess.dismissLinkPrompt("AA:BB:CC:DD:EE:FF") }
+    }
+
+    @Test
+    fun `below android 17 a disabled unlinked device offers no link`() = runTest(UnconfinedTestDispatcher()) {
+        devicesFlow.value = listOf(disabledDevice())
+        linkStates.value = mapOf("AA:BB:CC:DD:EE:FF" to CompanionLinkState.UNLINKED)
+
+        viewModel().state.filterNotNull().first().devicesWithApps.single().needsCompanionLink shouldBe false
+    }
+
+    @Test
+    fun `android 17 - a disabled unlinked device still offers the required link`() =
+        runTest(UnconfinedTestDispatcher()) {
+            every { companionAudioAccess.isAudioHardeningApplicable } returns true
+            devicesFlow.value = listOf(disabledDevice())
+            linkStates.value = mapOf("AA:BB:CC:DD:EE:FF" to CompanionLinkState.UNLINKED)
+
+            viewModel().state.filterNotNull().first().devicesWithApps.single().needsCompanionLink shouldBe true
+        }
+
+    private fun disabledDevice(): ManagedDevice = device().let { it.copy(config = it.config.copy(isEnabled = false)) }
+
+    private suspend fun TestScope.batteryHintDismissedArg(): Boolean {
+        every { batteryHintDismissed.flow } returns MutableStateFlow(false)
+        val dismissed = slot<Boolean>()
+        every { permissionHelper.getBatteryOptimizationHint(capture(dismissed)) } returns
+                PermissionHelper.PermissionHint(shouldShow = false)
+        viewModel().state.filterNotNull().first()
+        return dismissed.captured
+    }
+
+    @Test
+    fun `battery hint shows on phones that can't link`() = runTest(UnconfinedTestDispatcher()) {
+        devicesFlow.value = listOf(device())
+
+        batteryHintDismissedArg() shouldBe false
+    }
+
+    @Test
+    fun `battery hint shows while an enabled bluetooth device is unlinked`() = runTest(UnconfinedTestDispatcher()) {
+        every { companionAudioAccess.isSupported } returns true
+        linksSynced.value = true
+        devicesFlow.value = listOf(device(), device(address = "11:22:33:44:55:66"))
+        linkStates.value = mapOf(
+            "AA:BB:CC:DD:EE:FF" to CompanionLinkState.LINKED,
+            "11:22:33:44:55:66" to CompanionLinkState.UNLINKED,
+        )
+
+        batteryHintDismissedArg() shouldBe false
+    }
+
+    @Test
+    fun `battery hint hides once every bluetooth device is linked`() = runTest(UnconfinedTestDispatcher()) {
+        every { companionAudioAccess.isSupported } returns true
+        linksSynced.value = true
+        devicesFlow.value = listOf(device(), speakerDevice())
+        linkStates.value = mapOf("AA:BB:CC:DD:EE:FF" to CompanionLinkState.LINKED)
+
+        batteryHintDismissedArg() shouldBe true
+    }
+
+    @Test
+    fun `battery hint stays hidden until the links are known`() = runTest(UnconfinedTestDispatcher()) {
+        every { companionAudioAccess.isSupported } returns true
+        devicesFlow.value = listOf(device())
+
+        batteryHintDismissedArg() shouldBe true
+    }
+
+    @Test
+    fun `android 17 - the required battery card ignores an all linked fleet`() = runTest(UnconfinedTestDispatcher()) {
+        every { companionAudioAccess.isAudioHardeningApplicable } returns true
+        every { companionAudioAccess.isSupported } returns true
+        linksSynced.value = true
+        devicesFlow.value = listOf(device(), speakerWithVolumeLock())
+        linkStates.value = mapOf("AA:BB:CC:DD:EE:FF" to CompanionLinkState.LINKED)
+
+        batteryHintDismissedArg() shouldBe false
     }
 }

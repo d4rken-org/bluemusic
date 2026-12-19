@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Forget</string>
     <string name="devices_device_config_remove_device_confirmation">Forget %s from managed devices?</string>
     <string name="devices_device_config_rename_device_action">Rename</string>
-    <string name="devices_device_config_enabled_label">Enabled</string>
-    <string name="devices_device_config_enabled_desc">React to dis device when e connect</string>
     <string name="devices_device_config_equalizer_label">Equalizer</string>
     <string name="devices_device_config_equalizer_desc">Adjust equalizer bands and volume boost for dis device. E go only work with music apps wey support Android system equalizer.</string>
     <string name="devices_device_config_equalizer_boost_label">Volume boost: %1$s</string>

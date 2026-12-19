@@ -1,5 +1,6 @@
 package eu.darken.bluemusic.devices.ui.dashboard
 
+import eu.darken.bluemusic.monitor.core.companion.CompanionLinkState
 import android.app.Activity
 import android.content.Intent
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -102,12 +103,30 @@ class DashboardViewModel @Inject constructor(
         generalSettings.isBatteryOptimizationHintDismissed.flow,
         devicesFlow,
         devicesSettings.isEnabled.flow,
-    ) { _, isDismissed, devices, isMonitoringEnabled ->
+        combine(companionAudioAccess.linkStates, companionAudioAccess.isSynced) { states, synced -> states to synced },
+    ) { _, isDismissed, devices, isMonitoringEnabled, (linkStates, isSynced) ->
         val isRequired = isMonitoringEnabled && batteryExemptionRequired(devices)
+        val isRelevant = batteryHintRelevant(devices, linkStates, isSynced)
         BatteryHint(
-            hint = permissionHelper.getBatteryOptimizationHint(isDismissed = isDismissed && !isRequired),
+            hint = permissionHelper.getBatteryOptimizationHint(isDismissed = (isDismissed || !isRelevant) && !isRequired),
             isRequired = isRequired,
         )
+    }
+
+    /**
+     * Linking gets BlueMusic the system's own exemption while the device is around, so the optional hint stays only
+     * while an enabled Bluetooth device is unlinked, or on phones that can't link. Unknown before the first sync.
+     */
+    private fun batteryHintRelevant(
+        devices: List<ManagedDevice>,
+        linkStates: Map<DeviceAddr, CompanionLinkState>,
+        isSynced: Boolean,
+    ): Boolean {
+        if (!companionAudioAccess.isSupported) return true
+        if (!isSynced) return false
+        return devices.any { device ->
+            device.isEnabled && device.type != SourceDevice.Type.PHONE_SPEAKER && linkStates[device.address].needsLink
+        }
     }
 
     /**
@@ -220,13 +239,17 @@ class DashboardViewModel @Inject constructor(
         appRepo.apps,
         ownerRegistry.ownerSnapshots,
         companionAudioAccess.linkStates,
-    ) { devices, appInfos, ownerSnapshot, linkStates ->
+        devicesSettings.companionLinkDismissed.flow,
+    ) { devices, appInfos, ownerSnapshot, linkStates, linkDismissed ->
         val appInfoMap = appInfos.associateBy { it.packageName }
+        val isLinkRequired = companionAudioAccess.isAudioHardeningApplicable
         val ownerAddresses = ownerSnapshot.ownerAddresses.toSet()
         devices.map { device ->
             DeviceWithApps(
                 device = device,
-                needsCompanionLink = linkStates[device.address].needsLink,
+                needsCompanionLink = linkStates[device.address].needsLink &&
+                    (isLinkRequired || (device.isEnabled && device.address !in linkDismissed)),
+                isCompanionLinkRequired = isLinkRequired,
                 launchApps = device.launchPkgs.mapNotNull { pkgName ->
                     appInfoMap[pkgName]
                 },
@@ -307,8 +330,10 @@ class DashboardViewModel @Inject constructor(
         val launchApps: List<AppInfo> = emptyList(),
         /** Per stream travel the sliders may offer, already resolved across the owner group. */
         val volumeBands: Map<AudioStream.Type, VolumeBand> = emptyMap(),
-        /** Android 17: the device needs a companion link before BlueMusic can set its volumes. */
+        /** The device's companion link prompt is shown. */
         val needsCompanionLink: Boolean = false,
+        /** Android 17: without the link BlueMusic can't set its volumes; the prompt can't be dismissed. */
+        val isCompanionLinkRequired: Boolean = false,
     )
 
     /** What the equalizer is doing, and which device it is doing it for. */
@@ -409,6 +434,10 @@ class DashboardViewModel @Inject constructor(
                     LinkRequest.Failed -> eventChannel.send(DashboardEvent.CompanionLinkFailed)
                     LinkRequest.Busy, LinkRequest.Cancelled -> Unit
                 }
+            }
+
+            is DashboardAction.DismissCompanionLink -> {
+                launch { companionAudioAccess.dismissLinkPrompt(action.addr) }
             }
 
             is DashboardAction.DismissBatteryOptimizationHint -> {

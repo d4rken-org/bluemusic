@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">विसरा</string>
     <string name="devices_device_config_remove_device_confirmation">%s ला व्यवस्थापित डिव्हाइसमधून विसरायचे का?</string>
     <string name="devices_device_config_rename_device_action">नाव बदला</string>
-    <string name="devices_device_config_enabled_label">सक्षम केले</string>
-    <string name="devices_device_config_enabled_desc">कनेक्ट झाल्यावर या डिव्हाइसवर प्रतिक्रिया द्या</string>
     <string name="devices_device_config_equalizer_label">इक्वलायझर</string>
     <string name="devices_device_config_equalizer_desc">या डिव्हाइससाठी इक्वलायझर बँड आणि व्हॉल्यूम बूस्ट समायोजित करा. फक्त Android च्या सिस्टम इक्वलायझरला समर्थन देणाऱ्या संगीत ॲप्ससोबत कार्य करते.</string>
     <string name="devices_device_config_equalizer_boost_label">व्हॉल्यूम बूस्ट: %1$s</string>

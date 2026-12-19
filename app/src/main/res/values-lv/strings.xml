@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Aizmirst</string>
     <string name="devices_device_config_remove_device_confirmation">Aizmirst %s no pārvaldītajām ierīcēm?</string>
     <string name="devices_device_config_rename_device_action">Pārdēvēt</string>
-    <string name="devices_device_config_enabled_label">Iespējots</string>
-    <string name="devices_device_config_enabled_desc">Reģģēt uz šo ierīci, kad tā ir pievienota</string>
     <string name="devices_device_config_equalizer_label">Ekvālaizators</string>
     <string name="devices_device_config_equalizer_desc">Pielāgo ekvaizera joslas un skaļuma pastiprinājumu šai ierīcei. Darbojas tikai ar mūzikas lietotnēm, kas atbalsta Android sistēmas ekvaizeru.</string>
     <string name="devices_device_config_equalizer_boost_label">Skaļuma pastiprinājums: %1$s</string>

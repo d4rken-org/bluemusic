@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Մոռանալ</string>
     <string name="devices_device_config_remove_device_confirmation">Մոռանա՞լ %s-ին կառավարվող սարքերից:</string>
     <string name="devices_device_config_rename_device_action">Վերանվանել</string>
-    <string name="devices_device_config_enabled_label">Ակտիվացված</string>
-    <string name="devices_device_config_enabled_desc">Արձագանքել այս սարքին կապակցվելիս</string>
     <string name="devices_device_config_equalizer_label">Էկվալայզեր</string>
     <string name="devices_device_config_equalizer_desc">Կարգավորեք էկվալայզերի գոտիները և ձայնի ուժեղացումը այս սարքի համար: Աշխատում է միայն այն երաժշտական հավելվածների հետ, որոնք աջակցում են Android-ի համակարգային էկվալայզերին:</string>
     <string name="devices_device_config_equalizer_boost_label">Ձայնի ուժեղացում՝ %1$s</string>

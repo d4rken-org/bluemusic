@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">മറക്കുക</string>
     <string name="devices_device_config_remove_device_confirmation">നിർവ്വഹിക്കുന്ന ഉപകരണങ്ങളിൽ നിന്ന് %s മറക്കണോ?</string>
     <string name="devices_device_config_rename_device_action">പുനർനാമകരണം</string>
-    <string name="devices_device_config_enabled_label">പ്രവർത്തനക്ഷമം</string>
-    <string name="devices_device_config_enabled_desc">കണക്‌റ് ചെയ്യുമ്പോൾ ഈ ഉപകരണത്തിനോട് പ്രതികരിക്കുക</string>
     <string name="devices_device_config_equalizer_label">ഇക്വലൈസർ</string>
     <string name="devices_device_config_equalizer_desc">ഈ ഉപകരണത്തിനായി ഇക്വലൈസർ ബാൻഡുകളും വോളിയം ബൂസ്റ്റും ക്രമീകരിക്കുക. Android-ന്റെ സിസ്റ്റം ഇക്വലൈസർ പിന്തുണയ്ക്കുന്ന മ്യൂസിക് ആപ്പുകളിൽ മാത്രം പ്രവർത്തിക്കും.</string>
     <string name="devices_device_config_equalizer_boost_label">വോളിയം ബൂസ്റ്റ്: %1$s</string>

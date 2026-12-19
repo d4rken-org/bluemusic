@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">نسيان</string>
     <string name="devices_device_config_remove_device_confirmation">نسيان %s من الأجهزة المُدارة؟</string>
     <string name="devices_device_config_rename_device_action">إعادة تسمية</string>
-    <string name="devices_device_config_enabled_label">مفعل</string>
-    <string name="devices_device_config_enabled_desc">التفاعل مع هذا الجهاز عند الاتصال</string>
     <string name="devices_device_config_equalizer_label">المعادل الصوتي</string>
     <string name="devices_device_config_equalizer_desc">اضبط نطاقات موازن الصوت ومستوى تعزيز الصوت لهذا الجهاز. يعمل فقط مع تطبيقات الموسيقى التي تدعم موازن نظام أندرويد.</string>
     <string name="devices_device_config_equalizer_boost_label">تعزيز الصوت: %1$s</string>

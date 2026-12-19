@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">बिर्सनुहोस्</string>
     <string name="devices_device_config_remove_device_confirmation">व्यवस्थित उपकरणहरूबाट %s बिर्स्ने?</string>
     <string name="devices_device_config_rename_device_action">पुनर्नाम गर्नुहोस्</string>
-    <string name="devices_device_config_enabled_label">सक्षम</string>
-    <string name="devices_device_config_enabled_desc">जडान भएमा यस उपकरणमा प्रतिक्रिया दिनुहोस्</string>
     <string name="devices_device_config_equalizer_label">इक्वलाइजर</string>
     <string name="devices_device_config_equalizer_desc">यस यन्त्रका लागि इक्वलाइजर ब्यान्ड र भोल्युम बुस्ट मिलाऊ। यो एन्ड्रोइडको सिस्टम इक्वलाइजर समर्थन गर्ने संगीत एपहरूसँग मात्र काम गर्छ।</string>
     <string name="devices_device_config_equalizer_boost_label">भोल्युम बुस्ट: %1$s</string>

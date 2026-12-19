@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Sahau</string>
     <string name="devices_device_config_remove_device_confirmation">Sahau %s kutoka kwa vifaa vinavyodhibitiwa?</string>
     <string name="devices_device_config_rename_device_action">Badilisha jina</string>
-    <string name="devices_device_config_enabled_label">Imewashwa</string>
-    <string name="devices_device_config_enabled_desc">Jibu kwa kifaa hiki kinapounganishwa</string>
     <string name="devices_device_config_equalizer_label">Ikwalaiza</string>
     <string name="devices_device_config_equalizer_desc">Rekebisha bendi za kisawazishi (EQ) na ongezeko la sauti kwa kifaa hiki. Hufanya kazi tu na programu za muziki zinazotumia kisawazishi cha mfumo cha Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Ongezeko la sauti: %1$s</string>

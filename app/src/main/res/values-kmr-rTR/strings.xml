@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Ji bîr bike</string>
     <string name="devices_device_config_remove_device_confirmation">%s ji cîhazên birêvebirî jê bibin?</string>
     <string name="devices_device_config_rename_device_action">Biguheze</string>
-    <string name="devices_device_config_enabled_label">Aktif</string>
-    <string name="devices_device_config_enabled_desc">Dema ev cîhaz bi hestek bibe bersivê bide</string>
     <string name="devices_device_config_equalizer_label">Equalêzer</string>
     <string name="devices_device_config_equalizer_desc">Ji bo vê amûrê bendên hevsengker û bilindkirina dengî saz bike. Tenê bi sepanên muzîkê yên ku hevsengkera pergala Androidê piştgirî dikin dixebite.</string>
     <string name="devices_device_config_equalizer_boost_label">Bilindkirina dengî: %1$s</string>

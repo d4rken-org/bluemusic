@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Pamiršti</string>
     <string name="devices_device_config_remove_device_confirmation">Pamiršti %s iš valdomų įrenginių?</string>
     <string name="devices_device_config_rename_device_action">Pervadinti</string>
-    <string name="devices_device_config_enabled_label">Įjungta</string>
-    <string name="devices_device_config_enabled_desc">Reaguoti į šį įrenginį kai jis prijungtas</string>
     <string name="devices_device_config_equalizer_label">Ekvalaizeris</string>
     <string name="devices_device_config_equalizer_desc">Reguliuok šio įrenginio ekvalaizerio juostas ir garsumo padidinimą. Veikia tik su muzikos programėlėmis, palaikančiomis „Android“ sistemos ekvalaizerį.</string>
     <string name="devices_device_config_equalizer_boost_label">Garsumo padidinimas: %1$s</string>

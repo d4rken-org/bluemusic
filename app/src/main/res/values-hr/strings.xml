@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Zaboravi</string>
     <string name="devices_device_config_remove_device_confirmation">Zaboraviti %s iz upravljanih uređaja?</string>
     <string name="devices_device_config_rename_device_action">Preimenuj</string>
-    <string name="devices_device_config_enabled_label">Omogućeno</string>
-    <string name="devices_device_config_enabled_desc">Reagiraj na ovaj uređaj kada se poveže</string>
     <string name="devices_device_config_equalizer_label">Ekvilajzer</string>
     <string name="devices_device_config_equalizer_desc">Prilagodi pojaseve ekvilajzera i pojačanje glasnoće za ovaj uređaj. Radi samo s glazbenim aplikacijama koje podržavaju Androidov sustavni ekvilajzer.</string>
     <string name="devices_device_config_equalizer_boost_label">Pojačanje glasnoće: %1$s</string>

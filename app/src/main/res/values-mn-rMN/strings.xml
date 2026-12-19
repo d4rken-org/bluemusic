@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Мартах</string>
     <string name="devices_device_config_remove_device_confirmation">%s-иг удаалагдсан төхөөрөмжүүдээс хасах уу?</string>
     <string name="devices_device_config_rename_device_action">Өөрчлөх</string>
-    <string name="devices_device_config_enabled_label">Идэвхүүлсэн</string>
-    <string name="devices_device_config_enabled_desc">Холбогдсон үед энэ төхөөрөмжийд хариулах</string>
     <string name="devices_device_config_equalizer_label">Эквалайзер</string>
     <string name="devices_device_config_equalizer_desc">Энэ төхөөрөмжид эквалайзерын зурвасууд болон дуу ихэсгэлтийг тохируулна уу. Зөвхөн Android-ийн систем эквалайзерыг дэмждэг хөгжмийн апп-уудтай ажиллана.</string>
     <string name="devices_device_config_equalizer_boost_label">Дуу ихэсгэлт: %1$s</string>
