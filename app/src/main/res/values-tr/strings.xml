@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Unut</string>
     <string name="devices_device_config_remove_device_confirmation">%s\'ü yönetilen cihazlardan unutulsun mu?</string>
     <string name="devices_device_config_rename_device_action">Yeniden Adlandır</string>
-    <string name="devices_device_config_enabled_label">Etkin</string>
-    <string name="devices_device_config_enabled_desc">Bağlandığında bu cihaza tepki ver</string>
     <string name="devices_device_config_equalizer_label">Ekolayzer</string>
     <string name="devices_device_config_equalizer_desc">Bu cihaz için ekolayzer bantlarını ve ses yükseltmeyi ayarla. Yalnızca Android\'in sistem ekolayzerini destekleyen müzik uygulamalarıyla çalışır.</string>
     <string name="devices_device_config_equalizer_boost_label">Ses yükseltme: %1$s</string>

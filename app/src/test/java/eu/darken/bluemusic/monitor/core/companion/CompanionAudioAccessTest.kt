@@ -1,5 +1,6 @@
 package eu.darken.bluemusic.monitor.core.companion
 
+import io.mockk.coEvery
 import android.content.IntentSender
 import eu.darken.bluemusic.common.datastore.DataStoreValue
 import eu.darken.bluemusic.devices.core.DevicesSettings
@@ -32,6 +33,7 @@ class CompanionAudioAccessTest {
     ) : CompanionDeviceGateway {
         override val isSupported = true
         val observed = mutableListOf<Int>()
+        val unobserved = mutableListOf<CompanionAssociation>()
         val disassociated = mutableListOf<Int>()
 
         override fun associations(): List<CompanionAssociation> {
@@ -39,12 +41,14 @@ class CompanionAudioAccessTest {
             return associations
         }
 
-        override fun startObserving(associationId: Int) {
-            if (associationId in failObserving) throw IllegalArgumentException("stale $associationId")
-            observed.add(associationId)
+        override fun startObserving(association: CompanionAssociation) {
+            if (association.id in failObserving) throw IllegalArgumentException("stale ${association.id}")
+            observed.add(association.id)
         }
 
-        override fun stopObserving(associationId: Int) = Unit
+        override fun stopObserving(association: CompanionAssociation) {
+            unobserved.add(association)
+        }
 
         override fun disassociate(associationId: Int) {
             disassociated.add(associationId)
@@ -60,6 +64,7 @@ class CompanionAudioAccessTest {
     }
 
     private val configs = MutableStateFlow<List<DeviceConfigEntity>>(emptyList())
+    private val dismissed = MutableStateFlow<Set<String>>(emptySet())
     private var failDeviceReads = 0
 
     private fun TestScope.access(gateway: FakeGateway): CompanionAudioAccess {
@@ -75,7 +80,17 @@ class CompanionAudioAccessTest {
         }
         val database = mockk<DeviceDatabase>().apply { every { devices } returns dao }
         val enabled = mockk<DataStoreValue<Boolean>>().apply { every { flow } returns MutableStateFlow(true) }
-        val settings = mockk<DevicesSettings>().apply { every { isEnabled } returns enabled }
+        val dismissedValue = mockk<DataStoreValue<Set<String>>>().apply {
+            every { flow } returns dismissed
+            coEvery { update(any()) } coAnswers {
+                dismissed.value = firstArg<(Set<String>) -> Set<String>?>()(dismissed.value)!!
+                mockk(relaxed = true)
+            }
+        }
+        val settings = mockk<DevicesSettings>().apply {
+            every { isEnabled } returns enabled
+            every { companionLinkDismissed } returns dismissedValue
+        }
         return CompanionAudioAccess(
             appScope = backgroundScope,
             dispatcherProvider = TestDispatcherProvider(UnconfinedTestDispatcher(testScheduler)),
@@ -198,5 +213,45 @@ class CompanionAudioAccessTest {
 
         access.finishLink((first as LinkRequest.Consent).requestId)
         (access.link(car) is LinkRequest.Consent) shouldBe true
+    }
+
+    @Test
+    fun `removing an association stops observing it by its address`() = runTest(UnconfinedTestDispatcher()) {
+        configs.value = emptyList()
+        val gateway = FakeGateway(associations = listOf(CompanionAssociation(9, airpods.lowercase())))
+
+        access(gateway).start()
+
+        gateway.unobserved shouldBe listOf(CompanionAssociation(9, airpods.lowercase()))
+        gateway.disassociated shouldBe listOf(9)
+    }
+
+    @Test
+    fun `a dismissed prompt is forgotten once its device is linked`() = runTest(UnconfinedTestDispatcher()) {
+        configs.value = listOf(DeviceConfigEntity(address = airpods), DeviceConfigEntity(address = car))
+        dismissed.value = setOf(airpods, car)
+        val gateway = FakeGateway(associations = listOf(CompanionAssociation(9, airpods)))
+
+        access(gateway).start()
+
+        dismissed.value shouldBe setOf(car)
+    }
+
+    @Test
+    fun `dismissing a prompt remembers its address`() = runTest(UnconfinedTestDispatcher()) {
+        access(FakeGateway()).dismissLinkPrompt(car)
+
+        dismissed.value shouldBe setOf(car)
+    }
+
+    @Test
+    fun `a presence change is repeated once the system settled its exemption`() = runTest(UnconfinedTestDispatcher()) {
+        val access = access(FakeGateway())
+
+        access.onPresenceChanged()
+        access.presenceChanges.value shouldBe 1L
+
+        advanceTimeBy(6_000)
+        access.presenceChanges.value shouldBe 2L
     }
 }

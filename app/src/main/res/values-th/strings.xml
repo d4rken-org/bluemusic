@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">ลืม</string>
     <string name="devices_device_config_remove_device_confirmation">ลืม %s จากอุปกรณ์ที่จัดการหรือไม่?</string>
     <string name="devices_device_config_rename_device_action">เปลี่ยนชื่อ</string>
-    <string name="devices_device_config_enabled_label">เปิดใช้งาน</string>
-    <string name="devices_device_config_enabled_desc">ตอบสนองต่ออุปกรณ์นี้เมื่อเชื่อมต่อ</string>
     <string name="devices_device_config_equalizer_label">อีควอไลเซอร์</string>
     <string name="devices_device_config_equalizer_desc">ปรับแถบอีควอไลเซอร์และเพิ่มระดับเสียงสำหรับอุปกรณ์นี้ ใช้ได้เฉพาะกับแอปเพลงที่รองรับอีควอไลเซอร์ระบบของ Android</string>
     <string name="devices_device_config_equalizer_boost_label">เพิ่มระดับเสียง: %1$s</string>

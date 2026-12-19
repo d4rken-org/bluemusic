@@ -93,4 +93,15 @@ class CompanionSyncTest {
         CompanionLinkState.LINKED.needsLink shouldBe false
         (null as CompanionLinkState?).needsLink shouldBe false
     }
+
+    @Test
+    fun `a dismissal ends when its device is linked or no longer managed`() {
+        val stale = staleDismissals(
+            dismissed = setOf(airpods, car, "11:22:33:44:55:66"),
+            candidates = listOf(CompanionCandidate(airpods, observe = true), CompanionCandidate(car, observe = true)),
+            states = mapOf(airpods to CompanionLinkState.LINKED, car to CompanionLinkState.UNLINKED),
+        )
+
+        stale shouldBe setOf(airpods, "11:22:33:44:55:66")
+    }
 }

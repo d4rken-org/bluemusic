@@ -16,6 +16,7 @@ import eu.darken.bluemusic.devices.core.ManagedDevice
 import eu.darken.bluemusic.devices.core.currentDevices
 import eu.darken.bluemusic.eq.core.EqCoordinator
 import eu.darken.bluemusic.eq.core.EqEligibility
+import eu.darken.bluemusic.monitor.core.modules.connection.KeepAwakeModule
 import eu.darken.bluemusic.monitor.core.audio.AudioStream
 import eu.darken.bluemusic.monitor.core.audio.RingerModeObserver
 import eu.darken.bluemusic.monitor.core.audio.VolumeLimitEnforcer
@@ -53,6 +54,7 @@ class MonitorOrchestrator @Inject constructor(
     private val limitEnforcer: VolumeLimitEnforcer,
     private val eqCoordinator: EqCoordinator,
     private val eqEligibility: EqEligibility,
+    private val keepAwakeModule: KeepAwakeModule,
 ) {
 
     /**
@@ -84,6 +86,7 @@ class MonitorOrchestrator @Inject constructor(
         val initialDevices = deviceRepo.currentDevices()
         ownerRegistry.reset()
         ownerRegistry.bootstrap(initialDevices)
+        keepAwakeModule.restoreForSession(initialDevices)
         eventDispatcher.resetForNewSession()
         val eqSessionToken = eqCoordinator.startSession()
 

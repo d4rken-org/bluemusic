@@ -1,5 +1,8 @@
 package eu.darken.bluemusic.devices.ui.config
 
+import eu.darken.bluemusic.monitor.core.companion.CompanionLinkState
+import eu.darken.bluemusic.common.BlueMusicLinks
+import eu.darken.bluemusic.common.WebpageTool
 import eu.darken.bluemusic.bluetooth.core.SourceDevice
 import eu.darken.bluemusic.bluetooth.core.SourceDeviceWrapper
 import eu.darken.bluemusic.common.navigation.Nav
@@ -42,6 +45,8 @@ class DeviceConfigViewModelTest : BaseTest() {
 
     private val address = "AA:BB:CC:DD:EE:FF"
 
+    private val webpageTool = mockk<WebpageTool>(relaxed = true)
+
     private val device = ManagedDevice(
         isConnected = true,
         device = SourceDeviceWrapper(
@@ -65,6 +70,8 @@ class DeviceConfigViewModelTest : BaseTest() {
         infos: MutableStateFlow<UpgradeRepo.Info>,
         probeGate: CompletableDeferred<Unit>? = null,
         device: ManagedDevice = this@DeviceConfigViewModelTest.device,
+        links: Map<String, CompanionLinkState> = emptyMap(),
+        isLinkRequired: Boolean = false,
     ): DeviceConfigViewModel {
         deviceRepo = mockk<DeviceRepo>(relaxed = true).apply {
             every { devices } returns MutableStateFlow(listOf(device))
@@ -92,9 +99,11 @@ class DeviceConfigViewModelTest : BaseTest() {
             navCtrl = navCtrl,
             permissionHelper = mockk(relaxed = true),
             companionAudioAccess = mockk<CompanionAudioAccess>(relaxed = true).apply {
-                every { linkStates } returns MutableStateFlow(emptyMap())
+                every { linkStates } returns MutableStateFlow(links)
                 every { linkFailures } returns emptyFlow()
+                every { isAudioHardeningApplicable } returns isLinkRequired
             },
+            webpageTool = webpageTool,
         )
     }
 
@@ -275,4 +284,41 @@ class DeviceConfigViewModelTest : BaseTest() {
         coVerify(exactly = 0) { deviceRepo.updateDevice(any(), any()) }
     }
 
+    @Test
+    fun `an unlinked device offers the link even after a dashboard dismissal`() = runTest {
+        val vm = viewModel(
+            fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = true)),
+            links = mapOf(address to CompanionLinkState.UNLINKED),
+        )
+
+        val state = vm.state.filterNotNull().first()
+
+        state.needsCompanionLink shouldBe true
+        state.isCompanionLinked shouldBe false
+        state.isCompanionLinkRequired shouldBe false
+    }
+
+    @Test
+    fun `a linked device shows its linked state`() = runTest {
+        val vm = viewModel(
+            fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = true)),
+            links = mapOf(address to CompanionLinkState.LINKED),
+            isLinkRequired = true,
+        )
+
+        val state = vm.state.filterNotNull().first()
+
+        state.needsCompanionLink shouldBe false
+        state.isCompanionLinked shouldBe true
+    }
+
+    @Test
+    fun `learn more opens the companion link docs`() = runTest {
+        val vm = viewModel(fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = true)))
+
+        vm.handleAction(ConfigAction.OnOpenCompanionLinkDocs)
+        advanceUntilIdle()
+
+        verify { webpageTool.open(BlueMusicLinks.COMPANION_LINK) }
+    }
 }

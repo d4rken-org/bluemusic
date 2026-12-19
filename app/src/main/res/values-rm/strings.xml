@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Scurdar</string>
     <string name="devices_device_config_remove_device_confirmation">Scurdar %s dals apparats administrads?</string>
     <string name="devices_device_config_rename_device_action">Renominar</string>
-    <string name="devices_device_config_enabled_label">Activà</string>
-    <string name="devices_device_config_enabled_desc">Reagir sin quest apparat cura ch\'el è connectà</string>
     <string name="devices_device_config_equalizer_label">Egalisader</string>
     <string name="devices_device_config_equalizer_desc">Regla las bandas da l\'equalizer e l\'augment da volum per quest apparat. Funcziunescha mo cun applicaziuns da musica che sustegnan l\'equalizer da sistem d\'Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Augment da volum: %1$s</string>

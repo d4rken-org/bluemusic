@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Gleyma</string>
     <string name="devices_device_config_remove_device_confirmation">Gleyma %s úr stýrðum tækjum?</string>
     <string name="devices_device_config_rename_device_action">Endurnefna</string>
-    <string name="devices_device_config_enabled_label">Virkt</string>
-    <string name="devices_device_config_enabled_desc">Bregaðast við þessu tæki þegar það er tengt</string>
     <string name="devices_device_config_equalizer_label">Jöfnun</string>
     <string name="devices_device_config_equalizer_desc">Stilltu tíðnisvið og hljóðstyrksaukningu tónjafnarans fyrir þetta tæki. Virkar aðeins með tónlistarforritum sem styðja kerfistónjafnara Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Hljóðstyrksaukning: %1$s</string>

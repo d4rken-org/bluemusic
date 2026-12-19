@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">မေ့မည်</string>
     <string name="devices_device_config_remove_device_confirmation">%s ကို စီမံထားသော ကိရိယာများမှ မေ့မည်လား?</string>
     <string name="devices_device_config_rename_device_action">အမည်ပြောင်းမည်</string>
-    <string name="devices_device_config_enabled_label">ဖွင့်ထားသည်</string>
-    <string name="devices_device_config_enabled_desc">ဤကိရိယာ ချိတ်ဆက်သောအခါ တုံ့ပြန်မည်</string>
     <string name="devices_device_config_equalizer_label">အိကွလိုင်ဇာ</string>
     <string name="devices_device_config_equalizer_desc">ဤကိရိယာအတွက် ညီမျှစာစီစဉ်ဖြင့်အကွက်များနှင့် အသံအတိုးကို ချိန်ညှိပါ။ Android စနစ်ညီမျှစာစီစဉ်ကို ခိုင်လုံစွာကိုင်တွယ်သည့် ဂီတအက်ပ်များကျွန်းမှသာ အလုပ်လုပ်ပါသည်။</string>
     <string name="devices_device_config_equalizer_boost_label">အသံအတိုး - %1$s</string>

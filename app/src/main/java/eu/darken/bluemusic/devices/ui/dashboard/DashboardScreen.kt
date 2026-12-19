@@ -344,6 +344,7 @@ fun DevicesScreen(
                             } else {
                                 null
                             },
+                            isCompanionLinkRequired = deviceWithApps.isCompanionLinkRequired,
                         )
                     }
                 }

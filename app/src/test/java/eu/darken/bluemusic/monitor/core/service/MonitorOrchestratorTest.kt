@@ -9,6 +9,7 @@ import eu.darken.bluemusic.devices.core.ManagedDevice
 import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
 import eu.darken.bluemusic.eq.core.EqCoordinator
 import eu.darken.bluemusic.eq.core.EqEligibility
+import eu.darken.bluemusic.monitor.core.modules.connection.KeepAwakeModule
 import eu.darken.bluemusic.monitor.core.audio.AudioStream
 import eu.darken.bluemusic.monitor.core.audio.RingerModeEvent
 import eu.darken.bluemusic.monitor.core.audio.RingerModeObserver
@@ -52,6 +53,7 @@ class MonitorOrchestratorTest : BaseTest() {
     private lateinit var limitEnforcer: VolumeLimitEnforcer
     private lateinit var eqCoordinator: EqCoordinator
     private lateinit var eqEligibility: EqEligibility
+    private lateinit var keepAwakeModule: KeepAwakeModule
     private lateinit var eqOperationalFlow: MutableStateFlow<Boolean>
 
     private lateinit var devicesSettings: DevicesSettings
@@ -97,6 +99,7 @@ class MonitorOrchestratorTest : BaseTest() {
         volumeEventDispatcher = mockk(relaxed = true)
         limitEnforcer = mockk(relaxed = true)
         eqCoordinator = mockk(relaxed = true)
+        keepAwakeModule = mockk(relaxed = true)
         eqOperationalFlow = MutableStateFlow(false)
         eqEligibility = mockk { every { operational } returns eqOperationalFlow }
     }
@@ -115,6 +118,7 @@ class MonitorOrchestratorTest : BaseTest() {
         limitEnforcer = limitEnforcer,
         eqCoordinator = eqCoordinator,
         eqEligibility = eqEligibility,
+        keepAwakeModule = keepAwakeModule,
     )
 
     private fun managedDevice(

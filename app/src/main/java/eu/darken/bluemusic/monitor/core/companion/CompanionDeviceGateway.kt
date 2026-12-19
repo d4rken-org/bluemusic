@@ -24,9 +24,9 @@ interface CompanionDeviceGateway {
 
     fun associations(): List<CompanionAssociation>
 
-    fun startObserving(associationId: Int)
+    fun startObserving(association: CompanionAssociation)
 
-    fun stopObserving(associationId: Int)
+    fun stopObserving(association: CompanionAssociation)
 
     fun disassociate(associationId: Int)
 
@@ -49,7 +49,8 @@ class AndroidCompanionDeviceGateway @Inject constructor(
     @param:ApplicationContext private val context: Context,
 ) : CompanionDeviceGateway {
 
-    override val isSupported: Boolean = hasApiLevel(AUDIO_HARDENING_API) &&
+    // API 31-32 associate() needs an Activity context.
+    override val isSupported: Boolean = hasApiLevel(COMPANION_LINK_API) &&
             context.packageManager.hasSystemFeature(PackageManager.FEATURE_COMPANION_DEVICE_SETUP)
 
     private val cdm: CompanionDeviceManager by lazy {
@@ -59,14 +60,24 @@ class AndroidCompanionDeviceGateway @Inject constructor(
     @SuppressLint("NewApi")
     override fun associations(): List<CompanionAssociation> = cdm.myAssociations.map { it.toAssociation() }
 
-    @SuppressLint("NewApi")
-    override fun startObserving(associationId: Int) {
-        cdm.startObservingDevicePresence(presenceRequest(associationId))
+    @SuppressLint("NewApi", "MissingPermission")
+    override fun startObserving(association: CompanionAssociation) {
+        if (hasApiLevel(36)) {
+            cdm.startObservingDevicePresence(presenceRequest(association.id))
+        } else {
+            @Suppress("DEPRECATION")
+            cdm.startObservingDevicePresence(association.requireAddress())
+        }
     }
 
-    @SuppressLint("NewApi")
-    override fun stopObserving(associationId: Int) {
-        cdm.stopObservingDevicePresence(presenceRequest(associationId))
+    @SuppressLint("NewApi", "MissingPermission")
+    override fun stopObserving(association: CompanionAssociation) {
+        if (hasApiLevel(36)) {
+            cdm.stopObservingDevicePresence(presenceRequest(association.id))
+        } else {
+            @Suppress("DEPRECATION")
+            cdm.stopObservingDevicePresence(association.requireAddress())
+        }
     }
 
     @SuppressLint("NewApi")
@@ -93,6 +104,9 @@ class AndroidCompanionDeviceGateway @Inject constructor(
     private fun presenceRequest(associationId: Int) = ObservingDevicePresenceRequest.Builder()
         .setAssociationId(associationId)
         .build()
+
+    private fun CompanionAssociation.requireAddress(): String =
+        requireNotNull(address) { "Association without address: $this" }
 
     @SuppressLint("NewApi")
     private fun AssociationInfo.toAssociation() = CompanionAssociation(
@@ -128,6 +142,8 @@ internal class ConsentFailureForwarder(private val callback: CompanionDeviceGate
 
 /** Android 17: volume and ringer writes from a background service need audio control (BLUEMUSIC-7). */
 const val AUDIO_HARDENING_API = 37
+
+const val COMPANION_LINK_API = 33
 
 @InstallIn(SingletonComponent::class)
 @Module

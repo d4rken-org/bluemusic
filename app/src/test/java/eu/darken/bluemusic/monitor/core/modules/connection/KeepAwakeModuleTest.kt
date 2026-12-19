@@ -228,4 +228,24 @@ class KeepAwakeModuleTest : BaseTest() {
             coVerify(exactly = 1) { wakeLockManager.setWakeLock(false) }
             coVerify(exactly = 0) { wakeLockManager.setWakeLock(true) }
         }
+
+    @Test
+    fun `session restore holds the wakelock for a connected keepAwake device without waking the screen`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val module = KeepAwakeModule(deviceRepo, wakeLockManager)
+
+            module.restoreForSession(listOf(device(keepAwake = true)))
+
+            coVerify(exactly = 1) { wakeLockManager.setWakeLock(true) }
+            coVerify(exactly = 0) { wakeLockManager.wakeScreenNow() }
+        }
+
+    @Test
+    fun `session restore ignores disconnected or non-keepAwake devices`() = runTest(UnconfinedTestDispatcher()) {
+        val module = KeepAwakeModule(deviceRepo, wakeLockManager)
+
+        module.restoreForSession(listOf(device(keepAwake = true, connected = false), device(keepAwake = false)))
+
+        coVerify(exactly = 0) { wakeLockManager.setWakeLock(any()) }
+    }
 }

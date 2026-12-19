@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Unohda</string>
     <string name="devices_device_config_remove_device_confirmation">Unohdetaanko %s hallituista laitteista?</string>
     <string name="devices_device_config_rename_device_action">Nimeä uudelleen</string>
-    <string name="devices_device_config_enabled_label">Käytössä</string>
-    <string name="devices_device_config_enabled_desc">Reagoi tähän laitteeseen, kun se yhdistää</string>
     <string name="devices_device_config_equalizer_label">Taajuuskorjain</string>
     <string name="devices_device_config_equalizer_desc">Säädä tämän laitteen taajuuskaistoja ja äänenvoimakkuuden tehostusta. Toimii vain musiikkisovelluksissa, jotka tukevat Androidin järjestelmän taajuuskorjainta.</string>
     <string name="devices_device_config_equalizer_boost_label">Äänenvoimakkuuden tehostus: %1$s</string>

@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">忽略</string>
     <string name="devices_device_config_remove_device_confirmation">從已管理裝置中忽略 %s？</string>
     <string name="devices_device_config_rename_device_action">重命名</string>
-    <string name="devices_device_config_enabled_label">已啟用</string>
-    <string name="devices_device_config_enabled_desc">連接時回應此裝置</string>
     <string name="devices_device_config_equalizer_label">均衡器</string>
     <string name="devices_device_config_equalizer_desc">調整此裝置的均衡器頻段和音量增強。只適用於支援 Android 系統均衡器的音樂應用程式。</string>
     <string name="devices_device_config_equalizer_boost_label">音量增強：%1$s</string>

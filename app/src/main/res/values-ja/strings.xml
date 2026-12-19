@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">忘れる</string>
     <string name="devices_device_config_remove_device_confirmation">管理デバイスから%sを忘れますか？</string>
     <string name="devices_device_config_rename_device_action">名前変更</string>
-    <string name="devices_device_config_enabled_label">有効</string>
-    <string name="devices_device_config_enabled_desc">接続時にこのデバイスに反応する</string>
     <string name="devices_device_config_equalizer_label">イコライザー</string>
     <string name="devices_device_config_equalizer_desc">このデバイスのイコライザーバンドと音量ブーストを調整します。Androidのシステムイコライザーに対応した音楽アプリでのみ動作します。</string>
     <string name="devices_device_config_equalizer_boost_label">音量ブースト: %1$s</string>

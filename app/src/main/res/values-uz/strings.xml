@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Unutish</string>
     <string name="devices_device_config_remove_device_confirmation">%s ni boshqariladigan qurilmalardan unutasizmi?</string>
     <string name="devices_device_config_rename_device_action">Qayta nomlash</string>
-    <string name="devices_device_config_enabled_label">Yoqilgan</string>
-    <string name="devices_device_config_enabled_desc">Bu qurilma ulanganda munosabat bildirish</string>
     <string name="devices_device_config_equalizer_label">Ekvalayzer</string>
     <string name="devices_device_config_equalizer_desc">Ushbu qurilma uchun ekvalayzer diapazonlari va tovush balandligini oshirishni sozlang. Faqat Android tizim ekvalayzerini qo\'llab-quvvatlaydigan musiqa ilovalarida ishlaydi.</string>
     <string name="devices_device_config_equalizer_boost_label">Tovushni kuchaytirish: %1$s</string>

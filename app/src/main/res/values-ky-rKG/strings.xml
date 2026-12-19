@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Унутуу</string>
     <string name="devices_device_config_remove_device_confirmation">%s башкарылган түзмөктөрдөн унутуу керекпи?</string>
     <string name="devices_device_config_rename_device_action">Атын өзгөртүү</string>
-    <string name="devices_device_config_enabled_label">Иштетилген</string>
-    <string name="devices_device_config_enabled_desc">Туташканда бул түзмөккө жооп берүү</string>
     <string name="devices_device_config_equalizer_label">Эквалайзер</string>
     <string name="devices_device_config_equalizer_desc">Бул түзмөк үчүн эквалайзер тилкелерин жана үн көтөрүүнү тууралаңыз. Android системалык эквалайзерин колдогон музыка колдонмолорунда гана иштейт.</string>
     <string name="devices_device_config_equalizer_boost_label">Үндү көтөрүү: %1$s</string>

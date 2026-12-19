@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Uită</string>
     <string name="devices_device_config_remove_device_confirmation">Uiți %s din dispozitivele gestionate?</string>
     <string name="devices_device_config_rename_device_action">Redenumește</string>
-    <string name="devices_device_config_enabled_label">Activat</string>
-    <string name="devices_device_config_enabled_desc">Reacționează la acest dispozitiv când este conectat</string>
     <string name="devices_device_config_equalizer_label">Egalizator</string>
     <string name="devices_device_config_equalizer_desc">Reglează benzile egalizatorului și amplificarea volumului pentru acest dispozitiv. Funcționează doar cu aplicații muzicale care acceptă egalizatorul de sistem Android.</string>
     <string name="devices_device_config_equalizer_boost_label">Amplificare volum: %1$s</string>

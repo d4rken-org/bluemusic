@@ -67,6 +67,7 @@ fun ManagedDeviceItem(
     eqStatus: EqStatus? = null,
     volumeBands: Map<AudioStream.Type, VolumeBand> = emptyMap(),
     onLinkCompanion: (() -> Unit)? = null,
+    isCompanionLinkRequired: Boolean = false,
 ) {
     var expanded by remember { mutableStateOf(device.isActive || isOnlyDevice) }
 
@@ -173,8 +174,14 @@ fun ManagedDeviceItem(
 
             if (onLinkCompanion != null) {
                 CompanionLinkBanner(
+                    isRequired = isCompanionLinkRequired,
                     onClick = onLinkCompanion,
-                    modifier = Modifier.padding(top = 12.dp),
+                    onDismiss = if (isCompanionLinkRequired) {
+                        null
+                    } else {
+                        { onDeviceAction(DashboardAction.DismissCompanionLink(device.address)) }
+                    },
+                    modifier = Modifier.padding(top = 16.dp),
                 )
             }
 

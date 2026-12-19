@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">Unusta</string>
     <string name="devices_device_config_remove_device_confirmation">Unustada %s hallatud seadmetest?</string>
     <string name="devices_device_config_rename_device_action">Nimeta ümber</string>
-    <string name="devices_device_config_enabled_label">Lubatud</string>
-    <string name="devices_device_config_enabled_desc">Reageeri sellele seadmele ühendamisel</string>
     <string name="devices_device_config_equalizer_label">Ekvalaiser</string>
     <string name="devices_device_config_equalizer_desc">Häälesta selle seadme ekvalaiseri ribasid ja helitugevuse võimendust. Toimib ainult muusikarakendustega, mis toetavad Androidi süsteemi ekvalaiserit.</string>
     <string name="devices_device_config_equalizer_boost_label">Helitugevuse võimendus: %1$s</string>

@@ -30,8 +30,6 @@
     <string name="devices_device_config_remove_device_action">ክቀዘነው</string>
     <string name="devices_device_config_remove_device_confirmation">%s ከተቀቀሉ መሣሪያዎች ይክቀዘኑ።</string>
     <string name="devices_device_config_rename_device_action">ስም ሐይር</string>
-    <string name="devices_device_config_enabled_label">ተችሏል</string>
-    <string name="devices_device_config_enabled_desc">መሣሪያው ሲጸራ አስተጵብ እንዲደርገስ</string>
     <string name="devices_device_config_equalizer_label">ኢኩዌላይዘር</string>
     <string name="devices_device_config_equalizer_desc">ለዚህ መሣሪያ የኢኩዌላይዘር ባንዶችን እና የድምጽ ማጎልበቻን ያስተካክሉ። Android ስርዓት ኢኩዌላይዘርን ከሚደግፉ የሙዚቃ መተግበሪያዎች ጋር ብቻ ይሰራል።</string>
     <string name="devices_device_config_equalizer_boost_label">የድምጽ ማጎልበቻ፦ %1$s</string>
