@@ -64,6 +64,8 @@ class DeviceConfigViewModel @AssistedInject constructor(
         /** Android 17: without the link BlueMusic can't set the device's volumes. */
         val isCompanionLinkRequired: Boolean = false,
         val isCompanionLinked: Boolean = false,
+        /** An association exists, whether or not its presence is observed. */
+        val hasCompanionAssociation: Boolean = false,
         val isProVersion: Boolean = false,
         val isLoading: Boolean = true,
         val error: String? = null,
@@ -103,6 +105,8 @@ class DeviceConfigViewModel @AssistedInject constructor(
             needsCompanionLink = linkStates[device.address].needsLink,
             isCompanionLinkRequired = companionAudioAccess.isAudioHardeningApplicable,
             isCompanionLinked = linkStates[device.address] == CompanionLinkState.LINKED,
+            hasCompanionAssociation = linkStates[device.address] == CompanionLinkState.LINKED ||
+                linkStates[device.address] == CompanionLinkState.OBSERVE_FAILED,
             isProVersion = upgradeInfo.allowsProFeatures,
             launchAppLabel = launchAppLabel,
             launchAppLabels = launchAppLabels,

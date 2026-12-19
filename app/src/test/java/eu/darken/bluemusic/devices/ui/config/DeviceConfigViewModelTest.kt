@@ -298,6 +298,21 @@ class DeviceConfigViewModelTest : BaseTest() {
         state.needsCompanionLink shouldBe true
         state.isCompanionLinked shouldBe false
         state.isCompanionLinkRequired shouldBe false
+        state.hasCompanionAssociation shouldBe false
+    }
+
+    @Test
+    fun `a device whose presence can't be observed offers the link and has an association to remove`() = runTest {
+        val vm = viewModel(
+            fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = true)),
+            links = mapOf(address to CompanionLinkState.OBSERVE_FAILED),
+        )
+
+        val state = vm.state.filterNotNull().first()
+
+        state.needsCompanionLink shouldBe true
+        state.isCompanionLinked shouldBe false
+        state.hasCompanionAssociation shouldBe true
     }
 
     @Test

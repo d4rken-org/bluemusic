@@ -39,7 +39,6 @@
     <string name="devices_device_config_remove_device_action">Forget</string>
     <string name="devices_device_config_remove_device_confirmation">Forget %s from managed devices?</string>
     <string name="devices_device_config_rename_device_action">Rename</string>
-    <string name="devices_device_config_disabled_message">BlueMusic ignores this device until you enable it again.</string>
     <string name="devices_device_config_enable_action">Enable</string>
     <string name="devices_device_config_disable_action">Disable</string>
 

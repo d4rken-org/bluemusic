@@ -14,7 +14,7 @@ BlueMusic as the app that belongs to that device and gives it a few extra rights
 | Android version | Linking                                                                                                  |
 |-----------------|----------------------------------------------------------------------------------------------------------|
 | 8 to 12         | Not available.                                                                                           |
-| 13 to 16        | Optional. BlueMusic can start in the background more reliably, and Android can restart it if it gets closed while the device is connected. |
+| 13 to 16        | Optional. BlueMusic can start in the background more reliably. On some phones (seen from Android 15), Android can restart it if it gets closed while the device is connected. |
 | 17 and newer    | Needed. Android 17 blocks volume changes from apps running in the background. Without the link, BlueMusic can't set the device's volumes. |
 
 ## How to link a device
@@ -40,4 +40,5 @@ optimization for BlueMusic on Android 17. BlueMusic shows a card on the dashboar
 
 ## Removing a link
 
-Removing a device from BlueMusic also removes its link.
+Tap *Unlink* in the device's settings and confirm to remove the link. Removing the device from BlueMusic also
+removes it.

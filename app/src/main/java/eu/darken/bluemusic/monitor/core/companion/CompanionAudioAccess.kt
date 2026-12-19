@@ -79,6 +79,9 @@ class CompanionAudioAccess @Inject constructor(
     /** Presence observation as requested by this process; absent means unknown. */
     private val observing = mutableMapOf<Int, Boolean>()
 
+    /** Candidates of the last successful sync; null before the first one. Guarded by [syncLock]. */
+    private var lastCandidates: List<CompanionCandidate>? = null
+
     private val refreshRequests = MutableSharedFlow<Unit>(
         extraBufferCapacity = 1,
         onBufferOverflow = BufferOverflow.DROP_OLDEST,
@@ -169,6 +172,7 @@ class CompanionAudioAccess @Inject constructor(
         val remaining = if (removed.isEmpty()) read else read.filterNot { it.id in removed }
         associationsState.value = remaining
         _linkStates.value = linkStatesFor(current, remaining, observeFailed.value)
+        lastCandidates = current
         _isSynced.value = true
         pruneDismissals(current, _linkStates.value)
     }
@@ -205,6 +209,7 @@ class CompanionAudioAccess @Inject constructor(
             log(TAG, INFO) { "Removing association $id, no managed device uses its address anymore" }
             try {
                 gateway.stopObserving(byId.getValue(id))
+                observing[id] = false
             } catch (e: Exception) {
                 log(TAG, WARN) { "stopObserving($id) failed: ${e.asLog()}" }
             }
@@ -249,17 +254,24 @@ class CompanionAudioAccess @Inject constructor(
         log(TAG, INFO) { "unlink($address)" }
         val removedAll = withContext(dispatcherProvider.IO) {
             syncLock.withLock {
-                val matching = try {
-                    gateway.associations().filter { it.address.equals(address, ignoreCase = true) }
+                val fresh = try {
+                    gateway.associations()
                 } catch (e: Exception) {
                     log(TAG, ERROR) { "unlink($address): reading associations failed: ${e.asLog()}" }
                     return@withLock false
                 }
+                val matching = fresh.filter { it.address.equals(address, ignoreCase = true) }
+                val candidates = lastCandidates
+                val isMonitored = candidates
+                    ?.firstOrNull { it.address.equals(address, ignoreCase = true) }
+                    ?.observe == true
                 var removedAll = true
+                val removed = mutableSetOf<Int>()
                 val failed = observeFailed.value.toMutableSet()
                 matching.forEach { association ->
                     try {
                         gateway.stopObserving(association)
+                        observing[association.id] = false
                     } catch (e: Exception) {
                         log(TAG, WARN) { "stopObserving(${association.id}) failed: ${e.asLog()}" }
                     }
@@ -267,18 +279,39 @@ class CompanionAudioAccess @Inject constructor(
                         gateway.disassociate(association.id)
                         observing.remove(association.id)
                         failed.remove(association.id)
+                        removed.add(association.id)
                         log(TAG, INFO) { "Unlinked association ${association.id}" }
                     } catch (e: Exception) {
                         removedAll = false
                         log(TAG, ERROR) { "disassociate(${association.id}) failed: ${e.asLog()}" }
+                        if (isMonitored) reobserve(association, failed)
                     }
                 }
                 observeFailed.value = failed
+                // The follow-up refresh can fail to read, which would leave the removed link on screen.
+                if (candidates != null) {
+                    val remaining = fresh.filterNot { it.id in removed }
+                    associationsState.value = remaining
+                    _linkStates.value = linkStatesFor(candidates, remaining, failed)
+                }
                 removedAll
             }
         }
         refresh()
         return removedAll
+    }
+
+    /** An association that stays after a failed unlink goes back to being observed. */
+    private fun reobserve(association: CompanionAssociation, failed: MutableSet<Int>) {
+        try {
+            gateway.startObserving(association)
+            observing[association.id] = true
+            failed.remove(association.id)
+            log(TAG, INFO) { "Observing presence of association ${association.id} again" }
+        } catch (e: Exception) {
+            failed.add(association.id)
+            log(TAG, ERROR) { "startObserving(${association.id}) failed: ${e.asLog()}" }
+        }
     }
 
     private val requestIds = AtomicLong()

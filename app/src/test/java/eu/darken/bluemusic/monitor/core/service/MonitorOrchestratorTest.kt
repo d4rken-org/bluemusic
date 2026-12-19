@@ -165,6 +165,7 @@ class MonitorOrchestratorTest : BaseTest() {
 
         coVerify(exactly = 1) { ownerRegistry.reset() }
         coVerify(exactly = 1) { ownerRegistry.bootstrap(listOf(device)) }
+        coVerify(exactly = 1) { keepAwakeModule.restoreForSession(listOf(device)) }
         callbackInvocations.first() shouldBe listOf(device)
     }
 

@@ -483,6 +483,11 @@ fun DeviceConfigScreen(
                                     isRequired = state.isCompanionLinkRequired,
                                     onClick = { onAction(ConfigAction.OnLinkCompanion) },
                                     onLearnMore = { onAction(ConfigAction.OnOpenCompanionLinkDocs) },
+                                    onUnlink = if (state.hasCompanionAssociation) {
+                                        { onAction(ConfigAction.OnUnlinkCompanion) }
+                                    } else {
+                                        null
+                                    },
                                 )
                             } else if (state.isCompanionLinked) {
                                 CompanionLinkedInfo(

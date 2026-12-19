@@ -1,7 +1,5 @@
 package eu.darken.bluemusic.devices.ui.dashboard
 
-import eu.darken.bluemusic.common.BlueMusicLinks
-import eu.darken.bluemusic.common.WebpageTool
 import android.app.Activity
 import android.media.AudioManager
 import eu.darken.bluemusic.bluetooth.core.BluetoothRepo
@@ -109,7 +107,6 @@ class DashboardViewModelTest : BaseTest() {
     private lateinit var linkFailures: MutableSharedFlow<LinkFailure>
     private lateinit var linksSynced: MutableStateFlow<Boolean>
     private lateinit var linkDismissed: DataStoreValue<Set<DeviceAddr>>
-    private lateinit var webpageTool: WebpageTool
 
     @BeforeEach
     fun setup() {
@@ -122,7 +119,6 @@ class DashboardViewModelTest : BaseTest() {
         every { companionAudioAccess.isSupported } returns false
         linksSynced = MutableStateFlow(false)
         every { companionAudioAccess.isSynced } returns linksSynced
-        webpageTool = mockk(relaxed = true)
         permissionHelper = mockk(relaxed = true)
         deviceRepo = mockk(relaxed = true)
         upgradeRepo = mockk(relaxed = true)
@@ -231,7 +227,6 @@ class DashboardViewModelTest : BaseTest() {
         },
         backgroundActivityGuard = mockk(relaxed = true),
         companionAudioAccess = companionAudioAccess,
-        webpageTool = webpageTool,
         eqCoordinator = eqCoordinator,
         eqEligibility = eqEligibility,
         dispatcherProvider = TestDispatcherProvider(UnconfinedTestDispatcher(testScheduler)),
@@ -905,11 +900,24 @@ class DashboardViewModelTest : BaseTest() {
     }
 
     @Test
-    fun `learn more opens the companion link docs`() = runTest(UnconfinedTestDispatcher()) {
-        viewModel().action(DashboardAction.OpenCompanionLinkDocs)
+    fun `below android 17 a disabled unlinked device offers no link`() = runTest(UnconfinedTestDispatcher()) {
+        devicesFlow.value = listOf(disabledDevice())
+        linkStates.value = mapOf("AA:BB:CC:DD:EE:FF" to CompanionLinkState.UNLINKED)
 
-        verify { webpageTool.open(BlueMusicLinks.COMPANION_LINK) }
+        viewModel().state.filterNotNull().first().devicesWithApps.single().needsCompanionLink shouldBe false
     }
+
+    @Test
+    fun `android 17 - a disabled unlinked device still offers the required link`() =
+        runTest(UnconfinedTestDispatcher()) {
+            every { companionAudioAccess.isAudioHardeningApplicable } returns true
+            devicesFlow.value = listOf(disabledDevice())
+            linkStates.value = mapOf("AA:BB:CC:DD:EE:FF" to CompanionLinkState.UNLINKED)
+
+            viewModel().state.filterNotNull().first().devicesWithApps.single().needsCompanionLink shouldBe true
+        }
+
+    private fun disabledDevice(): ManagedDevice = device().let { it.copy(config = it.config.copy(isEnabled = false)) }
 
     private suspend fun TestScope.batteryHintDismissedArg(): Boolean {
         every { batteryHintDismissed.flow } returns MutableStateFlow(false)
