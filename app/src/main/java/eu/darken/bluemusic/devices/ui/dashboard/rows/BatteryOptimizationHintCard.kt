@@ -37,7 +37,8 @@ import eu.darken.bluemusic.common.debug.logging.logTag
 @Composable
 fun BatteryOptimizationHintCard(
     intent: Intent,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    isRequired: Boolean = false,
 ) {
     val context = LocalContext.current
 
@@ -73,17 +74,21 @@ fun BatteryOptimizationHintCard(
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = stringResource(R.string.battery_optimization_hint_message),
+                text = stringResource(
+                    if (isRequired) R.string.battery_optimization_required_message else R.string.battery_optimization_hint_message
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSecondaryContainer
             )
             Spacer(modifier = Modifier.height(12.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = if (isRequired) Arrangement.End else Arrangement.SpaceBetween
             ) {
-                TextButton(onClick = onDismiss) {
-                    Text(stringResource(R.string.action_dismiss))
+                if (!isRequired) {
+                    TextButton(onClick = onDismiss) {
+                        Text(stringResource(R.string.action_dismiss))
+                    }
                 }
                 Button(
                     onClick = {
@@ -124,6 +129,18 @@ fun BatteryOptimizationHintCardPreview() {
         BatteryOptimizationHintCard(
             intent = Intent(),
             onDismiss = {}
+        )
+    }
+}
+
+@Preview2
+@Composable
+fun BatteryOptimizationHintCardRequiredPreview() {
+    PreviewWrapper {
+        BatteryOptimizationHintCard(
+            intent = Intent(),
+            onDismiss = {},
+            isRequired = true,
         )
     }
 }

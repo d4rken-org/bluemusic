@@ -9,6 +9,7 @@ import eu.darken.bluemusic.monitor.core.audio.RingerMode
 import eu.darken.bluemusic.monitor.core.audio.RingerTool
 import eu.darken.bluemusic.monitor.core.audio.VolumeMode
 import eu.darken.bluemusic.monitor.core.audio.VolumeTool
+import eu.darken.bluemusic.monitor.core.companion.BackgroundAudioControl
 import eu.darken.bluemusic.monitor.core.modules.DeviceEvent
 import eu.darken.bluemusic.monitor.core.service.BluetoothEventQueue
 import io.kotest.matchers.shouldBe
@@ -33,6 +34,7 @@ class VolumeDisconnectModuleTest : BaseTest() {
     private lateinit var volumeTool: VolumeTool
     private lateinit var ringerTool: RingerTool
     private lateinit var deviceRepo: DeviceRepo
+    private lateinit var audioControl: BackgroundAudioControl
     private lateinit var sourceDevice: SourceDevice
     private lateinit var devicesFlow: MutableStateFlow<List<ManagedDevice>>
 
@@ -41,6 +43,7 @@ class VolumeDisconnectModuleTest : BaseTest() {
         volumeTool = mockk(relaxed = true)
         ringerTool = mockk(relaxed = true)
         deviceRepo = mockk(relaxed = true)
+        audioControl = mockk { every { canControlSession(any()) } returns true }
         devicesFlow = MutableStateFlow(emptyList())
         every { deviceRepo.devices } returns devicesFlow
         coEvery { deviceRepo.updateDevice(any(), any()) } just Runs
@@ -61,6 +64,7 @@ class VolumeDisconnectModuleTest : BaseTest() {
         volumeTool = volumeTool,
         ringerTool = ringerTool,
         deviceRepo = deviceRepo,
+        backgroundAudioControl = audioControl,
     )
 
     private fun config(
@@ -164,6 +168,22 @@ class VolumeDisconnectModuleTest : BaseTest() {
         val result = runTransform(module, DeviceEvent.Disconnected(device), cfg)
 
         result.musicVolume shouldBe 0.42344147f
+    }
+
+    // ------------------------------------------------------------------------
+    // 3b. Android 17 without background audio control → stored targets kept
+    // ------------------------------------------------------------------------
+    @Test
+    fun `a device BlueMusic can't control in the background keeps its stored targets`() = runTest {
+        every { audioControl.canControlSession(any()) } returns false
+        val module = createModule()
+        val device = managedDevice(config(musicVolume = 0.5f))
+        every { ringerTool.getCurrentRingerMode() } returns RingerMode.NORMAL
+        mockStream(AudioStream.Id.STREAM_MUSIC, current = 20, max = 25)
+
+        module.handle(DeviceEvent.Disconnected(device))
+
+        coVerify(exactly = 0) { deviceRepo.updateDevice(any(), any()) }
     }
 
     // ------------------------------------------------------------------------

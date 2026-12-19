@@ -42,6 +42,7 @@ import eu.darken.bluemusic.common.apps.AppInfo
 import eu.darken.bluemusic.common.compose.Preview2
 import eu.darken.bluemusic.common.compose.PreviewWrapper
 import eu.darken.bluemusic.devices.core.ManagedDevice
+import eu.darken.bluemusic.devices.ui.companion.CompanionLinkBanner
 import eu.darken.bluemusic.devices.ui.dashboard.DashboardAction
 import eu.darken.bluemusic.eq.ui.EqStatus
 import eu.darken.bluemusic.eq.ui.EqStatusApp
@@ -65,6 +66,7 @@ fun ManagedDeviceItem(
     isLocked: Boolean = false,
     eqStatus: EqStatus? = null,
     volumeBands: Map<AudioStream.Type, VolumeBand> = emptyMap(),
+    onLinkCompanion: (() -> Unit)? = null,
 ) {
     var expanded by remember { mutableStateOf(device.isActive || isOnlyDevice) }
 
@@ -166,6 +168,13 @@ fun ManagedDeviceItem(
                         .size(24.dp)
                         .rotate(rotationAngle),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            if (onLinkCompanion != null) {
+                CompanionLinkBanner(
+                    onClick = onLinkCompanion,
+                    modifier = Modifier.padding(top = 12.dp),
                 )
             }
 
@@ -317,6 +326,19 @@ private fun ManagedDeviceItemEqActivePreview() {
                 multiple = false,
                 since = Instant.ofEpochMilli(1_700_000_000_000),
             ),
+        )
+    }
+}
+
+@Preview2
+@Composable
+private fun ManagedDeviceItemLinkNeededPreview() {
+    PreviewWrapper {
+        ManagedDeviceItem(
+            device = MockDevice().toManagedDevice(isConnected = true),
+            onDeviceAction = {},
+            onNavigateToConfig = {},
+            onLinkCompanion = {},
         )
     }
 }

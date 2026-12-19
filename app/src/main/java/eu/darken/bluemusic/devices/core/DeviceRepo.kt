@@ -10,6 +10,7 @@ import eu.darken.bluemusic.common.debug.logging.Logging.Priority.VERBOSE
 import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.common.flow.replayingShare
+import eu.darken.bluemusic.common.hasApiLevel
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
 import eu.darken.bluemusic.common.upgrade.allowsProFeatures
 import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
@@ -76,7 +77,8 @@ class DeviceRepo @Inject constructor(
         val targetDevice = getDevice(address) ?: return
 
         var systemAliasSuccess = false
-        if (newName != null && targetDevice.type != SourceDevice.Type.PHONE_SPEAKER) {
+        // From API 31 setting the system alias needs a companion association; a rename stays a BlueMusic label.
+        if (newName != null && targetDevice.type != SourceDevice.Type.PHONE_SPEAKER && !hasApiLevel(31)) {
             systemAliasSuccess = bluetoothRepo.renameDevice(address, newName)
         }
         log(TAG) { "renameDevice: systemAliasSuccess=$systemAliasSuccess" }
@@ -89,20 +91,18 @@ class DeviceRepo @Inject constructor(
     suspend fun updateDevice(address: DeviceAddr, update: (DeviceConfigEntity) -> DeviceConfigEntity) {
         mutexFor(address).withLock {
             withContext(dispatcherProvider.IO) {
-                var before = deviceDatabase.devices.getDevice(address)
-                val isNew = before == null
-
+                // Creating is createDeviceIfAbsent's job. An update that arrives after a delete (a queued
+                // config save, a disconnect save) must not bring the device back.
+                val before = deviceDatabase.devices.getDevice(address)
                 if (before == null) {
-                    log(TAG) { "Device not found for update: $address. Creating new." }
-                    before = DeviceConfigEntity(address = address)
+                    log(TAG, INFO) { "Device not found for update, not creating it: $address" }
+                    return@withContext
                 }
 
                 val updated = update(before)
                 deviceDatabase.devices.updateDevice(updated)
 
-                if (isNew) {
-                    log(TAG, INFO) { "New device config: $updated" }
-                } else if (before != updated) {
+                if (before != updated) {
                     log(TAG) { "Updated device config $address, before: $before" }
                 } else {
                     log(TAG, VERBOSE) { "Device config unchanged: $address" }
@@ -135,9 +135,11 @@ class DeviceRepo @Inject constructor(
         deviceDatabase.devices.getDevice(address) != null
 
     suspend fun deleteDevice(address: DeviceAddr) {
-        withContext(dispatcherProvider.IO) {
-            deviceDatabase.devices.deleteByAddress(address)
-            log(TAG) { "Deleted device config: $address" }
+        mutexFor(address).withLock {
+            withContext(dispatcherProvider.IO) {
+                deviceDatabase.devices.deleteByAddress(address)
+                log(TAG) { "Deleted device config: $address" }
+            }
         }
     }
 

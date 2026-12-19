@@ -8,9 +8,9 @@ open class ProjectConfig {
     val packageName = "eu.darken.bluemusic"
     val minSdk = 26
 
-    val compileSdk = 36
+    val compileSdk = 37
     val compileSdkPreview: String? = null
-    val targetSdk = 36
+    val targetSdk = 37
     val targetSdkPreview: String? = null
 
     lateinit var version: Version
