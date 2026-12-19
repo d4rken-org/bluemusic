@@ -133,7 +133,6 @@ fun DeviceDisabledBanner(
     InlineBanner(
         icon = Icons.TwoTone.Power,
         title = stringResource(R.string.devices_device_disabled_label),
-        message = stringResource(R.string.devices_device_config_disabled_message),
         actions = {
             FilledTonalButton(onClick = onEnable) {
                 Text(text = stringResource(R.string.devices_device_config_enable_action))

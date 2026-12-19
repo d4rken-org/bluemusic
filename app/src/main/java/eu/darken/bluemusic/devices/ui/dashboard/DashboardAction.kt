@@ -24,8 +24,6 @@ sealed interface DashboardAction {
 
     data class DismissCompanionLink(val addr: DeviceAddr) : DashboardAction
 
-    data object OpenCompanionLinkDocs : DashboardAction
-
     data object DismissAndroid10AppLaunchHint : DashboardAction
 
     data object DismissNotificationPermissionHint : DashboardAction

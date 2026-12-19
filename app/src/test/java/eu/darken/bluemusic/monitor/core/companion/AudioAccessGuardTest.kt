@@ -2,18 +2,27 @@ package eu.darken.bluemusic.monitor.core.companion
 
 import eu.darken.bluemusic.bluetooth.core.SourceDevice
 import eu.darken.bluemusic.bluetooth.core.SourceDeviceWrapper
+import eu.darken.bluemusic.common.datastore.DataStoreValue
+import eu.darken.bluemusic.devices.core.DeviceRepo
+import eu.darken.bluemusic.devices.core.DevicesSettings
 import eu.darken.bluemusic.devices.core.ManagedDevice
 import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
 import eu.darken.bluemusic.monitor.ui.AudioAccessNotifications
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import testhelpers.coroutine.TestDispatcherProvider
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class AudioAccessGuardTest {
 
     private val airpods = "CC:22:FE:25:69:63"
@@ -114,14 +123,63 @@ class AudioAccessGuardTest {
     }
 
     @Test
-    fun `granting the battery exemption clears the notification`() {
+    fun `a battery exemption leaves the notification in place`() {
         val states = mapOf(airpods to CompanionLinkState.UNLINKED)
         guard.reconcile(listOf(device(airpods)), states, isMonitoringEnabled = true)
 
         every { audioControl.canControl(any()) } returns true
         guard.reconcile(listOf(device(airpods)), states, isMonitoringEnabled = true)
 
-        verify(exactly = 1) { notifications.clearLinkNeeded(airpods) }
+        verify(exactly = 0) { notifications.clearLinkNeeded(airpods) }
+    }
+
+    @Test
+    fun `an exemption that comes and goes within one connection doesn't alert again`() {
+        val states = mapOf(car to CompanionLinkState.UNLINKED)
+        guard.reconcile(listOf(device(car)), states, isMonitoringEnabled = true)
+
+        every { audioControl.canControl(any()) } returns true
+        repeat(3) { guard.reconcile(listOf(device(car)), states, isMonitoringEnabled = true) }
+
+        every { audioControl.canControl(any()) } returns false
+        guard.reconcile(listOf(device(car)), states, isMonitoringEnabled = true)
+
+        verify(exactly = 1) { notifications.showLinkNeeded(car, any()) }
+        verify(exactly = 0) { notifications.clearLinkNeeded(car) }
+    }
+
+    @Test
+    fun `a presence change alone re-checks once the exemption is gone`() = runTest {
+        val presence = MutableStateFlow(0L)
+        val companionAudioAccess = mockk<CompanionAudioAccess> {
+            every { isAudioHardeningApplicable } returns true
+            every { isSupported } returns true
+            every { linkStates } returns MutableStateFlow(mapOf(car to CompanionLinkState.UNLINKED))
+            every { isSynced } returns MutableStateFlow(true)
+            every { presenceChanges } returns presence
+        }
+        val deviceRepo = mockk<DeviceRepo> { every { devices } returns MutableStateFlow(listOf(device(car))) }
+        val monitoringEnabled = mockk<DataStoreValue<Boolean>> { every { flow } returns MutableStateFlow(true) }
+        val devicesSettings = mockk<DevicesSettings> { every { isEnabled } returns monitoringEnabled }
+        every { audioControl.canControl(any()) } returns true
+
+        AudioAccessGuard(
+            appScope = backgroundScope,
+            dispatcherProvider = TestDispatcherProvider(StandardTestDispatcher(testScheduler)),
+            companionAudioAccess = companionAudioAccess,
+            deviceRepo = deviceRepo,
+            devicesSettings = devicesSettings,
+            backgroundAudioControl = audioControl,
+            notifications = notifications,
+        ).start()
+        runCurrent()
+        verify(exactly = 0) { notifications.showLinkNeeded(any(), any()) }
+
+        every { audioControl.canControl(any()) } returns false
+        presence.value = 1L
+        runCurrent()
+
+        verify(exactly = 1) { notifications.showLinkNeeded(car, any()) }
     }
 
     @Test

@@ -1,8 +1,6 @@
 package eu.darken.bluemusic.devices.ui.dashboard
 
 import eu.darken.bluemusic.monitor.core.companion.CompanionLinkState
-import eu.darken.bluemusic.common.BlueMusicLinks
-import eu.darken.bluemusic.common.WebpageTool
 import android.app.Activity
 import android.content.Intent
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -83,7 +81,6 @@ class DashboardViewModel @Inject constructor(
     private val eqAppResolver: EqAppResolver,
     private val backgroundActivityGuard: BackgroundActivityGuard,
     private val companionAudioAccess: CompanionAudioAccess,
-    private val webpageTool: WebpageTool,
     eqCoordinator: EqCoordinator,
     eqEligibility: EqEligibility,
     dispatcherProvider: DispatcherProvider,
@@ -251,7 +248,7 @@ class DashboardViewModel @Inject constructor(
             DeviceWithApps(
                 device = device,
                 needsCompanionLink = linkStates[device.address].needsLink &&
-                    (isLinkRequired || device.address !in linkDismissed),
+                    (isLinkRequired || (device.isEnabled && device.address !in linkDismissed)),
                 isCompanionLinkRequired = isLinkRequired,
                 launchApps = device.launchPkgs.mapNotNull { pkgName ->
                     appInfoMap[pkgName]
@@ -441,10 +438,6 @@ class DashboardViewModel @Inject constructor(
 
             is DashboardAction.DismissCompanionLink -> {
                 launch { companionAudioAccess.dismissLinkPrompt(action.addr) }
-            }
-
-            is DashboardAction.OpenCompanionLinkDocs -> {
-                webpageTool.open(BlueMusicLinks.COMPANION_LINK)
             }
 
             is DashboardAction.DismissBatteryOptimizationHint -> {
