@@ -18,8 +18,9 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.common.theming.BlueMusicTheme
-import eu.darken.bluemusic.common.theming.themeState
+import eu.darken.bluemusic.common.theming.appliedThemeState
 import eu.darken.bluemusic.common.ui.Activity2
+import eu.darken.bluemusic.common.upgrade.UpgradeRepo
 import eu.darken.bluemusic.main.core.GeneralSettings
 import eu.darken.bluemusic.common.theming.ThemeState
 import kotlinx.coroutines.launch
@@ -32,6 +33,7 @@ class WidgetConfigurationActivity : Activity2() {
 
     @Inject lateinit var generalSettings: GeneralSettings
     @Inject lateinit var widgetManager: WidgetManager
+    @Inject lateinit var upgradeRepo: UpgradeRepo
     @ApplicationContext @Inject lateinit var appContext: Context
 
     private var widgetId: Int = AppWidgetManager.INVALID_APPWIDGET_ID
@@ -56,7 +58,7 @@ class WidgetConfigurationActivity : Activity2() {
         }
 
         setContent {
-            val themeState by generalSettings.themeState.collectAsStateWithLifecycle(
+            val themeState by generalSettings.appliedThemeState(upgradeRepo).collectAsStateWithLifecycle(
                 initialValue = ThemeState()
             )
 

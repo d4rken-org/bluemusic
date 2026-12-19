@@ -7,8 +7,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 
 /**
- * Tap target of a switch that may be Pro-locked. Locked and on, a tap turns it off. Locked and off,
- * it is a button for [onUpgrade] and never turns on, also without a handler.
+ * Tap target of a switch that may be Pro-locked. Locked, it is a button for [onUpgrade] and never
+ * toggles, also without a handler.
  */
 fun Modifier.proLockedToggleable(
     checked: Boolean,
@@ -18,7 +18,7 @@ fun Modifier.proLockedToggleable(
     onUpgrade: (() -> Unit)?,
     upgradeLabel: String?,
     enabled: Boolean = true,
-): Modifier = if (requiresUpgrade && !checked) {
+): Modifier = if (requiresUpgrade) {
     clickable(
         interactionSource = null,
         indication = indication,

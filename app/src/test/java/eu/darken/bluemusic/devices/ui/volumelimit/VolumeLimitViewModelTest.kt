@@ -100,17 +100,18 @@ class VolumeLimitViewModelTest : BaseTest() {
     }
 
     @Test
-    fun `a free user can turn the limit off`() = runTest {
+    fun `a free user cannot turn the stored limit off either`() = runTest {
         val on = DeviceConfigEntity(address = address, isEnabled = true, volumeLimit = true)
         val vm = viewModel(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)), device = device.copy(config = on))
-        val updates = mutableListOf<(DeviceConfigEntity) -> DeviceConfigEntity>()
         coEvery { deviceRepo.getConfig(address) } returns on
-        coEvery { deviceRepo.updateDevice(address, capture(updates)) } returns Unit
 
+        val event = async { vm.events.first() }
+        runCurrent()
         vm.onToggleLimit()
         advanceUntilIdle()
 
-        updates.single()(on).volumeLimit shouldBe false
+        event.await() shouldBe VolumeLimitViewModel.Event.RequiresPro
+        stored shouldBe emptyList()
     }
 
     @Test

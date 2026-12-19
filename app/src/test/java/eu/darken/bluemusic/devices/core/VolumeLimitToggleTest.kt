@@ -56,12 +56,12 @@ class VolumeLimitToggleTest : BaseTest() {
     }
 
     @Test
-    fun `a non-pro user can always disable the limit`() = runTest {
+    fun `a settled non-pro user cannot turn the stored limit off either`() = runTest {
         val repo = deviceRepo(DeviceConfigEntity(address = address, volumeLimit = true))
         val upgradeRepo = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
 
-        repo.toggleVolumeLimit(address, upgradeRepo) shouldBe ToggleResult.SUCCESS
-        coVerify { repo.updateDevice(address, any()) }
+        repo.toggleVolumeLimit(address, upgradeRepo) shouldBe ToggleResult.NOT_PRO
+        coVerify(exactly = 0) { repo.updateDevice(any(), any()) }
     }
 
     @Test
@@ -86,19 +86,6 @@ class VolumeLimitToggleTest : BaseTest() {
         val onRepo = deviceRepo(on).apply { coEvery { updateDevice(address, capture(update)) } returns Unit }
         onRepo.toggleVolumeLimit(address, upgradeRepo) shouldBe ToggleResult.SUCCESS
         update.captured(on).volumeLimit shouldBe false
-    }
-
-    // Decided again under the device lock: without a Pro check, a tap never turns it on.
-    @Test
-    fun `a free tap never turns it on even if the row changed meanwhile`() = runTest {
-        val repo = deviceRepo(DeviceConfigEntity(address = address, volumeLimit = true))
-        val upgradeRepo = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
-        val update = slot<(DeviceConfigEntity) -> DeviceConfigEntity>()
-        coEvery { repo.updateDevice(address, capture(update)) } returns Unit
-
-        repo.toggleVolumeLimit(address, upgradeRepo) shouldBe ToggleResult.SUCCESS
-
-        update.captured(DeviceConfigEntity(address = address, volumeLimit = false)).volumeLimit shouldBe false
     }
 
     @Test

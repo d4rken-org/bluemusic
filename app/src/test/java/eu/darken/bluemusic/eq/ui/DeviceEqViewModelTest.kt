@@ -109,17 +109,20 @@ class DeviceEqViewModelTest : BaseTest() {
         }
 
     @Test
-    fun `a free user can turn the equalizer off`() = runTest {
+    fun `a free user cannot turn the stored equalizer off either`() = runTest {
         val on = DeviceConfigEntity(address = address, eqEnabled = true)
         val updates = mutableListOf<(DeviceConfigEntity) -> DeviceConfigEntity>()
         val repo = toggleRepo(on, updates)
         val free = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
         val vm = viewModel(repo, DeviceConfigSaver(backgroundScope, repo), upgradeRepo = free)
 
+        val event = async { vm.events.first() }
+        runCurrent()
         vm.onToggleEq()
         advanceUntilIdle()
 
-        updates.single()(on).eqEnabled shouldBe false
+        event.await() shouldBe DeviceEqViewModel.Event.RequiresPro
+        updates shouldBe emptyList()
     }
 
     @Test

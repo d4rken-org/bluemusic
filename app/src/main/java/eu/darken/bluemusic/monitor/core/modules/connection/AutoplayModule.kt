@@ -12,10 +12,14 @@ import eu.darken.bluemusic.common.debug.logging.Logging.Priority.VERBOSE
 import eu.darken.bluemusic.common.debug.logging.Logging.Priority.WARN
 import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.debug.logging.logTag
+import eu.darken.bluemusic.common.upgrade.UpgradeRepo
+import eu.darken.bluemusic.common.upgrade.allowsProAction
+import eu.darken.bluemusic.common.upgrade.allowsProFeatures
 import eu.darken.bluemusic.monitor.core.modules.ConnectionModule
 import eu.darken.bluemusic.monitor.core.modules.DeviceEvent
 import eu.darken.bluemusic.monitor.core.modules.SettlePolicy
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import java.time.Duration
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -23,6 +27,7 @@ import javax.inject.Singleton
 @Singleton
 class AutoplayModule @Inject constructor(
     private val audioManager: AudioManager,
+    private val upgradeRepo: UpgradeRepo,
 ) : ConnectionModule {
 
     override val tag: String
@@ -63,6 +68,10 @@ class AutoplayModule @Inject constructor(
 
     override suspend fun handle(event: DeviceEvent) {
         if (!isApplicable(event)) return
+        if (!upgradeRepo.allowsProAction()) {
+            log(TAG) { "Skipping autoplay - requires Pro version" }
+            return
+        }
 
         val device = event.device
         log(TAG) { "Autoplay enabled (playing=${audioManager.isMusicActive})." }
@@ -79,6 +88,11 @@ class AutoplayModule @Inject constructor(
 
             // Some Xiaomi devices always have isMusicActive=true, so we have to send the command at least once
             while (true) {
+                // Billing can settle as free while the keys are still going out.
+                if (!upgradeRepo.upgradeInfo.first().allowsProFeatures) {
+                    log(TAG) { "Stopping autoplay - requires Pro version" }
+                    return
+                }
                 log(TAG) { "Sending up+down KeyEvent: $keycode" }
                 val eventTime = SystemClock.uptimeMillis()
                 audioManager.dispatchMediaKeyEvent(KeyEvent(eventTime, eventTime, KeyEvent.ACTION_DOWN, keycode, 0))

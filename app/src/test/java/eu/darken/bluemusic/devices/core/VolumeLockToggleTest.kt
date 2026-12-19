@@ -57,24 +57,22 @@ class VolumeLockToggleTest : BaseTest() {
         coVerify(exactly = 0) { repo.updateDevice(any(), any()) }
     }
 
+    // Without Pro the stored lock is kept for a resubscriber; it is not in effect, so there is nothing to turn off.
     @Test
-    fun `a non-pro user can always turn the lock off`() = runTest {
-        val locked = DeviceConfigEntity(address = address, volumeLock = true)
-        val repo = deviceRepo(locked)
+    fun `a settled non-pro user cannot turn the stored lock off either`() = runTest {
+        val repo = deviceRepo(DeviceConfigEntity(address = address, volumeLock = true))
         val upgradeRepo = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
-        val update = slot<(DeviceConfigEntity) -> DeviceConfigEntity>()
-        coEvery { repo.updateDevice(address, capture(update)) } returns Unit
 
-        repo.toggleVolumeLock(address, upgradeRepo) shouldBe ToggleResult.SUCCESS
-        update.captured(locked).volumeLock shouldBe false
+        repo.toggleVolumeLock(address, upgradeRepo) shouldBe ToggleResult.NOT_PRO
+        coVerify(exactly = 0) { repo.updateDevice(any(), any()) }
     }
 
     // Bluetooth off or the device unpaired: it drops out of the device list but stays configured.
     @Test
-    fun `a non-pro user can turn the lock off while the device is not listed`() = runTest {
+    fun `a pro user can turn the lock off while the device is not listed`() = runTest {
         val locked = DeviceConfigEntity(address = address, volumeLock = true)
         val repo = deviceRepo(locked).apply { every { devices } returns MutableStateFlow(emptyList()) }
-        val upgradeRepo = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
+        val upgradeRepo = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = true, isSettled = true)))
         val update = slot<(DeviceConfigEntity) -> DeviceConfigEntity>()
         coEvery { repo.updateDevice(address, capture(update)) } returns Unit
 
@@ -111,20 +109,6 @@ class VolumeLockToggleTest : BaseTest() {
         repo.toggleVolumeLock(address, upgradeRepo)
 
         updates.fold(on) { config, update -> update(config) }.volumeLock shouldBe true
-    }
-
-    @Test
-    fun `two quick taps by a free user only turn it off`() = runTest {
-        val on = DeviceConfigEntity(address = address, volumeLock = true)
-        val repo = deviceRepo(on)
-        val upgradeRepo = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
-        val updates = mutableListOf<(DeviceConfigEntity) -> DeviceConfigEntity>()
-        coEvery { repo.updateDevice(address, capture(updates)) } returns Unit
-
-        repo.toggleVolumeLock(address, upgradeRepo)
-        repo.toggleVolumeLock(address, upgradeRepo)
-
-        updates.fold(on) { config, update -> update(config) }.volumeLock shouldBe false
     }
 
     @Test

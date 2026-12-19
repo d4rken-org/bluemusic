@@ -23,7 +23,8 @@ import dagger.hilt.android.AndroidEntryPoint
 import eu.darken.bluemusic.R
 import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.common.theming.BlueMusicTheme
-import eu.darken.bluemusic.common.theming.themeState
+import eu.darken.bluemusic.common.theming.appliedThemeState
+import eu.darken.bluemusic.common.upgrade.UpgradeRepo
 import eu.darken.bluemusic.common.ui.Activity2
 import eu.darken.bluemusic.main.core.GeneralSettings
 import javax.inject.Inject
@@ -39,6 +40,7 @@ class RecorderActivity : Activity2() {
     private val vm: RecorderViewModel by viewModels()
 
     @Inject lateinit var generalSettings: GeneralSettings
+    @Inject lateinit var upgradeRepo: UpgradeRepo
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -50,7 +52,7 @@ class RecorderActivity : Activity2() {
         }
 
         setContent {
-            val themeState by generalSettings.themeState.collectAsStateWithLifecycle(initialValue = null)
+            val themeState by generalSettings.appliedThemeState(upgradeRepo).collectAsStateWithLifecycle(initialValue = null)
             themeState?.let { theme ->
                 BlueMusicTheme(state = theme) {
                     Surface(color = MaterialTheme.colorScheme.background) {

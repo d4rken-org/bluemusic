@@ -12,9 +12,8 @@ import eu.darken.bluemusic.common.compose.Preview2
 import eu.darken.bluemusic.common.compose.PreviewWrapper
 
 /**
- * With [requiresUpgrade] the switch still shows the stored state, drawn disabled. A locked row that
- * is on can only be turned off; a locked row that is off is a button for [onUpgrade] and never
- * turns on.
+ * With [requiresUpgrade] the row is a button for [onUpgrade] and never toggles; the switch is drawn
+ * disabled and shows [checked], which should be what the app actually does without Pro.
  */
 @Composable
 fun SettingsSwitchItem(
@@ -28,16 +27,15 @@ fun SettingsSwitchItem(
     requiresUpgrade: Boolean = false,
     onUpgrade: (() -> Unit)? = null,
 ) {
-    val upgradeButton = requiresUpgrade && !checked
     SettingsBaseItem(
         icon = icon,
         title = title,
-        onClick = { if (upgradeButton) onUpgrade?.invoke() else onCheckedChange(!checked) },
+        onClick = { if (requiresUpgrade) onUpgrade?.invoke() else onCheckedChange(!checked) },
         modifier = modifier,
         subtitle = subtitle,
         enabled = enabled,
         requiresUpgrade = requiresUpgrade,
-        checked = if (upgradeButton) null else checked,
+        checked = if (requiresUpgrade) null else checked,
         trailingContent = {
             CompactSwitch(
                 checked = checked,
@@ -65,16 +63,8 @@ private fun SettingsSwitchItemPreview() {
             SettingsSwitchItem(
                 icon = Icons.TwoTone.Settings,
                 title = "Locked setting",
-                subtitle = "Still on, a tap turns it off",
+                subtitle = "Drawn as the app runs it, a tap opens the upgrade",
                 checked = true,
-                onCheckedChange = {},
-                requiresUpgrade = true,
-            )
-            SettingsSwitchItem(
-                icon = Icons.TwoTone.Settings,
-                title = "Locked setting",
-                subtitle = "Off, a tap opens the upgrade",
-                checked = false,
                 onCheckedChange = {},
                 requiresUpgrade = true,
             )

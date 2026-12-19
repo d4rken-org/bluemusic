@@ -21,6 +21,8 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -211,6 +213,7 @@ class DeviceConfigViewModelTest : BaseTest() {
 
     private fun DeviceConfigEntity.allGatedFeaturesOn() = copy(
         volumeLock = true,
+        volumeLimit = true,
         volumeRateLimiter = true,
         autoplay = true,
         showHomeScreen = true,
@@ -218,32 +221,25 @@ class DeviceConfigViewModelTest : BaseTest() {
     )
 
     @Test
-    fun `a free user can turn off every gated feature that is still on`() = runTest {
+    fun `a free user changes no gated feature, on or off`() = runTest {
         val on = device.copy(config = device.config.allGatedFeaturesOn())
         val vm = viewModel(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)), device = on)
-        val updates = mutableListOf<(DeviceConfigEntity) -> DeviceConfigEntity>()
-        coEvery { deviceRepo.updateDevice(address, capture(updates)) } returns Unit
 
-        listOf(
+        val actions = listOf(
             ConfigAction.OnToggleVolumeLock,
+            ConfigAction.OnToggleVolumeLimit,
             ConfigAction.OnToggleVolumeRateLimiter,
             ConfigAction.OnToggleAutoPlay,
             ConfigAction.OnToggleShowHomeScreen,
             ConfigAction.OnToggleEq,
-        ).forEach { vm.handleAction(it) }
+        )
+        val events = async { vm.events.take(actions.size).toList() }
+        runCurrent()
+        actions.forEach { vm.handleAction(it) }
         advanceUntilIdle()
 
-        updates.size shouldBe 5
-        // Without a Pro check none of them may turn anything on, whatever the row looks like by then.
-        val allOff = DeviceConfigEntity(address = address)
-        updates.forEach { it(allOff) shouldBe allOff }
-
-        val after = updates.fold(on.config) { config, update -> update(config) }
-        after.volumeLock shouldBe false
-        after.volumeRateLimiter shouldBe false
-        after.autoplay shouldBe false
-        after.showHomeScreen shouldBe false
-        after.eqEnabled shouldBe false
+        events.await() shouldBe List(actions.size) { ConfigEvent.RequiresPro }
+        coVerify(exactly = 0) { deviceRepo.updateDevice(any(), any()) }
     }
 
     @Test

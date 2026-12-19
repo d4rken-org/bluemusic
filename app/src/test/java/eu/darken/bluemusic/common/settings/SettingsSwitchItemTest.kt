@@ -134,15 +134,15 @@ class SettingsSwitchItemTest : BaseComposeRobolectricTest() {
     }
 
     @Test
-    fun `a locked row that is on is a switch that turns it off once`() {
+    fun `a locked row that is on is still a button that only opens the upgrade`() {
         setContent(checked = true, requiresUpgrade = true)
 
-        composeRule.onAllNodes(isToggleable()).assertCountEquals(1)
-        composeRule.onNode(isToggleable() and switchRole).assertIsOn().assertIsEnabled().performClick()
+        composeRule.onAllNodes(isToggleable()).assertCountEquals(0)
+        composeRule.onNode(hasClickAction() and buttonRole).performClick()
 
         composeRule.runOnIdle {
-            changes shouldBe listOf(false)
-            upgrades shouldBe 0
+            upgrades shouldBe 1
+            changes.shouldBeEmpty()
         }
     }
 

@@ -83,16 +83,15 @@ class CompactSwitchTest : BaseComposeRobolectricTest() {
     }
 
     @Test
-    fun `a locked switch that is on can be turned off`() {
+    fun `a locked switch that is on is still a button that only opens the upgrade`() {
         setLocked(checked = true)
 
-        composeRule.onNode(isToggleable() and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch))
-            .assertIsOn()
-            .performClick()
+        composeRule.onAllNodes(isToggleable()).assertCountEquals(0)
+        composeRule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)).performClick()
 
         composeRule.runOnIdle {
-            changes shouldBe listOf(false)
-            upgrades shouldBe 0
+            upgrades shouldBe 1
+            changes shouldBe emptyList()
         }
     }
 

@@ -69,9 +69,9 @@ class AppSelectionViewModel @AssistedInject constructor(
             isLoading = false,
         )
     }.onStart {
-        // Initialize selected packages from device config
-        val device = deviceRepo.observeDevice(deviceAddress).filterNotNull().first()
-        selectedPackagesFlow.value = device.launchPkgs.toSet()
+        // From the stored config: without Pro the device list reads no launch apps, and saving that
+        // selection would erase the user's list.
+        selectedPackagesFlow.value = deviceRepo.getConfig(deviceAddress)?.launchPkgs.orEmpty().toSet()
     }.asStateFlow()
 
     private suspend fun loadApps() = launch {
