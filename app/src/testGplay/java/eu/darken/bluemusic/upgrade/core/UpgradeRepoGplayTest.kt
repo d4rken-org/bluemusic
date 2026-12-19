@@ -6,6 +6,7 @@ import com.android.billingclient.api.BillingResult
 import com.android.billingclient.api.Purchase
 import eu.darken.bluemusic.common.datastore.DataStoreValue
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
+import eu.darken.bluemusic.common.upgrade.allowsProFeatures
 import eu.darken.bluemusic.upgrade.core.billing.BillingData
 import eu.darken.bluemusic.upgrade.core.billing.BillingManager
 import eu.darken.bluemusic.upgrade.core.billing.GplayServiceUnavailableException
@@ -833,15 +834,19 @@ class UpgradeRepoGplayTest : BaseTest() {
 
         // First the mapping fails (and the fallback probe fails too, since it reads the same
         // storage) -> an error Info keeps the flow alive; after the capped delay it recovers.
-        val infos = repo.upgradeInfo.take(2).toList()
+        val infos = repo.upgradeInfo.take(3).toList()
         infos[0].error shouldNotBe null
         // A local storage failure is a definitive best-knowledge outcome -> settled.
         infos[0].isSettled shouldBe true
-        infos[1].error shouldBe null
-        infos[1].isPro shouldBe false
         // Monotonic across the retry resubscribe: the re-emitted null seed must not regress an
-        // already-settled stream back to unsettled (the runningReduce latch).
+        // already-settled stream back to unsettled (the runningReduce latch), and it still proves
+        // nothing, so it must not read as a confirmed free user either.
         infos[1].isSettled shouldBe true
+        infos[1].error shouldNotBe null
+        // The replayed data then settles it for real.
+        infos[2].error shouldBe null
+        infos[2].isPro shouldBe false
+        infos[2].isSettled shouldBe true
     }
 
     @Test fun `wasEverPro degrades to false when the cache is unreadable`() = runTest2 {
@@ -896,6 +901,30 @@ class UpgradeRepoGplayTest : BaseTest() {
         val repo = repo(lastProAt = 0L, billingDataFlow = emptyFlow(), failureSettled = flowOf(true))
 
         repo.upgradeInfo.first { it.isSettled }.isPro shouldBe false
+    }
+
+    @Test fun `play unreachable is no proof of a free user`() = runTest2 {
+        val repo = repo(lastProAt = 0L, billingDataFlow = emptyFlow(), failureSettled = flowOf(true))
+
+        repo.upgradeInfo.first { it.isSettled }.apply {
+            error.shouldBeInstanceOf<GplayServiceUnavailableException>()
+            allowsProFeatures shouldBe true
+        }
+    }
+
+    @Test fun `an unverified product type is no proof of a free user`() = runTest2 {
+        val repo = repo(lastProAt = 0L, billingData = BillingData(emptySet(), isComplete = false))
+
+        repo.upgradeInfo.first { it.isSettled }.allowsProFeatures shouldBe true
+    }
+
+    @Test fun `a complete empty lookup confirms a free user`() = runTest2 {
+        val repo = repo(lastProAt = 0L, billingData = BillingData(emptySet()))
+
+        repo.upgradeInfo.first { it.isSettled }.apply {
+            error shouldBe null
+            allowsProFeatures shouldBe false
+        }
     }
 
     @Test fun `a connect-loop failure settles the grace mapping for a recent owner`() = runTest2 {

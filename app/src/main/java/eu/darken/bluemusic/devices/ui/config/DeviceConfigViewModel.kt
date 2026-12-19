@@ -18,6 +18,7 @@ import eu.darken.bluemusic.monitor.core.companion.LinkRequest
 import eu.darken.bluemusic.monitor.core.companion.needsLink
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
+import eu.darken.bluemusic.common.upgrade.allowsProFeatures
 import eu.darken.bluemusic.common.upgrade.isProForUi
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.core.DeviceRepo
@@ -93,7 +94,7 @@ class DeviceConfigViewModel @AssistedInject constructor(
         State(
             device = device,
             needsCompanionLink = linkStates[device.address].needsLink,
-            isProVersion = upgradeInfo.isPro,
+            isProVersion = upgradeInfo.allowsProFeatures,
             launchAppLabel = launchAppLabel,
             launchAppLabels = launchAppLabels,
             eqCapabilities = eqCaps,
@@ -312,7 +313,6 @@ class DeviceConfigViewModel @AssistedInject constructor(
                 config.copy(volumeRateLimiter = on)
             }
 
-            // A paying user whose billing hasn't settled yet still sees locked rows; they stay put.
             is ConfigAction.OnUpgradeClicked -> {
                 if (!upgradeRepo.isProForUi()) events.emit(ConfigEvent.RequiresPro)
             }

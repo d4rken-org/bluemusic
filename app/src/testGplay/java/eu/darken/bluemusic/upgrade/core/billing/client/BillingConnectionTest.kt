@@ -292,6 +292,8 @@ class BillingConnectionTest : BaseTest() {
         refresh.purchases shouldBe listOf(owned)
         refresh.isComplete shouldBe false
         connection.purchases.first() shouldBe listOf(owned)
+        // The unverified type travels with the data, so nothing downstream reads it as a full answer.
+        connection.snapshot.first() shouldBe BillingConnection.Snapshot(listOf(owned), isComplete = false)
     }
 
     @Test fun `a failed sibling query keeps the previous refresh's snapshot for its type`() = runTest2 {
@@ -315,6 +317,29 @@ class BillingConnectionTest : BaseTest() {
         second.isComplete shouldBe false
         second.purchases.map { it.purchaseToken } shouldContainExactly listOf("sub", "iap")
         connection.purchases.first().map { it.purchaseToken } shouldContainExactly listOf("sub", "iap")
+    }
+
+    // A retained snapshot keeps ownership but doesn't prove absence: only the latest query counts.
+    @Test fun `completeness follows the latest refresh, not the retained snapshots`() = runTest2 {
+        val connection = BillingConnection(
+            client = clientReturning(
+                result(BillingResponseCode.OK) to emptyList(),
+                result(BillingResponseCode.OK) to emptyList(),
+                result(BillingResponseCode.OK) to emptyList(),
+                result(BillingResponseCode.ERROR) to emptyList(),
+                result(BillingResponseCode.OK) to emptyList(),
+                result(BillingResponseCode.OK) to emptyList(),
+            ),
+        )
+
+        connection.refreshPurchases()
+        connection.snapshot.first().isComplete shouldBe true
+
+        runCatching { connection.refreshPurchases() }
+        connection.snapshot.first().isComplete shouldBe false
+
+        connection.refreshPurchases()
+        connection.snapshot.first().isComplete shouldBe true
     }
 
     @Test fun `a complete refresh clears event purchases it could have seen`() = runTest2 {

@@ -27,7 +27,14 @@ val UpgradeRepo.Info.allowsProFeatures: Boolean
  * error-free answer without a purchase denies at once; anything else goes through [isProSettled].
  */
 suspend fun UpgradeRepo.allowsProAction(timeout: Duration = 3.seconds): Boolean {
-    val current = upgradeInfo.first()
+    val current = try {
+        upgradeInfo.first()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        log(TAG, WARN) { "allowsProAction() failed, failing open (allowing): ${e.asLog()}" }
+        return true
+    }
     if (current.isPro) return true
     if (current.isSettled && current.error == null) return false
     return isProSettled(timeout)
@@ -87,25 +94,18 @@ suspend fun UpgradeRepo.isProSettled(timeout: Duration = 5.seconds): Boolean = t
 /**
  * Pro check for UI gates: tap handlers that route between a gated action and the upgrade screen.
  *
- * Resolves immediately in the common cases — already Pro, or billing settled and not Pro — so the
- * upgrade screen stays snappy for free users (unlike [isProSettled], whose non-Pro path always
- * waits out its timeout). Only while billing is still connecting (GPlay cold start or reconnect,
- * where [UpgradeRepo.upgradeInfo] reports non-Pro even for paying users) does it wait, up to
- * [timeout], for the first settled Info — so a Pro user isn't bounced to the upgrade screen by
- * the handshake race. Every decision reads isPro and isSettled off the SAME Info emission, so a
- * settle signal can never pair with stale ownership. On timeout or error it falls back to the
- * current state: the UI route is recoverable, and the backend [isProSettled] gate remains the
- * enforcement safety net.
+ * Resolves immediately when the answer is known, so the upgrade screen stays snappy for free users.
+ * While billing is still connecting it waits, up to [timeout], for the first settled Info, so a
+ * free user isn't let through by the handshake race. Anything short of a confirmed "not Pro"
+ * (still unsettled after the wait, or an error) counts as Pro: a paying user being bounced to the
+ * upgrade screen is worse than a free user rarely getting through.
  */
 suspend fun UpgradeRepo.isProForUi(timeout: Duration = 3.seconds): Boolean = try {
     val current = upgradeInfo.first()
-    when {
-        current.isPro -> true
-        current.isSettled -> false
-        else -> {
-            val settled = withTimeoutOrNull(timeout) { upgradeInfo.first { it.isSettled } }
-            (settled ?: upgradeInfo.first()).isPro
-        }
+    if (current.isPro || current.isSettled) {
+        current.allowsProFeatures
+    } else {
+        (withTimeoutOrNull(timeout) { upgradeInfo.first { it.isSettled } } ?: upgradeInfo.first()).allowsProFeatures
     }
 } catch (e: CancellationException) {
     // A cancelled caller must not continue down the Pro path via the fail-open below.

@@ -72,7 +72,7 @@ class ConnectionAlertModuleTest : BaseTest() {
     @Test
     fun `an unsettled window that never resolves does not block the alert`() = runTest {
         val alertTool = mockk<AlertTool>(relaxed = true)
-        // Never settles: isProSettled must fail open rather than silently drop a paying user's alert.
+        // Never settles: the gate must fail open rather than silently drop a paying user's alert.
         val repo = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = false)))
         val module = ConnectionAlertModule(alertTool, repo)
 

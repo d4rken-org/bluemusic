@@ -52,6 +52,7 @@ fun CompactSwitch(
                     onCheckedChange = onCheckedChange,
                     onUpgrade = onUpgrade,
                     upgradeLabel = stringResource(R.string.general_upgrade_action),
+                    lockedState = switchStateDescription(checked),
                     enabled = enabled,
                 )
                 .sizeIn(minWidth = 48.dp, minHeight = 48.dp),

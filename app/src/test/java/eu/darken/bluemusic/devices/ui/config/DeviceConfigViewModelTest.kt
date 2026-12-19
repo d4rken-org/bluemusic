@@ -147,6 +147,20 @@ class DeviceConfigViewModelTest : BaseTest() {
     }
 
     @Test
+    fun `rows stay unlocked while the pro status is unknown`() = runTest {
+        val vm = viewModel(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = false)))
+
+        vm.state.filterNotNull().first().isProVersion shouldBe true
+    }
+
+    @Test
+    fun `rows lock once the user is confirmed free`() = runTest {
+        val vm = viewModel(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
+
+        vm.state.filterNotNull().first().isProVersion shouldBe false
+    }
+
+    @Test
     fun `the launch-app route is gated too`() = runTest {
         val vm = viewModel(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
 

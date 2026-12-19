@@ -27,10 +27,22 @@ class FossCache internal constructor(
     ) : this(context.fossCacheDataStore, json)
 
     val upgrade = dataStore.createValue<FossUpgrade?>(
-        key = "foss.upgrade",
+        key = UPGRADE_KEY,
         json = json,
         defaultValue = null,
         onErrorFallbackToDefault = BuildConfigWrap.BUILD_TYPE == BuildConfigWrap.BuildType.RELEASE,
     )
+
+    // The same record without the release fallback: an unreadable record is an unknown entitlement,
+    // not a missing one, so the entitlement read has to see the error.
+    val upgradeStrict = dataStore.createValue<FossUpgrade?>(
+        key = UPGRADE_KEY,
+        json = json,
+        defaultValue = null,
+    )
+
+    companion object {
+        private const val UPGRADE_KEY = "foss.upgrade"
+    }
 
 }

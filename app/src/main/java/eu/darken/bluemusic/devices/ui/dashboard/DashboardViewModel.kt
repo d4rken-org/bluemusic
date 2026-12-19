@@ -57,8 +57,10 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
 @HiltViewModel
@@ -340,11 +342,14 @@ class DashboardViewModel @Inject constructor(
     }
 
     // The upgrade icon is rendered off the passively collected state, which reports non-Pro while
-    // billing is still settling. Re-check through the UI gate on tap so an actual Pro user lands on
-    // the status view instead of an acquisition screen that immediately navigates back out.
+    // billing is still settling. Wait briefly for the settled answer so an actual Pro user lands on
+    // the status view instead of an acquisition screen that immediately navigates back out. Routed
+    // on ownership, not on the feature gate: an unknown status unlocks features, it doesn't own one.
     fun onUpgradeClicked() = launch {
         log(tag) { "onUpgradeClicked()" }
-        navTo(Nav.Main.Upgrade(manage = upgradeRepo.isProForUi()))
+        val info = withTimeoutOrNull(3.seconds) { upgradeRepo.upgradeInfo.first { it.isSettled || it.isPro } }
+            ?: upgradeRepo.upgradeInfo.first()
+        navTo(Nav.Main.Upgrade(manage = info.isPro))
     }
 
     // Play's in-app review flow needs the hosting Activity, which never belongs in a [DashboardAction]

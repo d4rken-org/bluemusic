@@ -36,6 +36,7 @@ fun SettingsSwitchItem(
         enabled = enabled,
         requiresUpgrade = requiresUpgrade,
         checked = if (requiresUpgrade) null else checked,
+        stateDescription = if (requiresUpgrade) switchStateDescription(checked) else null,
         trailingContent = {
             CompactSwitch(
                 checked = checked,

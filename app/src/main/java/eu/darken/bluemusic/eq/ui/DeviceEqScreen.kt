@@ -59,6 +59,7 @@ import eu.darken.bluemusic.common.compose.navigationBarBottomPadding
 import eu.darken.bluemusic.common.error.ErrorEventHandler
 import eu.darken.bluemusic.common.navigation.Nav
 import eu.darken.bluemusic.common.settings.proLockedToggleable
+import eu.darken.bluemusic.common.settings.switchStateDescription
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.ui.config.components.SectionHeader
 import eu.darken.bluemusic.eq.core.EqCapabilities
@@ -460,6 +461,7 @@ private fun EnableCard(
                     onCheckedChange = { onToggleEq() },
                     onUpgrade = onUpgrade,
                     upgradeLabel = stringResource(R.string.general_upgrade_action),
+                    lockedState = switchStateDescription(eqEnabled),
                 )
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,

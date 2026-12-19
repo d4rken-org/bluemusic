@@ -39,6 +39,8 @@ import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -109,6 +111,7 @@ class BillingManagerTest : BaseTest() {
         // time, partial error); overrides the plain refreshResults shorthand.
         refreshes: List<BillingConnection.PurchaseRefresh>? = null,
         purchasesFlow: Flow<Collection<Purchase>> = flowOf(emptyList()),
+        snapshotComplete: Boolean = true,
         freshUpdatesFlow: Flow<BillingConnection.FreshUpdate> = emptyFlow(),
         failures: Flow<BillingResult> = emptyFlow(),
     ) = mockk<BillingConnection>().apply {
@@ -123,6 +126,7 @@ class BillingManagerTest : BaseTest() {
             }
             )
         every { purchases } returns purchasesFlow
+        every { snapshot } returns purchasesFlow.map { BillingConnection.Snapshot(it, isComplete = snapshotComplete) }
         every { freshUpdates } returns freshUpdatesFlow
         every { purchaseFailures } returns failures
     }
@@ -527,6 +531,27 @@ class BillingManagerTest : BaseTest() {
         advanceTimeBy(10)
         runCurrent()
         attempts shouldBe 2
+    }
+
+    @Test fun `a lost connection no longer vouches for owning nothing`() = runTest2 {
+        val healthy = connection(refreshResults = List(6) { emptyList<Purchase>() })
+        val dies = CompletableDeferred<Unit>()
+        val provider = mockk<BillingConnectionProvider>().apply {
+            every { this@apply.connection } returns flow {
+                emit(healthy)
+                dies.await()
+            }
+        }
+        val manager = manager(provider)
+        val seen = mutableListOf<BillingData>()
+        backgroundScope.launch { manager.billingData.toList(seen) }
+        runCurrent()
+        seen.last() shouldBe BillingData(emptyList())
+
+        dies.complete(Unit)
+        runCurrent()
+
+        seen.last() shouldBe BillingData(emptyList(), isComplete = false)
     }
 
     @Test fun `a hanging initial refresh times out into the retry`() = runTest2 {

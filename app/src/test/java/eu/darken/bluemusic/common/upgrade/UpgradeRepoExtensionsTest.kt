@@ -236,10 +236,41 @@ class UpgradeRepoExtensionsTest : BaseTest() {
     }
 
     @Test
-    fun `billing that never settles falls back to non-pro after the timeout`() = runTest {
+    fun `billing that never settles counts as pro after the timeout`() = runTest {
         val repo = FakeRepo(pro = false, settled = false)
-        repo.isProForUi() shouldBe false
+        repo.isProForUi() shouldBe true
         currentTime shouldBe 3_000
+    }
+
+    @Test
+    fun `billing that settles with an error during the wait counts as pro`() = runTest {
+        val repo = FakeRepo(pro = false, settled = false)
+
+        launch {
+            advanceTimeBy(500)
+            repo.settle(pro = false, error = RuntimeException("play unreachable"))
+        }
+
+        repo.isProForUi() shouldBe true
+    }
+
+    @Test
+    fun `a broken first read lets a one-shot action through`() = runTest {
+        val repo = object : UpgradeRepo {
+            override val storeSite: String = ""
+            override val upgradeSite: String = ""
+            override val betaSite: String = ""
+            override val upgradeInfo: Flow<UpgradeRepo.Info> get() = throw IllegalStateException("billing exploded")
+            override suspend fun refresh() = Unit
+        }
+        repo.allowsProAction() shouldBe true
+    }
+
+    @Test
+    fun `a settled billing error counts as pro`() = runTest {
+        val repo = FakeRepo(pro = false, settled = true, error = RuntimeException("storage full"))
+        repo.isProForUi() shouldBe true
+        currentTime shouldBe 0
     }
 
     @Test

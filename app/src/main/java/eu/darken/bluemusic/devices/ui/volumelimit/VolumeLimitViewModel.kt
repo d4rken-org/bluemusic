@@ -13,6 +13,7 @@ import eu.darken.bluemusic.common.flow.SingleEventFlow
 import eu.darken.bluemusic.common.navigation.NavigationController
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
+import eu.darken.bluemusic.common.upgrade.allowsProFeatures
 import eu.darken.bluemusic.common.upgrade.isProForUi
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.core.DeviceConfigSaver
@@ -57,7 +58,7 @@ class VolumeLimitViewModel @AssistedInject constructor(
     ) { device, upgradeInfo ->
         State(
             device = device,
-            isProVersion = upgradeInfo.isPro,
+            isProVersion = upgradeInfo.allowsProFeatures,
             volumeStepCounts = volumeStepCounts(device),
         )
     }.asStateFlow()

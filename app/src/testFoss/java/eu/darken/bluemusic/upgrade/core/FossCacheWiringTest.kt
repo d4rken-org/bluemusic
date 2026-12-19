@@ -42,5 +42,6 @@ class FossCacheWiringTest {
         )
         cache.upgrade.value(record)
         cache.upgrade.value() shouldBe record
+        cache.upgradeStrict.value() shouldBe record
     }
 }

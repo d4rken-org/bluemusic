@@ -228,8 +228,21 @@ class BillingManager @Inject constructor(
         .resubscribeOnFailure("purchases-share")
         .shareIn(scope, WhileSubscribed(3000L, 0L), replay = 1)
 
-    val billingData: Flow<BillingData> = purchases
-        .map { BillingData.from(it) }
+    // Fed from the connection's snapshot instead of `purchases`, so completeness travels with the
+    // data it describes. Same failure handling as `purchases`, minus the ack nudge it has no use for.
+    // A lost connection keeps the last purchases but no longer vouches for "owns nothing".
+    val billingData: Flow<BillingData> = connectionHolder
+        .flatMapLatest { connection ->
+            connection?.snapshot?.resubscribeOnFailure("snapshot") ?: flowOf(null)
+        }
+        .scan<BillingConnection.Snapshot?, BillingConnection.Snapshot?>(null) { last, next ->
+            next ?: last?.copy(isComplete = false)
+        }
+        .filterNotNull()
+        .map { BillingData.from(it.purchases, isComplete = it.isComplete) }
+        .distinctUntilChanged()
+        .setupCommonEventHandlers(TAG) { "billingData" }
+        .resubscribeOnFailure("billingData-share")
         .shareIn(scope, WhileSubscribed(3000L, 0L), replay = 1)
 
     val purchaseFailures: Flow<BillingResult> = connectionHolder

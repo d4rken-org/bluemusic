@@ -60,6 +60,9 @@ class BillingConnection(
         val subSnapshot: Collection<Purchase>? = null,
         val overlay: List<OverlayEntry> = emptyList(),
         val eventGen: Long = 0L,
+        // Whether the LATEST query verified both product types. Retained snapshots of a failed type
+        // still count for ownership, but not as proof that nothing is owned.
+        val lastQueryComplete: Boolean = false,
     ) {
 
         internal fun withEvent(
@@ -88,6 +91,7 @@ class BillingConnection(
             )
             val isComplete = clearedTypes.size == 2
             return copy(
+                lastQueryComplete = isComplete,
                 iapSnapshot = iap ?: iapSnapshot,
                 subSnapshot = sub ?: subSnapshot,
                 // A successful per-type query is authoritative for that type: overlay entries it
@@ -105,6 +109,7 @@ class BillingConnection(
         // for "owns nothing".
         internal val isSettled: Boolean
             get() = iapSnapshot != null || subSnapshot != null
+
 
         // Snapshots first, overlay overwrites: a surviving overlay entry is by construction newer
         // than the last successful query of its type (older ones were cleared), so its purchase
@@ -157,6 +162,14 @@ class BillingConnection(
     val purchases: Flow<Collection<Purchase>> = state
         .mapNotNull { current -> current.takeIf { it.isSettled }?.merged() }
         .setupCommonEventHandlers(TAG) { "purchases" }
+
+    // The same committed purchases, plus whether both product types were verified, in ONE value so
+    // the two can never be observed out of step.
+    data class Snapshot(val purchases: Collection<Purchase>, val isComplete: Boolean)
+
+    val snapshot: Flow<Snapshot> = state
+        .mapNotNull { current -> current.takeIf { it.isSettled }?.let { Snapshot(it.merged(), it.lastQueryComplete) } }
+        .setupCommonEventHandlers(TAG) { "snapshot" }
 
     // Called synchronously from the PurchasesUpdatedListener on Play's callback thread:
     // exactly-once per callback, ordered, and atomic with the fresh emission. Success and failure
