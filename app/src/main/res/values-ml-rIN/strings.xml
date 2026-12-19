@@ -294,6 +294,7 @@
     <string name="title_bluetooth_is_off">Bluetooth ഓഫ്ഫ് ആണ്</string>
     <string name="action_enable_bluetooth">Bluetooth പ്രവർത്തനക്ഷമമാക്കുക</string>
     <string name="title_monitoring_is_off">നിരീക്ഷണം ഓഫാണ്</string>
+    <string name="description_monitoring_is_disabled">BlueMusic ബ്ലൂടൂത്ത് കണക്ഷനുകളിലോ വോളിയം മാറ്റങ്ങളിലോ പ്രതികരിക്കുന്നില്ല. സംരക്ഷിത വോളിയങ്ങൾ, പരിധികൾ, തടിപ്പുകൾ സ്വയമായി പ്രയോഗിക്കപ്പെടുന്നില്ല.</string>
     <string name="action_enable_monitoring">നിരീക്ഷണം പ്രവർത്തനക്ഷമമാക്കുക</string>
     <string name="title_bluetooth_permission_required">Bluetooth അനുമതി ആവശ്യമാണ്</string>
     <string name="description_bluetooth_permission_required">നിങ്ങളുടെ ഉപകരണ വോള്യങ്ങൾ നിർവ്വഹിക്കാൻ ഈ ആപ്പിന് Bluetooth അനുമതി ആവശ്യമാണ്.</string>

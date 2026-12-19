@@ -1,1 +1,1 @@
-Διαχειριστής Έντασης Bluetooth
+Bluetooth Volume Manager
