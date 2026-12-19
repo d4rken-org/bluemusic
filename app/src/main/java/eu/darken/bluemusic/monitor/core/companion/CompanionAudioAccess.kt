@@ -39,6 +39,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
@@ -240,6 +241,44 @@ class CompanionAudioAccess @Inject constructor(
         }
         observeFailed.value = failed
         return removed
+    }
+
+    /** Removes every association of [address]; false if one of them couldn't be read or removed. */
+    suspend fun unlink(address: DeviceAddr): Boolean {
+        if (!isSupported) return false
+        log(TAG, INFO) { "unlink($address)" }
+        val removedAll = withContext(dispatcherProvider.IO) {
+            syncLock.withLock {
+                val matching = try {
+                    gateway.associations().filter { it.address.equals(address, ignoreCase = true) }
+                } catch (e: Exception) {
+                    log(TAG, ERROR) { "unlink($address): reading associations failed: ${e.asLog()}" }
+                    return@withLock false
+                }
+                var removedAll = true
+                val failed = observeFailed.value.toMutableSet()
+                matching.forEach { association ->
+                    try {
+                        gateway.stopObserving(association)
+                    } catch (e: Exception) {
+                        log(TAG, WARN) { "stopObserving(${association.id}) failed: ${e.asLog()}" }
+                    }
+                    try {
+                        gateway.disassociate(association.id)
+                        observing.remove(association.id)
+                        failed.remove(association.id)
+                        log(TAG, INFO) { "Unlinked association ${association.id}" }
+                    } catch (e: Exception) {
+                        removedAll = false
+                        log(TAG, ERROR) { "disassociate(${association.id}) failed: ${e.asLog()}" }
+                    }
+                }
+                observeFailed.value = failed
+                removedAll
+            }
+        }
+        refresh()
+        return removedAll
     }
 
     private val requestIds = AtomicLong()

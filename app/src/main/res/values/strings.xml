@@ -379,6 +379,13 @@
     <string name="companion_link_banner_required_message">Needed so BlueMusic can change volumes in the background. Tap to link.</string>
     <string name="companion_link_banner_optional_message">Helps BlueMusic start reliably in the background. Tap to link.</string>
     <string name="companion_link_linked_title">Linked as companion device</string>
+    <string name="companion_link_linked_required_message">BlueMusic can change this device\'s volumes in the background.</string>
+    <string name="companion_link_linked_optional_message">Android lets BlueMusic start in the background while this device is connected.</string>
+    <string name="companion_link_unlink_action">Unlink</string>
+    <string name="companion_link_unlink_dialog_title">Unlink device?</string>
+    <string name="companion_link_unlink_dialog_required_message">BlueMusic won\'t be able to change this device\'s volumes in the background anymore. You can link it again at any time.</string>
+    <string name="companion_link_unlink_dialog_optional_message">Android will no longer start BlueMusic in the background for this device. You can link it again at any time.</string>
+    <string name="companion_link_unlink_failed_message">Couldn\'t unlink the device. Try again.</string>
     <string name="companion_link_failed_message">Couldn\'t link the device. Make sure Bluetooth is on and the device is nearby, then try again.</string>
     <string name="companion_link_notification_title">%s needs a link</string>
     <string name="companion_link_notification_message">Android 17 blocks volume changes from apps running in the background. Open BlueMusic and link this device so it can keep setting its volumes.</string>

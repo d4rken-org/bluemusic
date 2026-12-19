@@ -30,6 +30,8 @@ class CompanionAudioAccessTest {
         var associations: List<CompanionAssociation> = emptyList(),
         var failRead: Boolean = false,
         val failObserving: Set<Int> = emptySet(),
+        val failStopObserving: Set<Int> = emptySet(),
+        val failDisassociate: Set<Int> = emptySet(),
     ) : CompanionDeviceGateway {
         override val isSupported = true
         val observed = mutableListOf<Int>()
@@ -47,10 +49,12 @@ class CompanionAudioAccessTest {
         }
 
         override fun stopObserving(association: CompanionAssociation) {
+            if (association.id in failStopObserving) throw IllegalArgumentException("stale ${association.id}")
             unobserved.add(association)
         }
 
         override fun disassociate(associationId: Int) {
+            if (associationId in failDisassociate) throw IllegalStateException("binder died")
             disassociated.add(associationId)
             associations = associations.filterNot { it.id == associationId }
         }
@@ -253,5 +257,56 @@ class CompanionAudioAccessTest {
 
         advanceTimeBy(6_000)
         access.presenceChanges.value shouldBe 2L
+    }
+
+    @Test
+    fun `unlinking removes every association of the device, whatever the address case`() = runTest(UnconfinedTestDispatcher()) {
+        configs.value = listOf(DeviceConfigEntity(address = airpods), DeviceConfigEntity(address = car))
+        val gateway = FakeGateway(
+            associations = listOf(
+                CompanionAssociation(9, airpods.lowercase()),
+                CompanionAssociation(10, car),
+                CompanionAssociation(11, airpods),
+            ),
+        )
+        val access = access(gateway).apply { start() }
+
+        access.unlink(airpods) shouldBe true
+
+        gateway.unobserved.map { it.id } shouldBe listOf(9, 11)
+        gateway.disassociated shouldBe listOf(9, 11)
+        access.linkStates.value shouldBe mapOf(
+            airpods to CompanionLinkState.UNLINKED,
+            car to CompanionLinkState.LINKED,
+        )
+    }
+
+    @Test
+    fun `unlinking still removes an association that can't be unobserved`() = runTest(UnconfinedTestDispatcher()) {
+        configs.value = listOf(DeviceConfigEntity(address = airpods))
+        val gateway = FakeGateway(
+            associations = listOf(CompanionAssociation(9, airpods)),
+            failStopObserving = setOf(9),
+        )
+        val access = access(gateway).apply { start() }
+
+        access.unlink(airpods) shouldBe true
+
+        gateway.disassociated shouldBe listOf(9)
+        access.linkStates.value shouldBe mapOf(airpods to CompanionLinkState.UNLINKED)
+    }
+
+    @Test
+    fun `a failed disassociation fails the unlink and keeps the link`() = runTest(UnconfinedTestDispatcher()) {
+        configs.value = listOf(DeviceConfigEntity(address = airpods))
+        val gateway = FakeGateway(
+            associations = listOf(CompanionAssociation(9, airpods)),
+            failDisassociate = setOf(9),
+        )
+        val access = access(gateway).apply { start() }
+
+        access.unlink(airpods) shouldBe false
+
+        access.linkStates.value shouldBe mapOf(airpods to CompanionLinkState.LINKED)
     }
 }

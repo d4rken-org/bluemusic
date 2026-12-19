@@ -23,15 +23,19 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.offset
 import eu.darken.bluemusic.R
 
 /**
  * A banner inside a card. Tappable as a whole when [onClick] is set; [actions] sit end-aligned below the text,
- * [onDismiss] adds a close button in the top end corner.
+ * a weighted [Spacer] between them moves the ones before it to the start. [onDismiss] adds a close button in the
+ * top end corner.
  */
 @Composable
 fun InlineBanner(
@@ -117,13 +121,24 @@ private fun InlineBannerContent(
         if (actions != null) {
             Row(
                 modifier = Modifier
-                    .fillMaxWidth()
                     .padding(top = 4.dp)
-                    .offset(x = 8.dp),
+                    .horizontalBleed(ACTIONS_BLEED)
+                    .fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
                 content = actions,
             )
         }
+    }
+}
+
+/** Lets the text of a TextButton line up with the banner's text instead of its own content padding. */
+private val ACTIONS_BLEED = 8.dp
+
+private fun Modifier.horizontalBleed(bleed: Dp) = layout { measurable, constraints ->
+    val extra = bleed.roundToPx() * 2
+    val placeable = measurable.measure(constraints.offset(horizontal = extra))
+    layout((placeable.width - extra).coerceAtLeast(0), placeable.height) {
+        placeable.place(-extra / 2, 0)
     }
 }
 
@@ -136,5 +151,20 @@ private fun InlineBannerPreview() = PreviewWrapper {
         message = "Message that explains what this banner is about.",
         onDismiss = {},
         actions = { TextButton(onClick = {}) { Text("Action") } },
+    )
+}
+
+@Preview2
+@Composable
+private fun InlineBannerSplitActionsPreview() = PreviewWrapper {
+    InlineBanner(
+        icon = Icons.Outlined.Info,
+        title = "Title",
+        message = "Message that explains what this banner is about.",
+        actions = {
+            TextButton(onClick = {}) { Text("Start") }
+            Spacer(modifier = Modifier.weight(1f))
+            TextButton(onClick = {}) { Text("End") }
+        },
     )
 }

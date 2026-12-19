@@ -22,7 +22,7 @@ class BlueMusicCompanionService : CompanionDeviceService() {
         companionAudioAccess.onPresenceChanged()
     }
 
-    // API 33-35; from API 36 the system reports through onDevicePresenceEvent.
+    // API 33-35 only call these; Android 17 on a Pixel 9 Pro calls them as well as onDevicePresenceEvent.
     @Deprecated("Deprecated in Java")
     override fun onDeviceAppeared(associationInfo: AssociationInfo) {
         log(TAG) { "onDeviceAppeared(association=${associationInfo.id})" }

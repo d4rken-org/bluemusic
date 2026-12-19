@@ -1,5 +1,6 @@
 package eu.darken.bluemusic.devices.ui.companion
 
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AddLink
 import androidx.compose.material.icons.outlined.Link
@@ -42,17 +43,29 @@ fun CompanionLinkBanner(
     )
 }
 
-/** Shown on the device config screen once the device is linked. */
+/** Shown on the device config screen once the device is linked; [isRequired] as for [CompanionLinkBanner]. */
 @Composable
 fun CompanionLinkedInfo(
+    isRequired: Boolean,
+    onUnlink: () -> Unit,
     onLearnMore: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     InlineBanner(
         icon = Icons.Outlined.Link,
         title = stringResource(R.string.companion_link_linked_title),
+        message = stringResource(
+            if (isRequired) R.string.companion_link_linked_required_message
+            else R.string.companion_link_linked_optional_message
+        ),
         iconTint = MaterialTheme.colorScheme.tertiary,
-        actions = { LearnMoreButton(onLearnMore) },
+        actions = {
+            TextButton(onClick = onUnlink) {
+                Text(text = stringResource(R.string.companion_link_unlink_action))
+            }
+            Spacer(modifier = Modifier.weight(1f))
+            LearnMoreButton(onLearnMore)
+        },
         modifier = modifier,
     )
 }
@@ -84,6 +97,12 @@ private fun CompanionLinkBannerLearnMorePreview() = PreviewWrapper {
 
 @Preview2
 @Composable
-private fun CompanionLinkedInfoPreview() = PreviewWrapper {
-    CompanionLinkedInfo(onLearnMore = {})
+private fun CompanionLinkedInfoRequiredPreview() = PreviewWrapper {
+    CompanionLinkedInfo(isRequired = true, onUnlink = {}, onLearnMore = {})
+}
+
+@Preview2
+@Composable
+private fun CompanionLinkedInfoOptionalPreview() = PreviewWrapper {
+    CompanionLinkedInfo(isRequired = false, onUnlink = {}, onLearnMore = {})
 }

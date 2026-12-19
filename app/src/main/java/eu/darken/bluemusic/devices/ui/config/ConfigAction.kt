@@ -36,6 +36,8 @@ sealed interface ConfigAction {
     data object OnRenameClicked : ConfigAction
     data object OnLinkCompanion : ConfigAction
     data object OnOpenCompanionLinkDocs : ConfigAction
+    data object OnUnlinkCompanion : ConfigAction
+    data object OnConfirmUnlinkCompanion : ConfigAction
     data class DeleteDevice(val confirmed: Boolean = false) : ConfigAction
     data class OnEditMonitoringDuration(val duration: Duration?) : ConfigAction
     data class OnEditReactionDelay(val delay: Duration?) : ConfigAction
