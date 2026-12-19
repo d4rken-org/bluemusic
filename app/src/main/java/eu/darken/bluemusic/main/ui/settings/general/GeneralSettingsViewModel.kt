@@ -60,8 +60,8 @@ constructor(
         }
     }
 
-    // The tap waits for billing to settle so a free user who taps during a cold start is still sent
-    // to the upgrade screen; the rows themselves already render unlocked while the status is unknown.
+    // The tap waits for billing to settle, so a Pro user who taps during a cold start isn't sent to
+    // the upgrade screen.
     fun onThemeRowClicked(dialog: GeneralSettingsDialog) = launch {
         log(tag) { "onThemeRowClicked($dialog)" }
         if (!upgradeRepo.hasProAccess()) {

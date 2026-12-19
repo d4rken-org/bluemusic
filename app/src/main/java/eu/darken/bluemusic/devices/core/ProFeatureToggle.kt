@@ -6,12 +6,7 @@ import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
 
 enum class ToggleResult { SUCCESS, NOT_PRO, NOT_MANAGED }
 
-/**
- * Flips a Pro-gated device switch in the stored config, in either direction only with Pro.
- *
- * Uses the UI gate, so call it for user taps only: a paying user must not be told "not pro" just
- * because billing hasn't settled yet.
- */
+/** Flips a Pro-gated device switch in the stored config, in either direction only with Pro. */
 suspend fun DeviceRepo.toggleProFeature(
     address: DeviceAddr,
     upgradeRepo: UpgradeRepo,

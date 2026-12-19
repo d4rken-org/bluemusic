@@ -500,9 +500,8 @@ class UpgradeViewModel @AssistedInject constructor(
                 }
 
                 else -> {
-                    // Play answered and had nothing. Includes a grace-only result from a successful
-                    // EMPTY query: Pro may still be active, but the check really did complete, so
-                    // troubleshooting and escalation are warranted.
+                    // Play answered for both product types and had nothing: the check really did
+                    // complete, so troubleshooting and escalation are warranted.
                     log(tag, WARN) { "Restore purchase found no purchases (isPro=${restored.info.isPro})" }
                     events.tryEmit(UpgradeEvents.RestoreFailed)
                 }
