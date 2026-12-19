@@ -15,6 +15,7 @@ import eu.darken.bluemusic.common.upgrade.UpgradeRepo
 import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
 import eu.darken.bluemusic.devices.core.database.DeviceDatabase
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
@@ -41,12 +42,15 @@ class DeviceRepo @Inject constructor(
 
     private fun mutexFor(address: DeviceAddr): Mutex = deviceMutexes.getOrPut(address) { Mutex() }
 
+    /** [devices] plus whether the Pro answer they were built from is settled or Pro. */
+    internal data class DevicesSnapshot(val devices: List<ManagedDevice>, val isProSettled: Boolean)
+
     // Without Pro, Pro features read as their free defaults; getConfig and updateDevice use the stored config.
-    val devices = combine(
+    internal val snapshots: Flow<DevicesSnapshot> = combine(
         bluetoothRepo.state,
         flow { emitAll(deviceDatabase.devices.getAllDevices()) },
-        upgradeRepo.upgradeInfo.map { it.isPro }.distinctUntilChanged(),
-    ) { btState, stored, proAllowed ->
+        upgradeRepo.upgradeInfo.map { it.isPro to (it.isSettled || it.isPro) }.distinctUntilChanged(),
+    ) { btState, stored, (proAllowed, proSettled) ->
         val managed = if (proAllowed) stored else stored.map { it.withoutProFeatures() }
         val pairedMap = btState.devices.associateBy { it.address }
         val mappings = managed
@@ -67,8 +71,10 @@ class DeviceRepo @Inject constructor(
                 },
                 config = config
             )
-        }.sortedByDescending { it.isActive }
+        }.sortedByDescending { it.isActive }.let { DevicesSnapshot(it, proSettled) }
     }.replayingShare(appScope + dispatcherProvider.IO)
+
+    val devices: Flow<List<ManagedDevice>> = snapshots.map { it.devices }
 
     @SuppressLint("MissingPermission")
     suspend fun renameDevice(address: DeviceAddr, newName: String?) {

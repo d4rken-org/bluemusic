@@ -3,6 +3,7 @@ package eu.darken.bluemusic.devices.core
 import eu.darken.bluemusic.bluetooth.core.BluetoothRepo
 import eu.darken.bluemusic.bluetooth.core.SourceDevice
 import eu.darken.bluemusic.bluetooth.core.SourceDeviceWrapper
+import eu.darken.bluemusic.common.upgrade.FIRST_ANSWER_TIMEOUT
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
 import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
 import eu.darken.bluemusic.devices.core.database.DeviceDatabase
@@ -11,9 +12,13 @@ import io.kotest.matchers.shouldBe
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.currentTime
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
@@ -124,6 +129,36 @@ class DeviceRepoProGateTest : BaseTest() {
         repo.devices.first().single().config.volumeLock shouldBe false
         infos.value = FakeUpgradeInfo(isPro = true, isSettled = true)
         repo.devices.first().single().config.volumeLock shouldBe true
+    }
+
+    // Connect dispatch on a cold start: the event must carry the settings that apply once billing answers.
+    @Test
+    fun `a settled device waits for the billing answer before stripping pro settings`() = runTest {
+        val infos = fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = false))
+        val repo = deviceRepo(infos)
+
+        val device = async { repo.getSettledDevice(address) }
+        runCurrent()
+        advanceTimeBy(500)
+        infos.value = FakeUpgradeInfo(isPro = true, isSettled = true)
+
+        device.await()!!.config shouldBe allProOn
+    }
+
+    @Test
+    fun `a settled device is free when billing never answers`() = runTest {
+        val repo = deviceRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = false)))
+
+        repo.getSettledDevice(address)!!.config shouldBe allProOn.withoutProFeatures()
+        currentTime shouldBe FIRST_ANSWER_TIMEOUT.inWholeMilliseconds
+    }
+
+    @Test
+    fun `a settled device comes at once for a settled free user`() = runTest {
+        val repo = deviceRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = false, isSettled = true)))
+
+        repo.getSettledDevice(address)!!.config shouldBe allProOn.withoutProFeatures()
+        currentTime shouldBe 0
     }
 
     @Test

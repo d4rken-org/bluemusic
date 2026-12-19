@@ -20,6 +20,7 @@ import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
@@ -216,6 +217,7 @@ class VolumeRateLimiterPersistIntegrationTest : BaseTest() {
         init {
             every { ringerTool.getCurrentRingerMode() } returns RingerMode.NORMAL
             every { deviceRepo.devices } returns devicesFlow
+            every { deviceRepo.snapshots } returns devicesFlow.map { DeviceRepo.DevicesSnapshot(it, isProSettled = true) }
 
             every { audioManager.getStreamMaxVolume(any()) } returns 15
             every { audioManager.getStreamVolume(any()) } answers {
