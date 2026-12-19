@@ -12,6 +12,8 @@ import eu.darken.bluemusic.upgrade.core.billing.client.isRelevant
 data class BillingData(
     val purchases: Collection<Purchase>,
     val pendingPurchases: Collection<Purchase> = emptyList(),
+    // False when a product type couldn't be verified: then an empty [purchases] proves nothing.
+    val isComplete: Boolean = true,
 ) {
 
     companion object {
@@ -19,10 +21,10 @@ data class BillingData(
         // consumer) is what keeps "pending never grants Pro" a property of the type. Anything
         // that is neither PURCHASED nor PENDING is dropped — it is not an entitlement and not a
         // payment in progress.
-        fun from(raw: Collection<Purchase>): BillingData {
+        fun from(raw: Collection<Purchase>, isComplete: Boolean = true): BillingData {
             val relevant = raw.filter { it.isRelevant }
             val (purchased, pending) = relevant.partition { it.isPurchased }
-            return BillingData(purchases = purchased, pendingPurchases = pending)
+            return BillingData(purchases = purchased, pendingPurchases = pending, isComplete = isComplete)
         }
     }
 }

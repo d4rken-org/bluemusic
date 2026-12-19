@@ -334,6 +334,9 @@
     <string name="label_no_connected_devices">No devices connected</string>
     <string name="general_upgrade_action">Upgrade</string>
     <string name="common_upgrade_required_label">Upgrade required</string>
+    <!-- Spoken by TalkBack for a switch the user can't change without the upgrade: what it's set to right now -->
+    <string name="common_switch_state_on">On</string>
+    <string name="common_switch_state_off">Off</string>
     <string name="upgrade_benefit_equalizer">• Per-device equalizer (for music apps with system equalizer support)</string>
     <string name="description_bluetooth_is_disabled">Bluetooth is disabled.</string>
     <string name="title_bluetooth_is_off">Bluetooth is Off</string>

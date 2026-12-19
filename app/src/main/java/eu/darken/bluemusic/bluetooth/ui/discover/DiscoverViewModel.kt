@@ -10,6 +10,7 @@ import eu.darken.bluemusic.common.flow.SingleEventFlow
 import eu.darken.bluemusic.common.navigation.NavigationController
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
+import eu.darken.bluemusic.common.upgrade.allowsProFeatures
 import eu.darken.bluemusic.common.upgrade.isProForUi
 import eu.darken.bluemusic.devices.core.DeviceLimits
 import eu.darken.bluemusic.devices.core.DeviceRepo
@@ -54,7 +55,7 @@ class DiscoverViewModel @Inject constructor(
                     )
                 ),
             managedDeviceCount = managed.size,
-            isProVersion = upgradeInfo.isPro,
+            isProVersion = upgradeInfo.allowsProFeatures,
             freeDeviceLimit = DeviceLimits.FREE_DEVICE_LIMIT,
         )
     }.asStateFlow()

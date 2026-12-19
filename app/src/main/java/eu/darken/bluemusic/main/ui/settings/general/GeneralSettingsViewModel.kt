@@ -19,6 +19,7 @@ import eu.darken.bluemusic.common.theming.ThemeStyle
 import eu.darken.bluemusic.common.theming.appliedThemeState
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
+import eu.darken.bluemusic.common.upgrade.allowsProFeatures
 import eu.darken.bluemusic.common.upgrade.isProForUi
 import eu.darken.bluemusic.main.core.GeneralSettings
 import kotlinx.coroutines.flow.flowOf
@@ -45,7 +46,7 @@ constructor(
         State(
             themeState = themeState,
             showLanguageSwitcher = languageSwitcher,
-            isUpgraded = upgradeInfo.isPro,
+            isUpgraded = upgradeInfo.allowsProFeatures,
         )
     }
         .asStateFlow()
@@ -60,9 +61,8 @@ constructor(
         }
     }
 
-    // The three theme rows render their Pro badge off the passively collected state, which reports
-    // non-Pro while billing is still settling. The tap route is gated separately so a paying user
-    // who taps during that window opens the picker instead of being sent to the upgrade screen.
+    // The tap waits for billing to settle so a free user who taps during a cold start is still sent
+    // to the upgrade screen; the rows themselves already render unlocked while the status is unknown.
     fun onThemeRowClicked(dialog: GeneralSettingsDialog) = launch {
         log(tag) { "onThemeRowClicked($dialog)" }
         if (!upgradeRepo.isProForUi()) {

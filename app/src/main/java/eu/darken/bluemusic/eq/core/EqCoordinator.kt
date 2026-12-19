@@ -9,7 +9,7 @@ import eu.darken.bluemusic.common.debug.logging.asLog
 import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.isProSettled
+import eu.darken.bluemusic.common.upgrade.allowsProFeatures
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.core.DeviceRepo
 import eu.darken.bluemusic.devices.core.DevicesSettings
@@ -282,15 +282,11 @@ class EqCoordinator @Inject constructor(
     suspend fun clearDiagnostics() = tracker.clear()
 
     private suspend fun runSession(token: Long) {
-        // GPlay cold start reports non-Pro until billing settles, so reconcile once (fail-open). The
-        // answer only ever adds entitlement: a session that started while billing was down must not
-        // stay idle for its whole lifetime, and a purchase made while it runs has to take effect.
-        val reconciled = upgradeRepo.isProSettled(ENTITLEMENT_TIMEOUT)
-        log(TAG, INFO) { "Session $token entitlement reconciled: $reconciled" }
-
+        // Live, not reconciled up front: an unknown status already counts as Pro, so the listener
+        // registers at once, and a later confirmed "not Pro" still applies.
         val operational = combine(
             eligibility.hasEngine,
-            upgradeRepo.upgradeInfo.map { reconciled || it.isPro }.distinctUntilChanged(),
+            upgradeRepo.upgradeInfo.map { it.allowsProFeatures }.distinctUntilChanged(),
         ) { hasEngine, entitled -> hasEngine && entitled }.distinctUntilChanged()
 
         val desired = combine(
@@ -597,7 +593,6 @@ class EqCoordinator @Inject constructor(
 
     companion object {
         private val TAG = logTag("Eq", "Coordinator")
-        private val ENTITLEMENT_TIMEOUT = 3.seconds
 
         /** How long a session that broadcast CLOSE keeps its effect in case it comes right back. */
         private val CLOSE_GRACE = 3.seconds

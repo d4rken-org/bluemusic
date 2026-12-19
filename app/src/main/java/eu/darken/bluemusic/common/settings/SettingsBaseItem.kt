@@ -28,6 +28,8 @@ import androidx.compose.ui.layout.HorizontalAlignmentLine
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
@@ -63,6 +65,7 @@ fun SettingsBaseItem(
     enabled: Boolean = true,
     requiresUpgrade: Boolean = false,
     checked: Boolean? = null,
+    stateDescription: String? = null,
     onLongClick: (() -> Unit)? = null,
     trailingContent: @Composable (() -> Unit)? = null,
 ) {
@@ -92,6 +95,7 @@ fun SettingsBaseItem(
         modifier = modifier
             .fillMaxWidth()
             .then(interaction)
+            .semantics { if (stateDescription != null) this.stateDescription = stateDescription }
             .padding(horizontal = 16.dp, vertical = 16.dp),
     ) {
         val contentAlpha = if (enabled) 1f else 0.38f

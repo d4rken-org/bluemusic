@@ -1,6 +1,7 @@
 package eu.darken.bluemusic.eq.core
 
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
+import eu.darken.bluemusic.common.upgrade.allowsProFeatures
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -20,12 +21,7 @@ class EqEligibility @Inject constructor(
     private val upgradeRepo: UpgradeRepo,
 ) {
 
-    /**
-     * Whether this device has a usable equalizer engine, entitlement aside.
-     *
-     * Exposed on its own because the coordinator pairs it with its own reconciled entitlement, which
-     * is more forgiving than the cached one during a billing hiccup.
-     */
+    /** Whether this device has a usable equalizer engine, entitlement aside. */
     val hasEngine: Flow<Boolean> = eqCapabilities.capabilities
         .onStart { eqCapabilities.refreshIfNeeded() }
         .map { it != null }
@@ -33,7 +29,7 @@ class EqEligibility @Inject constructor(
 
     val operational: Flow<Boolean> = combine(
         hasEngine,
-        upgradeRepo.upgradeInfo.map { it.isPro },
+        upgradeRepo.upgradeInfo.map { it.allowsProFeatures },
     ) { hasEngine, isPro ->
         hasEngine && isPro
     }.distinctUntilChanged()

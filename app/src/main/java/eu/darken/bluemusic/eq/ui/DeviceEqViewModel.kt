@@ -13,6 +13,7 @@ import eu.darken.bluemusic.common.flow.SingleEventFlow
 import eu.darken.bluemusic.common.navigation.NavigationController
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
+import eu.darken.bluemusic.common.upgrade.allowsProFeatures
 import eu.darken.bluemusic.common.upgrade.isProForUi
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.core.DeviceConfigSaver
@@ -110,16 +111,11 @@ class DeviceEqViewModel @AssistedInject constructor(
             presets = capabilities?.let { caps ->
                 eqPresets.presets.map { PresetOption(it.id, it.label, eqPresets.levelsFor(it.curve, caps)) }
             } ?: emptyList(),
-            isProVersion = upgradeInfo.isPro,
+            isProVersion = upgradeInfo.allowsProFeatures,
             status = status,
         )
     }.asStateFlow()
 
-    /**
-     * Entitlement is checked here instead of against the state field: the state can still carry a
-     * cold-start "not pro" from before billing settled, and that must not cost a paying user the
-     * switch.
-     */
     fun onToggleEq() = launch {
         val result = deviceRepo.toggleProFeature(deviceAddress, upgradeRepo, isOn = { it.eqEnabled }) { config, on ->
             config.copy(eqEnabled = on)

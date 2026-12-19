@@ -196,7 +196,12 @@ class UpgradeRepoGplay @Inject constructor(
         // upstream, whose onStart re-emits the null seed — without this latch, that seed would
         // regress an already-settled stream back to unsettled until the billing replay lands.
         .runningReduce { acc, next ->
-            if (acc.isSettled && !next.isSettled) next.copy(isSettled = true) else next
+            // An unsettled emission here is the null seed: promoted, it stays unverified.
+            if (acc.isSettled && !next.isSettled) {
+                next.copy(isSettled = true, error = next.error ?: PURCHASES_UNVERIFIED.takeIf { !next.isPro })
+            } else {
+                next
+            }
         }
         .setupCommonEventHandlers(TAG) { "upgradeInfo2" }
         .shareIn(scope, SharingStarted.WhileSubscribed(3000L, 0L), replay = 1)
@@ -549,6 +554,11 @@ class UpgradeRepoGplay @Inject constructor(
                 Info(gracePeriod = true, billingData = this, isSettled = settled)
             }
 
+            // Play unreachable (the null seed settled by a failed connection) or a product type that
+            // couldn't be verified: no purchase found is not proof of none, so this must not read as
+            // a confirmed free user.
+            settled && (this == null || !this.isComplete) -> mapped.copy(error = PURCHASES_UNVERIFIED)
+
             else -> mapped
         }
     }
@@ -628,6 +638,12 @@ class UpgradeRepoGplay @Inject constructor(
 
 
     companion object {
+        // One shared instance: Info equality includes the error, and distinctUntilChanged must still
+        // collapse repeated unverified emissions.
+        private val PURCHASES_UNVERIFIED = GplayServiceUnavailableException(
+            IllegalStateException("Purchases couldn't be verified with Google Play")
+        )
+
         private const val STORE_SITE = "https://play.google.com/store/apps/details?id=eu.darken.bluemusic"
         private const val UPGRADE_SITE = "https://play.google.com/store/apps/details?id=eu.darken.bluemusic"
         private const val BETA_SITE = "https://play.google.com/apps/testing/eu.darken.bluemusic"

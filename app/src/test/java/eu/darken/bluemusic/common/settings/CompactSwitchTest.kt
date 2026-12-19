@@ -1,8 +1,10 @@
 package eu.darken.bluemusic.common.settings
 
+import android.content.Context
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsOff
@@ -11,6 +13,8 @@ import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ApplicationProvider
+import eu.darken.bluemusic.R
 import eu.darken.bluemusic.common.compose.PreviewWrapper
 import io.kotest.matchers.shouldBe
 import org.junit.Test
@@ -80,6 +84,15 @@ class CompactSwitchTest : BaseComposeRobolectricTest() {
             upgrades shouldBe 1
             changes shouldBe emptyList()
         }
+    }
+
+    @Test
+    fun `TalkBack hears the state a locked switch is in`() {
+        setLocked(checked = false)
+
+        val off = ApplicationProvider.getApplicationContext<Context>().getString(R.string.common_switch_state_off)
+        composeRule.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, off))
     }
 
     @Test

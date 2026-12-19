@@ -6,6 +6,7 @@ import androidx.compose.material.icons.twotone.Notifications
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -144,6 +145,26 @@ class SettingsSwitchItemTest : BaseComposeRobolectricTest() {
             upgrades shouldBe 1
             changes.shouldBeEmpty()
         }
+    }
+
+    @Test
+    fun `TalkBack hears the state a locked row is in`() {
+        setContent(checked = true, requiresUpgrade = true)
+
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        composeRule.onNode(hasClickAction()).assert(
+            SemanticsMatcher.expectValue(
+                SemanticsProperties.StateDescription,
+                context.getString(R.string.common_switch_state_on),
+            )
+        )
+    }
+
+    @Test
+    fun `an unlocked row leaves its state to the switch semantics`() {
+        setContent(checked = true)
+
+        composeRule.onNode(isToggleable()).assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.StateDescription))
     }
 
     @Test

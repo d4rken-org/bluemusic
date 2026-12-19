@@ -61,7 +61,7 @@ class UpgradeRepoFoss @Inject constructor(
             // Per-inner-subscription failure-episode counter. A refresh resubscription builds a new
             // inner flow and therefore starts a fresh counter.
             var episodeAttempts = 0L
-            fossCache.upgrade.flow
+            fossCache.upgradeStrict.flow
                 .map { data ->
                     if (data == null) {
                         Info()
@@ -119,9 +119,8 @@ class UpgradeRepoFoss @Inject constructor(
      *
      * Caveat, and it is build-type conditional here: [FossCache] enables `onErrorFallbackToDefault`
      * only on RELEASE builds. On release, a stored record that fails to decode reads as null and
-     * therefore counts as ABSENT to this transaction, i.e. it gets replaced. That matches the
-     * pre-existing read behaviour — such a record already presents the user as free — and
-     * re-creating it on the next successful sponsor visit is the recovery path. On debug/beta the
+     * therefore counts as ABSENT to this transaction, i.e. it gets replaced: re-creating it on the
+     * next successful sponsor visit is the recovery path. On debug/beta the
      * decode THROWS instead, so this persist fails outright and the caller restores its
      * pending-return marker for a later retry.
      *
