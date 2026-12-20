@@ -333,9 +333,11 @@
     <string name="action_reset">Reset</string>
     <string name="label_no_connected_devices">No devices connected</string>
     <string name="general_upgrade_action">Upgrade</string>
-    <string name="common_upgrade_required_label">Upgrade required</string>
-    <!-- Spoken by TalkBack for a switch the user can't change without the upgrade: what it's set to right now -->
+    <!-- Screen reader announcement of the Pro badge, followed by its label ("PRO" or "FOSS"). Don't name a tier or "Pro" in the translation, the label follows. -->
+    <string name="common_upgrade_required_label">Requires upgrade</string>
+    <!-- Spoken state of a setting's switch ("switched on"), not the preposition. -->
     <string name="common_switch_state_on">On</string>
+    <!-- Spoken state of a setting's switch ("switched on"), not the preposition. -->
     <string name="common_switch_state_off">Off</string>
     <string name="upgrade_benefit_equalizer">• Per-device equalizer (for music apps with system equalizer support)</string>
     <string name="description_bluetooth_is_disabled">Bluetooth is disabled.</string>

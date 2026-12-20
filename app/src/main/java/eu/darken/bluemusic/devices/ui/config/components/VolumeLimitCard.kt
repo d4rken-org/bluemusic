@@ -28,8 +28,6 @@ import androidx.compose.ui.unit.dp
 import eu.darken.bluemusic.R
 import eu.darken.bluemusic.common.compose.Preview2
 import eu.darken.bluemusic.common.compose.PreviewWrapper
-import eu.darken.bluemusic.common.compose.UpgradeBadge
-import eu.darken.bluemusic.common.settings.CompactSwitch
 import eu.darken.bluemusic.devices.core.ManagedDevice
 import eu.darken.bluemusic.devices.core.normalizeVolumeLimitMax
 import eu.darken.bluemusic.devices.core.normalizeVolumeLimitMin
@@ -71,35 +69,13 @@ fun VolumeLimitCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Column {
-            val title = stringResource(R.string.devices_device_config_volume_limit_label)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(end = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Row(
-                    modifier = Modifier.weight(1f),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    SectionHeader(
-                        title = title,
-                        modifier = Modifier
-                            .weight(1f, fill = false)
-                            .padding(top = 8.dp, bottom = 4.dp)
-                    )
-
-                    if (!isProVersion) UpgradeBadge()
-                }
-
-                CompactSwitch(
-                    checked = isEnabled,
-                    onCheckedChange = { onToggle() },
-                    requiresUpgrade = !isProVersion,
-                    onUpgrade = onUpgrade,
-                    modifier = Modifier.semantics { contentDescription = title },
-                )
-            }
+            ToggleCardHeader(
+                title = stringResource(R.string.devices_device_config_volume_limit_label),
+                checked = isEnabled,
+                requiresUpgrade = !isProVersion,
+                onToggle = onToggle,
+                onUpgrade = onUpgrade,
+            )
 
             Text(
                 text = stringResource(R.string.devices_device_config_volume_limit_desc),
