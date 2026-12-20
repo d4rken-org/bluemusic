@@ -7,110 +7,32 @@ import eu.darken.bluemusic.common.debug.logging.logTag
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
-import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 private val TAG = logTag("Upgrade", "Repo", "Extensions")
 
-suspend fun UpgradeRepo.isPro(): Boolean = upgradeInfo.first().isPro
+internal val FIRST_ANSWER_TIMEOUT = 2.seconds
 
 /**
- * Whether Pro features may run right now. The synchronous form of [isProSettled]'s deny rule: only a
- * settled, error-free answer without a purchase turns them off, so a paying user is never stripped
- * while billing is still connecting.
- */
-val UpgradeRepo.Info.allowsProFeatures: Boolean
-    get() = isPro || !isSettled || error != null
-
-/**
- * Gate for one-shot background actions that can't be undone, checked when they run. A settled,
- * error-free answer without a purchase denies at once; anything else goes through [isProSettled].
- */
-suspend fun UpgradeRepo.allowsProAction(timeout: Duration = 3.seconds): Boolean {
-    val current = try {
-        upgradeInfo.first()
-    } catch (e: CancellationException) {
-        throw e
-    } catch (e: Exception) {
-        log(TAG, WARN) { "allowsProAction() failed, failing open (allowing): ${e.asLog()}" }
-        return true
-    }
-    if (current.isPro) return true
-    if (current.isSettled && current.error == null) return false
-    return isProSettled(timeout)
-}
-
-/**
- * Pro check for backend safety-net gates (e.g. a tool's task-submit boundary).
+ * The Pro check for every runtime gate. [UpgradeRepo.Info.isPro] already carries the whole rule,
+ * grace for an install with recent Pro history included, so this only bounds the wait for a repo
+ * that hasn't settled yet: no answer, like a failed read, is free.
  *
- * Deliberately generous — it prefers to fail open rather than block a paying user:
- * - Returns `true` immediately if we already know the user is Pro (active purchase or grace period).
- * - Otherwise nudges a billing [UpgradeRepo.refresh] and waits for a Pro state to appear. This
- *   rescues a genuine Pro user from the GPlay cold-start race, where [UpgradeRepo.upgradeInfo]
- *   reports non-Pro until the billing connection settles. [timeout] is the budget for the WHOLE
- *   reconciliation (refresh round-trip plus wait), so a Play call that hangs can't stretch the gate
- *   past it.
- * - Only denies when the state after that window is settled, error-free and still reports no
- *   purchase (the realistic "free user reached a Pro-only path via a UI mistake" case, where billing
- *   is already connected).
- * - Fails open (returns `true`) when the window elapses without billing settling, when the settled
- *   state carries an error, and on any exception — a billing hiccup must never block a paying user.
- *
- * The FOSS flavor reads from a synchronous cache, so the fast path resolves immediately there.
+ * Waits for a settled answer, not just the first one: connect actions run right after a Bluetooth
+ * event that often starts the process, while Play is still connecting.
  */
-suspend fun UpgradeRepo.isProSettled(timeout: Duration = 5.seconds): Boolean = try {
-    if (upgradeInfo.first().isPro) {
-        true
-    } else {
-        // One budget for the WHOLE reconciliation: refresh + wait. Waiting only for isPro (not
-        // isSettled) is deliberate — replayed emissions are already settled, so a settled-predicate
-        // would return the stale pre-refresh state instead of the refresh outcome.
-        val proAppeared = withTimeoutOrNull(timeout) {
-            refresh()
-            upgradeInfo.first { it.isPro }
-            true
-        } == true
-        if (proAppeared) {
-            true
-        } else {
-            // Full window elapsed after the refresh started — the pipeline has caught up by now.
-            val current = upgradeInfo.first()
-            when {
-                current.isPro -> true           // pro landed as the window closed: never deny a known pro
-                current.error != null -> true   // settled error state: fail open
-                current.isSettled -> false      // settled and still no purchase: the documented deny
-                else -> true                    // never settled within the budget: documented fail-open
-            }
+suspend fun UpgradeRepo.hasProAccess(): Boolean = try {
+    var latest: UpgradeRepo.Info? = null
+    withTimeoutOrNull(FIRST_ANSWER_TIMEOUT) {
+        upgradeInfo.first { info ->
+            latest = info
+            info.isSettled || info.isPro
         }
     }
+    latest?.isPro ?: false
 } catch (e: CancellationException) {
-    // A cancelled caller must not continue down the Pro path via the fail-open below.
     throw e
 } catch (e: Exception) {
-    log(TAG, WARN) { "isProSettled() failed, failing open (allowing): ${e.asLog()}" }
-    true
-}
-
-/**
- * Pro check for UI gates: tap handlers that route between a gated action and the upgrade screen.
- *
- * Resolves immediately when the answer is known, so the upgrade screen stays snappy for free users.
- * While billing is still connecting it waits, up to [timeout], for the first settled Info, so a
- * free user isn't let through by the handshake race. Anything short of a confirmed "not Pro"
- * (still unsettled after the wait, or an error) counts as Pro: a paying user being bounced to the
- * upgrade screen is worse than a free user rarely getting through.
- */
-suspend fun UpgradeRepo.isProForUi(timeout: Duration = 3.seconds): Boolean = try {
-    val current = upgradeInfo.first()
-    if (current.isPro || current.isSettled) {
-        current.allowsProFeatures
-    } else {
-        (withTimeoutOrNull(timeout) { upgradeInfo.first { it.isSettled } } ?: upgradeInfo.first()).allowsProFeatures
-    }
-} catch (e: CancellationException) {
-    // A cancelled caller must not continue down the Pro path via the fail-open below.
-    throw e
-} catch (e: Exception) {
-    log(TAG, WARN) { "isProForUi() failed, failing open (allowing): ${e.asLog()}" }
-    true
+    log(TAG, WARN) { "hasProAccess() failed, denying: ${e.asLog()}" }
+    false
 }

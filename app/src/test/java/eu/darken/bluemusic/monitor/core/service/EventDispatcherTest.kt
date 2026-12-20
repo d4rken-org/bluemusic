@@ -30,6 +30,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -67,6 +68,7 @@ class EventDispatcherTest : BaseTest() {
         devicesFlow = MutableStateFlow(emptyList())
         deviceRepo = mockk(relaxed = true)
         every { deviceRepo.devices } returns devicesFlow
+        every { deviceRepo.snapshots } returns devicesFlow.map { DeviceRepo.DevicesSnapshot(it, isProSettled = true) }
         coEvery { deviceRepo.updateDevice(any(), any()) } returns Unit
 
         devicesSettings = mockk()
@@ -192,6 +194,23 @@ class EventDispatcherTest : BaseTest() {
 
         coVerify(exactly = 1) { module1.handle(any<DeviceEvent.Connected>()) }
         coVerify(exactly = 1) { module2.handle(any<DeviceEvent.Connected>()) }
+    }
+
+    @Test
+    fun `a connect event carries the device built from the settled pro answer`() = runTest {
+        val placeholder = managedDevice(budsAddress, connected = true)
+        val settled = managedDevice(budsAddress, connected = true)
+        val snapshots = MutableStateFlow(DeviceRepo.DevicesSnapshot(listOf(placeholder), isProSettled = false))
+        every { deviceRepo.snapshots } returns snapshots
+        val dispatcher = createDispatcher()
+
+        val dispatching = launch { dispatcher.dispatch(event(budsAddress, CONNECTED)) }
+        runCurrent()
+        snapshots.value = DeviceRepo.DevicesSnapshot(listOf(settled), isProSettled = true)
+        dispatching.join()
+        advanceUntilIdle()
+
+        coVerify(exactly = 1) { module1.handle(match<DeviceEvent.Connected> { it.device === settled }) }
     }
 
     @Test

@@ -9,7 +9,6 @@ import eu.darken.bluemusic.common.debug.logging.asLog
 import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.allowsProFeatures
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.core.DeviceRepo
 import eu.darken.bluemusic.devices.core.DevicesSettings
@@ -282,11 +281,10 @@ class EqCoordinator @Inject constructor(
     suspend fun clearDiagnostics() = tracker.clear()
 
     private suspend fun runSession(token: Long) {
-        // Live, not reconciled up front: an unknown status already counts as Pro, so the listener
-        // registers at once, and a later confirmed "not Pro" still applies.
+        // Live, not reconciled up front: Pro arriving or ending later applies as it happens.
         val operational = combine(
             eligibility.hasEngine,
-            upgradeRepo.upgradeInfo.map { it.allowsProFeatures }.distinctUntilChanged(),
+            upgradeRepo.upgradeInfo.map { it.isPro }.distinctUntilChanged(),
         ) { hasEngine, entitled -> hasEngine && entitled }.distinctUntilChanged()
 
         val desired = combine(

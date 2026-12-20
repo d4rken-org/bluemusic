@@ -26,6 +26,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -212,6 +213,7 @@ class EventDispatcherVolumeIntegrationTest : BaseTest() {
             every { volumeObserver.volumes } returns volumeEvents
             every { ringerTool.getCurrentRingerMode() } returns RingerMode.NORMAL
             every { deviceRepo.devices } returns devicesFlow
+            every { deviceRepo.snapshots } returns devicesFlow.map { DeviceRepo.DevicesSnapshot(it, isProSettled = true) }
             every { devicesSettings.enabledState } returns enabledStateFlow
             coEvery { devicesSettings.currentEnabledState() } returns enabledState
 

@@ -1389,7 +1389,7 @@ class EqCoordinatorTest : BaseTest() {
     }
 
     @Test
-    fun `billing that never settles does not keep the session idle`() = runTest {
+    fun `billing that never settles keeps the equalizer off`() = runTest {
         upgradeInfos.value = FakeUpgradeInfo(isPro = false, isSettled = false)
         val coordinator = createCoordinator(backgroundScope)
         devicesFlow.value = listOf(device("AA"))
@@ -1401,8 +1401,7 @@ class EqCoordinatorTest : BaseTest() {
         openSessions(11)
         runCurrent()
 
-        // Fail-open: an outage must not cost a paying user the feature for the whole session.
-        attached shouldBe mapOf(11 to listOf(300, 0, -300))
+        attached.shouldBeEmpty()
 
         coordinator.stopSession(token)
     }

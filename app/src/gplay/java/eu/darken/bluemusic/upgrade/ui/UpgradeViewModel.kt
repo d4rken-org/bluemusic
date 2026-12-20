@@ -492,10 +492,16 @@ class UpgradeViewModel @AssistedInject constructor(
                     events.tryEmit(UpgradeEvents.PurchasePending)
                 }
 
+                !restored.info.isLookupComplete -> {
+                    // One product type failed and the other found nothing of ours: Play only half
+                    // answered, so this is not a check that came back empty.
+                    log(tag, WARN) { "Restore purchase lookup was incomplete" }
+                    events.tryEmit(UpgradeEvents.RestoreInconclusive)
+                }
+
                 else -> {
-                    // Play answered and had nothing. Includes a grace-only result from a successful
-                    // EMPTY query: Pro may still be active, but the check really did complete, so
-                    // troubleshooting and escalation are warranted.
+                    // Play answered for both product types and had nothing: the check really did
+                    // complete, so troubleshooting and escalation are warranted.
                     log(tag, WARN) { "Restore purchase found no purchases (isPro=${restored.info.isPro})" }
                     events.tryEmit(UpgradeEvents.RestoreFailed)
                 }

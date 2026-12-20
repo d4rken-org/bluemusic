@@ -22,7 +22,6 @@ import eu.darken.bluemusic.common.debug.logging.asLog
 import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.allowsProFeatures
 import eu.darken.bluemusic.devices.core.DeviceRepo
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
@@ -49,7 +48,7 @@ class VolumeLockGlanceWidget : GlanceAppWidget() {
             ep = EntryPointAccessors.fromApplication(context, WidgetEntryPoint::class.java)
             appWidgetId = GlanceAppWidgetManager(context).getAppWidgetId(id)
             log(TAG, VERBOSE) { "provideGlance(appWidgetId=$appWidgetId)" }
-            initialIsPro = ep.upgradeRepo().upgradeInfo.first().allowsProFeatures
+            initialIsPro = ep.upgradeRepo().upgradeInfo.first().isPro
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -76,7 +75,7 @@ class VolumeLockGlanceWidget : GlanceAppWidget() {
             )
             val upgradeInfo by ep.upgradeRepo().upgradeInfo.collectAsState(initial = null)
 
-            val isPro = upgradeInfo?.allowsProFeatures ?: initialIsPro
+            val isPro = upgradeInfo?.isPro ?: initialIsPro
 
             val theme = try {
                 WidgetTheme.fromBundle(

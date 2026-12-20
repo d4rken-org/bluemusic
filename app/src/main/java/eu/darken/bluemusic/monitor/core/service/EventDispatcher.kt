@@ -14,6 +14,7 @@ import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.core.DeviceRepo
 import eu.darken.bluemusic.devices.core.DevicesSettings
 import eu.darken.bluemusic.devices.core.getDevice
+import eu.darken.bluemusic.devices.core.getSettledDevice
 import eu.darken.bluemusic.monitor.core.modules.ConnectionModule
 import eu.darken.bluemusic.monitor.core.modules.DeviceEvent
 import eu.darken.bluemusic.monitor.core.modules.SettlePolicy
@@ -110,7 +111,11 @@ class EventDispatcher @Inject constructor(
             }
 
             log(TAG) { "dispatch: Handling $bluetoothEvent" }
-            val managedDevice = deviceRepo.getDevice(bluetoothEvent.sourceDevice.address)
+            // Connect actions check their Pro settings on this snapshot, often right after a cold start.
+            val managedDevice = when (bluetoothEvent.type) {
+                BluetoothEventQueue.Event.Type.CONNECTED -> deviceRepo.getSettledDevice(bluetoothEvent.sourceDevice.address)
+                else -> deviceRepo.getDevice(bluetoothEvent.sourceDevice.address)
+            }
 
             if (managedDevice == null) {
                 log(TAG, WARN) { "dispatch: Can't find managed device for $bluetoothEvent" }

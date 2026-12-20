@@ -9,8 +9,7 @@ import eu.darken.bluemusic.common.apps.AppRepo
 import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.allowsProAction
-import eu.darken.bluemusic.common.upgrade.allowsProFeatures
+import eu.darken.bluemusic.common.upgrade.hasProAccess
 import eu.darken.bluemusic.monitor.core.BackgroundActivityGuard
 import eu.darken.bluemusic.monitor.core.modules.ConnectionModule
 import eu.darken.bluemusic.monitor.core.modules.DeviceEvent
@@ -39,7 +38,7 @@ class AppLaunchModule @Inject constructor(
 
     override suspend fun handle(event: DeviceEvent) {
         if (!isApplicable(event)) return
-        if (!upgradeRepo.allowsProAction()) {
+        if (!upgradeRepo.hasProAccess()) {
             log(TAG) { "Skipping app launch - requires Pro version" }
             return
         }
@@ -52,7 +51,7 @@ class AppLaunchModule @Inject constructor(
 
         appsToLaunch.forEach { pkg ->
             // Billing can settle as free while the apps are still being launched.
-            if (!upgradeRepo.upgradeInfo.first().allowsProFeatures) {
+            if (!upgradeRepo.upgradeInfo.first().isPro) {
                 log(TAG) { "Stopping app launch - requires Pro version" }
                 return
             }

@@ -19,8 +19,7 @@ import eu.darken.bluemusic.common.theming.ThemeStyle
 import eu.darken.bluemusic.common.theming.appliedThemeState
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.allowsProFeatures
-import eu.darken.bluemusic.common.upgrade.isProForUi
+import eu.darken.bluemusic.common.upgrade.hasProAccess
 import eu.darken.bluemusic.main.core.GeneralSettings
 import kotlinx.coroutines.flow.flowOf
 import javax.inject.Inject
@@ -46,7 +45,7 @@ constructor(
         State(
             themeState = themeState,
             showLanguageSwitcher = languageSwitcher,
-            isUpgraded = upgradeInfo.allowsProFeatures,
+            isUpgraded = upgradeInfo.isPro,
         )
     }
         .asStateFlow()
@@ -61,11 +60,11 @@ constructor(
         }
     }
 
-    // The tap waits for billing to settle so a free user who taps during a cold start is still sent
-    // to the upgrade screen; the rows themselves already render unlocked while the status is unknown.
+    // The tap waits for billing to settle, so a Pro user who taps during a cold start isn't sent to
+    // the upgrade screen.
     fun onThemeRowClicked(dialog: GeneralSettingsDialog) = launch {
         log(tag) { "onThemeRowClicked($dialog)" }
-        if (!upgradeRepo.isProForUi()) {
+        if (!upgradeRepo.hasProAccess()) {
             navTo(Nav.Main.Upgrade())
             return@launch
         }

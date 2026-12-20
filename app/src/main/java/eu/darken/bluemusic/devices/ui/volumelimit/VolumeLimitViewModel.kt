@@ -13,8 +13,7 @@ import eu.darken.bluemusic.common.flow.SingleEventFlow
 import eu.darken.bluemusic.common.navigation.NavigationController
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.allowsProFeatures
-import eu.darken.bluemusic.common.upgrade.isProForUi
+import eu.darken.bluemusic.common.upgrade.hasProAccess
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.core.DeviceConfigSaver
 import eu.darken.bluemusic.devices.core.DeviceRepo
@@ -58,7 +57,7 @@ class VolumeLimitViewModel @AssistedInject constructor(
     ) { device, upgradeInfo ->
         State(
             device = device,
-            isProVersion = upgradeInfo.allowsProFeatures,
+            isProVersion = upgradeInfo.isPro,
             volumeStepCounts = volumeStepCounts(device),
         )
     }.asStateFlow()
@@ -87,7 +86,7 @@ class VolumeLimitViewModel @AssistedInject constructor(
     }
 
     fun onUpgrade() = launch {
-        if (!upgradeRepo.isProForUi()) events.emit(Event.RequiresPro)
+        if (!upgradeRepo.hasProAccess()) events.emit(Event.RequiresPro)
     }
 
     fun onLimitChanged(type: AudioStream.Type, min: Float?, max: Float?) {

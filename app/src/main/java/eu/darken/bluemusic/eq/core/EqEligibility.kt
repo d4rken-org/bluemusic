@@ -1,7 +1,6 @@
 package eu.darken.bluemusic.eq.core
 
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.allowsProFeatures
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -29,7 +28,7 @@ class EqEligibility @Inject constructor(
 
     val operational: Flow<Boolean> = combine(
         hasEngine,
-        upgradeRepo.upgradeInfo.map { it.allowsProFeatures },
+        upgradeRepo.upgradeInfo.map { it.isPro },
     ) { hasEngine, isPro ->
         hasEngine && isPro
     }.distinctUntilChanged()

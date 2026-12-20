@@ -21,8 +21,7 @@ import eu.darken.bluemusic.monitor.core.companion.LinkRequest
 import eu.darken.bluemusic.monitor.core.companion.needsLink
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.allowsProFeatures
-import eu.darken.bluemusic.common.upgrade.isProForUi
+import eu.darken.bluemusic.common.upgrade.hasProAccess
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.core.DeviceRepo
 import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
@@ -107,7 +106,7 @@ class DeviceConfigViewModel @AssistedInject constructor(
             isCompanionLinked = linkStates[device.address] == CompanionLinkState.LINKED,
             hasCompanionAssociation = linkStates[device.address] == CompanionLinkState.LINKED ||
                 linkStates[device.address] == CompanionLinkState.OBSERVE_FAILED,
-            isProVersion = upgradeInfo.allowsProFeatures,
+            isProVersion = upgradeInfo.isPro,
             launchAppLabel = launchAppLabel,
             launchAppLabels = launchAppLabels,
             eqCapabilities = eqCaps,
@@ -246,7 +245,7 @@ class DeviceConfigViewModel @AssistedInject constructor(
             }
 
             is ConfigAction.OnLaunchAppClicked -> {
-                if (!upgradeRepo.isProForUi()) {
+                if (!upgradeRepo.hasProAccess()) {
                     events.emit(ConfigEvent.RequiresPro)
                 } else {
                     navTo(Nav.Main.AppSelection(deviceAddress))
@@ -275,7 +274,7 @@ class DeviceConfigViewModel @AssistedInject constructor(
             }
 
             is ConfigAction.OnEditAutoplayKeycodesClicked -> {
-                if (!upgradeRepo.isProForUi()) {
+                if (!upgradeRepo.hasProAccess()) {
                     events.emit(ConfigEvent.RequiresPro)
                 } else {
                     events.emit(ConfigEvent.ShowAutoplayKeycodesDialog)
@@ -337,7 +336,7 @@ class DeviceConfigViewModel @AssistedInject constructor(
             }
 
             is ConfigAction.OnUpgradeClicked -> {
-                if (!upgradeRepo.isProForUi()) events.emit(ConfigEvent.RequiresPro)
+                if (!upgradeRepo.hasProAccess()) events.emit(ConfigEvent.RequiresPro)
             }
 
             is ConfigAction.OnToggleVolume -> {
@@ -420,7 +419,7 @@ class DeviceConfigViewModel @AssistedInject constructor(
             }
 
             is ConfigAction.OnEditConnectionAlertClicked -> {
-                if (!upgradeRepo.isProForUi()) {
+                if (!upgradeRepo.hasProAccess()) {
                     events.emit(ConfigEvent.RequiresPro)
                 } else {
                     val device = currentState().device

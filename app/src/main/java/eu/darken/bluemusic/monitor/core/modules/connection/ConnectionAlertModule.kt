@@ -8,7 +8,7 @@ import dagger.multibindings.IntoSet
 import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
-import eu.darken.bluemusic.common.upgrade.allowsProAction
+import eu.darken.bluemusic.common.upgrade.hasProAccess
 import eu.darken.bluemusic.monitor.core.alert.AlertTool
 import eu.darken.bluemusic.monitor.core.alert.AlertType
 import eu.darken.bluemusic.monitor.core.modules.ConnectionModule
@@ -42,10 +42,7 @@ class ConnectionAlertModule @Inject constructor(
         if (!isApplicable(event)) return
         val device = event.device
 
-        // Background gate on a device-connect event, i.e. exactly when a cold start may still be
-        // waiting on Play: a confirmed free user is skipped at once, an unknown status reconciles
-        // first and gets the benefit of the doubt.
-        if (!upgradeRepo.allowsProAction()) {
+        if (!upgradeRepo.hasProAccess()) {
             log(TAG) { "Skipping connection alert - requires Pro version" }
             return
         }
