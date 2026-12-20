@@ -77,8 +77,6 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -87,17 +85,16 @@ import eu.darken.bluemusic.R
 import eu.darken.bluemusic.bluetooth.core.MockDevice
 import eu.darken.bluemusic.common.compose.Preview2
 import eu.darken.bluemusic.common.compose.PreviewWrapper
-import eu.darken.bluemusic.common.compose.UpgradeBadge
 import eu.darken.bluemusic.common.compose.horizontalCutoutPadding
 import eu.darken.bluemusic.common.compose.navigationBarBottomPadding
 import eu.darken.bluemusic.common.hasApiLevel
 import eu.darken.bluemusic.common.navigation.Nav
-import eu.darken.bluemusic.common.settings.CompactSwitch
 import eu.darken.bluemusic.common.settings.SettingsPreferenceItem
 import eu.darken.bluemusic.common.settings.SettingsSwitchItem
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.ui.config.components.DeviceHeaderCard
 import eu.darken.bluemusic.devices.ui.config.components.SectionHeader
+import eu.darken.bluemusic.devices.ui.config.components.ToggleCardHeader
 import eu.darken.bluemusic.devices.ui.config.components.VolumeLimitCard
 import eu.darken.bluemusic.devices.ui.config.components.volumeLimitSummaries
 import eu.darken.bluemusic.devices.ui.config.dialogs.ConnectionAlertDialog
@@ -880,35 +877,13 @@ private fun EqualizerCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Column {
-            val title = stringResource(R.string.devices_device_config_equalizer_label)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(end = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Row(
-                    modifier = Modifier.weight(1f),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    SectionHeader(
-                        title = title,
-                        modifier = Modifier
-                            .weight(1f, fill = false)
-                            .padding(top = 8.dp, bottom = 4.dp)
-                    )
-
-                    if (!isProVersion) UpgradeBadge()
-                }
-
-                CompactSwitch(
-                    checked = isEnabled,
-                    onCheckedChange = { onToggle() },
-                    requiresUpgrade = !isProVersion,
-                    onUpgrade = onUpgrade,
-                    modifier = Modifier.semantics { contentDescription = title },
-                )
-            }
+            ToggleCardHeader(
+                title = stringResource(R.string.devices_device_config_equalizer_label),
+                checked = isEnabled,
+                requiresUpgrade = !isProVersion,
+                onToggle = onToggle,
+                onUpgrade = onUpgrade,
+            )
 
             Text(
                 text = stringResource(R.string.devices_device_config_equalizer_desc),
