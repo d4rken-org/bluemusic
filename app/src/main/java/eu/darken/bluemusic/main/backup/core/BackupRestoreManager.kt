@@ -13,9 +13,15 @@ import eu.darken.bluemusic.common.debug.logging.Logging.Priority.WARN
 import eu.darken.bluemusic.common.debug.logging.asLog
 import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.debug.logging.logTag
+import eu.darken.bluemusic.common.upgrade.UpgradeRepo
+import eu.darken.bluemusic.common.upgrade.hasProAccess
+import eu.darken.bluemusic.devices.core.DeviceAddr
+import eu.darken.bluemusic.devices.core.DeviceLimits
+import eu.darken.bluemusic.devices.core.DeviceRepo
 import eu.darken.bluemusic.devices.core.DevicesSettings
 import eu.darken.bluemusic.devices.core.database.DeviceDatabase
 import eu.darken.bluemusic.main.core.GeneralSettings
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
@@ -37,6 +43,8 @@ class BackupRestoreManager @Inject constructor(
     private val generalSettings: GeneralSettings,
     private val json: Json,
     private val dispatcherProvider: DispatcherProvider,
+    private val upgradeRepo: UpgradeRepo,
+    private val deviceRepo: DeviceRepo,
 ) {
 
     private val prettyJson = Json {
@@ -60,6 +68,19 @@ class BackupRestoreManager @Inject constructor(
     data class RestoreResult(
         val deviceCount: Int,
         val skippedCount: Int,
+        val limitedCount: Int,
+    )
+
+    data class RestorePreview(
+        val deviceCount: Int,
+        val existingCount: Int,
+        val limitedCount: Int,
+    )
+
+    internal data class RestoreSelection(
+        val restorable: List<DeviceConfigBackup>,
+        val limited: List<DeviceConfigBackup>,
+        val usedSlots: Int?,
     )
 
     suspend fun createBackup(outputUri: Uri): BackupResult = withContext(dispatcherProvider.IO) {
@@ -181,6 +202,19 @@ class BackupRestoreManager @Inject constructor(
         ParseResult(backup = backup, versionMismatch = versionMismatch, enumWarnings = enumWarnings)
     }
 
+    suspend fun previewRestore(backup: AppBackup): RestorePreview = withContext(dispatcherProvider.IO) {
+        val deduped = backup.deviceConfigs.distinctBy { it.address }
+        val visibleAddresses = readVisibleAddressesIfFree()
+        val storedAddresses = deviceDatabase.devices.getAllDevicesOnce().map { it.address }.toSet()
+        val selection = selectRestoreDevices(deduped, storedAddresses, visibleAddresses)
+
+        RestorePreview(
+            deviceCount = deduped.size,
+            existingCount = deduped.count { it.address in storedAddresses },
+            limitedCount = selection.limited.size,
+        ).also { log(TAG, INFO) { "previewRestore(): $it" } }
+    }
+
     suspend fun applyRestore(backup: AppBackup, skipExisting: Boolean): RestoreResult =
         withContext(dispatcherProvider.IO) {
             val deduped = backup.deviceConfigs.distinctBy { it.address }
@@ -190,16 +224,20 @@ class BackupRestoreManager @Inject constructor(
             }
             log(TAG, VERBOSE) { "Restore JSON:\n${prettyJson.encodeToString(AppBackup.serializer(), backup)}" }
 
+            val visibleAddresses = readVisibleAddressesIfFree()
+
             val dao = deviceDatabase.devices
             var restoredCount = 0
             var skippedCount = 0
 
-            try {
+            val selection = try {
                 deviceDatabase.withTransaction {
                     val existing = dao.getAllDevicesOnce().associateBy { it.address }.keys
                     log(TAG, DEBUG) { "Existing devices (${existing.size}): $existing" }
 
-                    deduped.forEach { deviceBackup ->
+                    val selected = selectRestoreDevices(deduped, existing, visibleAddresses)
+
+                    selected.restorable.forEach { deviceBackup ->
                         if (skipExisting && deviceBackup.address in existing) {
                             log(TAG, DEBUG) { "Skipping existing device: ${deviceBackup.address} (name=${deviceBackup.customName})" }
                             skippedCount++
@@ -211,10 +249,15 @@ class BackupRestoreManager @Inject constructor(
                         dao.updateDevice(entity)
                         restoredCount++
                     }
+                    selected
                 }
             } catch (e: Exception) {
                 log(TAG, WARN) { "Device-write transaction failed, rolled back: ${e.asLog()}" }
                 throw e
+            }
+
+            if (selection.limited.isNotEmpty()) {
+                log(TAG, DEBUG) { "Not restored, free device limit: ${selection.limited.map { it.address }}" }
             }
 
             log(TAG, DEBUG) { "Restoring DevicesSettings: ${backup.devicesSettings}" }
@@ -223,9 +266,22 @@ class BackupRestoreManager @Inject constructor(
             log(TAG, DEBUG) { "Restoring GeneralSettings: ${backup.generalSettings}" }
             generalSettings.applyBackup(backup.generalSettings)
 
-            log(TAG, INFO) { "Restore complete: $restoredCount restored, $skippedCount skipped" }
-            RestoreResult(deviceCount = restoredCount, skippedCount = skippedCount)
+            log(TAG, INFO) {
+                "Restore complete: $restoredCount restored, $skippedCount skipped, ${selection.limited.size} limited " +
+                    "(visible=${visibleAddresses?.size ?: "pro"}, used=${selection.usedSlots ?: "pro"})"
+            }
+            RestoreResult(
+                deviceCount = restoredCount,
+                skippedCount = skippedCount,
+                limitedCount = selection.limited.size,
+            )
         }
+
+    /** `null` for Pro: the device count only matters for the free limit. */
+    private suspend fun readVisibleAddressesIfFree(): Set<DeviceAddr>? {
+        if (upgradeRepo.hasProAccess()) return null
+        return deviceRepo.devices.first().map { it.address }.toSet()
+    }
 
     fun resolveFileName(uri: Uri): String {
         context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
@@ -275,6 +331,35 @@ class BackupRestoreManager @Inject constructor(
 
     companion object {
         private val TAG = logTag("Backup", "Restore", "Manager")
+
+        /**
+         * Free (non-null [visibleAddresses]): stored backup devices always restore, new ones fill the
+         * free slots newest [DeviceConfigBackup.lastConnected] first. A stored device that isn't
+         * visible still takes a slot, it counts again once it's paired.
+         */
+        internal fun selectRestoreDevices(
+            deduped: List<DeviceConfigBackup>,
+            storedAddresses: Set<DeviceAddr>,
+            visibleAddresses: Set<DeviceAddr>?,
+        ): RestoreSelection {
+            if (visibleAddresses == null) {
+                return RestoreSelection(restorable = deduped, limited = emptyList(), usedSlots = null)
+            }
+
+            val (stored, new) = deduped.partition { it.address in storedAddresses }
+            val used = visibleAddresses.size + stored.count { it.address !in visibleAddresses }
+            val slots = (DeviceLimits.FREE_DEVICE_LIMIT - used).coerceAtLeast(0)
+
+            val ranked = new.sortedByDescending { it.lastConnected }
+            val admitted = ranked.take(slots).map { it.address }.toSet()
+
+            return RestoreSelection(
+                restorable = deduped.filter { it.address in storedAddresses || it.address in admitted },
+                limited = ranked.drop(slots),
+                usedSlots = used,
+            )
+        }
+
         const val CURRENT_FORMAT_VERSION = 6
         val SUPPORTED_FORMAT_VERSIONS = setOf(1, 2, 3, 4, 5, 6)
         const val BACKUP_JSON_ENTRY = "backup.json"

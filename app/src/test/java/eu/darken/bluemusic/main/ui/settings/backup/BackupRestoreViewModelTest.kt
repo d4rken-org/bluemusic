@@ -161,6 +161,7 @@ class BackupRestoreViewModelTest : BaseTest() {
         coEvery { backupRestoreManager.applyRestore(any(), any()) } returns BackupRestoreManager.RestoreResult(
             deviceCount = 2,
             skippedCount = 0,
+            limitedCount = 0,
         )
         val vm = viewModel()
 
