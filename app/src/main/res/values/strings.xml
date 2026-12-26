@@ -253,9 +253,19 @@
     <string name="backup_restore_preview_label">Backup preview</string>
     <string name="backup_restore_preview_devices">%1$d devices</string>
     <string name="backup_restore_preview_overlap">%1$d of %2$d devices already configured</string>
+    <!-- %1$d is the number of devices from the backup that won't be restored, %2$d the free version's device limit. -->
+    <plurals name="backup_restore_preview_device_limit">
+        <item quantity="one">Free version: %1$d device from this backup won\'t be restored. The free version manages up to %2$d devices.</item>
+        <item quantity="other">Free version: %1$d devices from this backup won\'t be restored. The free version manages up to %2$d devices.</item>
+    </plurals>
     <string name="backup_restore_confirm_action">Restore now</string>
     <string name="backup_restore_success_backup">Backup created — %1$d devices saved.</string>
     <string name="backup_restore_success_restore">Restore complete — %1$d devices restored, %2$d skipped.</string>
+    <!-- %1$d is the number of devices that weren't restored, %2$d the free version's device limit. -->
+    <plurals name="backup_restore_result_device_limit">
+        <item quantity="one">%1$d device wasn\'t restored because the free version manages up to %2$d devices. Once unlimited devices are unlocked, restore this backup again to add it.</item>
+        <item quantity="other">%1$d devices weren\'t restored because the free version manages up to %2$d devices. Once unlimited devices are unlocked, restore this backup again to add them.</item>
+    </plurals>
     <string name="backup_restore_version_warning">This backup was created with version %1$s. You\'re running %2$s. Some settings may not restore correctly.</string>
 
     <!-- Debug Log -->
