@@ -103,13 +103,13 @@ class BackupRestoreViewModel @Inject constructor(
     }
 
     fun onConfirmRestore() = launch {
-        val preview = pendingRestoreFlow.value ?: return@launch
-        log(tag, INFO) { "onConfirmRestore()" }
         if (!isWorkingFlow.compareAndSet(expect = false, update = true)) {
             log(tag, INFO) { "onConfirmRestore(): already working, ignoring" }
             return@launch
         }
         try {
+            val preview = pendingRestoreFlow.value ?: return@launch
+            log(tag, INFO) { "onConfirmRestore()" }
             val result = backupRestoreManager.applyRestore(
                 backup = preview.backup,
                 skipExisting = skipExistingFlow.value,
