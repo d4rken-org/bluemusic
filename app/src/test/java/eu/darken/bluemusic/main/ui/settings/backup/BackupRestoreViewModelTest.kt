@@ -2,9 +2,6 @@ package eu.darken.bluemusic.main.ui.settings.backup
 
 import android.net.Uri
 import eu.darken.bluemusic.common.navigation.NavigationController
-import eu.darken.bluemusic.devices.core.database.DeviceConfigDao
-import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
-import eu.darken.bluemusic.devices.core.database.DeviceDatabase
 import eu.darken.bluemusic.main.backup.core.AppBackup
 import eu.darken.bluemusic.main.backup.core.BackupRestoreManager
 import eu.darken.bluemusic.main.backup.core.DeviceConfigBackup
@@ -17,6 +14,7 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -37,8 +35,6 @@ class BackupRestoreViewModelTest : BaseTest() {
 
     private lateinit var navCtrl: NavigationController
     private lateinit var backupRestoreManager: BackupRestoreManager
-    private lateinit var deviceDatabase: DeviceDatabase
-    private lateinit var dao: DeviceConfigDao
 
     private val sampleBackup = AppBackup(
         formatVersion = 1,
@@ -54,17 +50,17 @@ class BackupRestoreViewModelTest : BaseTest() {
     fun setup() {
         navCtrl = mockk(relaxed = true)
         backupRestoreManager = mockk(relaxed = true)
-        deviceDatabase = mockk(relaxed = true)
-        dao = mockk(relaxed = true)
-        every { deviceDatabase.devices } returns dao
-        coEvery { dao.getAllDevicesOnce() } returns emptyList()
+        coEvery { backupRestoreManager.previewRestore(any()) } returns BackupRestoreManager.RestorePreview(
+            deviceCount = 2,
+            existingCount = 0,
+            limitedCount = 0,
+        )
     }
 
     private fun viewModel(): BackupRestoreViewModel = BackupRestoreViewModel(
         dispatcherProvider = TestDispatcherProvider(UnconfinedTestDispatcher()),
         navCtrl = navCtrl,
         backupRestoreManager = backupRestoreManager,
-        deviceDatabase = deviceDatabase,
     )
 
     @Test
@@ -115,7 +111,7 @@ class BackupRestoreViewModelTest : BaseTest() {
     }
 
     @Test
-    fun `onRestoreUriSelected populates pendingRestore with overlap count`() = runTest {
+    fun `onRestoreUriSelected takes preview counts from previewRestore`() = runTest {
         val uri = mockk<Uri>(relaxed = true)
         coEvery { backupRestoreManager.parseBackup(uri) } returns BackupRestoreManager.ParseResult(
             backup = sampleBackup,
@@ -123,20 +119,98 @@ class BackupRestoreViewModelTest : BaseTest() {
             enumWarnings = listOf("warn"),
         )
         every { backupRestoreManager.resolveFileName(uri) } returns "incoming.zip"
-        coEvery { dao.getAllDevicesOnce() } returns listOf(
-            DeviceConfigEntity(address = "AA:AA:AA:AA:AA:AA"),
+        // Deliberately not derivable from sampleBackup's two configs, so the counts can only come from previewRestore
+        coEvery { backupRestoreManager.previewRestore(sampleBackup) } returns BackupRestoreManager.RestorePreview(
+            deviceCount = 7,
+            existingCount = 4,
+            limitedCount = 3,
         )
         val vm = viewModel()
 
         vm.onRestoreUriSelected(uri)
         advanceUntilIdle()
 
+        coVerify(exactly = 1) { backupRestoreManager.previewRestore(sampleBackup) }
         val preview = vm.state.filterNotNull().first().pendingRestore
         preview.shouldNotBeNull()
-        preview.deviceCount shouldBe 2
-        preview.existingDeviceCount shouldBe 1
+        preview.deviceCount shouldBe 7
+        preview.existingDeviceCount shouldBe 4
+        preview.limitedCount shouldBe 3
         preview.warnings shouldContain "warn"
         preview.fileName shouldBe "incoming.zip"
+    }
+
+    @Test
+    fun `onConfirmRestore result uses the limited count from applyRestore, not the preview`() = runTest {
+        val uri = mockk<Uri>(relaxed = true)
+        coEvery { backupRestoreManager.parseBackup(uri) } returns BackupRestoreManager.ParseResult(
+            backup = sampleBackup,
+            versionMismatch = false,
+            enumWarnings = emptyList(),
+        )
+        every { backupRestoreManager.resolveFileName(uri) } returns "r.zip"
+        coEvery { backupRestoreManager.previewRestore(sampleBackup) } returns BackupRestoreManager.RestorePreview(
+            deviceCount = 5,
+            existingCount = 0,
+            limitedCount = 3,
+        )
+        coEvery { backupRestoreManager.applyRestore(sampleBackup, any()) } returns BackupRestoreManager.RestoreResult(
+            deviceCount = 1,
+            skippedCount = 0,
+            limitedCount = 4,
+        )
+        val vm = viewModel()
+
+        vm.onRestoreUriSelected(uri)
+        advanceUntilIdle()
+        vm.state.filterNotNull().first().pendingRestore?.limitedCount shouldBe 3
+
+        vm.onConfirmRestore()
+        advanceUntilIdle()
+
+        val result = vm.state.filterNotNull().first().lastResult
+        result.shouldNotBeNull()
+        result.type shouldBe BackupRestoreViewModel.OperationType.RESTORE
+        result.deviceCount shouldBe 1
+        result.limitedCount shouldBe 4
+    }
+
+    @Test
+    fun `second onConfirmRestore while a restore runs does not apply again`() = runTest {
+        val uri = mockk<Uri>(relaxed = true)
+        coEvery { backupRestoreManager.parseBackup(uri) } returns BackupRestoreManager.ParseResult(
+            backup = sampleBackup,
+            versionMismatch = false,
+            enumWarnings = emptyList(),
+        )
+        every { backupRestoreManager.resolveFileName(uri) } returns "r.zip"
+        val gate = CompletableDeferred<Unit>()
+        coEvery { backupRestoreManager.applyRestore(any(), any()) } coAnswers {
+            gate.await()
+            BackupRestoreManager.RestoreResult(deviceCount = 2, skippedCount = 0, limitedCount = 0)
+        }
+        val vm = viewModel()
+
+        vm.onRestoreUriSelected(uri)
+        advanceUntilIdle()
+
+        vm.onConfirmRestore()
+        advanceUntilIdle()
+        vm.state.filterNotNull().first().isWorking shouldBe true
+
+        vm.onConfirmRestore()
+        advanceUntilIdle()
+
+        coVerify(exactly = 1) { backupRestoreManager.applyRestore(any(), any()) }
+
+        gate.complete(Unit)
+        advanceUntilIdle()
+
+        coVerify(exactly = 1) { backupRestoreManager.applyRestore(any(), any()) }
+        val state = vm.state.filterNotNull().first()
+        state.isWorking shouldBe false
+        state.pendingRestore shouldBe null
+        state.lastResult?.deviceCount shouldBe 2
     }
 
     @Test
@@ -147,6 +221,7 @@ class BackupRestoreViewModelTest : BaseTest() {
         advanceUntilIdle()
 
         coVerify(exactly = 0) { backupRestoreManager.applyRestore(any(), any()) }
+        vm.state.filterNotNull().first().isWorking shouldBe false
     }
 
     @Test
@@ -161,6 +236,7 @@ class BackupRestoreViewModelTest : BaseTest() {
         coEvery { backupRestoreManager.applyRestore(any(), any()) } returns BackupRestoreManager.RestoreResult(
             deviceCount = 2,
             skippedCount = 0,
+            limitedCount = 0,
         )
         val vm = viewModel()
 

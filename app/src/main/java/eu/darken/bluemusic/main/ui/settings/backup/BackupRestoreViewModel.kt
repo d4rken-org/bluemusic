@@ -8,7 +8,6 @@ import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.common.navigation.NavigationController
 import eu.darken.bluemusic.common.ui.ViewModel4
-import eu.darken.bluemusic.devices.core.database.DeviceDatabase
 import eu.darken.bluemusic.main.backup.core.AppBackup
 import eu.darken.bluemusic.main.backup.core.BackupRestoreManager
 import kotlinx.coroutines.channels.Channel
@@ -23,7 +22,6 @@ class BackupRestoreViewModel @Inject constructor(
     dispatcherProvider: DispatcherProvider,
     navCtrl: NavigationController,
     private val backupRestoreManager: BackupRestoreManager,
-    private val deviceDatabase: DeviceDatabase,
 ) : ViewModel4(dispatcherProvider, logTag("Settings", "Backup", "VM"), navCtrl) {
 
     private val eventChannel = Channel<BackupRestoreEvent>()
@@ -73,6 +71,7 @@ class BackupRestoreViewModel @Inject constructor(
                 type = OperationType.BACKUP,
                 deviceCount = result.deviceConfigCount,
                 skippedCount = 0,
+                limitedCount = 0,
                 fileName = fileName,
             )
         } finally {
@@ -86,19 +85,16 @@ class BackupRestoreViewModel @Inject constructor(
         try {
             val parseResult = backupRestoreManager.parseBackup(uri)
             val fileName = backupRestoreManager.resolveFileName(uri)
-
-            val existingAddresses = deviceDatabase.devices.getAllDevicesOnce()
-                .map { it.address }
-                .toSet()
-            val overlapCount = parseResult.backup.deviceConfigs.count { it.address in existingAddresses }
+            val summary = backupRestoreManager.previewRestore(parseResult.backup)
 
             pendingRestoreFlow.value = RestorePreview(
                 fileUri = uri,
                 fileName = fileName,
                 backup = parseResult.backup,
                 versionMismatch = parseResult.versionMismatch,
-                deviceCount = parseResult.backup.deviceConfigs.size,
-                existingDeviceCount = overlapCount,
+                deviceCount = summary.deviceCount,
+                existingDeviceCount = summary.existingCount,
+                limitedCount = summary.limitedCount,
                 warnings = parseResult.enumWarnings,
             )
         } finally {
@@ -107,10 +103,13 @@ class BackupRestoreViewModel @Inject constructor(
     }
 
     fun onConfirmRestore() = launch {
-        val preview = pendingRestoreFlow.value ?: return@launch
-        log(tag, INFO) { "onConfirmRestore()" }
-        isWorkingFlow.value = true
+        if (!isWorkingFlow.compareAndSet(expect = false, update = true)) {
+            log(tag, INFO) { "onConfirmRestore(): already working, ignoring" }
+            return@launch
+        }
         try {
+            val preview = pendingRestoreFlow.value ?: return@launch
+            log(tag, INFO) { "onConfirmRestore()" }
             val result = backupRestoreManager.applyRestore(
                 backup = preview.backup,
                 skipExisting = skipExistingFlow.value,
@@ -120,6 +119,7 @@ class BackupRestoreViewModel @Inject constructor(
                 type = OperationType.RESTORE,
                 deviceCount = result.deviceCount,
                 skippedCount = result.skippedCount,
+                limitedCount = result.limitedCount,
                 fileName = preview.fileName,
             )
         } finally {
@@ -151,6 +151,7 @@ class BackupRestoreViewModel @Inject constructor(
         val versionMismatch: Boolean,
         val deviceCount: Int,
         val existingDeviceCount: Int,
+        val limitedCount: Int,
         val warnings: List<String>,
     )
 
@@ -160,6 +161,7 @@ class BackupRestoreViewModel @Inject constructor(
         val type: OperationType,
         val deviceCount: Int,
         val skippedCount: Int,
+        val limitedCount: Int,
         val fileName: String,
     )
 }

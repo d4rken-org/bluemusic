@@ -39,6 +39,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -51,6 +52,7 @@ import eu.darken.bluemusic.common.compose.navigationBarBottomPadding
 import eu.darken.bluemusic.common.debug.logging.Logging.Priority.INFO
 import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.error.ErrorEventHandler
+import eu.darken.bluemusic.devices.core.DeviceLimits
 import eu.darken.bluemusic.main.backup.core.AppBackup
 
 @Composable
@@ -330,8 +332,20 @@ private fun RestorePreviewSection(
                 )
             }
 
-            if (preview.versionMismatch || preview.warnings.isNotEmpty()) {
+            if (preview.limitedCount > 0 || preview.versionMismatch || preview.warnings.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(8.dp))
+            }
+
+            if (preview.limitedCount > 0) {
+                WarningCard(
+                    text = pluralStringResource(
+                        R.plurals.backup_restore_preview_device_limit,
+                        preview.limitedCount,
+                        preview.limitedCount,
+                        DeviceLimits.FREE_DEVICE_LIMIT,
+                    ),
+                )
+                Spacer(modifier = Modifier.height(4.dp))
             }
 
             if (preview.versionMismatch) {
@@ -444,6 +458,19 @@ private fun ResultSection(result: BackupRestoreViewModel.OperationResult) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )
+            if (result.type == BackupRestoreViewModel.OperationType.RESTORE && result.limitedCount > 0) {
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = pluralStringResource(
+                        R.plurals.backup_restore_result_device_limit,
+                        result.limitedCount,
+                        result.limitedCount,
+                        DeviceLimits.FREE_DEVICE_LIMIT,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
         }
     }
 }
@@ -482,6 +509,7 @@ private fun BackupRestoreScreenPreviewPreview() {
                     versionMismatch = true,
                     deviceCount = 5,
                     existingDeviceCount = 2,
+                    limitedCount = 3,
                     warnings = listOf("Unknown DnD mode 'future_mode' for device AA:BB:CC:DD:EE:FF, will be ignored"),
                 ),
             ),
@@ -503,8 +531,9 @@ private fun BackupRestoreScreenResultPreview() {
             state = BackupRestoreViewModel.State(
                 lastResult = BackupRestoreViewModel.OperationResult(
                     type = BackupRestoreViewModel.OperationType.RESTORE,
-                    deviceCount = 5,
+                    deviceCount = 2,
                     skippedCount = 2,
+                    limitedCount = 3,
                     fileName = "bluemusic-backup-2026-04-16.zip",
                 ),
             ),

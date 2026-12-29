@@ -3,7 +3,12 @@ package eu.darken.bluemusic.main.backup.core
 import android.content.ContentResolver
 import android.content.Context
 import android.net.Uri
+import eu.darken.bluemusic.bluetooth.core.SourceDevice
+import eu.darken.bluemusic.bluetooth.core.SourceDeviceWrapper
+import eu.darken.bluemusic.common.upgrade.UpgradeRepo
+import eu.darken.bluemusic.devices.core.DeviceRepo
 import eu.darken.bluemusic.devices.core.DevicesSettings
+import eu.darken.bluemusic.devices.core.ManagedDevice
 import eu.darken.bluemusic.devices.core.database.DeviceConfigDao
 import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
 import eu.darken.bluemusic.devices.core.database.DeviceDatabase
@@ -21,6 +26,8 @@ import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
 import io.mockk.slot
+import io.mockk.verify
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import org.junit.jupiter.api.BeforeEach
@@ -28,6 +35,9 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import testhelpers.BaseTest
 import testhelpers.coroutine.TestDispatcherProvider
+import testhelpers.upgrade.FakeUpgradeInfo
+import testhelpers.upgrade.fakeUpgradeInfos
+import testhelpers.upgrade.mockUpgradeRepo
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
@@ -47,7 +57,12 @@ class BackupRestoreManagerTest : BaseTest() {
     private lateinit var devicesSettings: DevicesSettings
     private lateinit var generalSettings: GeneralSettings
     private lateinit var json: Json
+    private lateinit var upgradeInfos: MutableStateFlow<UpgradeRepo.Info>
+    private lateinit var upgradeRepo: UpgradeRepo
+    private lateinit var visibleDevices: MutableStateFlow<List<ManagedDevice>>
+    private lateinit var deviceRepo: DeviceRepo
     private lateinit var manager: BackupRestoreManager
+    private val writes = mutableListOf<DeviceConfigEntity>()
 
     private val sampleEntity = DeviceConfigEntity(
         address = "AA:BB:CC:DD:EE:FF",
@@ -74,6 +89,8 @@ class BackupRestoreManagerTest : BaseTest() {
             block()
         }
         coEvery { dao.getAllDevicesOnce() } returns emptyList()
+        writes.clear()
+        coEvery { dao.updateDevice(capture(writes)) } just Runs
 
         devicesSettings = mockk(relaxed = true)
         generalSettings = mockk(relaxed = true)
@@ -89,6 +106,12 @@ class BackupRestoreManagerTest : BaseTest() {
             explicitNulls = false
         }
 
+        upgradeInfos = fakeUpgradeInfos(FakeUpgradeInfo(isPro = false))
+        upgradeRepo = mockUpgradeRepo(upgradeInfos)
+        visibleDevices = MutableStateFlow(emptyList())
+        deviceRepo = mockk(relaxed = true)
+        every { deviceRepo.devices } returns visibleDevices
+
         manager = BackupRestoreManager(
             context = context,
             deviceDatabase = deviceDatabase,
@@ -96,6 +119,8 @@ class BackupRestoreManagerTest : BaseTest() {
             generalSettings = generalSettings,
             json = json,
             dispatcherProvider = TestDispatcherProvider(),
+            upgradeRepo = upgradeRepo,
+            deviceRepo = deviceRepo,
         )
     }
 
@@ -426,10 +451,268 @@ class BackupRestoreManagerTest : BaseTest() {
         manager.parseBackup(uri).backup.deviceConfigs.single().musicVolumeMax shouldBe 0.4f
     }
 
+    @Test
+    fun `free restore into empty db keeps the two newest of five new devices`() = runTest {
+        val result = manager.applyRestore(buildBackup(fiveNewDevices), skipExisting = false)
+
+        result shouldBe BackupRestoreManager.RestoreResult(deviceCount = 2, skippedCount = 0, limitedCount = 3)
+        writes.map { it.address } shouldContainExactlyInAnyOrder listOf(ADDR_C, ADDR_E)
+    }
+
+    @Test
+    fun `free restore of the same file again adds no new device`() = runTest {
+        coEvery { dao.getAllDevicesOnce() } returns listOf(
+            DeviceConfigEntity(address = ADDR_C),
+            DeviceConfigEntity(address = ADDR_E),
+        )
+
+        val result = manager.applyRestore(buildBackup(fiveNewDevices), skipExisting = false)
+
+        result shouldBe BackupRestoreManager.RestoreResult(deviceCount = 2, skippedCount = 0, limitedCount = 3)
+        writes.map { it.address } shouldContainExactlyInAnyOrder listOf(ADDR_C, ADDR_E)
+    }
+
+    @Test
+    fun `free restore with one visible device outside the backup writes one new device`() = runTest {
+        coEvery { dao.getAllDevicesOnce() } returns listOf(DeviceConfigEntity(address = ADDR_VISIBLE_1))
+        visibleDevices.value = listOf(managed(ADDR_VISIBLE_1))
+        val backup = buildBackup(
+            listOf(
+                DeviceConfigBackup(address = ADDR_A, lastConnected = 100),
+                DeviceConfigBackup(address = ADDR_B, lastConnected = 300),
+                DeviceConfigBackup(address = ADDR_C, lastConnected = 200),
+            )
+        )
+
+        val result = manager.applyRestore(backup, skipExisting = false)
+
+        result shouldBe BackupRestoreManager.RestoreResult(deviceCount = 1, skippedCount = 0, limitedCount = 2)
+        writes.map { it.address } shouldBe listOf(ADDR_B)
+    }
+
+    @Test
+    fun `free restore of both visible devices plus new ones only updates the visible ones`() = runTest {
+        coEvery { dao.getAllDevicesOnce() } returns listOf(
+            DeviceConfigEntity(address = ADDR_VISIBLE_1),
+            DeviceConfigEntity(address = ADDR_VISIBLE_2),
+        )
+        visibleDevices.value = listOf(managed(ADDR_VISIBLE_1), managed(ADDR_VISIBLE_2))
+        val backup = buildBackup(
+            listOf(
+                DeviceConfigBackup(address = ADDR_VISIBLE_1),
+                DeviceConfigBackup(address = ADDR_VISIBLE_2),
+            ) + fiveNewDevices.take(3)
+        )
+
+        val result = manager.applyRestore(backup, skipExisting = false)
+
+        result shouldBe BackupRestoreManager.RestoreResult(deviceCount = 2, skippedCount = 0, limitedCount = 3)
+        writes.map { it.address } shouldContainExactlyInAnyOrder listOf(ADDR_VISIBLE_1, ADDR_VISIBLE_2)
+    }
+
+    @Test
+    fun `free restore updates a visible stored device without using a slot`() = runTest {
+        coEvery { dao.getAllDevicesOnce() } returns listOf(DeviceConfigEntity(address = ADDR_VISIBLE_1))
+        visibleDevices.value = listOf(managed(ADDR_VISIBLE_1))
+        val backup = buildBackup(
+            listOf(
+                DeviceConfigBackup(address = ADDR_VISIBLE_1, customName = "restored"),
+                DeviceConfigBackup(address = ADDR_A, lastConnected = 100),
+                DeviceConfigBackup(address = ADDR_B, lastConnected = 200),
+            )
+        )
+
+        val result = manager.applyRestore(backup, skipExisting = false)
+
+        result shouldBe BackupRestoreManager.RestoreResult(deviceCount = 2, skippedCount = 0, limitedCount = 1)
+        writes.map { it.address } shouldContainExactlyInAnyOrder listOf(ADDR_VISIBLE_1, ADDR_B)
+        writes.first { it.address == ADDR_VISIBLE_1 }.customName shouldBe "restored"
+    }
+
+    @Test
+    fun `free restore skips a visible stored device with skipExisting without using a slot`() = runTest {
+        coEvery { dao.getAllDevicesOnce() } returns listOf(DeviceConfigEntity(address = ADDR_VISIBLE_1))
+        visibleDevices.value = listOf(managed(ADDR_VISIBLE_1))
+        val backup = buildBackup(
+            listOf(
+                DeviceConfigBackup(address = ADDR_VISIBLE_1, customName = "restored"),
+                DeviceConfigBackup(address = ADDR_A, lastConnected = 100),
+                DeviceConfigBackup(address = ADDR_B, lastConnected = 200),
+            )
+        )
+
+        val result = manager.applyRestore(backup, skipExisting = true)
+
+        result shouldBe BackupRestoreManager.RestoreResult(deviceCount = 1, skippedCount = 1, limitedCount = 1)
+        writes.map { it.address } shouldBe listOf(ADDR_B)
+    }
+
+    @Test
+    fun `free restore keeps backup order on lastConnected ties`() = runTest {
+        val backup = buildBackup(
+            listOf(
+                DeviceConfigBackup(address = ADDR_A, lastConnected = 500),
+                DeviceConfigBackup(address = ADDR_B, lastConnected = 500),
+                DeviceConfigBackup(address = ADDR_C, lastConnected = 500),
+            )
+        )
+
+        val result = manager.applyRestore(backup, skipExisting = false)
+
+        result.limitedCount shouldBe 1
+        writes.map { it.address } shouldContainExactlyInAnyOrder listOf(ADDR_A, ADDR_B)
+    }
+
+    @Test
+    fun `free restore deduplicates before ranking`() = runTest {
+        val backup = buildBackup(
+            listOf(
+                DeviceConfigBackup(address = ADDR_A, customName = "first", lastConnected = 100),
+                DeviceConfigBackup(address = ADDR_B, lastConnected = 300),
+                DeviceConfigBackup(address = ADDR_C, lastConnected = 200),
+                DeviceConfigBackup(address = ADDR_A, customName = "second", lastConnected = 900),
+            )
+        )
+
+        val result = manager.applyRestore(backup, skipExisting = false)
+
+        result shouldBe BackupRestoreManager.RestoreResult(deviceCount = 2, skippedCount = 0, limitedCount = 1)
+        writes.map { it.address } shouldContainExactlyInAnyOrder listOf(ADDR_B, ADDR_C)
+    }
+
+    @Test
+    fun `pro restore writes every device and never reads the device count`() = runTest {
+        upgradeInfos.value = FakeUpgradeInfo(isPro = true)
+
+        val result = manager.applyRestore(buildBackup(fiveNewDevices), skipExisting = false)
+
+        result shouldBe BackupRestoreManager.RestoreResult(deviceCount = 5, skippedCount = 0, limitedCount = 0)
+        writes.map { it.address } shouldContainExactlyInAnyOrder fiveNewDevices.map { it.address }
+        verify(exactly = 0) { deviceRepo.devices }
+    }
+
+    @Test
+    fun `free restore with every device limited still applies both settings`() = runTest {
+        visibleDevices.value = listOf(managed(ADDR_VISIBLE_1), managed(ADDR_VISIBLE_2))
+        val backup = buildBackup(fiveNewDevices)
+
+        val result = manager.applyRestore(backup, skipExisting = false)
+
+        result shouldBe BackupRestoreManager.RestoreResult(deviceCount = 0, skippedCount = 0, limitedCount = 5)
+        coVerify(exactly = 0) { dao.updateDevice(any()) }
+        coVerify(exactly = 1) { devicesSettings.applyBackup(backup.devicesSettings) }
+        coVerify(exactly = 1) { generalSettings.applyBackup(backup.generalSettings) }
+    }
+
+    @Test
+    fun `preview as free then apply as pro restores everything`() = runTest {
+        val backup = buildBackup(fiveNewDevices)
+
+        manager.previewRestore(backup).limitedCount shouldBe 3
+
+        upgradeInfos.value = FakeUpgradeInfo(isPro = true)
+        val result = manager.applyRestore(backup, skipExisting = false)
+
+        result shouldBe BackupRestoreManager.RestoreResult(deviceCount = 5, skippedCount = 0, limitedCount = 0)
+    }
+
+    @Test
+    fun `preview as pro then apply as free reports the real omissions`() = runTest {
+        upgradeInfos.value = FakeUpgradeInfo(isPro = true)
+        val backup = buildBackup(fiveNewDevices)
+
+        manager.previewRestore(backup).limitedCount shouldBe 0
+
+        upgradeInfos.value = FakeUpgradeInfo(isPro = false)
+        val result = manager.applyRestore(backup, skipExisting = false)
+
+        result shouldBe BackupRestoreManager.RestoreResult(deviceCount = 2, skippedCount = 0, limitedCount = 3)
+        writes.map { it.address } shouldContainExactlyInAnyOrder listOf(ADDR_C, ADDR_E)
+    }
+
+    @Test
+    fun `apply uses fewer slots when the visible count grew after preview`() = runTest {
+        val backup = buildBackup(fiveNewDevices)
+
+        manager.previewRestore(backup).limitedCount shouldBe 3
+
+        visibleDevices.value = listOf(managed(ADDR_VISIBLE_1))
+        val result = manager.applyRestore(backup, skipExisting = false)
+
+        result shouldBe BackupRestoreManager.RestoreResult(deviceCount = 1, skippedCount = 0, limitedCount = 4)
+        writes.map { it.address } shouldBe listOf(ADDR_E)
+    }
+
+    @Test
+    fun `previewRestore counts unique, already configured and limited devices`() = runTest {
+        coEvery { dao.getAllDevicesOnce() } returns listOf(DeviceConfigEntity(address = ADDR_VISIBLE_1))
+        visibleDevices.value = listOf(managed(ADDR_VISIBLE_1))
+        val backup = buildBackup(
+            listOf(
+                DeviceConfigBackup(address = ADDR_VISIBLE_1),
+                DeviceConfigBackup(address = ADDR_A, lastConnected = 100),
+                DeviceConfigBackup(address = ADDR_VISIBLE_1, customName = "dup"),
+                DeviceConfigBackup(address = ADDR_B, lastConnected = 200),
+                DeviceConfigBackup(address = ADDR_A, customName = "dup"),
+            )
+        )
+
+        manager.previewRestore(backup) shouldBe BackupRestoreManager.RestorePreview(
+            deviceCount = 3,
+            existingCount = 1,
+            limitedCount = 1,
+        )
+        coVerify(exactly = 0) { dao.updateDevice(any()) }
+    }
+
+    @Test
+    fun `previewRestore as pro limits nothing and never reads the device count`() = runTest {
+        upgradeInfos.value = FakeUpgradeInfo(isPro = true)
+        coEvery { dao.getAllDevicesOnce() } returns listOf(DeviceConfigEntity(address = ADDR_A))
+
+        manager.previewRestore(buildBackup(fiveNewDevices)) shouldBe BackupRestoreManager.RestorePreview(
+            deviceCount = 5,
+            existingCount = 1,
+            limitedCount = 0,
+        )
+        verify(exactly = 0) { deviceRepo.devices }
+    }
+
+    // Newest first: E, C, D, B, A
+    private val fiveNewDevices = listOf(
+        DeviceConfigBackup(address = ADDR_A, lastConnected = 100),
+        DeviceConfigBackup(address = ADDR_B, lastConnected = 200),
+        DeviceConfigBackup(address = ADDR_C, lastConnected = 400),
+        DeviceConfigBackup(address = ADDR_D, lastConnected = 300),
+        DeviceConfigBackup(address = ADDR_E, lastConnected = 500),
+    )
+
+    private fun managed(address: String): ManagedDevice = ManagedDevice(
+        isConnected = false,
+        device = SourceDeviceWrapper(
+            address = address,
+            alias = address,
+            name = address,
+            deviceType = SourceDevice.Type.HEADPHONES,
+            isConnected = false,
+        ),
+        config = DeviceConfigEntity(address = address),
+    )
+
     private fun buildBackup(devices: List<DeviceConfigBackup>): AppBackup = AppBackup(
         formatVersion = 1,
         appVersion = "1.0.0",
         createdAt = "2026-01-01T00:00:00Z",
         deviceConfigs = devices,
     )
+
+    companion object {
+        private const val ADDR_A = "0A:00:00:00:00:0A"
+        private const val ADDR_B = "0B:00:00:00:00:0B"
+        private const val ADDR_C = "0C:00:00:00:00:0C"
+        private const val ADDR_D = "0D:00:00:00:00:0D"
+        private const val ADDR_E = "0E:00:00:00:00:0E"
+        private const val ADDR_VISIBLE_1 = "1A:00:00:00:00:1A"
+        private const val ADDR_VISIBLE_2 = "1B:00:00:00:00:1B"
+    }
 }
