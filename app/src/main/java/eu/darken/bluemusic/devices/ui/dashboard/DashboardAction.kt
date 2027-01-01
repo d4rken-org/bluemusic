@@ -35,4 +35,6 @@ sealed interface DashboardAction {
     data object AddSpeakerDevice : DashboardAction
 
     data class ToggleAdjustmentLock(val addr: DeviceAddr) : DashboardAction
+
+    data class ForgetUnpaired(val addr: DeviceAddr) : DashboardAction
 }
