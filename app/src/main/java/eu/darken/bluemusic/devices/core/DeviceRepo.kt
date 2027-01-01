@@ -3,6 +3,7 @@ package eu.darken.bluemusic.devices.core
 import android.annotation.SuppressLint
 import eu.darken.bluemusic.bluetooth.core.BluetoothRepo
 import eu.darken.bluemusic.bluetooth.core.SourceDevice
+import eu.darken.bluemusic.bluetooth.core.speaker.FakeSpeakerDevice
 import eu.darken.bluemusic.common.coroutine.AppScope
 import eu.darken.bluemusic.common.coroutine.DispatcherProvider
 import eu.darken.bluemusic.common.debug.logging.Logging.Priority.INFO
@@ -42,8 +43,15 @@ class DeviceRepo @Inject constructor(
 
     private fun mutexFor(address: DeviceAddr): Mutex = deviceMutexes.getOrPut(address) { Mutex() }
 
-    /** [devices] plus whether the Pro answer they were built from is settled or Pro. */
-    internal data class DevicesSnapshot(val devices: List<ManagedDevice>, val isProSettled: Boolean)
+    /**
+     * [devices] plus whether the Pro answer they were built from is settled or Pro, and the stored configs of
+     * devices that a successful bond read no longer lists, from the same generation as [devices].
+     */
+    internal data class DevicesSnapshot(
+        val devices: List<ManagedDevice>,
+        val isProSettled: Boolean,
+        val unpaired: List<DeviceConfigEntity> = emptyList(),
+    )
 
     // Without Pro, Pro features read as their free defaults; getConfig and updateDevice use the stored config.
     internal val snapshots: Flow<DevicesSnapshot> = combine(
@@ -71,8 +79,17 @@ class DeviceRepo @Inject constructor(
                 },
                 config = config
             )
-        }.sortedByDescending { it.isActive }.let { DevicesSnapshot(it, proSettled) }
+        }.sortedByDescending { it.isActive }.let { DevicesSnapshot(it, proSettled, btState.unpairedOf(stored)) }
     }.replayingShare(appScope + dispatcherProvider.IO)
+
+    // Only a successful bond read can tell a config's device is gone; anything else lists none.
+    private fun BluetoothRepo.State.unpairedOf(stored: List<DeviceConfigEntity>): List<DeviceConfigEntity> {
+        if (!isEnabled || !hasPermission) return emptyList()
+        val bonded = bondedAddresses ?: return emptyList()
+        return stored
+            .filter { it.address !in bonded && it.address != FakeSpeakerDevice.ADDRESS }
+            .sortedByDescending { it.lastConnected }
+    }
 
     val devices: Flow<List<ManagedDevice>> = snapshots.map { it.devices }
 

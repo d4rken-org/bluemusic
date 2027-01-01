@@ -128,17 +128,23 @@ class BluetoothRepo @Inject constructor(
         }
     }
 
+    private data class BondRead(
+        val devices: Set<SourceDevice>,
+        val bondedAddresses: Set<DeviceAddr>?,
+    )
+
     @SuppressLint("MissingPermission")
     @RequiresPermission(anyOf = [Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH])
-    private val pairedDevices: Flow<Set<SourceDevice>> = isEnabled
+    private val pairedDevices: Flow<BondRead> = isEnabled
         .flatMapLatest { enabled ->
             if (!enabled) {
                 log(TAG, WARN) { "Bluetooth is disabled, emitting empty device set" }
-                return@flatMapLatest flowOf(emptySet())
+                return@flatMapLatest flowOf(BondRead(devices = emptySet(), bondedAddresses = null))
             }
 
             bluetoothDeviceEvents().map {
-                bluetoothAdapter.bondedDevices
+                val bonded = bluetoothAdapter.bondedDevices
+                val devices = bonded
                     .filterNot { device ->
                         val isHealthDevice = device.hasUUID(0x1400)
                         if (isHealthDevice) log(TAG) { "Health devices are excluded: ${device.name} - ${device.address}" }
@@ -150,15 +156,22 @@ class BluetoothRepo @Inject constructor(
                         wrapper as SourceDevice
                     }
                     .toSet()
+                // A read while the adapter turns off can come back empty before isEnabled catches up.
+                val isAdapterOn = bluetoothAdapter.isEnabled
+                if (!isAdapterOn) log(TAG, WARN) { "Adapter no longer on, bond read doesn't count" }
+                BondRead(
+                    devices = devices,
+                    bondedAddresses = if (isAdapterOn) bonded.map { it.address }.toSet() else null,
+                )
             }
         }
         .retryWhen { err, attempt ->
             log(TAG, WARN) { "Can't load paired devices: ${err.asLog()}" }
-            emit(emptySet<SourceDevice>())
+            emit(BondRead(devices = emptySet(), bondedAddresses = null))
             delay(3000)
             true
         }
-        .map { btDevices -> btDevices + speakerDeviceProvider.getSpeaker() }
+        .map { read -> read.copy(devices = read.devices + speakerDeviceProvider.getSpeaker()) }
 
     private val hasPermission = flow {
         while (currentCoroutineContext().isActive) {
@@ -172,6 +185,11 @@ class BluetoothRepo @Inject constructor(
         val hasPermission: Boolean,
         val devices: Set<SourceDevice>,
         val error: Throwable? = null,
+        /**
+         * Every bonded address of the last successful bond read, health devices included, the speaker not.
+         * Null while Bluetooth is off or the read failed: which devices are unpaired is then unknown.
+         */
+        val bondedAddresses: Set<DeviceAddr>? = null,
     ) {
         val isReady = isEnabled && hasPermission && error == null
     }
@@ -180,11 +198,12 @@ class BluetoothRepo @Inject constructor(
         isEnabled,
         hasPermission,
         pairedDevices,
-    ) { enabled, permission, devices ->
+    ) { enabled, permission, bondRead ->
         State(
             isEnabled = enabled,
             hasPermission = permission,
-            devices = devices,
+            devices = bondRead.devices,
+            bondedAddresses = bondRead.bondedAddresses,
         )
     }
         .retry {

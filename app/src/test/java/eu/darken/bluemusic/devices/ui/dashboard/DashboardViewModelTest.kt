@@ -49,6 +49,7 @@ import io.mockk.verify
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -73,6 +74,7 @@ class DashboardViewModelTest : BaseTest() {
     private lateinit var permissionHelper: PermissionHelper
     private lateinit var deviceRepo: DeviceRepo
     private lateinit var devicesFlow: MutableStateFlow<List<ManagedDevice>>
+    private lateinit var unpairedFlow: MutableStateFlow<List<DeviceConfigEntity>>
     private lateinit var upgradeRepo: UpgradeRepo
     private lateinit var upgradeInfos: MutableStateFlow<UpgradeRepo.Info>
     private lateinit var bluetoothRepo: BluetoothRepo
@@ -159,7 +161,11 @@ class DashboardViewModelTest : BaseTest() {
         }
 
         devicesFlow = MutableStateFlow(emptyList())
+        unpairedFlow = MutableStateFlow(emptyList())
         every { deviceRepo.devices } returns devicesFlow
+        every { deviceRepo.snapshots } returns combine(devicesFlow, unpairedFlow) { devices, unpaired ->
+            DeviceRepo.DevicesSnapshot(devices, isProSettled = true, unpaired = unpaired)
+        }
 
         upgradeInfos = fakeUpgradeInfos()
         every { upgradeRepo.upgradeInfo } returns upgradeInfos
@@ -789,6 +795,44 @@ class DashboardViewModelTest : BaseTest() {
         linkStates.value = mapOf("AA:BB:CC:DD:EE:FF" to CompanionLinkState.LINKED)
 
         viewModel().state.filterNotNull().first().devicesWithApps.single().needsCompanionLink shouldBe false
+    }
+
+    @Test
+    fun `state lists unpaired configs by custom name, else by address`() = runTest(UnconfinedTestDispatcher()) {
+        devicesFlow.value = listOf(device())
+        unpairedFlow.value = listOf(
+            DeviceConfigEntity(address = "11:11:11:11:11:11", customName = "Car", lastConnected = 1000L),
+            DeviceConfigEntity(address = "22:22:22:22:22:22"),
+        )
+
+        val state = viewModel().state.filterNotNull().first()
+
+        state.devicesWithApps.map { it.device.address } shouldBe listOf("AA:BB:CC:DD:EE:FF")
+        state.unpairedConfigs shouldBe listOf(
+            DashboardViewModel.UnpairedConfig("11:11:11:11:11:11", "Car", Instant.ofEpochMilli(1000L)),
+            DashboardViewModel.UnpairedConfig("22:22:22:22:22:22", "22:22:22:22:22:22", Instant.EPOCH),
+        )
+    }
+
+    @Test
+    fun `forgetting an unpaired config deletes it`() = runTest(UnconfinedTestDispatcher()) {
+        unpairedFlow.value = listOf(DeviceConfigEntity(address = "11:11:11:11:11:11"))
+
+        viewModel().action(DashboardAction.ForgetUnpaired("11:11:11:11:11:11"))
+        advanceUntilIdle()
+
+        coVerify(exactly = 1) { deviceRepo.deleteDevice("11:11:11:11:11:11") }
+    }
+
+    @Test
+    fun `forgetting a config that paired again keeps it`() = runTest(UnconfinedTestDispatcher()) {
+        devicesFlow.value = listOf(device())
+        unpairedFlow.value = emptyList()
+
+        viewModel().action(DashboardAction.ForgetUnpaired("AA:BB:CC:DD:EE:FF"))
+        advanceUntilIdle()
+
+        coVerify(exactly = 0) { deviceRepo.deleteDevice(any()) }
     }
 
     private fun speakerWithVolumeLock(): ManagedDevice = speakerDevice().let {

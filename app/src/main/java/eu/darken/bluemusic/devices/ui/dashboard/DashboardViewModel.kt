@@ -58,6 +58,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
+import java.time.Instant
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -232,17 +233,19 @@ class DashboardViewModel @Inject constructor(
         .debounce(EQ_STATUS_DEBOUNCE)
         .mapLatest { statusFor -> statusFor?.let { it.copy(status = eqAppResolver.resolved(it.status)) } }
 
-    private val devicesWithAppsFlow = combine(
-        devicesFlow,
+    // Both sections from one snapshot, so a device that pairs again never shows in both.
+    private val deviceListsFlow = combine(
+        deviceRepo.snapshots,
         appRepo.apps,
         ownerRegistry.ownerSnapshots,
         companionAudioAccess.linkStates,
         devicesSettings.companionLinkDismissed.flow,
-    ) { devices, appInfos, ownerSnapshot, linkStates, linkDismissed ->
+    ) { snapshot, appInfos, ownerSnapshot, linkStates, linkDismissed ->
+        val devices = snapshot.devices
         val appInfoMap = appInfos.associateBy { it.packageName }
         val isLinkRequired = companionAudioAccess.isAudioHardeningApplicable
         val ownerAddresses = ownerSnapshot.ownerAddresses.toSet()
-        devices.map { device ->
+        val devicesWithApps = devices.map { device ->
             DeviceWithApps(
                 device = device,
                 needsCompanionLink = linkStates[device.address].needsLink &&
@@ -265,12 +268,27 @@ class DashboardViewModel @Inject constructor(
                 }.toMap(),
             )
         }
+        DeviceLists(
+            devicesWithApps = devicesWithApps,
+            unpairedConfigs = snapshot.unpaired.map { config ->
+                UnpairedConfig(
+                    address = config.address,
+                    label = config.customName?.takeIf { it.isNotBlank() } ?: config.address,
+                    lastConnected = Instant.ofEpochMilli(config.lastConnected),
+                )
+            },
+        )
     }
+
+    private data class DeviceLists(
+        val devicesWithApps: List<DeviceWithApps>,
+        val unpairedConfigs: List<UnpairedConfig>,
+    )
 
     val state = eu.darken.bluemusic.common.flow.combine(
         upgradeRepo.upgradeInfo,
         bluetoothSource.state,
-        devicesWithAppsFlow,
+        deviceListsFlow,
         batteryOptimizationHintFlow,
         overlayPermissionHintFlow,
         notificationPermissionHintFlow,
@@ -287,7 +305,8 @@ class DashboardViewModel @Inject constructor(
         // dashboard itself.
         eqStatusFlow.onStart { emit(null) },
         devicesSettings.isEnabled.flow,
-    ) { upgradeInfo, bluetoothState, devicesWithApps, batteryHint, overlayHint, notificationHint, dndHint, lockedDevices, speakerHintDismissed, review, eqStatus, isMonitoringEnabled ->
+    ) { upgradeInfo, bluetoothState, deviceLists, batteryHint, overlayHint, notificationHint, dndHint, lockedDevices, speakerHintDismissed, review, eqStatus, isMonitoringEnabled ->
+        val devicesWithApps = deviceLists.devicesWithApps
         val showSpeakerHint = !speakerHintDismissed &&
             devicesWithApps.any { it.device.type != SourceDevice.Type.PHONE_SPEAKER } &&
             devicesWithApps.none { it.device.type == SourceDevice.Type.PHONE_SPEAKER }
@@ -296,6 +315,7 @@ class DashboardViewModel @Inject constructor(
             isBluetoothEnabled = bluetoothState.isEnabled,
             hasBluetoothPermission = bluetoothState.hasPermission,
             devicesWithApps = devicesWithApps,
+            unpairedConfigs = deviceLists.unpairedConfigs,
             lockedDevices = lockedDevices,
             showBatteryOptimizationHint = batteryHint.hint.shouldShow,
             batteryOptimizationIntent = batteryHint.hint.intent,
@@ -334,6 +354,14 @@ class DashboardViewModel @Inject constructor(
         val isCompanionLinkRequired: Boolean = false,
     )
 
+    /** A stored config whose device a successful bond read no longer lists; it can only be forgotten. */
+    data class UnpairedConfig(
+        val address: DeviceAddr,
+        /** The custom name if one was set, else the address: the device's own name isn't stored. */
+        val label: String,
+        val lastConnected: Instant,
+    )
+
     /** What the equalizer is doing, and which device it is doing it for. */
     data class EqStatusFor(
         val address: DeviceAddr,
@@ -345,6 +373,7 @@ class DashboardViewModel @Inject constructor(
         val isBluetoothEnabled: Boolean = false,
         val hasBluetoothPermission: Boolean = true,
         val devicesWithApps: List<DeviceWithApps> = emptyList(),
+        val unpairedConfigs: List<UnpairedConfig> = emptyList(),
         val lockedDevices: Set<DeviceAddr> = emptySet(),
         val isLoading: Boolean = false,
         val showBatteryOptimizationHint: Boolean = false,
@@ -487,6 +516,16 @@ class DashboardViewModel @Inject constructor(
                 devicesSettings.lockedDevices.update { locked ->
                     if (action.addr in locked) locked - action.addr else locked + action.addr
                 }
+            }
+
+            is DashboardAction.ForgetUnpaired -> {
+                // The device may have paired again while the dialog was open; its config is in use again then.
+                val isUnpaired = deviceRepo.snapshots.first().unpaired.any { it.address == action.addr }
+                if (!isUnpaired) {
+                    log(tag) { "ForgetUnpaired: ${action.addr} is no longer unpaired, keeping it" }
+                    return@launch
+                }
+                deviceRepo.deleteDevice(action.addr)
             }
 
             is DashboardAction.AdjustVolume -> {

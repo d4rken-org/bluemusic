@@ -3,6 +3,7 @@ package eu.darken.bluemusic.devices.core
 import eu.darken.bluemusic.bluetooth.core.BluetoothRepo
 import eu.darken.bluemusic.bluetooth.core.SourceDevice
 import eu.darken.bluemusic.bluetooth.core.SourceDeviceWrapper
+import eu.darken.bluemusic.bluetooth.core.speaker.FakeSpeakerDevice
 import eu.darken.bluemusic.common.BuildWrap
 import eu.darken.bluemusic.devices.core.database.DeviceConfigDao
 import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
@@ -20,6 +21,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -78,23 +80,31 @@ class DeviceRepoTest {
         every { BuildWrap.VERSION.CODENAME } returns "REL"
     }
 
-    private fun TestScope.repo(): DeviceRepo {
+    private fun sourceDevice(addr: String) = SourceDeviceWrapper(
+        address = addr,
+        alias = "Headphones",
+        name = "Headphones",
+        deviceType = SourceDevice.Type.HEADPHONES,
+        isConnected = true,
+    )
+
+    private fun btState(
+        devices: Set<String> = setOf(address),
+        bondedAddresses: Set<String>? = devices,
+        isEnabled: Boolean = true,
+        hasPermission: Boolean = true,
+    ) = BluetoothRepo.State(
+        isEnabled = isEnabled,
+        hasPermission = hasPermission,
+        devices = devices.map { sourceDevice(it) }.toSet(),
+        bondedAddresses = bondedAddresses,
+    )
+
+    private fun TestScope.repo(
+        state: MutableStateFlow<BluetoothRepo.State> = MutableStateFlow(btState(bondedAddresses = null)),
+    ): DeviceRepo {
         val database = mockk<DeviceDatabase>().apply { every { devices } returns dao }
-        every { bluetoothRepo.state } returns MutableStateFlow(
-            BluetoothRepo.State(
-                isEnabled = true,
-                hasPermission = true,
-                devices = setOf(
-                    SourceDeviceWrapper(
-                        address = address,
-                        alias = "Headphones",
-                        name = "Headphones",
-                        deviceType = SourceDevice.Type.HEADPHONES,
-                        isConnected = true,
-                    )
-                ),
-            )
-        )
+        every { bluetoothRepo.state } returns state
         return DeviceRepo(
             appScope = backgroundScope,
             deviceDatabase = database,
@@ -162,4 +172,102 @@ class DeviceRepoTest {
             dao.table.value[address]?.customName shouldBe "Running buds"
             verify(exactly = 0) { bluetoothRepo.renameDevice(any(), any()) }
         }
+
+    private val gone = "11:22:33:44:55:66"
+
+    private suspend fun storeBoth() {
+        dao.updateDevice(DeviceConfigEntity(address = address))
+        dao.updateDevice(DeviceConfigEntity(address = gone, customName = "Car"))
+    }
+
+    @Test
+    fun `a stored config missing from a successful bond read is unpaired`() = runTest(UnconfinedTestDispatcher()) {
+        storeBoth()
+        val snapshot = repo(MutableStateFlow(btState())).snapshots.first()
+
+        snapshot.devices.map { it.address } shouldBe listOf(address)
+        snapshot.unpaired.map { it.address } shouldBe listOf(gone)
+    }
+
+    @Test
+    fun `an empty bond read lists every stored config as unpaired`() = runTest(UnconfinedTestDispatcher()) {
+        storeBoth()
+        val snapshot = repo(MutableStateFlow(btState(devices = emptySet()))).snapshots.first()
+
+        snapshot.devices shouldBe emptyList()
+        snapshot.unpaired.map { it.address }.toSet() shouldBe setOf(address, gone)
+    }
+
+    @Test
+    fun `nothing is unpaired while the bond read is not loaded`() = runTest(UnconfinedTestDispatcher()) {
+        storeBoth()
+        val snapshot = repo(MutableStateFlow(btState(devices = emptySet(), bondedAddresses = null))).snapshots.first()
+
+        snapshot.unpaired shouldBe emptyList()
+    }
+
+    @Test
+    fun `nothing is unpaired while bluetooth is off`() = runTest(UnconfinedTestDispatcher()) {
+        storeBoth()
+        val state = btState(devices = emptySet(), bondedAddresses = emptySet(), isEnabled = false)
+        val snapshot = repo(MutableStateFlow(state)).snapshots.first()
+
+        snapshot.unpaired shouldBe emptyList()
+    }
+
+    @Test
+    fun `nothing is unpaired without bluetooth permission`() = runTest(UnconfinedTestDispatcher()) {
+        storeBoth()
+        val state = btState(devices = emptySet(), bondedAddresses = emptySet(), hasPermission = false)
+        val snapshot = repo(MutableStateFlow(state)).snapshots.first()
+
+        snapshot.unpaired shouldBe emptyList()
+    }
+
+    @Test
+    fun `a bonded device the health filter excludes is not unpaired`() = runTest(UnconfinedTestDispatcher()) {
+        storeBoth()
+        val state = btState(devices = setOf(address), bondedAddresses = setOf(address, gone))
+        val snapshot = repo(MutableStateFlow(state)).snapshots.first()
+
+        snapshot.devices.map { it.address } shouldBe listOf(address)
+        snapshot.unpaired shouldBe emptyList()
+    }
+
+    @Test
+    fun `the speaker is never unpaired`() = runTest(UnconfinedTestDispatcher()) {
+        dao.updateDevice(DeviceConfigEntity(address = FakeSpeakerDevice.ADDRESS))
+        val snapshot = repo(MutableStateFlow(btState(devices = emptySet()))).snapshots.first()
+
+        snapshot.unpaired shouldBe emptyList()
+    }
+
+    @Test
+    fun `a config paired again moves to devices in the same emission`() = runTest(UnconfinedTestDispatcher()) {
+        storeBoth()
+        val state = MutableStateFlow(btState())
+        val repo = repo(state)
+        val emitted = mutableListOf<DeviceRepo.DevicesSnapshot>()
+        backgroundScope.launch { repo.snapshots.collect { emitted.add(it) } }
+
+        state.value = btState(devices = setOf(address, gone))
+
+        emitted.forEach { snapshot ->
+            val paired = snapshot.devices.map { it.address }.toSet()
+            snapshot.unpaired.none { it.address in paired } shouldBe true
+        }
+        emitted.last().devices.map { it.address }.toSet() shouldBe setOf(address, gone)
+        emitted.last().unpaired shouldBe emptyList()
+    }
+
+    @Test
+    fun `deleting an unpaired config removes it`() = runTest(UnconfinedTestDispatcher()) {
+        storeBoth()
+        val repo = repo(MutableStateFlow(btState()))
+
+        repo.deleteDevice(gone)
+
+        repo.snapshots.first().unpaired shouldBe emptyList()
+        dao.table.value.keys shouldBe setOf(address)
+    }
 }

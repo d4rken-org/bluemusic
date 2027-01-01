@@ -164,6 +164,8 @@
     <string name="devices_last_connected_label">Last connected: %s</string>
     <string name="devices_currently_connected_label">Currently connected</string>
     <string name="devices_device_disabled_label">Device disabled</string>
+    <string name="devices_unpaired_section_title">Not paired</string>
+    <string name="devices_unpaired_section_desc">Saved settings of devices that aren\'t paired with this phone. Pair the device to use them, or forget them.</string>
     <string name="devices_no_volumes_configured">No volumes configured for this device. Tap Configure to set up volume preferences.</string>
 
     <!-- Settings-->

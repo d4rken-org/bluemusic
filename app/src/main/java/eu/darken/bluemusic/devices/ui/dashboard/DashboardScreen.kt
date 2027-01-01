@@ -81,6 +81,7 @@ import eu.darken.bluemusic.common.error.ErrorEventHandler
 import eu.darken.bluemusic.common.navigation.Nav
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.darken.bluemusic.devices.core.DeviceAddr
+import eu.darken.bluemusic.devices.ui.config.dialogs.DeleteDeviceDialog
 import eu.darken.bluemusic.devices.ui.dashboard.rows.Android10AppLaunchHintCard
 import eu.darken.bluemusic.devices.ui.dashboard.rows.BatteryOptimizationHintCard
 import eu.darken.bluemusic.devices.ui.dashboard.rows.DeviceSpeakerHintCard
@@ -88,8 +89,11 @@ import eu.darken.bluemusic.devices.ui.dashboard.rows.DndAccessHintCard
 import eu.darken.bluemusic.devices.ui.dashboard.rows.EmptyDevicesCard
 import eu.darken.bluemusic.devices.ui.dashboard.rows.NotificationPermissionHintCard
 import eu.darken.bluemusic.devices.ui.dashboard.rows.ReviewCard
+import eu.darken.bluemusic.devices.ui.dashboard.rows.UnpairedDeviceItem
+import eu.darken.bluemusic.devices.ui.dashboard.rows.UnpairedDevicesHeader
 import eu.darken.bluemusic.devices.ui.dashboard.rows.device.ManagedDeviceItem
 import eu.darken.bluemusic.upgrade.ui.brandTitleTwoTone
+import java.time.Instant
 
 @Composable
 fun DevicesScreenHost(vm: DashboardViewModel = hiltViewModel()) {
@@ -190,6 +194,20 @@ fun DevicesScreen(
     }
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
+    var forgetAddress by rememberSaveable { mutableStateOf<DeviceAddr?>(null) }
+    val forgetTarget = forgetAddress?.let { addr -> state.unpairedConfigs.firstOrNull { it.address == addr } }
+    // The entry left the list (paired again, or forgotten elsewhere): the dialog has nothing left to ask about.
+    LaunchedEffect(forgetAddress, forgetTarget) {
+        if (forgetAddress != null && forgetTarget == null) forgetAddress = null
+    }
+    forgetTarget?.let { target ->
+        DeleteDeviceDialog(
+            deviceName = target.label,
+            onConfirm = { onDeviceAction(DashboardAction.ForgetUnpaired(target.address)) },
+            onDismiss = { forgetAddress = null },
+        )
+    }
+
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         snackbarHost = {
@@ -214,7 +232,8 @@ fun DevicesScreen(
         contentWindowInsets = WindowInsets.statusBars,
         floatingActionButton = {
             AnimatedVisibility(
-                visible = !isScrolledDown && state.hasBluetoothPermission && state.isBluetoothEnabled && state.devicesWithApps.isNotEmpty(),
+                visible = !isScrolledDown && state.hasBluetoothPermission && state.isBluetoothEnabled &&
+                    (state.devicesWithApps.isNotEmpty() || state.unpairedConfigs.isNotEmpty()),
                 enter = slideInVertically(initialOffsetY = { it * 2 }),
                 exit = slideOutVertically(targetOffsetY = { it * 2 })
             ) {
@@ -319,14 +338,14 @@ fun DevicesScreen(
             }
 
             if (state.hasBluetoothPermission && state.isBluetoothEnabled) {
-                if (state.devicesWithApps.isEmpty() && !state.isLoading) {
+                if (state.devicesWithApps.isEmpty() && state.unpairedConfigs.isEmpty() && !state.isLoading) {
                     item {
                         EmptyDevicesCard(onAddDevice = onAddDevice)
                     }
                 } else {
                     items(
                         items = state.devicesWithApps,
-                        key = { it.device.address }
+                        key = { "paired:${it.device.address}" }
                     ) { deviceWithApps ->
                         ManagedDeviceItem(
                             device = deviceWithApps.device,
@@ -346,6 +365,21 @@ fun DevicesScreen(
                             },
                             isCompanionLinkRequired = deviceWithApps.isCompanionLinkRequired,
                         )
+                    }
+
+                    if (state.unpairedConfigs.isNotEmpty()) {
+                        item(key = "unpaired:header") {
+                            UnpairedDevicesHeader()
+                        }
+                        items(
+                            items = state.unpairedConfigs,
+                            key = { "unpaired:${it.address}" }
+                        ) { config ->
+                            UnpairedDeviceItem(
+                                config = config,
+                                onForget = { forgetAddress = config.address },
+                            )
+                        }
                     }
                 }
             }
@@ -636,6 +670,33 @@ private fun DevicesScreenSpeakerHintPreview() {
                 isBluetoothEnabled = true,
                 isProVersion = false,
                 showSpeakerHint = true,
+            ),
+            onAddDevice = {},
+            onDeviceConfig = {},
+            onDeviceAction = {},
+            onNavigateToSettings = {},
+            onNavigateToUpgrade = {},
+            onRequestBluetoothPermission = {},
+        )
+    }
+}
+
+@Preview2
+@Composable
+private fun DevicesScreenUnpairedPreview() {
+    PreviewWrapper {
+        DevicesScreen(
+            state = DashboardViewModel.State(
+                devicesWithApps = listOf(DashboardViewModel.DeviceWithApps(MockDevice().toManagedDevice(isConnected = true))),
+                unpairedConfigs = listOf(
+                    DashboardViewModel.UnpairedConfig(
+                        address = "AA:BB:CC:DD:EE:FF",
+                        label = "Car stereo",
+                        lastConnected = Instant.parse("2026-11-03T18:20:00Z"),
+                    )
+                ),
+                isBluetoothEnabled = true,
+                isProVersion = true,
             ),
             onAddDevice = {},
             onDeviceConfig = {},
