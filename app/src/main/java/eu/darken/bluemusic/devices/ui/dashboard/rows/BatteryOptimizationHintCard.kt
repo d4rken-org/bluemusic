@@ -73,10 +73,12 @@ fun BatteryOptimizationHintCard(
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
+            val reason = stringResource(
+                if (isRequired) R.string.battery_optimization_required_message else R.string.battery_optimization_hint_reason
+            )
+            val steps = stringResource(R.string.battery_optimization_hint_steps, stringResource(R.string.app_name))
             Text(
-                text = stringResource(
-                    if (isRequired) R.string.battery_optimization_required_message else R.string.battery_optimization_hint_message
-                ),
+                text = "$reason\n\n$steps",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSecondaryContainer
             )

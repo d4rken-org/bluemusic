@@ -313,7 +313,6 @@
     <string name="general_progress_loading">ലോഡ് ചെയ്യുന്നു…</string>
     <string name="general_configure_action">ക്രമീകരിക്കുക</string>
     <string name="battery_optimization_hint_title">ബാറ്റരി ഒപ്റ്റിമൈസേഷൻ</string>
-    <string name="battery_optimization_hint_message">ബാറ്ററി ഒപ്റ്റിമൈസേഷനുകൾ പ്രവർത്തനക്ഷമമാണ്, അത് ശരിയായ പ്രവർത്തനം തടയാനിടയാണ്. അവ പ്രവർത്തനരഹിതമാക്കാൻ പരിഗണിക്കുക.</string>
     <string name="battery_optimization_fix_action">ഒപ്റ്റിമൈസേഷനുകൾ പ്രവർത്തനരഹിതമാക്കുക</string>
     <string name="android10_applaunch_hint_title">ആപ്പുകൾക്കു മുകളിൽ പ്രദർശിപ്പിക്കാനുള്ള അനുമതി</string>
     <string name="android10_applaunch_hint_message">ആപ്പുകൾ സമാരംഭിക്കാനോ, ഹോം സ്ക്രീൻ കാണിക്കാനോ, അല്ലെങ്കിൽ കണക്റ്റ് ചെയ്യുമ്പോൾ പശ്ചാത്തലത്തിൽ നിന്ന് സ്ക്രീൻ ഉണർത്താനോ Android 10+ ന് പ്രത്യേക അനുമതി ആവശ്യമാണ്. \"മറ്റ് ആപ്പുകൾക്കു മുകളിൽ പ്രദർശിപ്പിക്കുക\" അനുമതി നൽകുക.</string>

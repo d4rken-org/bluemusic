@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Inapakia…</string>
     <string name="general_configure_action">Sanidi</string>
     <string name="battery_optimization_hint_title">Uboreshaji wa betri</string>
-    <string name="battery_optimization_hint_message">Uboreshaji wa betri umewezeshwa na unaweza kuzuia utendaji sahihi. Fikiria kuuzima.</string>
     <string name="battery_optimization_fix_action">Zima uboreshaji</string>
     <string name="android10_applaunch_hint_title">Ruhusa ya kuonyesha juu ya programu</string>
     <string name="android10_applaunch_hint_message">Android 10+ inahitaji ruhusa maalum kuzindua programu, kuonyesha skrini ya nyumbani, au kuamsha skrini kutoka mandharinyuma wakati wa uunganisho. Toa ruhusa ya \"Kuonyesha juu ya programu zingine\".</string>

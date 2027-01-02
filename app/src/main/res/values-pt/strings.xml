@@ -314,7 +314,6 @@
     <string name="general_progress_loading">A carregar…</string>
     <string name="general_configure_action">Configurar</string>
     <string name="battery_optimization_hint_title">Otimização da bateria</string>
-    <string name="battery_optimization_hint_message">As otimizações da bateria estão ativas e podem impedir o funcionamento adequado. Considera desativá-las.</string>
     <string name="battery_optimization_fix_action">Desativar otimizações</string>
     <string name="android10_applaunch_hint_title">Permissão de sobreposição a outras apps</string>
     <string name="android10_applaunch_hint_message">Android 10+ requer uma permissão especial para iniciar aplicações, mostrar o ecrã inicial ou acordar o ecrã a partir de segundo plano ao conectar. Conceda a permissão \"Sobreposição a outras apps\".</string>

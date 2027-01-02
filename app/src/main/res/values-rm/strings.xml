@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Chargond…</string>
     <string name="general_configure_action">Configurar</string>
     <string name="battery_optimization_hint_title">Optimisaziún da battaria</string>
-    <string name="battery_optimization_hint_message">Las optimisaziuns da battaria èn activadas e pon evitar il funcziun correct. Considera da deactivarlas.</string>
     <string name="battery_optimization_fix_action">Deactivar optimisaziuns</string>
     <string name="android10_applaunch_hint_title">Permission da visualisaziun davart apps</string>
     <string name="android10_applaunch_hint_message">Android 10+ necessita ina permission speziala per pudair avrir apps, mussar la fanestra da start u svegliar l\'ecran dal fund cun ina connexiun. Permetta la permission «Visualisaziun davart otras apps».</string>

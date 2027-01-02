@@ -322,7 +322,6 @@
     <string name="general_progress_loading">Načítava…</string>
     <string name="general_configure_action">Konfigurovať</string>
     <string name="battery_optimization_hint_title">Optimalizácia batérie</string>
-    <string name="battery_optimization_hint_message">Optimalizácie batérie sú zapnuté a môžu zabrániť správnemu fungovaniu. Zvážte ich vypnutie.</string>
     <string name="battery_optimization_fix_action">Vypnúť optimalizácie</string>
     <string name="android10_applaunch_hint_title">Povolenie Zobrazovanie cez iné aplikácie</string>
     <string name="android10_applaunch_hint_message">Android 10+ potrebuje špeciálne povolenie na spustenie aplikácií, zobrazenie domovskej obrazovky alebo zobudenie obrazovky z pozadia pri pripojení. Udeľte povolenie „Zobrazovanie cez iné aplikácie“.</string>

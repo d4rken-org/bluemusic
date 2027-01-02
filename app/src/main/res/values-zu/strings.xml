@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Iyalayisha...</string>
     <string name="general_configure_action">Lungiselela</string>
     <string name="battery_optimization_hint_title">Ukuqinisekisa ibhethri</string>
-    <string name="battery_optimization_hint_message">Ukuqinisekisa ibhethri kukhona futhi kungavimbela ukusebenza kahle. Cabanga ukucisha zona.</string>
     <string name="battery_optimization_fix_action">Cisha ukuqinisekisa</string>
     <string name="android10_applaunch_hint_title">Imvume yokubonisa phezu kwezinye izinhlelo</string>
     <string name="android10_applaunch_hint_message">I-Android 10+ idinga imvume ekhethekile ukuvula izinhlelo zokusebenza, ukubonisa ikhasi lasekhaya, noma ukuvusa isikrini lisuka ngemuva uma idivayisi ixhumeka. Nikeza imvume \"Bonisa phezu kwezinye izinhlelo\".</string>

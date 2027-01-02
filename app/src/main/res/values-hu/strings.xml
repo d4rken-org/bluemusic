@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Betöltés…</string>
     <string name="general_configure_action">Konfigurálás</string>
     <string name="battery_optimization_hint_title">Akkumulátor optimalizálás</string>
-    <string name="battery_optimization_hint_message">Az akkumulátor optimalizálás engedélyezett és megakadályozhatja a megfelelő működést. Fontold meg a letiltásukat.</string>
     <string name="battery_optimization_fix_action">Optimalizálás letiltása</string>
     <string name="android10_applaunch_hint_title">Megjelenítés más alkalmazások felett engedély</string>
     <string name="android10_applaunch_hint_message">Az Android 10+ verzióhoz speciális engedély szükséges az alkalmazások indításához, a kezdőképernyő megjelenítéséhez vagy a képernyő felébresztéséhez háttérből csatlakozáskor. Add meg a \"Megjelenítés más alkalmazások felett\" engedélyt.</string>

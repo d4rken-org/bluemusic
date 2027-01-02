@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Ŝarĝas…</string>
     <string name="general_configure_action">Agordi</string>
     <string name="battery_optimization_hint_title">Bateria optimumigo</string>
-    <string name="battery_optimization_hint_message">Bateriooptimumigoj estas ebligitaj kaj povas malhelpi ĝustan funkciadon. Konsideru malŝalti ilin.</string>
     <string name="battery_optimization_fix_action">Malŝalti optimumigojn</string>
     <string name="android10_applaunch_hint_title">Permeso \"Montri super aliaj aplikaĵoj\"</string>
     <string name="android10_applaunch_hint_message">Android 10+ necesas specialan permeson por lanĉi aplikaĵojn, montri la ĉefekranon aŭ veki la ekranon el la fono dum konektado. Donu la permeson \"Montri super aliaj aplikaĵoj\".</string>

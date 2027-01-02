@@ -310,7 +310,6 @@
     <string name="general_progress_loading">កំពុងផ្ទុក…</string>
     <string name="general_configure_action">កំណត់</string>
     <string name="battery_optimization_hint_title">ការបង្កើនប្រសិទ្ធភាពថ្ម</string>
-    <string name="battery_optimization_hint_message">ការបង្កើនប្រសិទ្ធភាពថ្មត្រូវបានបើកដំណើរការ ហើយអាចរារាំងការដំណើរការត្រឹមត្រូវ។ សូមពិចារណាបិទមុខងារនេះ។</string>
     <string name="battery_optimization_fix_action">បិទការបង្កើនប្រសិទ្ធភាព</string>
     <string name="android10_applaunch_hint_title">ការ​អនុញ្ញាត​បង្ហាញ​លើ​កម្មវិធី</string>
     <string name="android10_applaunch_hint_message">Android 10+ ត្រូវការ​ការ​អនុញ្ញាត​ពិសេស​ដើម្បី​បើក​កម្មវិធី បង្ហាញ​អេក្រង់​ដើម ឬ​ដាស់​អេក្រង់​ពី​ផ្ទៃ​ខាងក្រោយ​នៅ​ពេល​តភ្ជាប់។ ផ្តល់​ការ​អនុញ្ញាត \"បង្ហាញ​លើ​កម្មវិធី​ផ្សេង​ទៀត\"។</string>

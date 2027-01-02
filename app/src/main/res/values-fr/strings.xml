@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Chargement…</string>
     <string name="general_configure_action">Configurer</string>
     <string name="battery_optimization_hint_title">Optimisation de la batterie</string>
-    <string name="battery_optimization_hint_message">Les optimisations de batterie sont activées et peuvent empêcher le bon fonctionnement. Envisagez de les désactiver.</string>
     <string name="battery_optimization_fix_action">Désactiver les optimisations</string>
     <string name="android10_applaunch_hint_title">Autorisation « Afficher par-dessus d’autres applis »</string>
     <string name="android10_applaunch_hint_message">Android 10+ exige une autorisation spéciale pour lancer des applis, afficher l’écran d’accueil ou réactiver l’écran quand un appareil Bluetooth se connecte et que GVB fonctionne en arrière-plan. Accordez l’autorisation « Afficher par-dessus d’autres applis ».</string>

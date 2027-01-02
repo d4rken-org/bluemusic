@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Po ngarkohet…</string>
     <string name="general_configure_action">Konfiguro</string>
     <string name="battery_optimization_hint_title">Optimizimi i baterisë</string>
-    <string name="battery_optimization_hint_message">Optimizatat e baterisë janë të aktivizuara dhe mund të parandalojnë funksionimin e duhur. Konsideroni çaktivizimin e tyre.</string>
     <string name="battery_optimization_fix_action">Çaktivizo optimizatat</string>
     <string name="android10_applaunch_hint_title">Leja për të shfaqur mbi aplikacione</string>
     <string name="android10_applaunch_hint_message">Android 10+ kërkon një leje të veçantë për të nisur aplikacione, për të shfaqur ekranin bazë, ose për të zgjuar ekranin nga sfondi kur lidhet një pajisje. Jepni lejen \"Shfaq mbi aplikacione të tjera\".</string>

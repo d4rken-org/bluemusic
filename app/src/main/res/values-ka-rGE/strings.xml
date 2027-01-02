@@ -314,7 +314,6 @@
     <string name="general_progress_loading">იტვირთება…</string>
     <string name="general_configure_action">კონფიგურირება</string>
     <string name="battery_optimization_hint_title">ბატარეის ოპტიმიზაცია</string>
-    <string name="battery_optimization_hint_message">ბატარეის ოპტიმიზაციები ჩართულია და შეიძლება ხელი შეუშალოს სწორ ოპერაციას. განიხილეთ მათი გამორთვა.</string>
     <string name="battery_optimization_fix_action">ოპტიმიზაციების გამორთვა</string>
     <string name="android10_applaunch_hint_title">აპების თავზე ჩვენების ნებართვა</string>
     <string name="android10_applaunch_hint_message">Android 10+-ს სჭირდება სპეციალური ნებართვა აპლიკაციების გასაშვებად, მთავარი ეკრანის საჩვენებლად ან ფონიდან ეკრანის გასაღვიძებლად კავშირისას. მიანიჭე \"აპების თავზე ჩვენება\" ნებართვა.</string>

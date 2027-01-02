@@ -310,7 +310,6 @@
     <string name="general_progress_loading">Memuat…</string>
     <string name="general_configure_action">Konfigurasi</string>
     <string name="battery_optimization_hint_title">Optimasi baterai</string>
-    <string name="battery_optimization_hint_message">Optimasi baterai diaktifkan dan dapat mencegah operasi yang tepat. Pertimbangkan untuk menonaktifkannya.</string>
     <string name="battery_optimization_fix_action">Nonaktifkan optimasi</string>
     <string name="android10_applaunch_hint_title">Izin tampilkan di atas aplikasi lain</string>
     <string name="android10_applaunch_hint_message">Android 10+ memerlukan izin khusus untuk meluncurkan aplikasi, menampilkan layar utama, atau membangunkan layar dari latar belakang saat perangkat terhubung. Berikan izin \"Tampilkan di atas aplikasi lain\".</string>

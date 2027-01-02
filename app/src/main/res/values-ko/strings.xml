@@ -310,7 +310,6 @@
     <string name="general_progress_loading">불러오는 중…</string>
     <string name="general_configure_action">구성</string>
     <string name="battery_optimization_hint_title">배터리 최적화</string>
-    <string name="battery_optimization_hint_message">배터리 최적화가 켜져 있어 정상 동작을 방해할 수 있습니다. 끄기를 고려해보세요.</string>
     <string name="battery_optimization_fix_action">최적화 비활성화</string>
     <string name="android10_applaunch_hint_title">다른 앱 위에 표시 권한</string>
     <string name="android10_applaunch_hint_message">Android 10 이상에서는 앱을 실행하거나 홈 화면을 표시하거나 백그라운드에서 화면을 깨우기 위한 특별한 권한이 필요합니다. \"다른 앱 위에 표시\" 권한을 허용하세요.</string>

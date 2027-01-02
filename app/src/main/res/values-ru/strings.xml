@@ -322,7 +322,6 @@
     <string name="general_progress_loading">Загрузка…</string>
     <string name="general_configure_action">Настроить</string>
     <string name="battery_optimization_hint_title">Оптимизация батареи</string>
-    <string name="battery_optimization_hint_message">Оптимизация батареи включена и может мешать нормальной работе. Рассмотри возможность отключения.</string>
     <string name="battery_optimization_fix_action">Отключить оптимизацию</string>
     <string name="android10_applaunch_hint_title">Разрешение «Поверх других приложений»</string>
     <string name="android10_applaunch_hint_message">Android 10+ требует специального разрешения для запуска приложений, отображения главного экрана или пробуждения экрана из фона при подключении. Выдай разрешение «Поверх других приложений».</string>

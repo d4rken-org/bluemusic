@@ -310,7 +310,6 @@
     <string name="general_progress_loading">Memuatkan…</string>
     <string name="general_configure_action">Konfigurasikan</string>
     <string name="battery_optimization_hint_title">Pengoptimuman bateri</string>
-    <string name="battery_optimization_hint_message">Pengoptimuman bateri didayakan dan mungkin menghalang operasi yang betul. Pertimbang untuk nyahdayakannya.</string>
     <string name="battery_optimization_fix_action">Nyahdayakan pengoptimuman</string>
     <string name="android10_applaunch_hint_title">Kebenaran paparkan di atas apl</string>
     <string name="android10_applaunch_hint_message">Android 10+ memerlukan kebenaran istimewa untuk melancarkan apl, menunjukkan skrin utama, atau membangunkan skrin dari latar belakang apabila peranti tersambung. Berikan kebenaran \"Paparkan di atas apl lain\".</string>

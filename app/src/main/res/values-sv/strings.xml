@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Läser in…</string>
     <string name="general_configure_action">Konfigurera</string>
     <string name="battery_optimization_hint_title">Batterioptimering</string>
-    <string name="battery_optimization_hint_message">Batterioptimering är aktiverad och kan hindra korrekt drift. Överväg att inaktivera dem.</string>
     <string name="battery_optimization_fix_action">Inaktivera optimering</string>
     <string name="android10_applaunch_hint_title">Behörighet för att visa över appar</string>
     <string name="android10_applaunch_hint_message">Android 10+ kräver en särskild behörighet för att starta appar, visa hemskärmen eller väcka skärmen från bakgrunden när en enhet ansluts. Ge behörigheten \"Visa över andra appar\".</string>

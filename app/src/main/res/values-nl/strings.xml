@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Bezig met laden…</string>
     <string name="general_configure_action">Configureren</string>
     <string name="battery_optimization_hint_title">Batterijoptimalisatie</string>
-    <string name="battery_optimization_hint_message">Batterijoptimalisaties zijn ingeschakeld en kunnen de juiste werking verstoren. Overweeg ze uit te schakelen.</string>
     <string name="battery_optimization_fix_action">Optimalisaties uitschakelen</string>
     <string name="android10_applaunch_hint_title">Toestemming voor weergeven over apps</string>
     <string name="android10_applaunch_hint_message">Android 10+ heeft een speciale toestemming nodig om apps te starten, het startscherm weer te geven of het scherm vanuit de achtergrond in te schakelen wanneer een apparaat verbinding maakt. Verleen de \"Weergeven over andere apps\"-toestemming.</string>

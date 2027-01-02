@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Hleður…</string>
     <string name="general_configure_action">Stilla</string>
     <string name="battery_optimization_hint_title">Rafhlöðufínstilling</string>
-    <string name="battery_optimization_hint_message">Rafhlöðufínstillingar eru virkar og geta komið í veg fyrir rétta virkni. Íhugið að slökkva á þem.</string>
     <string name="battery_optimization_fix_action">Slökkva á fínstillingum</string>
     <string name="android10_applaunch_hint_title">Birta yfir öðrum öppum heimild</string>
     <string name="android10_applaunch_hint_message">Android 10+ þarf sérstaka heimild til að ræsa öpp, sýna heimaskjáinn eða vekja skjáinn úr bakgrunni þegar tæki tengist. Veittu „Birta yfir öðrum öppum“ heimild.</string>

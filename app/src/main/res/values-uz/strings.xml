@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Yuklanmoqda…</string>
     <string name="general_configure_action">Sozlash</string>
     <string name="battery_optimization_hint_title">Batareya optimallashuvi</string>
-    <string name="battery_optimization_hint_message">Batareya optimallashtirishlari yoqilgan va to\'g\'ri ishlashga to\'sqinlik qilishi mumkin. Ularni o\'chirishni ko\'ring.</string>
     <string name="battery_optimization_fix_action">Optimallashtirishlarni o\'chirish</string>
     <string name="android10_applaunch_hint_title">Ilovalar ustida ko\'rsatish ruxsati</string>
     <string name="android10_applaunch_hint_message">Android 10+ ilovalarni ishga tushirish, bosh ekranni ko\'rsatish yoki orqa fondan ekranni uyg\'otish uchun maxsus ruxsatni talab qiladi. \"Boshqa ilovalar ustida ko\'rsatish\" ruxsatini bering.</string>

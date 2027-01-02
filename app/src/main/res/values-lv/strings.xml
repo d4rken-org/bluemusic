@@ -318,7 +318,6 @@
     <string name="general_progress_loading">Ielāde...</string>
     <string name="general_configure_action">Konfigurēt</string>
     <string name="battery_optimization_hint_title">Akumlatora optimizācija</string>
-    <string name="battery_optimization_hint_message">Akumlatora optimizācijas ir iespējotas un var trāukcēt pareizu darbību. Apsveriet to atspējošanu.</string>
     <string name="battery_optimization_fix_action">Atspējot optimizācijas</string>
     <string name="android10_applaunch_hint_title">Rādīšanas virs lietotnēm atļauja</string>
     <string name="android10_applaunch_hint_message">Android 10+ nepieciešama īpaša atļauja, lai palaistu lietotnes, rādītu sākuma ekrānu vai pamodinātu ekrānu no fona, kad savienojas ierīce. Piešķiriet atļauju „Rādīšana virs citām lietotnēm“.</string>
