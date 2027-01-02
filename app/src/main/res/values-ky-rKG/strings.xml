@@ -8,7 +8,6 @@
     <string name="general_share_action">Бөлүшүү</string>
     <string name="general_back_action">Артка</string>
     <string name="general_show_details_action">Чоо-жайын көрсөтүү</string>
-    <string name="onboarding_welcome_title">BVM-ге кош келдиңиз</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager Bluetooth түзмөктөрүнүн үн деңгээлдерин автоматтык түрдө башкарууга мүмкүндүк берет.</string>
     <string name="onboarding_welcome_action">Баштайлы</string>
     <string name="onboarding_beta_title">Бета нускасы</string>

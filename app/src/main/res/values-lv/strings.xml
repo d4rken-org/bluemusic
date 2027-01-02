@@ -8,7 +8,6 @@
     <string name="general_share_action">Kopīgot</string>
     <string name="general_back_action">Atpakaļ</string>
     <string name="general_show_details_action">Rādīt informāciju</string>
-    <string name="onboarding_welcome_title">Laipni lūdzam BSP</string>
     <string name="onboarding_welcome_message">Bluetooth skaļuma pārvaldnieks ļauj automātiski pārvaldīt Bluetooth ierīču skaļumu.</string>
     <string name="onboarding_welcome_action">Aiziet</string>
     <string name="onboarding_beta_title">Beta versija</string>

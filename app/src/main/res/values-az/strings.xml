@@ -8,7 +8,6 @@
     <string name="general_share_action">Paylaş</string>
     <string name="general_back_action">Geri</string>
     <string name="general_show_details_action">Təfərrüatları göstər</string>
-    <string name="onboarding_welcome_title">BVM-ə xoş gəldiniz</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager Bluetooth cihaz səslərini avtomatik idarə etməyə imkan verir.</string>
     <string name="onboarding_welcome_action">Başlayaq</string>
     <string name="onboarding_beta_title">Beta versiyası</string>

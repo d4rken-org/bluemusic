@@ -8,7 +8,6 @@
     <string name="general_share_action">แชร์</string>
     <string name="general_back_action">กลับ</string>
     <string name="general_show_details_action">แสดงรายละเอียด</string>
-    <string name="onboarding_welcome_title">ยินดีต้อนรับสู่ BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager ช่วยให้คุณจัดการระดับเสียงของอุปกรณ์บลูทูธได้โดยอัตโนมัติ</string>
     <string name="onboarding_welcome_action">ไปเลย</string>
     <string name="onboarding_beta_title">เวอร์ชันเบต้า</string>

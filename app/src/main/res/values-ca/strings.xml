@@ -8,7 +8,6 @@
     <string name="general_share_action">Comparteix</string>
     <string name="general_back_action">Enrere</string>
     <string name="general_show_details_action">Mostra els detalls</string>
-    <string name="onboarding_welcome_title">Benvingut/da a BVM</string>
     <string name="onboarding_welcome_message">El Gestor de volum Bluetooth et permet gestionar els volums dels dispositius Bluetooth automàticament.</string>
     <string name="onboarding_welcome_action">Endavant</string>
     <string name="onboarding_beta_title">Versió beta</string>

@@ -8,7 +8,6 @@
     <string name="general_share_action">Teilen</string>
     <string name="general_back_action">Zurück</string>
     <string name="general_show_details_action">Details anzeigen</string>
-    <string name="onboarding_welcome_title">Willkommen bei BLM</string>
     <string name="onboarding_welcome_message">Bluetooth-Lautstärke-Manager ermöglicht es Dir, Bluetooth-Gerätelautstärken automatisch zu verwalten.</string>
     <string name="onboarding_welcome_action">Los geht\'s</string>
     <string name="onboarding_beta_title">Beta-Version</string>

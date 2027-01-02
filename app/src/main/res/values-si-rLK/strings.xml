@@ -8,7 +8,6 @@
     <string name="general_share_action">බෙදාගන්න</string>
     <string name="general_back_action">ආපසු</string>
     <string name="general_show_details_action">විස්තර පෙන්වන්න</string>
-    <string name="onboarding_welcome_title">BVM වෙත සාදරයෙන් පිළිගනිමු</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager ඔබේ Bluetooth උපාංගයන්හි හඩ ස්වයංක්‍රීයව කළමනාකරණය කිරීමට ඉඩ දෙයි.</string>
     <string name="onboarding_welcome_action">යමු</string>
     <string name="onboarding_beta_title">Beta අනුවාදය</string>

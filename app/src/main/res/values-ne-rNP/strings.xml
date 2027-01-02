@@ -8,7 +8,6 @@
     <string name="general_share_action">साझेदारी गर्नुहोस्</string>
     <string name="general_back_action">पछाडि</string>
     <string name="general_show_details_action">विवरणहरू देखाउनुहोस्</string>
-    <string name="onboarding_welcome_title">BVM मा स्वागत छ</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager ले तपाईंलाई Bluetooth उपकरण भोल्युमहरू स्वचालित रूपमा व्यवस्थापन गर्न अनुमति दिन्छ।</string>
     <string name="onboarding_welcome_action">चलौं</string>
     <string name="onboarding_beta_title">बिटा संस्करण</string>

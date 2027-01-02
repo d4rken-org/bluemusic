@@ -8,7 +8,6 @@
     <string name="general_share_action">Distribuie</string>
     <string name="general_back_action">Înapoi</string>
     <string name="general_show_details_action">Afișează detalii</string>
-    <string name="onboarding_welcome_title">Bun venit în BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager îți permite să gestionezi volumul dispozitivelor Bluetooth automat.</string>
     <string name="onboarding_welcome_action">Să mergem</string>
     <string name="onboarding_beta_title">Versiune Beta</string>

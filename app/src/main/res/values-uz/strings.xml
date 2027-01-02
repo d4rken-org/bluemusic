@@ -8,7 +8,6 @@
     <string name="general_share_action">Ulashish</string>
     <string name="general_back_action">Orqaga</string>
     <string name="general_show_details_action">Tafsilotlarni ko\'rsatish</string>
-    <string name="onboarding_welcome_title">BVM ga xush kelibsiz</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager Bluetooth qurilmalar ovozini avtomatik boshqarish imkonini beradi.</string>
     <string name="onboarding_welcome_action">Boshlaylik</string>
     <string name="onboarding_beta_title">Beta versiya</string>

@@ -8,7 +8,6 @@
     <string name="general_share_action">Ndaj</string>
     <string name="general_back_action">Mbrapa</string>
     <string name="general_show_details_action">Shfaq detajet</string>
-    <string name="onboarding_welcome_title">Mirëse në BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager të lejon të menaxhosh vëllimin e zërit të pajisjeve Bluetooth në mënyrë automatike.</string>
     <string name="onboarding_welcome_action">Le të shkojmë</string>
     <string name="onboarding_beta_title">Versioni beta</string>

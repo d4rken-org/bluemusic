@@ -8,7 +8,6 @@
     <string name="general_share_action">Chia sẻ</string>
     <string name="general_back_action">Quay lại</string>
     <string name="general_show_details_action">Hiển thị chi tiết</string>
-    <string name="onboarding_welcome_title">Chào mừng đến với BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager giúp bạn quản lý âm lượng thiết bị Bluetooth một cách tự động.</string>
     <string name="onboarding_welcome_action">Bắt đầu thôi</string>
     <string name="onboarding_beta_title">Phiên bản Beta</string>

@@ -8,7 +8,6 @@
     <string name="general_share_action">Udostępnij</string>
     <string name="general_back_action">Wróć</string>
     <string name="general_show_details_action">Pokaż szczegóły</string>
-    <string name="onboarding_welcome_title">Witaj w BVM</string>
     <string name="onboarding_welcome_message">Menadżer głośności Bluetooth pozwala automatycznie zarządzać głośnością urządzeń Bluetooth.</string>
     <string name="onboarding_welcome_action">Zaczynajmy</string>
     <string name="onboarding_beta_title">Wersja beta</string>

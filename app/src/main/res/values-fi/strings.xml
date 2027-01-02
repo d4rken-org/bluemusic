@@ -8,7 +8,6 @@
     <string name="general_share_action">Jaa</string>
     <string name="general_back_action">Takaisin</string>
     <string name="general_show_details_action">Näytä tiedot</string>
-    <string name="onboarding_welcome_title">Tervetuloa BVM:ään</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager hallitsee Bluetooth-laitteiden äänenvoimakkuuksia automaattisesti.</string>
     <string name="onboarding_welcome_action">Mennään</string>
     <string name="onboarding_beta_title">Beta-versio</string>

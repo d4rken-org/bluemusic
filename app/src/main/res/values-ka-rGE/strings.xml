@@ -8,7 +8,6 @@
     <string name="general_share_action">გააზიარება</string>
     <string name="general_back_action">უკან</string>
     <string name="general_show_details_action">დეტალების ჩვენება</string>
-    <string name="onboarding_welcome_title">კეთილი იყოს თქვენი მობრძანება BVM-ში</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager საშუალებას გაძლევთ ავტომატურად მართოთ Bluetooth მოწყობილობების ხმა.</string>
     <string name="onboarding_welcome_action">დავიწყოთ</string>
     <string name="onboarding_beta_title">ბეტა ვერსია</string>

@@ -8,7 +8,6 @@
     <string name="general_share_action">မျှဝေ</string>
     <string name="general_back_action">နောက်သို့</string>
     <string name="general_show_details_action">အသေးစိတ် ကြည့်မည်</string>
-    <string name="onboarding_welcome_title">BVM မှ ကြိုဆိုပါသည်</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager သည် သင့် Bluetooth ကိရိယာ အသံများကို အလိုအလျောက် စီမံခန့်ခွဲနိုင်ပါသည်။</string>
     <string name="onboarding_welcome_action">ကြိုးစားကြမည်</string>
     <string name="onboarding_beta_title">Beta မျိုးကွဲ</string>

@@ -8,7 +8,6 @@
     <string name="general_share_action">Megosztás</string>
     <string name="general_back_action">Vissza</string>
     <string name="general_show_details_action">Részletek mutatása</string>
-    <string name="onboarding_welcome_title">Üdv a BVM-ben</string>
     <string name="onboarding_welcome_message">A Bluetooth Volume Manager lehetővé teszi, hogy automatikusan kezeld a Bluetooth eszközök hangerejét.</string>
     <string name="onboarding_welcome_action">Kezdjük el</string>
     <string name="onboarding_beta_title">Beta verzió</string>

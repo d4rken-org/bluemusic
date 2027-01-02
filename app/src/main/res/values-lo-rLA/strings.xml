@@ -8,7 +8,6 @@
     <string name="general_share_action">ແບ່ງປັນ</string>
     <string name="general_back_action">ກັບຄືນ</string>
     <string name="general_show_details_action">ສະແດງລາຍລະອຽດ</string>
-    <string name="onboarding_welcome_title">ຍິນດີຕ້ອນຮັບສູ່ BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager ຊ່ວຍໃຫ້ທ່ານຈັດການລະດັບສຽງຂອງອຸປະກອນ Bluetooth ໂດຍອັດຕະໂນມັດ.</string>
     <string name="onboarding_welcome_action">ໄປເລີຍ</string>
     <string name="onboarding_beta_title">ເວີຊັນທົດລອງ</string>

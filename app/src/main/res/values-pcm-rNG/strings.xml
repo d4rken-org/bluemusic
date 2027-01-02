@@ -8,7 +8,6 @@
     <string name="general_share_action">Shia</string>
     <string name="general_back_action">Go back</string>
     <string name="general_show_details_action">Shoa details</string>
-    <string name="onboarding_welcome_title">Welkom to BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager go allow you manage Bluetooth device volumes by demself.</string>
     <string name="onboarding_welcome_action">Make we go</string>
     <string name="onboarding_beta_title">Beta version</string>

@@ -8,7 +8,6 @@
     <string name="general_share_action">شیئر کریں</string>
     <string name="general_back_action">واپس</string>
     <string name="general_show_details_action">تفصیلات دکھائیں</string>
-    <string name="onboarding_welcome_title">BVM میں خوش آمدید</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager آپ کو بلوٹوتھ ڈیوائس کی آوازوں کو خودکار طریقے سے منظم کرنے کی اجازت دیتا ہے۔</string>
     <string name="onboarding_welcome_action">چلتے ہیں</string>
     <string name="onboarding_beta_title">بیٹا ورژن</string>

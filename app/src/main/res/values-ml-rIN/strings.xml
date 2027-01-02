@@ -8,7 +8,6 @@
     <string name="general_share_action">പങ്കിടുക</string>
     <string name="general_back_action">പിന്നോട്ട്</string>
     <string name="general_show_details_action">വിശദാംശങ്ങൾ കാണിക്കുക</string>
-    <string name="onboarding_welcome_title">BVM-ലേക്ക് സ്വാഗതം</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager നിങ്ങളുടെ Bluetooth ഉപകരണ വോള്യങ്ങൾ സ്വതോഭൂതമായി നിയന്ത്രിക്കാൻ അനുവദിക്കുന്നു.</string>
     <string name="onboarding_welcome_action">നമുക്ക് പോകാം</string>
     <string name="onboarding_beta_title">ബീറ്റ വേർഷൻ</string>

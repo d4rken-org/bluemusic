@@ -8,7 +8,6 @@
     <string name="general_share_action">Bagikan</string>
     <string name="general_back_action">Kembali</string>
     <string name="general_show_details_action">Tampilkan detail</string>
-    <string name="onboarding_welcome_title">Selamat datang di BVM</string>
     <string name="onboarding_welcome_message">Pengelola Volume Bluetooth memungkinkan kamu mengelola volume perangkat Bluetooth secara otomatis.</string>
     <string name="onboarding_welcome_action">Ayo mulai</string>
     <string name="onboarding_beta_title">Versi beta</string>

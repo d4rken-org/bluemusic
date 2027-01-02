@@ -8,7 +8,6 @@
     <string name="general_share_action">பகிர்</string>
     <string name="general_back_action">பின்செல்</string>
     <string name="general_show_details_action">விவரங்களைக் காட்டு</string>
-    <string name="onboarding_welcome_title">BVM-க்கு வரவேற்கிறோம்</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager உங்கள் Bluetooth சாதன ஒலி அளவை தானாகவே நிர்வகிக்க உதவுகிறது.</string>
     <string name="onboarding_welcome_action">தொடங்குவோம்</string>
     <string name="onboarding_beta_title">பீட்டா பதிப்பு</string>

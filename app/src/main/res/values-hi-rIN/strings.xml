@@ -8,7 +8,6 @@
     <string name="general_share_action">साझा करें</string>
     <string name="general_back_action">वापस</string>
     <string name="general_show_details_action">विवरण दिखाएं</string>
-    <string name="onboarding_welcome_title">BVM में आपका स्वागत है</string>
     <string name="onboarding_welcome_message">ब्लूटूथ वॉल्यूम मैनेजर आपको ब्लूटूथ डिवाइस के वॉल्यूम को स्वचालित रूप से प्रबंधित करने की सुविधा देता है।</string>
     <string name="onboarding_welcome_action">चलिए शुरू करते हैं</string>
     <string name="onboarding_beta_title">बीटा संस्करण</string>

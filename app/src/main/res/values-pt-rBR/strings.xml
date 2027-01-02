@@ -8,7 +8,6 @@
     <string name="general_share_action">Compartilhar</string>
     <string name="general_back_action">Voltar</string>
     <string name="general_show_details_action">Mostrar detalhes</string>
-    <string name="onboarding_welcome_title">Bem-vindo ao BVM</string>
     <string name="onboarding_welcome_message">O Controle de Volume Bluetooth permite gerenciar automaticamente os volumes dos dispositivos Bluetooth.</string>
     <string name="onboarding_welcome_action">Vamos lá</string>
     <string name="onboarding_beta_title">Versão Beta</string>

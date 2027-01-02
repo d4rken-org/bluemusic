@@ -8,7 +8,6 @@
     <string name="general_share_action">اشتراک</string>
     <string name="general_back_action">برگشت</string>
     <string name="general_show_details_action">نمایش جزئیات</string>
-    <string name="onboarding_welcome_title">به BVM خوش آمدید</string>
     <string name="onboarding_welcome_message">مدیر صدای بلوتوث به شما امکان می‌دهد صدای دستگاه‌های بلوتوث را به صورت خودکار مدیریت کنید.</string>
     <string name="onboarding_welcome_action">بزن بریم</string>
     <string name="onboarding_beta_title">نسخه بتا</string>
