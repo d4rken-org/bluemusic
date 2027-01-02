@@ -51,8 +51,13 @@ fun rememberPermissionRequester(
 
     val launchers = permissions.associateWith { permission ->
         key(permission) {
-            rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
                 pendingState.value -= permission
+                if (result.isEmpty()) {
+                    log(TAG) { "Request for $permission was cancelled" }
+                    return@rememberLauncherForActivityResult
+                }
+                val granted = currentManifest(permission)?.let { result[it] } == true
                 val rationale = readRationale(permission) ?: false
                 log(TAG) { "Result for $permission: granted=$granted, rationale=$rationale" }
                 currentOnResult(permission, granted, rationale)
@@ -82,7 +87,7 @@ fun rememberPermissionRequester(
                 }
                 pendingState.value += permission
                 log(TAG) { "Requesting $permission ($manifest)" }
-                launcher.launch(manifest)
+                launcher.launch(arrayOf(manifest))
             }
         }
     }
