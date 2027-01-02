@@ -52,6 +52,9 @@ class PermissionStateTracker @Inject constructor(
 
     private val rationales = MutableStateFlow<Map<RuntimePermission, Boolean>>(emptyMap())
     private val pending = MutableStateFlow<Map<RuntimePermission, PermissionState>>(emptyMap())
+
+    /** Wins over the stored asked-once for the process lifetime, so a failed history write can't hide a denial. */
+    private val askedOverlay = MutableStateFlow<Map<RuntimePermission, Boolean>>(emptyMap())
     private val clearing = ConcurrentHashMap.newKeySet<RuntimePermission>()
 
     /** The manifest permission to request, or null where none is needed (then the state is always GRANTED). */
@@ -80,14 +83,18 @@ class PermissionStateTracker @Inject constructor(
             askedOnceFlow(permission),
             rationales,
             pending,
-        ) { _, askedOnce, rationales, pending ->
+            askedOverlay,
+        ) { _, storedAskedOnce, rationales, pending, overlay ->
             val granted = permissionHelper.hasPermission(manifest)
-            if (granted && askedOnce) clearAskedOnce(permission)
+            if (granted) {
+                if (overlay[permission] != false) askedOverlay.update { it + (permission to false) }
+                if (storedAskedOnce) clearAskedOnce(permission)
+            }
             derive(
                 granted = granted,
                 pending = pending[permission],
                 rationale = rationales[permission],
-                askedOnce = askedOnce,
+                askedOnce = overlay[permission] ?: storedAskedOnce,
             )
         }
             .distinctUntilChanged()
@@ -107,7 +114,7 @@ class PermissionStateTracker @Inject constructor(
             granted = permissionHelper.hasPermission(manifest),
             pending = pending.value[permission],
             rationale = rationales.value[permission],
-            askedOnce = askedOnceFlow(permission).first(),
+            askedOnce = askedOverlay.value[permission] ?: askedOnceFlow(permission).first(),
         )
         log(TAG, INFO) { "onRequestLaunched($permission): frozen at $current" }
         pending.update { if (permission in it) it else it + (permission to current) }
@@ -116,8 +123,9 @@ class PermissionStateTracker @Inject constructor(
     /** The launcher's result, with the rationale read right after it. */
     fun onRequestResult(permission: RuntimePermission, granted: Boolean, showRationale: Boolean) {
         log(TAG, INFO) { "onRequestResult($permission, granted=$granted, showRationale=$showRationale)" }
-        pending.update { it - permission }
         rationales.update { it + (permission to showRationale) }
+        askedOverlay.update { it + (permission to !granted) }
+        pending.update { it - permission }
         writeAskedOnce(permission, !granted)
     }
 
