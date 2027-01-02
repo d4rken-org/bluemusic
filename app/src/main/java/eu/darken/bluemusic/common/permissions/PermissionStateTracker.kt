@@ -38,7 +38,8 @@ import javax.inject.Singleton
  * Tells whether the system permission dialog will still show, so the UI can fall back to the settings page.
  *
  * Accepted limits:
- * - Dismissing the very first dialog with Back counts like a denial with no rationale, so the state shows BLOCKED; the settings path still works.
+ * - Dismissing the very first dialog with Back may be reported as a denial with no rationale; the state then shows BLOCKED and the settings path still works.
+ * - A request interrupted before it's answered (for example Home, then reopening the app) keeps the previous state.
  * - A permission revoked in system settings with the OEM's "don't ask again" set takes one tap with no dialog before BLOCKED.
  * - NOTIFICATIONS reflects only the runtime permission; app-level or channel-level toggles on Android 8-12 aren't tracked.
  */
