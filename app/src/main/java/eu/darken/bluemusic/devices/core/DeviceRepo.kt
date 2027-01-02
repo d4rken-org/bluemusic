@@ -46,11 +46,13 @@ class DeviceRepo @Inject constructor(
     /**
      * [devices] plus whether the Pro answer they were built from is settled or Pro, and the stored configs of
      * devices that a successful bond read no longer lists, from the same generation as [devices].
+     * [hasStoredConfigs] is true while any config is stored, whether or not Bluetooth can list its device.
      */
     internal data class DevicesSnapshot(
         val devices: List<ManagedDevice>,
         val isProSettled: Boolean,
         val unpaired: List<DeviceConfigEntity> = emptyList(),
+        val hasStoredConfigs: Boolean = false,
     )
 
     // Without Pro, Pro features read as their free defaults; getConfig and updateDevice use the stored config.
@@ -79,7 +81,14 @@ class DeviceRepo @Inject constructor(
                 },
                 config = config
             )
-        }.sortedByDescending { it.isActive }.let { DevicesSnapshot(it, proSettled, btState.unpairedOf(stored)) }
+        }.sortedByDescending { it.isActive }.let {
+            DevicesSnapshot(
+                devices = it,
+                isProSettled = proSettled,
+                unpaired = btState.unpairedOf(stored),
+                hasStoredConfigs = stored.isNotEmpty(),
+            )
+        }
     }.replayingShare(appScope + dispatcherProvider.IO)
 
     // Only a successful bond read can tell a config's device is gone; anything else lists none.
