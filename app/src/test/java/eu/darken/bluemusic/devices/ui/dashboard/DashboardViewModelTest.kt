@@ -22,7 +22,9 @@ import eu.darken.bluemusic.devices.core.DeviceRepo
 import eu.darken.bluemusic.devices.core.DevicesSettings
 import eu.darken.bluemusic.devices.core.ManagedDevice
 import eu.darken.bluemusic.devices.core.NewDeviceCreator
+import eu.darken.bluemusic.devices.core.database.DeviceConfigDao
 import eu.darken.bluemusic.devices.core.database.DeviceConfigEntity
+import eu.darken.bluemusic.devices.core.database.DeviceDatabase
 import eu.darken.bluemusic.eq.core.EqCoordinator
 import eu.darken.bluemusic.eq.core.EqEligibility
 import eu.darken.bluemusic.eq.core.EqSession
@@ -73,6 +75,7 @@ import testhelpers.audio.normalRingerTool
 import testhelpers.coroutine.TestDispatcherProvider
 import testhelpers.upgrade.FakeUpgradeInfo
 import testhelpers.upgrade.fakeUpgradeInfos
+import testhelpers.upgrade.mockUpgradeRepo
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DashboardViewModelTest : BaseTest() {
@@ -86,6 +89,7 @@ class DashboardViewModelTest : BaseTest() {
     private lateinit var unpairedFlow: MutableStateFlow<List<DeviceConfigEntity>>
     /** Null: stored configs exist exactly when a list has one. Set it for configs neither list shows. */
     private lateinit var storedOverride: MutableStateFlow<Boolean?>
+    private lateinit var bondReadOverride: MutableStateFlow<Boolean>
     private lateinit var upgradeRepo: UpgradeRepo
     private lateinit var upgradeInfos: MutableStateFlow<UpgradeRepo.Info>
     private lateinit var bluetoothRepo: BluetoothRepo
@@ -192,17 +196,20 @@ class DashboardViewModelTest : BaseTest() {
         devicesFlow = MutableStateFlow(emptyList())
         unpairedFlow = MutableStateFlow(emptyList())
         storedOverride = MutableStateFlow(null)
+        bondReadOverride = MutableStateFlow(true)
         every { deviceRepo.devices } returns devicesFlow
         every { deviceRepo.snapshots } returns combine(
             devicesFlow,
             unpairedFlow,
             storedOverride,
-        ) { devices, unpaired, stored ->
+            bondReadOverride,
+        ) { devices, unpaired, stored, bondRead ->
             DeviceRepo.DevicesSnapshot(
                 devices,
                 isProSettled = true,
                 unpaired = unpaired,
                 hasStoredConfigs = stored ?: (devices.isNotEmpty() || unpaired.isNotEmpty()),
+                hasSuccessfulBondRead = bondRead,
             )
         }
 
@@ -780,9 +787,54 @@ class DashboardViewModelTest : BaseTest() {
     @Test
     fun `stored configs with both lists empty - the empty slot is loading`() = runTest(UnconfinedTestDispatcher()) {
         storedOverride.value = true
+        bondReadOverride.value = false
 
         firstState().emptySlot shouldBe DashboardViewModel.EmptySlot.Loading
     }
+
+    @Test
+    fun `only a config for a bonded device the health filter excludes - the empty slot offers the first device`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val filtered = "11:22:33:44:55:66"
+            // A successful bond read that lists the address as bonded while the health filter keeps it off devices.
+            val btState = MutableStateFlow(
+                BluetoothRepo.State(
+                    isEnabled = true,
+                    hasPermission = true,
+                    devices = emptySet(),
+                    bondedAddresses = setOf(filtered),
+                )
+            )
+            val repoBluetooth = mockk<BluetoothRepo>(relaxed = true).apply { every { state } returns btState }
+            val dao = mockk<DeviceConfigDao>().apply {
+                every { getAllDevices() } returns MutableStateFlow(listOf(DeviceConfigEntity(address = filtered)))
+            }
+            val realRepo = DeviceRepo(
+                appScope = backgroundScope,
+                deviceDatabase = mockk<DeviceDatabase>().apply { every { devices } returns dao },
+                bluetoothRepo = repoBluetooth,
+                dispatcherProvider = TestDispatcherProvider(UnconfinedTestDispatcher(testScheduler)),
+                upgradeRepo = mockUpgradeRepo(fakeUpgradeInfos(FakeUpgradeInfo(isPro = true))),
+            )
+            every { deviceRepo.snapshots } returns realRepo.snapshots
+            every { deviceRepo.devices } returns realRepo.devices
+            every { bluetoothRepo.state } returns btState
+
+            val state = firstState()
+
+            state.devicesWithApps shouldBe emptyList()
+            state.unpairedConfigs shouldBe emptyList()
+            state.emptySlot shouldBe DashboardViewModel.EmptySlot.AddFirstDeviceReady
+        }
+
+    @Test
+    fun `stored configs with both lists empty after a bond read - the empty slot offers the first device`() =
+        runTest(UnconfinedTestDispatcher()) {
+            storedOverride.value = true
+            bondReadOverride.value = true
+
+            firstState().emptySlot shouldBe DashboardViewModel.EmptySlot.AddFirstDeviceReady
+        }
 
     @Test
     fun `unpaired configs only - no empty slot`() = runTest(UnconfinedTestDispatcher()) {

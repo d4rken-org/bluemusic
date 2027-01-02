@@ -46,13 +46,15 @@ class DeviceRepo @Inject constructor(
     /**
      * [devices] plus whether the Pro answer they were built from is settled or Pro, and the stored configs of
      * devices that a successful bond read no longer lists, from the same generation as [devices].
-     * [hasStoredConfigs] is true while any config is stored, whether or not Bluetooth can list its device.
+     * [hasStoredConfigs] is true while any config is stored, whether or not Bluetooth can list its device,
+     * and [hasSuccessfulBondRead] once a bond read has succeeded.
      */
     internal data class DevicesSnapshot(
         val devices: List<ManagedDevice>,
         val isProSettled: Boolean,
         val unpaired: List<DeviceConfigEntity> = emptyList(),
         val hasStoredConfigs: Boolean = false,
+        val hasSuccessfulBondRead: Boolean = false,
     )
 
     // Without Pro, Pro features read as their free defaults; getConfig and updateDevice use the stored config.
@@ -87,6 +89,7 @@ class DeviceRepo @Inject constructor(
                 isProSettled = proSettled,
                 unpaired = btState.unpairedOf(stored),
                 hasStoredConfigs = stored.isNotEmpty(),
+                hasSuccessfulBondRead = btState.bondedAddresses != null,
             )
         }
     }.replayingShare(appScope + dispatcherProvider.IO)

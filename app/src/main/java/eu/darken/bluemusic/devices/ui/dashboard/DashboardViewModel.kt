@@ -277,6 +277,7 @@ class DashboardViewModel @Inject constructor(
                 )
             },
             hasStoredConfigs = snapshot.hasStoredConfigs,
+            hasSuccessfulBondRead = snapshot.hasSuccessfulBondRead,
         )
     }
 
@@ -284,6 +285,7 @@ class DashboardViewModel @Inject constructor(
         val devicesWithApps: List<DeviceWithApps>,
         val unpairedConfigs: List<UnpairedConfig>,
         val hasStoredConfigs: Boolean,
+        val hasSuccessfulBondRead: Boolean,
     )
 
     val state = eu.darken.bluemusic.common.flow.combine(
@@ -322,6 +324,7 @@ class DashboardViewModel @Inject constructor(
             devicesWithApps = devicesWithApps,
             unpairedConfigs = deviceLists.unpairedConfigs,
             hasStoredConfigs = deviceLists.hasStoredConfigs,
+            hasSuccessfulBondRead = deviceLists.hasSuccessfulBondRead,
             bluetoothPermission = bluetoothPermission,
             notificationPermission = notificationHint.permission,
             lockedDevices = lockedDevices,
@@ -396,7 +399,7 @@ class DashboardViewModel @Inject constructor(
         /** Nothing stored: the add-first-device card, ready to pick a device. */
         data object AddFirstDeviceReady : EmptySlot
 
-        /** Configs stored but neither list has them yet. */
+        /** Configs stored but neither list has them because a bond read hasn't succeeded yet. */
         data object Loading : EmptySlot
     }
 
@@ -410,6 +413,7 @@ class DashboardViewModel @Inject constructor(
         val unpairedConfigs: List<UnpairedConfig> = emptyList(),
         /** Any config is stored, including ones neither list shows because Bluetooth can't list their device. */
         val hasStoredConfigs: Boolean = false,
+        val hasSuccessfulBondRead: Boolean = false,
         val lockedDevices: Set<DeviceAddr> = emptySet(),
         val isLoading: Boolean = false,
         val showBatteryOptimizationHint: Boolean = false,
@@ -439,7 +443,7 @@ class DashboardViewModel @Inject constructor(
             get() = when {
                 !hasBluetoothPermission || !isBluetoothEnabled -> null
                 devicesWithApps.isNotEmpty() || unpairedConfigs.isNotEmpty() || isLoading -> null
-                hasStoredConfigs -> EmptySlot.Loading
+                hasStoredConfigs && !hasSuccessfulBondRead -> EmptySlot.Loading
                 else -> EmptySlot.AddFirstDeviceReady
             }
 

@@ -285,6 +285,16 @@ class DeviceRepoTest {
     }
 
     @Test
+    fun `a bond read counts as successful once it lists bonded addresses`() = runTest(UnconfinedTestDispatcher()) {
+        storeBoth()
+        val notLoaded = btState(devices = emptySet(), bondedAddresses = null)
+        val loaded = btState(devices = emptySet(), bondedAddresses = setOf(address))
+
+        repo(MutableStateFlow(notLoaded)).snapshots.first().hasSuccessfulBondRead shouldBe false
+        repo(MutableStateFlow(loaded)).snapshots.first().hasSuccessfulBondRead shouldBe true
+    }
+
+    @Test
     fun `deleting an unpaired config removes it`() = runTest(UnconfinedTestDispatcher()) {
         storeBoth()
         val repo = repo(MutableStateFlow(btState()))
