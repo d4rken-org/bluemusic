@@ -35,14 +35,6 @@ class PermissionHelper @Inject constructor(
         hasPermission(Manifest.permission.BLUETOOTH)
     }
 
-    fun hasNotificationPermission(): Boolean = if (hasApiLevel(Build.VERSION_CODES.TIRAMISU)) {
-        @SuppressLint("NewApi")
-        hasPermission(Manifest.permission.POST_NOTIFICATIONS)
-    } else {
-        // Prior to Android 13, notification permission is granted by default
-        true
-    }
-
     fun hasPermission(permission: String): Boolean =
         ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
 
@@ -73,23 +65,6 @@ class PermissionHelper @Inject constructor(
             val intent = Intent().apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 action = Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS
-            }
-            PermissionHint(shouldShow = true, intent = intent)
-        } else {
-            PermissionHint(shouldShow = false)
-        }
-    }
-
-    fun getOverlayPermissionHint(isDismissed: Boolean, hasDevicesNeedingOverlay: Boolean): PermissionHint {
-        val shouldShow = hasApiLevel(Build.VERSION_CODES.Q) &&
-                hasDevicesNeedingOverlay &&
-                needsOverlayPermission() &&
-                !isDismissed
-        return if (shouldShow) {
-            @SuppressLint("NewApi")
-            val intent = Intent().apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                action = Settings.ACTION_MANAGE_OVERLAY_PERMISSION
             }
             PermissionHint(shouldShow = true, intent = intent)
         } else {

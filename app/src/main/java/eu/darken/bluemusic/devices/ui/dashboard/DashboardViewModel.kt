@@ -162,24 +162,16 @@ class DashboardViewModel @Inject constructor(
         }
     }
 
-    private val overlayPermissionHintFlow = combine(
-        flow {
-            while (true) {
-                emit(System.currentTimeMillis())
-                delay(1000)
-            }
-        },
-        generalSettings.isAndroid10AppLaunchHintDismissed.flow,
-        devicesFlow
-    ) { _, isDismissed, devices ->
-        // Piggyback on this poll to retire the blocked-action notification: granting the permission
-        // from the system settings or the hint card below doesn't otherwise reach the monitor until
-        // the next connect event, which can be hours away.
-        backgroundActivityGuard.syncNotificationState()
-        val hasDevicesNeedingOverlay = devices.any { it.launchPkgs.isNotEmpty() || it.showHomeScreen || it.keepAwake }
-        val hint = permissionHelper.getOverlayPermissionHint(isDismissed, hasDevicesNeedingOverlay)
-        hint
-    }
+    private val needsOverlayFlow = flow {
+        while (true) {
+            // Piggyback on this poll to retire the blocked-action notification: granting the permission
+            // from the system settings or a device's banner doesn't otherwise reach the monitor until
+            // the next connect event, which can be hours away.
+            backgroundActivityGuard.syncNotificationState()
+            emit(permissionHelper.needsOverlayPermission())
+            delay(1000)
+        }
+    }.distinctUntilChanged()
 
     private val notificationHintFlow = combine(
         permissionTracker.state(RuntimePermission.NOTIFICATIONS),
@@ -238,13 +230,14 @@ class DashboardViewModel @Inject constructor(
         .mapLatest { statusFor -> statusFor?.let { it.copy(status = eqAppResolver.resolved(it.status)) } }
 
     // Both sections from one snapshot, so a device that pairs again never shows in both.
-    private val deviceListsFlow = combine(
+    private val deviceListsFlow = eu.darken.bluemusic.common.flow.combine(
         deviceRepo.snapshots,
         appRepo.apps,
         ownerRegistry.ownerSnapshots,
         companionAudioAccess.linkStates,
         devicesSettings.companionLinkDismissed.flow,
-    ) { snapshot, appInfos, ownerSnapshot, linkStates, linkDismissed ->
+        needsOverlayFlow,
+    ) { snapshot, appInfos, ownerSnapshot, linkStates, linkDismissed, needsOverlay ->
         val devices = snapshot.devices
         val appInfoMap = appInfos.associateBy { it.packageName }
         val isLinkRequired = companionAudioAccess.isAudioHardeningApplicable
@@ -255,6 +248,7 @@ class DashboardViewModel @Inject constructor(
                 needsCompanionLink = linkStates[device.address].needsLink &&
                     (isLinkRequired || (device.isEnabled && device.address !in linkDismissed)),
                 isCompanionLinkRequired = isLinkRequired,
+                isConnectActionBlocked = needsOverlay && device.hasConnectActions,
                 launchApps = device.launchPkgs.mapNotNull { pkgName ->
                     appInfoMap[pkgName]
                 },
@@ -296,7 +290,6 @@ class DashboardViewModel @Inject constructor(
         bluetoothSource.state,
         deviceListsFlow,
         batteryOptimizationHintFlow,
-        overlayPermissionHintFlow,
         notificationHintFlow,
         permissionTracker.state(RuntimePermission.BLUETOOTH),
         dndAccessHintFlow,
@@ -312,7 +305,7 @@ class DashboardViewModel @Inject constructor(
         // dashboard itself.
         eqStatusFlow.onStart { emit(null) },
         devicesSettings.isEnabled.flow,
-    ) { upgradeInfo, bluetoothState, deviceLists, batteryHint, overlayHint, notificationHint, bluetoothPermission, dndHint, lockedDevices, speakerHintDismissed, review, eqStatus, isMonitoringEnabled ->
+    ) { upgradeInfo, bluetoothState, deviceLists, batteryHint, notificationHint, bluetoothPermission, dndHint, lockedDevices, speakerHintDismissed, review, eqStatus, isMonitoringEnabled ->
         val devicesWithApps = deviceLists.devicesWithApps
         val showSpeakerHint = !speakerHintDismissed &&
             devicesWithApps.any { it.device.type != SourceDevice.Type.PHONE_SPEAKER } &&
@@ -334,8 +327,6 @@ class DashboardViewModel @Inject constructor(
             showBatteryOptimizationHint = batteryHint.hint.shouldShow,
             batteryOptimizationIntent = batteryHint.hint.intent,
             isBatteryOptimizationRequired = batteryHint.isRequired,
-            showAndroid10AppLaunchHint = overlayHint.shouldShow,
-            android10AppLaunchIntent = overlayHint.intent,
             showNotificationPermissionHint = showNotificationHint,
             showDndAccessHint = dndHint.shouldShow,
             dndAccessIntent = dndHint.intent,
@@ -347,7 +338,7 @@ class DashboardViewModel @Inject constructor(
                 bluetoothState.hasPermission &&
                 bluetoothState.isEnabled &&
                 !batteryHint.hint.shouldShow &&
-                !overlayHint.shouldShow &&
+                devicesWithApps.none { it.isConnectActionBlocked } &&
                 !dndHint.shouldShow &&
                 !showNotificationHint &&
                 !showSpeakerHint &&
@@ -366,6 +357,8 @@ class DashboardViewModel @Inject constructor(
         val needsCompanionLink: Boolean = false,
         /** Android 17: without the link BlueMusic can't set its volumes; the prompt can't be dismissed. */
         val isCompanionLinkRequired: Boolean = false,
+        /** The device has connect actions that Android blocks without the overlay permission. */
+        val isConnectActionBlocked: Boolean = false,
     )
 
     /** A stored config whose device a successful bond read no longer lists; it can only be forgotten. */
@@ -421,8 +414,6 @@ class DashboardViewModel @Inject constructor(
         val showBatteryOptimizationHint: Boolean = false,
         val batteryOptimizationIntent: Intent? = null,
         val isBatteryOptimizationRequired: Boolean = false,
-        val showAndroid10AppLaunchHint: Boolean = false,
-        val android10AppLaunchIntent: Intent? = null,
         val showNotificationPermissionHint: Boolean = false,
         val showDndAccessHint: Boolean = false,
         val dndAccessIntent: Intent? = null,
@@ -512,6 +503,10 @@ class DashboardViewModel @Inject constructor(
                 eventChannel.send(DashboardEvent.OpenSettings(permissionTracker.settingsIntents(action.permission)))
             }
 
+            is DashboardAction.FixConnectActions -> {
+                eventChannel.send(DashboardEvent.OpenOverlaySettings)
+            }
+
             is DashboardAction.LinkCompanion -> {
                 when (val request = companionAudioAccess.link(action.addr)) {
                     is LinkRequest.Consent -> {
@@ -531,12 +526,6 @@ class DashboardViewModel @Inject constructor(
             is DashboardAction.DismissBatteryOptimizationHint -> {
                 launch {
                     generalSettings.isBatteryOptimizationHintDismissed.update { true }
-                }
-            }
-
-            is DashboardAction.DismissAndroid10AppLaunchHint -> {
-                launch {
-                    generalSettings.isAndroid10AppLaunchHintDismissed.update { true }
                 }
             }
 
@@ -624,6 +613,10 @@ class DashboardViewModel @Inject constructor(
             }
         }
     }
+
+    /** Launching apps, showing the home screen and waking the screen all start an activity from the background. */
+    private val ManagedDevice.hasConnectActions: Boolean
+        get() = launchPkgs.isNotEmpty() || showHomeScreen || keepAwake
 
     companion object {
         /** How long the session picture has to hold still before the dashboard follows it. */

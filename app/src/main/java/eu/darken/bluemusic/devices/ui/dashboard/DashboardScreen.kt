@@ -88,7 +88,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.ui.config.dialogs.DeleteDeviceDialog
 import eu.darken.bluemusic.devices.ui.dashboard.rows.AddFirstDeviceMode
-import eu.darken.bluemusic.devices.ui.dashboard.rows.Android10AppLaunchHintCard
 import eu.darken.bluemusic.devices.ui.dashboard.rows.BatteryOptimizationHintCard
 import eu.darken.bluemusic.devices.ui.dashboard.rows.DeviceSpeakerHintCard
 import eu.darken.bluemusic.devices.ui.dashboard.rows.DndAccessHintCard
@@ -146,6 +145,8 @@ fun DevicesScreenHost(vm: DashboardViewModel = hiltViewModel()) {
 
                 is DashboardEvent.OpenSettings -> context.startFirstOrToast(event.intents)
 
+                is DashboardEvent.OpenOverlaySettings -> context.startFirstOrToast(overlaySettingsIntents())
+
                 is DashboardEvent.LaunchCompanionConsent -> {
                     pendingLinkRequestId = event.consent.requestId
                     try {
@@ -178,6 +179,12 @@ fun DevicesScreenHost(vm: DashboardViewModel = hiltViewModel()) {
         )
     }
 }
+
+/** What a blocked connect action's banner opens, with the settings root as fallback. */
+internal fun overlaySettingsIntents(): List<Intent> = listOf(
+    Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION),
+    Intent(Settings.ACTION_SETTINGS),
+)
 
 @Composable
 fun DevicesScreen(
@@ -321,15 +328,6 @@ fun DevicesScreen(
                 }
             }
 
-            if (state.showAndroid10AppLaunchHint && state.android10AppLaunchIntent != null) {
-                item {
-                    Android10AppLaunchHintCard(
-                        intent = state.android10AppLaunchIntent,
-                        onDismiss = { onDeviceAction(DashboardAction.DismissAndroid10AppLaunchHint) }
-                    )
-                }
-            }
-
             if (state.showDndAccessHint && state.dndAccessIntent != null) {
                 item {
                     DndAccessHintCard(
@@ -419,6 +417,11 @@ fun DevicesScreen(
                                 null
                             },
                             isCompanionLinkRequired = deviceWithApps.isCompanionLinkRequired,
+                            onFixConnectActions = if (deviceWithApps.isConnectActionBlocked) {
+                                { onDeviceAction(DashboardAction.FixConnectActions) }
+                            } else {
+                                null
+                            },
                         )
                     }
 

@@ -33,9 +33,9 @@ import androidx.compose.ui.unit.offset
 import eu.darken.bluemusic.R
 
 /**
- * A banner inside a card. Tappable as a whole when [onClick] is set; [actions] sit end-aligned below the text,
- * a weighted [Spacer] between them moves the ones before it to the start. [onDismiss] adds a close button in the
- * top end corner.
+ * A banner inside a card. Tappable as a whole when [onClick] is set; [footnote] is a smaller line after [message].
+ * [actions] sit end-aligned below the text, a weighted [Spacer] between them moves the ones before it to the start.
+ * [onDismiss] adds a close button in the top end corner.
  */
 @Composable
 fun InlineBanner(
@@ -43,6 +43,7 @@ fun InlineBanner(
     title: String,
     modifier: Modifier = Modifier,
     message: String? = null,
+    footnote: String? = null,
     iconTint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     containerColor: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
     onClick: (() -> Unit)? = null,
@@ -51,7 +52,7 @@ fun InlineBanner(
 ) {
     val shape = RoundedCornerShape(12.dp)
     val content: @Composable () -> Unit = {
-        InlineBannerContent(icon, title, message, iconTint, onDismiss, actions)
+        InlineBannerContent(icon, title, message, footnote, iconTint, onDismiss, actions)
     }
     if (onClick != null) {
         Surface(onClick = onClick, color = containerColor, shape = shape, modifier = modifier.fillMaxWidth()) {
@@ -69,6 +70,7 @@ private fun InlineBannerContent(
     icon: ImageVector,
     title: String,
     message: String?,
+    footnote: String?,
     iconTint: Color,
     onDismiss: (() -> Unit)?,
     actions: (@Composable RowScope.() -> Unit)?,
@@ -118,6 +120,14 @@ private fun InlineBannerContent(
                 modifier = Modifier.padding(top = 4.dp),
             )
         }
+        if (footnote != null) {
+            Text(
+                text = footnote,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+        }
         if (actions != null) {
             Row(
                 modifier = Modifier
@@ -151,6 +161,18 @@ private fun InlineBannerPreview() = PreviewWrapper {
         message = "Message that explains what this banner is about.",
         onDismiss = {},
         actions = { TextButton(onClick = {}) { Text("Action") } },
+    )
+}
+
+@Preview2
+@Composable
+private fun InlineBannerFootnotePreview() = PreviewWrapper {
+    InlineBanner(
+        icon = Icons.Outlined.Info,
+        title = "Title",
+        message = "Message that explains what this banner is about.",
+        footnote = "A smaller note with extra detail.",
+        onClick = {},
     )
 }
 

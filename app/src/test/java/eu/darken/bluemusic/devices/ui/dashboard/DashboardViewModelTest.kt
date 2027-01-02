@@ -31,6 +31,7 @@ import eu.darken.bluemusic.eq.ui.EqAppResolver
 import eu.darken.bluemusic.eq.ui.EqStatus
 import eu.darken.bluemusic.eq.ui.EqStatusApp
 import eu.darken.bluemusic.main.core.GeneralSettings
+import eu.darken.bluemusic.monitor.core.BackgroundActivityGuard
 import eu.darken.bluemusic.monitor.core.audio.AudioStream
 import eu.darken.bluemusic.monitor.core.audio.VolumeBand
 import eu.darken.bluemusic.monitor.core.audio.VolumeLimitEnforcer
@@ -107,7 +108,6 @@ class DashboardViewModelTest : BaseTest() {
     private lateinit var eqEligibility: EqEligibility
 
     private lateinit var batteryHintDismissed: DataStoreValue<Boolean>
-    private lateinit var android10HintDismissed: DataStoreValue<Boolean>
     private lateinit var notificationHintDismissed: DataStoreValue<Boolean>
     private lateinit var notificationDismissedFlow: MutableStateFlow<Boolean>
     private lateinit var dndHintDismissed: DataStoreValue<Boolean>
@@ -121,6 +121,8 @@ class DashboardViewModelTest : BaseTest() {
     private lateinit var linksSynced: MutableStateFlow<Boolean>
     private lateinit var linkDismissed: DataStoreValue<Set<DeviceAddr>>
 
+    private lateinit var backgroundActivityGuard: BackgroundActivityGuard
+
     @BeforeEach
     fun setup() {
         linkStates = MutableStateFlow(emptyMap())
@@ -133,6 +135,8 @@ class DashboardViewModelTest : BaseTest() {
         linksSynced = MutableStateFlow(false)
         every { companionAudioAccess.isSynced } returns linksSynced
         permissionHelper = mockk(relaxed = true)
+        every { permissionHelper.needsOverlayPermission() } returns false
+        backgroundActivityGuard = mockk(relaxed = true)
 
         // Explicit, never relaxed: a relaxed tracker's state flow never emits and would hang every state test.
         btPermission = MutableStateFlow(PermissionState.GRANTED)
@@ -210,7 +214,6 @@ class DashboardViewModelTest : BaseTest() {
         every { appRepo.apps } returns MutableStateFlow(emptySet())
 
         batteryHintDismissed = stubBoolValue(true)
-        android10HintDismissed = stubBoolValue(false)
         notificationHintDismissed = stubBoolValue(true)
         notificationDismissedFlow = MutableStateFlow(true)
         every { notificationHintDismissed.flow } returns notificationDismissedFlow
@@ -220,7 +223,6 @@ class DashboardViewModelTest : BaseTest() {
         monitoringEnabled = stubBoolValue(true)
 
         every { generalSettings.isBatteryOptimizationHintDismissed } returns batteryHintDismissed
-        every { generalSettings.isAndroid10AppLaunchHintDismissed } returns android10HintDismissed
         every { generalSettings.isNotificationPermissionHintDismissed } returns notificationHintDismissed
         every { generalSettings.isDndAccessHintDismissed } returns dndHintDismissed
         every { generalSettings.isSpeakerHintDismissed } returns speakerHintDismissed
@@ -267,7 +269,7 @@ class DashboardViewModelTest : BaseTest() {
         eqAppResolver = mockk<EqAppResolver>().apply {
             coEvery { resolved(any()) } answers { firstArg() }
         },
-        backgroundActivityGuard = mockk(relaxed = true),
+        backgroundActivityGuard = backgroundActivityGuard,
         companionAudioAccess = companionAudioAccess,
         eqCoordinator = eqCoordinator,
         eqEligibility = eqEligibility,
@@ -316,45 +318,156 @@ class DashboardViewModelTest : BaseTest() {
         ),
     )
 
-    @Test
-    fun `keepAwake-only device flags hasDevicesNeedingOverlay = true`() = runTest(UnconfinedTestDispatcher()) {
-        val needsOverlaySlot = slot<Boolean>()
-        every {
-            permissionHelper.getOverlayPermissionHint(any(), capture(needsOverlaySlot))
-        } returns PermissionHelper.PermissionHint(shouldShow = true)
+    // region connect actions blocked
 
-        devicesFlow.value = listOf(device(keepAwake = true))
+    private fun TestScope.blockedFlags(): List<Boolean> =
+        collectedState().devicesWithApps.map { it.isConnectActionBlocked }
 
-        val state = viewModel().state.filterNotNull().first()
-        state.showAndroid10AppLaunchHint shouldBe true
-        needsOverlaySlot.captured shouldBe true
+    private fun TestScope.collectedState(): DashboardViewModel.State {
+        val vm = viewModel()
+        backgroundScope.launch { vm.state.collect { } }
+        runCurrent()
+        return vm.state.value!!
     }
 
     @Test
-    fun `device with no overlay-relevant flags does not need overlay`() = runTest(UnconfinedTestDispatcher()) {
-        val needsOverlaySlot = slot<Boolean>()
-        every {
-            permissionHelper.getOverlayPermissionHint(any(), capture(needsOverlaySlot))
-        } returns PermissionHelper.PermissionHint(shouldShow = false)
-
-        devicesFlow.value = listOf(device(keepAwake = false, showHomeScreen = false, launchPkgs = emptyList()))
-
-        viewModel().state.filterNotNull().first()
-        needsOverlaySlot.captured shouldBe false
-    }
-
-    @Test
-    fun `device with launchPkgs flags hasDevicesNeedingOverlay = true`() = runTest(UnconfinedTestDispatcher()) {
-        val needsOverlaySlot = slot<Boolean>()
-        every {
-            permissionHelper.getOverlayPermissionHint(any(), capture(needsOverlaySlot))
-        } returns PermissionHelper.PermissionHint(shouldShow = false)
-
+    fun `a device with launch apps is blocked without the overlay permission`() = runTest(UnconfinedTestDispatcher()) {
+        upgradeInfos.value = FakeUpgradeInfo(isPro = true, isSettled = true)
+        every { permissionHelper.needsOverlayPermission() } returns true
         devicesFlow.value = listOf(device(launchPkgs = listOf("com.example.app")))
 
-        viewModel().state.filterNotNull().first()
-        needsOverlaySlot.captured shouldBe true
+        blockedFlags() shouldBe listOf(true)
     }
+
+    @Test
+    fun `a device that shows the home screen is blocked without the overlay permission`() =
+        runTest(UnconfinedTestDispatcher()) {
+            upgradeInfos.value = FakeUpgradeInfo(isPro = true, isSettled = true)
+            every { permissionHelper.needsOverlayPermission() } returns true
+            devicesFlow.value = listOf(device(showHomeScreen = true))
+
+            blockedFlags() shouldBe listOf(true)
+        }
+
+    @Test
+    fun `a keep awake device is blocked without the overlay permission`() = runTest(UnconfinedTestDispatcher()) {
+        every { permissionHelper.needsOverlayPermission() } returns true
+        devicesFlow.value = listOf(device(keepAwake = true))
+
+        blockedFlags() shouldBe listOf(true)
+    }
+
+    @Test
+    fun `a disabled keep awake device is still blocked`() = runTest(UnconfinedTestDispatcher()) {
+        every { permissionHelper.needsOverlayPermission() } returns true
+        devicesFlow.value = listOf(device(keepAwake = true).let { it.copy(config = it.config.copy(isEnabled = false)) })
+
+        blockedFlags() shouldBe listOf(true)
+    }
+
+    @Test
+    fun `with the overlay permission granted nothing is blocked`() = runTest(UnconfinedTestDispatcher()) {
+        upgradeInfos.value = FakeUpgradeInfo(isPro = true, isSettled = true)
+        every { permissionHelper.needsOverlayPermission() } returns false
+        devicesFlow.value = listOf(
+            device(address = "AA:AA:AA:AA:AA:AA", keepAwake = true),
+            device(address = "BB:BB:BB:BB:BB:BB", showHomeScreen = true),
+            device(address = "CC:CC:CC:CC:CC:CC", launchPkgs = listOf("com.example.app")),
+        )
+
+        blockedFlags() shouldBe listOf(false, false, false)
+    }
+
+    @Test
+    fun `a device without connect actions is not blocked`() = runTest(UnconfinedTestDispatcher()) {
+        every { permissionHelper.needsOverlayPermission() } returns true
+        devicesFlow.value = listOf(device())
+
+        blockedFlags() shouldBe listOf(false)
+    }
+
+    @Test
+    fun `only the device with connect actions is blocked`() = runTest(UnconfinedTestDispatcher()) {
+        every { permissionHelper.needsOverlayPermission() } returns true
+        devicesFlow.value = listOf(
+            device(address = "AA:AA:AA:AA:AA:AA"),
+            device(address = "BB:BB:BB:BB:BB:BB", keepAwake = true),
+        )
+
+        val state = collectedState()
+
+        state.devicesWithApps.associate { it.device.address to it.isConnectActionBlocked } shouldBe mapOf(
+            "AA:AA:AA:AA:AA:AA" to false,
+            "BB:BB:BB:BB:BB:BB" to true,
+        )
+    }
+
+    @Test
+    fun `granting the overlay permission clears the block and frees the review card`() =
+        runTest(UnconfinedTestDispatcher()) {
+            quietDashboard()
+            devicesFlow.value = listOf(device(keepAwake = true))
+            var needsOverlay = true
+            every { permissionHelper.needsOverlayPermission() } answers { needsOverlay }
+
+            val vm = viewModel()
+            backgroundScope.launch { vm.state.collect { } }
+            runCurrent()
+
+            vm.state.value!!.devicesWithApps.single().isConnectActionBlocked shouldBe true
+            vm.state.value!!.showReviewCard shouldBe false
+
+            needsOverlay = false
+            advanceTimeBy(1000)
+            runCurrent()
+
+            vm.state.value!!.devicesWithApps.single().isConnectActionBlocked shouldBe false
+            vm.state.value!!.showReviewCard shouldBe true
+        }
+
+    @Test
+    fun `the overlay poll syncs the blocked-action notification on every tick`() =
+        runTest(UnconfinedTestDispatcher()) {
+            every { permissionHelper.needsOverlayPermission() } returns true
+            devicesFlow.value = listOf(device(keepAwake = true))
+
+            val vm = viewModel()
+            backgroundScope.launch { vm.state.collect { } }
+            runCurrent()
+            verify(exactly = 1) { backgroundActivityGuard.syncNotificationState() }
+
+            advanceTimeBy(1000)
+            runCurrent()
+            verify(exactly = 2) { backgroundActivityGuard.syncNotificationState() }
+
+            advanceTimeBy(1000)
+            runCurrent()
+            verify(exactly = 3) { backgroundActivityGuard.syncNotificationState() }
+            vm.state.value!!.devicesWithApps.single().isConnectActionBlocked shouldBe true
+        }
+
+    @Test
+    fun `the review card stays hidden while a device is blocked`() = runTest(UnconfinedTestDispatcher()) {
+        quietDashboard()
+        every { permissionHelper.needsOverlayPermission() } returns true
+        devicesFlow.value = listOf(device(keepAwake = true))
+
+        viewModel().state.filterNotNull().first().showReviewCard shouldBe false
+    }
+
+    @Test
+    fun `fixing connect actions opens the overlay settings`() = runTest(UnconfinedTestDispatcher()) {
+        val vm = viewModel()
+        val events = mutableListOf<DashboardEvent>()
+        backgroundScope.launch { vm.events.collect { events.add(it) } }
+
+        vm.action(DashboardAction.FixConnectActions)
+        advanceUntilIdle()
+
+        events shouldBe listOf(DashboardEvent.OpenOverlaySettings)
+    }
+
+    // endregion
 
     @Test
     fun `upgrade icon tap routes a settled non-pro user to the acquisition screen`() =
@@ -382,19 +495,6 @@ class DashboardViewModelTest : BaseTest() {
 
             verify { navCtrl.goTo(Nav.Main.Upgrade(manage = true), any(), any()) }
         }
-
-    @Test
-    fun `device with showHomeScreen flags hasDevicesNeedingOverlay = true`() = runTest(UnconfinedTestDispatcher()) {
-        val needsOverlaySlot = slot<Boolean>()
-        every {
-            permissionHelper.getOverlayPermissionHint(any(), capture(needsOverlaySlot))
-        } returns PermissionHelper.PermissionHint(shouldShow = false)
-
-        devicesFlow.value = listOf(device(showHomeScreen = true))
-
-        viewModel().state.filterNotNull().first()
-        needsOverlaySlot.captured shouldBe true
-    }
 
     @Test
     fun `speaker hint shows while the speaker is unmanaged`() = runTest(UnconfinedTestDispatcher()) {
@@ -516,8 +616,7 @@ class DashboardViewModelTest : BaseTest() {
         )
         every { permissionHelper.getBatteryOptimizationHint(any()) } returns
                 PermissionHelper.PermissionHint(shouldShow = false)
-        every { permissionHelper.getOverlayPermissionHint(any(), any()) } returns
-                PermissionHelper.PermissionHint(shouldShow = false)
+        every { permissionHelper.needsOverlayPermission() } returns false
         notifPermission.value = PermissionState.GRANTED
         every { permissionHelper.getDndAccessHint(any(), any()) } returns
                 PermissionHelper.PermissionHint(shouldShow = false)
