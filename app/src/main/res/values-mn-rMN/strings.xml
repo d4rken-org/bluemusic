@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager сурталчилгаагүй бөгөөд хэрэглэгчийн өгөгдлийг зардаггүй (бүр нээлттэй эхийн програм). Таны нууцлал миний хувьд чухал.</string>
     <string name="onboarding_privacy_read_action">Нууцлалын бодлог унших</string>
     <string name="onboarding_privacy_action">Зөвшөөрөх</string>
-    <string name="onboarding_rewrite_title">Апп шинэчлэгдсэн</string>
-    <string name="onboarding_rewrite_message">Android-ын өөрчлөлт ба Google-ыйн шаардлагад таарсан аппыг дахин бичсэн байгаа байна бичыя шаардлагтай. Боломжтой газар аппыг орчин ажиллагдахын баталгаар шинэчлэгдсэн.</string>
-    <string name="onboarding_rewrite_features">Шинэчлэлтийн уцаар зарим үед өөрчлөгдсөн. Бүх зүйл зөв байдлаар тохиргуулан тохиргуулалтаа төхөөрөмийнӮ шалгаад үзьгээ ньгтгүйг няах.</string>
-    <string name="onboarding_rewrite_action">Үргэлжлүүлэх</string>
     <string name="discover_all_devices_managed_msg">Таны харилцан бүх төхөөрөмжийг удааладаж байна! Шинэ нэг нэмжийг хариалцуулах гэж</string>
     <string name="discover_pair_new_device_action">Шинэ төхөөрөмжийг харилцах</string>
     <string name="discover_device_speaker_desc">Энэ утасны өөрийн чанга яригч. Түүний эзлэхүүнүүд аудио утас руу эргэж ирэхэд хэрэглэгдэнэ, жишээлбэл таны Bluetooth төхөөрөмж салсны дараа.</string>

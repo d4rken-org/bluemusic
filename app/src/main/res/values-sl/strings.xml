@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager nima oglasov in ne prodaja uporabniških podatkov (je celo odprtokoden). Vaša zasebnost mi je pomembna.</string>
     <string name="onboarding_privacy_read_action">Preberi pravilnik o zasebnosti</string>
     <string name="onboarding_privacy_action">Sprejmi</string>
-    <string name="onboarding_rewrite_title">Aplikacija posodobljena</string>
-    <string name="onboarding_rewrite_message">Aplikacijo sem moral prepisati, da bi sledil spremembam Androida in zahtevam Googla. Moderniziral sem jo, kjer je bilo mogoče, da zagotovim zanesljivo delovanje.</string>
-    <string name="onboarding_rewrite_features">Nekatere funkcije so se spremenile med posodobitvijo. Preverite nastavitve naprave, da se prepričate, da je vse pravilno konfigurirano.</string>
-    <string name="onboarding_rewrite_action">Nadaljuj</string>
     <string name="discover_all_devices_managed_msg">Vse vaše seznanjene naprave so upravljane! Želite dodati novo?</string>
     <string name="discover_pair_new_device_action">Seznani novo napravo</string>
     <string name="discover_device_speaker_desc">Lastni zvočnik telefona. Njegove glasnosti se uporabijo, ko se avdio vrne na telefon, npr. po preklopu vaše naprave Bluetooth.</string>

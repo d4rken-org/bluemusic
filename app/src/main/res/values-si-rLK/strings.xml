@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager හි දැන්වීම් නැති අතර පරිශීලක දත්ත අලෙවි නොකරයි (open-source ද වෙයි). ඔබේ රහස්‍යතාව මට වැදගත්.</string>
     <string name="onboarding_privacy_read_action">රහස්‍යතා ප්‍රතිපත්තිය කියවන්න</string>
     <string name="onboarding_privacy_action">පිළිගනිමි</string>
-    <string name="onboarding_rewrite_title">යෙදුම නවීකරණය විය!</string>
-    <string name="onboarding_rewrite_message">Android වෙනස්කම් සහ Google අවශ්‍යතා සමඟ සම්බන්ධ වීමට Bluetooth Volume Manager සම්පූර්ණයෙන් නැවත ලිව්වා. යෙදුම විශ්වාසනීය ලෙස ක්‍රියා කරන බව සහතික කිරීමට හැකි තැන්හිදී නවීකරණය කළා.</string>
-    <string name="onboarding_rewrite_features">යාවත්කාලීන කිරීමේදී සමහර උපාංග සැකසීම් යළි සකසෙන්නට ඇත. සෑම දෙයක්ම නිවැරදිව සකසා ඇති බව සහතික කිරීමට ඔබේ උපාංගය සැකසීම් පරීක්ෂා කරන්න.</string>
-    <string name="onboarding_rewrite_action">ඉදිරියට</string>
     <string name="discover_all_devices_managed_msg">ඔබේ සියලු සම්බන්ධ කළ උපාංගයන් කළමනා කෙරෙයි! අලුත් එකක් ඕනෑද?</string>
     <string name="discover_pair_new_device_action">නව උපාංගයක් සම්බන්ධ කරන්න</string>
     <string name="discover_device_speaker_desc">මේ ජංගම දූරකතනයේ තමන්ගේ ශබ්දකය. ශබ්ද ජංගම දූරකතනයට ආපසු මාරු වූ විට එහි පරිමාවන් යෙදේ, උදා. ඔබේ Bluetooth උපාංගය විසංයෝගිත වූ පසු.</string>

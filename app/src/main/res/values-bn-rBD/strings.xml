@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager-এ কোনো বিজ্ঞাপন নেই এবং এটি ব্যবহারকারীর তথ্য বিক্রি করে না (এটি এমনকি ওপেন-সোর্স)। আপনার গোপনীয়তা আমার কাছে গুরুত্বপূর্ণ।</string>
     <string name="onboarding_privacy_read_action">গোপনীয়তা নীতি পড়ুন</string>
     <string name="onboarding_privacy_action">গ্রহণ করুন</string>
-    <string name="onboarding_rewrite_title">অ্যাপ আধুনিকীকরণ</string>
-    <string name="onboarding_rewrite_message">আন্ড্রয়েডের পরিবর্তন এবং গুগলের প্রয়োজনীয়তার সাথে তাল রাখতে আমাকে অ্যাপটি পুনরায় লিখতে হয়েছিল। যতটা সম্ভব অ্যাপটি আধুনিক করেছি যাতে এটি নিভরযোগ্যভাবে কাজ করতে থাকে।</string>
-    <string name="onboarding_rewrite_features">আপডেটের সময় কিছু ফিচার বদলে গেছে। সবকিছু সঠিকভাবে কনফিগার করা আছে কিনা তা নিশ্চিত করতে আপনার ডিভাইস সেটিংস দেখুন।</string>
-    <string name="onboarding_rewrite_action">চালিয়ে যান</string>
     <string name="discover_all_devices_managed_msg">আপনার সব পেয়ার করা ডিভাইস পরিচালিত! নতুন একটি দরকার?</string>
     <string name="discover_pair_new_device_action">নতুন ডিভাইস পেয়ার করুন</string>
     <string name="discover_device_speaker_desc">এই ফোনের নিজস্ব স্পিকার। যখন অডিও ফোনে ফিরে আসে তখন এর ভলিউম প্রয়োগ করা হয়, যেমন আপনার Bluetooth ডিভাইস সংযোগ বিচ্ছিন্ন হওয়ার পরে।</string>

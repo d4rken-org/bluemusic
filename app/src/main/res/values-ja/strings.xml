@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth音量マネージャには広告がなく、ユーザーデータを販売しません（オープンソースでもあります）。あなたのプライバシーは重要です。</string>
     <string name="onboarding_privacy_read_action">プライバシーポリシーを読む</string>
     <string name="onboarding_privacy_action">承諾</string>
-    <string name="onboarding_rewrite_title">アプリの書き直し！</string>
-    <string name="onboarding_rewrite_message">Androidの変更とGoogleの要件により、アプリが確実に動作し続けるように、Bluetooth Volume Managerを一から完全に再構築しました。</string>
-    <string name="onboarding_rewrite_features">このアップデート中に一部のデバイス設定がリセットされた可能性があります。デバイスの設定を確認してください。</string>
-    <string name="onboarding_rewrite_action">続ける</string>
     <string name="discover_all_devices_managed_msg">ペアリングされたデバイスはすべて管理されています！新しいのが必要ですか？</string>
     <string name="discover_pair_new_device_action">新しいデバイスをペアリング</string>
     <string name="discover_device_speaker_desc">この電話自体のスピーカー。Bluetooth デバイスが切断された後など、オーディオが電話に戻されるとき、そのボリュームが適用されます。</string>

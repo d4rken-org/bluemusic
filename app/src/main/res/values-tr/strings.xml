@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Ses Kontrolü\'nde reklam yok ve kullanıcı verileri satılmıyor (hatta açık kaynaklı). Gizliliğin benim için önemli.</string>
     <string name="onboarding_privacy_read_action">Gizlilik Politikasını Oku</string>
     <string name="onboarding_privacy_action">Kabul Et</string>
-    <string name="onboarding_rewrite_title">Uygulama Yenilendi!</string>
-    <string name="onboarding_rewrite_message">Android değişiklikleri ve Google gereksinimlerinden dolayı uygulamanın güvenilir şekilde çalışmaya devam etmesi için Bluetooth Ses Kontrolü\'nü sıfırdan yeniden inşa ettim.</string>
-    <string name="onboarding_rewrite_features">Bu güncelleme sırasında bazı cihaz ayarları sıfırlanmış olabilir. Lütfen cihaz yapılandırmalarını kontrol et.</string>
-    <string name="onboarding_rewrite_action">Devam Et</string>
     <string name="discover_all_devices_managed_msg">Tüm eşleştirilmiş cihazların yönetiliyor! Yeni bir tane mi lazım?</string>
     <string name="discover_pair_new_device_action">Yeni cihaz eşleştir</string>
     <string name="discover_device_speaker_desc">Telefonun kendi hoparlörü. Ses telefona geri döndüğünde (örneğin Bluetooth cihazınızın bağlantısı kesildiğinde) ses seviyeleri uygulanır.</string>

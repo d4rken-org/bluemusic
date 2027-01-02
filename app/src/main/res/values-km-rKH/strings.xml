@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">កម្មវិធីគ្រប់គ្រងកម្រិតសំឡេង Bluetooth មិនមានការផ្សាយពាណិជ្ជកម្ម ហើយមិនលក់ទិន្នន័យអ្នកប្រើប្រាស់ (វាសូម្បីតែជាកូដប្រភពបើកចំហ)។ ភាពឯកជនរបស់អ្នកមានសារៈសំខាន់សម្រាប់ខ្ញុំ។</string>
     <string name="onboarding_privacy_read_action">អានគោលនយោបាយឯកជនភាព</string>
     <string name="onboarding_privacy_action">យល់ព្រម</string>
-    <string name="onboarding_rewrite_title">កម្មវិធីបានធ្វើទំនើបកម្ម</string>
-    <string name="onboarding_rewrite_message">ខ្ញុំត្រូវតែសរសេរកម្មវិធីឡើងវិញ ដើម្បីបន្តស្របទៅនឹងការផ្លាស់ប្តូររបស់ Android និងតម្រូវការរបស់ Google។ ខ្ញុំបានធ្វើទំនើបកម្មកម្មវិធីតាមដែលអាចធ្វើទៅបាន ដើម្បីធានាថាវានឹងបន្តដំណើរការបានយ៉ាងជឿជាក់។</string>
-    <string name="onboarding_rewrite_features">មុខងារខ្លះបានផ្លាស់ប្តូរក្នុងអំឡុងពេលធ្វើបច្ចុប្បន្នភាព។ សូមពិនិត្យការកំណត់ឧបករណ៍របស់អ្នក ដើម្បីធានាថាអ្វីៗទាំងអស់ត្រូវបានកំណត់យ៉ាងត្រឹមត្រូវ។</string>
-    <string name="onboarding_rewrite_action">បន្ត</string>
     <string name="discover_all_devices_managed_msg">ឧបករណ៍ដែលបានផ្សារភ្ជាប់ទាំងអស់របស់អ្នកត្រូវបានគ្រប់គ្រង! ត្រូវការឧបករណ៍ថ្មីទេ?</string>
     <string name="discover_pair_new_device_action">ផ្សារភ្ជាប់ឧបករណ៍ថ្មី</string>
     <string name="discover_device_speaker_desc">ស្ពីករ​របស់​ទូរស័ព្ទ។ កម្រិត​សម្លេង​របស់វា​ត្រូវ​បាន​ប្រើ​នៅ​ពេល​សម្លេង​ប្តូរ​ត្រឡប់​ទៅ​ទូរស័ព្ទ ដូច​ជា​បន្ទាប់​ពី​ឧបករណ៍​ប៊ុលធូស​របស់​អ្នក​ផ្ដាច់។</string>

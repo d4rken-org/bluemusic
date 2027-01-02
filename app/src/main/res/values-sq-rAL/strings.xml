@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager nuk ka reklama dhe nuk shet të dhënat e përdoruesit (është madje i hapur për burim). Privatësia jote është e rëndësishme për mua.</string>
     <string name="onboarding_privacy_read_action">Lexo Politikën e Privatësisë</string>
     <string name="onboarding_privacy_action">Prano</string>
-    <string name="onboarding_rewrite_title">Aplikacioni u Modernizua</string>
-    <string name="onboarding_rewrite_message">Duhej të e rishkruaj aplikacionin për të qëndruar në hap me ndryshimet e Android dhe kërkesat e Google. Kam modernizuar aplikacionin ku ishte e mundur për të siguruar që të vazhdon të funksionojë në mënyrë të besueshme.</string>
-    <string name="onboarding_rewrite_features">Disa veçori kanë ndryshuar gjatë përditësimit. Ju lutemi kontrolloni cilësimet e pajisjes tuaj për të siguruar që gjithçka është konfiguruar saktë.</string>
-    <string name="onboarding_rewrite_action">Vazhdo</string>
     <string name="discover_all_devices_managed_msg">Të gjitha pajisjet e tua të çiftuara janë të menaxhuara! Ke nevojë për një të re?</string>
     <string name="discover_pair_new_device_action">Çiftua pajisje të re</string>
     <string name="discover_device_speaker_desc">Altoparlanti i vetë i këtij telefoni. Volumet e tij zbatohen kur audio kthehet në telefon, p.sh. pasi pajisja juaj Bluetooth shkëputohet.</string>

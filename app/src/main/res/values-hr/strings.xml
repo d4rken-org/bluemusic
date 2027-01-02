@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth upravitelj glasnoće nema oglase i ne prodaje korisničke podatke (čak je i otvorenog koda). Vaša privatnost mi je važna.</string>
     <string name="onboarding_privacy_read_action">Pročitaj Pravila privatnosti</string>
     <string name="onboarding_privacy_action">Prihvati</string>
-    <string name="onboarding_rewrite_title">Prepisana aplikacija!</string>
-    <string name="onboarding_rewrite_message">Potpuno sam rekonstruirao Bluetooth upravitelj glasnoće od temelja zbog promjena Androida i Googleovih zahtjeva kako bi osigurao da aplikacija nastavi pouzdano raditi.</string>
-    <string name="onboarding_rewrite_features">Neke postavke uređaja mogu biti resetirane tijekom ovog ažuriranja. Molimo provjerite konfiguracije svojih uređaja.</string>
-    <string name="onboarding_rewrite_action">Nastavi</string>
     <string name="discover_all_devices_managed_msg">Svi vaši upareni uređaji su upravljani! Trebate novi?</string>
     <string name="discover_pair_new_device_action">Upari novi uređaj</string>
     <string name="discover_device_speaker_desc">Vlastiti zvučnik telefona. Njegove razine glasnoće primjenjuju se kada se zvuk prebaci natrag na telefon, npr. nakon što se vaš Bluetooth uređaj isključi.</string>

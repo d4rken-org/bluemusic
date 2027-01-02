@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Το Bluetooth Volume Manager δεν έχει διαφημίσεις και δεν πουλάει δεδομένα χρηστών (είναι μάλιστα ανοιχτού κώδικα). Το απόρρητό σας είναι σημαντικό για μένα.</string>
     <string name="onboarding_privacy_read_action">Διαβάστε την Πολιτική Απορρήτου</string>
     <string name="onboarding_privacy_action">Αποδέχομαι</string>
-    <string name="onboarding_rewrite_title">Εκσυγχρονισμένη Εφαρμογή</string>
-    <string name="onboarding_rewrite_message">Έπρεπε να ξαναγράψω την εφαρμογή για να συμβαδίσει με τις αλλαγές στο Android και τις απαιτήσεις της Google. Έχω εκσυγχρονίσει την εφαρμογή όπου είναι δυνατόν για να εξασφαλίσω ότι συνεχίζει να λειτουργεί αξιόπιστα.</string>
-    <string name="onboarding_rewrite_features">Κάποιες λειτουργίες άλλαξαν κατά την αναβάθμιση. Παρακαλώ ελέγξτε τις ρυθμίσεις των συσκευών σας για να διαβεβαιώσετε ότι είναι διαμορφωμένες σωστά.</string>
-    <string name="onboarding_rewrite_action">Συνέχεια</string>
     <string name="discover_all_devices_managed_msg">Όλες οι συζευγμένες συσκευές σας διαχειρίζονται ήδη! Χρειάζεστε κάποια καινούρια;</string>
     <string name="discover_pair_new_device_action">Σύζευξη νέας συσκευής</string>
     <string name="discover_device_speaker_desc">Το ηχείο του τηλεφώνου. Οι εντάσεις του εφαρμόζονται όταν ο ήχος επιστρέφει στο τηλέφωνο, π.χ. μετά την αποσύνδεση της συσκευής Bluetooth σας.</string>

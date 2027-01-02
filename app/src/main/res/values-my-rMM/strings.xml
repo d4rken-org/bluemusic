@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager တွင် ကြော်ငြာများ မပါဘဲ အသုံးပြုသူ ဒေတာကို မရောင်းချပါ (open-source ပင်ဖြစ်သည်)။ သင့်ကိုယ်ရေးအချက်အလက်ကို တန်ဖိုးထားပါသည်။</string>
     <string name="onboarding_privacy_read_action">ကိုယ်ရေးအချက်အလက် မူဝါဒ ဖတ်မည်</string>
     <string name="onboarding_privacy_action">လက်ခံသည်</string>
-    <string name="onboarding_rewrite_title">App ကို ခေတ်မီစေပြီ</string>
-    <string name="onboarding_rewrite_message">Android ပြောင်းလဲမှုများနှင့် Google လိုအပ်ချက်များနှင့် အညီ app ကို ဆက်လက် ထိရောက်စွာ အလုပ်လုပ်နိုင်ရန် ပြန်ရေးရမိသည်။ ဖြစ်နိုင်သမျှ ခေတ်မီအောင် ပြင်ဆင်ထားပါသည်။</string>
-    <string name="onboarding_rewrite_features">အပ်ဒိတ်တစ်လျှောက် အချို့ လုပ်ဆောင်ချက်များ ပြောင်းလဲသွားနိုင်သည်။ အရာအားလုံး မှန်ကန်စွာ သတ်မှတ်ထားကြောင်း ကိရိယာ ဆက်တင်များကို စစ်ဆေးပါ။</string>
-    <string name="onboarding_rewrite_action">ဆက်သွားမည်</string>
     <string name="discover_all_devices_managed_msg">ချိတ်ဆက်ထားသည့် ကိရိယာ အားလုံး စီမံပြီးပါပြီ! အသစ်တစ်ခု လိုပါသလား?</string>
     <string name="discover_pair_new_device_action">ကိရိယာ အသစ် တွဲချိတ်မည်</string>
     <string name="discover_device_speaker_desc">ဤဖုန်း၏ကိုယ်ပိုင်စပီကာ။ အသံသည် ဖုန်းသို့ပြန်ပြောင်းလဲသောအခါ ၎င်း၏အသံအတိုးအကျယ်များ အသုံးချထားသည်၊ ဥပမာ၊ သင်၏Bluetooth စက်ပစ္စည်း ချိတ်ဆက်မှုအဆုံးသတ်ပြီးနောက်။</string>

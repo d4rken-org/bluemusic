@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager няма реклами и не продава потребителски данни (дори е с отворен код). Поверителността ти е важна за мен.</string>
     <string name="onboarding_privacy_read_action">Прочети политиката за поверителност</string>
     <string name="onboarding_privacy_action">Приеми</string>
-    <string name="onboarding_rewrite_title">Приложението е обновено</string>
-    <string name="onboarding_rewrite_message">Трябваше да пренапиша приложението, за да следвам промените в Android и изискванията на Google. Модернизирах го там, където беше възможно, за да продължи да работи надеждно.</string>
-    <string name="onboarding_rewrite_features">Някои функции са се променили по време на актуализацията. Моля, провери настройките на устройствата си, за да се увериш, че всичко е конфигурирано правилно.</string>
-    <string name="onboarding_rewrite_action">Продължи</string>
     <string name="discover_all_devices_managed_msg">Всички сдвоени устройства се управляват! Нужно ли ти е ново?</string>
     <string name="discover_pair_new_device_action">Сдвои ново устройство</string>
     <string name="discover_device_speaker_desc">Собственият говорител на телефона. Неговите нива на звука се прилагат, когато аудиото се върне към телефона, напр. след като вашето Bluetooth устройство се развърже.</string>

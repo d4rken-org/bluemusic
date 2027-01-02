@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Pengelola Volume Bluetooth tidak memiliki iklan dan tidak menjual data pengguna (bahkan open-source). Privasi kamu penting bagi saya.</string>
     <string name="onboarding_privacy_read_action">Baca Kebijakan Privasi</string>
     <string name="onboarding_privacy_action">Terima</string>
-    <string name="onboarding_rewrite_title">Aplikasi Dirombak!</string>
-    <string name="onboarding_rewrite_message">Saya telah membangun ulang Pengelola Volume Bluetooth dari awal karena perubahan Android dan persyaratan Google untuk memastikan aplikasi terus bekerja dengan baik.</string>
-    <string name="onboarding_rewrite_features">Beberapa pengaturan perangkat mungkin telah direset selama pembaruan ini. Tolong periksa konfigurasi perangkatmu.</string>
-    <string name="onboarding_rewrite_action">Lanjutkan</string>
     <string name="discover_all_devices_managed_msg">Semua perangkat yang dipasangkan sudah dikelola! Butuh yang baru?</string>
     <string name="discover_pair_new_device_action">Pasangkan perangkat baru</string>
     <string name="discover_device_speaker_desc">Pelantang ponsel ini sendiri. Volume-nya diterapkan saat audio beralih kembali ke ponsel, misalnya setelah perangkat Bluetooth Anda terputus.</string>

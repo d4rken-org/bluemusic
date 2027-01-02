@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Helitugevuse Haldajal pole reklaame ega müü kasutajaandmeid (see on isegi avatud lähtekoodiga). Sinu privaatsus on mulle tähtis.</string>
     <string name="onboarding_privacy_read_action">Loe privaatsuspoliitikat</string>
     <string name="onboarding_privacy_action">Nõustu</string>
-    <string name="onboarding_rewrite_title">Rakendus uuendatud</string>
-    <string name="onboarding_rewrite_message">Pidin rakenduse Androidi muudatuste ja Google\'i nõuete tõttu täielikult ümber kirjutama, et tagada rakenduse usaldusväärne töötamine.</string>
-    <string name="onboarding_rewrite_features">Mõned seadme seaded võivad selle värskenduse käigus olla lähtestatud. Palun kontrolli oma seadmete konfiguratsioone.</string>
-    <string name="onboarding_rewrite_action">Jätka</string>
     <string name="discover_all_devices_managed_msg">Kõik sinu seotud seadmed on hallatud! Vajad uut?</string>
     <string name="discover_pair_new_device_action">Seo uus seade</string>
     <string name="discover_device_speaker_desc">Telefoni enda kõlar. Selle helitugevused rakendatakse, kui heli lülitub tagasi telefoni, nt pärast Bluetooth-seadme lahtiühendamist.</string>

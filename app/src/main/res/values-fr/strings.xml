@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Gestionnaire de volume Bluetooth n’a pas de publicités et ne vend pas les données des utilisateurs (c’est même open-source). Votre vie privée est importante pour moi.</string>
     <string name="onboarding_privacy_read_action">Lire la politique de confidentialité</string>
     <string name="onboarding_privacy_action">Accepter</string>
-    <string name="onboarding_rewrite_title">Appli modernisée</string>
-    <string name="onboarding_rewrite_message">J\'ai dû réécrire l\'application pour suivre les changements d\'Android et les exigences de Google. J\'ai modernisé l\'application là où c\'était possible pour garantir qu\'elle continue de fonctionner de manière fiable.</string>
-    <string name="onboarding_rewrite_features">Certaines fonctions ont changé pendant la mise à jour. Veuillez vérifier les paramètres de vos appareils pour vous assurer que tout est configuré correctement.</string>
-    <string name="onboarding_rewrite_action">Continuer</string>
     <string name="discover_all_devices_managed_msg">Tous vos appareils jumelés sont déjà gérés. Voulez-vous en jumeler un nouveau ?</string>
     <string name="discover_pair_new_device_action">Jumeler un nouvel appareil</string>
     <string name="discover_device_speaker_desc">Le haut-parleur propre de ce téléphone. Ses volumes sont appliqués lorsque l\'audio revient au téléphone, par exemple après la déconnexion de votre appareil Bluetooth.</string>

@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager 沒有廣告，也不會出售用戶數據（甚至是開源的）。你的私隱對我很重要。</string>
     <string name="onboarding_privacy_read_action">閱讀私隱政策</string>
     <string name="onboarding_privacy_action">接受</string>
-    <string name="onboarding_rewrite_title">應用已現代化</string>
-    <string name="onboarding_rewrite_message">我需要重寫應用以跟上 Android 變化和 Google 要求。我將應用在可能的情況下現代化，以確保它繼續可靠運行。</string>
-    <string name="onboarding_rewrite_features">更新期間部分功能已變更。請檢查你的裝置設定，確保一切都配置正確。</string>
-    <string name="onboarding_rewrite_action">繼續</string>
     <string name="discover_all_devices_managed_msg">你所有配對的裝置都已管理！需要新的？</string>
     <string name="discover_pair_new_device_action">配對新裝置</string>
     <string name="discover_device_speaker_desc">此手機本身的揚聲器。當音訊切換回手機時，其音量會被套用，例如在藍牙裝置斷開連線後。</string>

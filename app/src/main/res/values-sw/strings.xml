@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager haina matangazo na haiuzi data ya mtumiaji (hata ni chanzo huria). Faragha yako ni muhimu kwangu.</string>
     <string name="onboarding_privacy_read_action">Soma Sera ya Faragha</string>
     <string name="onboarding_privacy_action">Kubali</string>
-    <string name="onboarding_rewrite_title">Programu Imeboreshwa</string>
-    <string name="onboarding_rewrite_message">Nilipaswa kuandika upya programu ili kuendana na mabadiliko ya Android na mahitaji ya Google. Nimeboresha programu inapowezekana kuhakikisha inaendelea kufanya kazi kwa uaminifu.</string>
-    <string name="onboarding_rewrite_features">Baadhi ya vipengele vimebadilika wakati wa sasisho. Tafadhali angalia mipangilio ya kifaa chako kuhakikisha kila kitu kimesanidiwa vizuri.</string>
-    <string name="onboarding_rewrite_action">Endelea</string>
     <string name="discover_all_devices_managed_msg">Vifaa vyako vyote vilivyounganishwa vinadhibitiwa! Unahitaji kipya?</string>
     <string name="discover_pair_new_device_action">Unganisha kifaa kipya</string>
     <string name="discover_device_speaker_desc">Spikari ya simu yenyewe. Kiwango cha sauti chake kinatumika wakati sauti inaburudika kwa simu, kwa mfano baada ya kifaa chako cha Bluetooth kutengana.</string>

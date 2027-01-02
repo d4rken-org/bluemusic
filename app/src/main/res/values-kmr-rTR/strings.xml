@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager xwedî reklam nîne û daneyên bikarhêner nafiroşe (ew heta çavkaniya vekirî ye). Nepeniya we ji min re girîng e.</string>
     <string name="onboarding_privacy_read_action">Siyaseta Nepeniyê Bixwîne</string>
     <string name="onboarding_privacy_action">Qebûl bike</string>
-    <string name="onboarding_rewrite_title">Bername Nûve Bû</string>
-    <string name="onboarding_rewrite_message">Min neçar bû bernameyê ji nû ve binivîsim da ku bi guherînên Android û hewcedariyên Google re bimîne. Min bernameyê cihê ku gengaz bû nûve kir da ku ew bi awayekî pêbawer bixebite.</string>
-    <string name="onboarding_rewrite_features">Hin taybetmendî di dema nûvekirinê de guherîne. Ji kerema xwe mîhengên cîhaza xwe kontrol bikin da ku her tişt rast hatibe mîheng kirin.</string>
-    <string name="onboarding_rewrite_action">Berdewam bike</string>
     <string name="discover_all_devices_managed_msg">Hemû cîhazên weya hevbestekirî tên birêvebirin! Ji nûvekiyek hewce dike?</string>
     <string name="discover_pair_new_device_action">Cîhazekî nû hevbeste bike</string>
     <string name="discover_device_speaker_desc">Bipêjek xwe ya vê telefon. Helûskên wê dema deng vegerê telefon di sepandin, mînakî piştî ku amûra Bluetooth-a te veqetiya.</string>

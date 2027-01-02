@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager neturi reklamos ir neparduoda vartotojų duomenų (tai net atvirojo kodo programa). Jūsų privatumas man svarbus.</string>
     <string name="onboarding_privacy_read_action">Skaityti privatumo politiką</string>
     <string name="onboarding_privacy_action">Sutikti</string>
-    <string name="onboarding_rewrite_title">Programa modernizuota</string>
-    <string name="onboarding_rewrite_message">Teko perrašyti programą, kad ji atitiktų Android pokyčius ir Google reikalavimus. Modernizavau programą ten, kur buvo įmanoma, kad ji toliau veiktų patikimai.</string>
-    <string name="onboarding_rewrite_features">Kai kurios funkcijos pasikeitė atnaujinimo metu. Patikrinkite įrenginių nustatymus ir įsitikinkite, kad viskas sukonfigūruota teisingai.</string>
-    <string name="onboarding_rewrite_action">Tęsti</string>
     <string name="discover_all_devices_managed_msg">Visi suporuoti įrenginiai valdomi! Reikia naujo?</string>
     <string name="discover_pair_new_device_action">Suporuoti naują įrenginį</string>
     <string name="discover_device_speaker_desc">Jūsų telefono savasis garsiakalbis. Jo garsumai yra taikomi, kai garsas persijungia atgal į telefoną, pvz., po to, kai jūsų „Bluetooth“ įrenginys atsijungia.</string>

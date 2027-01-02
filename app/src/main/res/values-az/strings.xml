@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager-in heç bir reklamı yoxdur və istifadəçi məlumatlarını satmır (hətta açıq mənbəlidir). Məxfiliyiniz mənim üçün vacibdir.</string>
     <string name="onboarding_privacy_read_action">Məxfilik Siyasətini oxu</string>
     <string name="onboarding_privacy_action">Qəbul et</string>
-    <string name="onboarding_rewrite_title">Tətbiq yeniləndi</string>
-    <string name="onboarding_rewrite_message">Android dəyişiklikləri və Google tələblərinə uyğun olaraq tətbiqi yenidən yazmaq məcburiyyətində qaldım. Tətbiqin etibarlı işləməsini təmin etmək üçün mümkün olduğu qədər modernləşdirdim.</string>
-    <string name="onboarding_rewrite_features">Bu yeniləmə zamanı bəzi funksiyalar dəyişdi. Hər şeyin düzgün konfiqurasiya edildiyindən əmin olmaq üçün cihaz parametrlərinizi yoxlayın.</string>
-    <string name="onboarding_rewrite_action">Davam et</string>
     <string name="discover_all_devices_managed_msg">Bütün cütləşdirilmiş cihazlarınız idarə olunur! Yenisini əlavə etmək istəyirsiniz?</string>
     <string name="discover_pair_new_device_action">Yeni cihaz cütləşdir</string>
     <string name="discover_device_speaker_desc">Bu telefonun öz hoparlörü. Onun səs səviyyələri audio telefona qayıtdıqda tətbiq edilir, məsələn Bluetooth cihazınız ayırıldıqdan sonra.</string>

@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager жарнамаларды көрсөтпөйт жана колдонуучу маалыматтарын сатпайт (ал ачык кодду колдонот). Сиздин купуялыгыңыз мен үчүн маанилүү.</string>
     <string name="onboarding_privacy_read_action">Купуялык саясатын окуу</string>
     <string name="onboarding_privacy_action">Кабыл алуу</string>
-    <string name="onboarding_rewrite_title">Колдонмо жаңыртылды</string>
-    <string name="onboarding_rewrite_message">Android өзгөрүүлөрүнө жана Google талаптарына жооп берүү үчүн колдонмону кайра жазууга туура келди. Ишенимдүү иштешин камсыз кылуу үчүн мүмкүн болушунча колдонмону заманбапташтырдым.</string>
-    <string name="onboarding_rewrite_features">Жаңыртуу учурунда кээ бир функциялар өзгөрдү. Баардыгы туура конфигурацияланганын текшерүү үчүн түзмөктүн жөндөөлөрүн текшериңиз.</string>
-    <string name="onboarding_rewrite_action">Улантуу</string>
     <string name="discover_all_devices_managed_msg">Бардык жупташтырылган түзмөктөрүңүз башкарылууда! Жаңы бирин кошосузбу?</string>
     <string name="discover_pair_new_device_action">Жаңы түзмөктү жупташтыруу</string>
     <string name="discover_device_speaker_desc">Телефондун өзүнүн докладчы. Анын үндөрү аудио телефонго артка кайтканда колдонулат, мисалы Bluetooth түзмөгүңүз ажыратылгандан кийин.</string>

@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth skaļuma pārvaldniekam nav reklāmu un tas nepārdod lietotāju datus (tas pat ir atvērtā pirmkoda). Jūsu privātums man ir svarīgs.</string>
     <string name="onboarding_privacy_read_action">Lasīt privātuma politiku</string>
     <string name="onboarding_privacy_action">Pieņemt</string>
-    <string name="onboarding_rewrite_title">Lietotne modernizēta</string>
-    <string name="onboarding_rewrite_message">Man bija jāpārraksta lietotne, lai sekōtu līdzi Android izmaiņām un Google prasībām. Es esmu modernizējis lietotni, kur vien iespējams, lai nodrošinātu tAs uzticamu darbību.</string>
-    <string name="onboarding_rewrite_features">Dažas funkcijas tika maintas atjaunināšanas laikā. Lūdzu pārbaudiet ierīces iestatījumus, lai pārliecinātos, ka viss ir pareizi konfigurēts.</string>
-    <string name="onboarding_rewrite_action">Turpināt</string>
     <string name="discover_all_devices_managed_msg">Visas jūsu savienotās ierīces tiek pārvaldītas! Vajag jaunu?</string>
     <string name="discover_pair_new_device_action">Savienot jaunu ierīci</string>
     <string name="discover_device_speaker_desc">Tālruņa savs skaļrunis. Tā skaļumi tiek piemēroti, kad audio pārslēdzas atpakaļ uz tālruni, piemēram, pēc Bluetooth ierīces atvienošanas.</string>

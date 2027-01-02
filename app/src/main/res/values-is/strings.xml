@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager inniheldur engar auglýsingar og selur ekki notendagögn (það er einnig opinn hugbúnaður). Persónuvernd þín skiptir mig máli.</string>
     <string name="onboarding_privacy_read_action">Lesa persónuverndarstefnu</string>
     <string name="onboarding_privacy_action">Samþykkja</string>
-    <string name="onboarding_rewrite_title">Forritið nýjað</string>
-    <string name="onboarding_rewrite_message">Ég þurfti að endurskrifa forritið til að fylgja breytingum á Android og kröfum Google. Ég hef nútímavætt forritið þar sem mögulegt er til að tryggja að það haldi áfram að virka áreiðanlega.</string>
-    <string name="onboarding_rewrite_features">Sumir eiginleikar hafa breyst við uppfærsluna. Vinsamlegast athugaðu stillingar tækisins til að tryggja að allt sé rétt stillt.</string>
-    <string name="onboarding_rewrite_action">Halda áfram</string>
     <string name="discover_all_devices_managed_msg">Öll pöruð tæki þín eru stýrð! Þarftu nýtt?</string>
     <string name="discover_pair_new_device_action">Para nýtt tæki</string>
     <string name="discover_device_speaker_desc">Eigin hátalari þessa sími. Hljóðstyrk hans er notaður þegar hljóð skiptir aftur til símans, t.d. eftir að Bluetooth tækinu þínu er aftengst.</string>

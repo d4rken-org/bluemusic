@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager no tiene publicidad y no vende datos de usuarios (incluso es de código abierto). Tu privacidad es importante para mí.</string>
     <string name="onboarding_privacy_read_action">Leer política de privacidad</string>
     <string name="onboarding_privacy_action">Aceptar</string>
-    <string name="onboarding_rewrite_title">App modernizada</string>
-    <string name="onboarding_rewrite_message">Tuve que reescribir la app para mantenerme al día con los cambios de Android y los requisitos de Google. He modernizado la app donde fue posible para garantizar que siga funcionando de manera confiable.</string>
-    <string name="onboarding_rewrite_features">Algunas funciones cambiaron durante la actualización. Por favor revisa la configuración de tu dispositivo para asegurarte de que todo esté configurado correctamente.</string>
-    <string name="onboarding_rewrite_action">Continuar</string>
     <string name="discover_all_devices_managed_msg">¡Todos tus dispositivos emparejados están gestionados! ¿Necesitas uno nuevo?</string>
     <string name="discover_pair_new_device_action">Emparejar nuevo dispositivo</string>
     <string name="discover_device_speaker_desc">El altavoz propio del teléfono. Sus volúmenes se aplican cuando el audio vuelve al teléfono, por ejemplo, después de que se desconecte tu dispositivo Bluetooth.</string>
