@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Φόρτωση…</string>
     <string name="general_configure_action">Διαμόρφωση</string>
     <string name="battery_optimization_hint_title">Βελτιστοποίηση μπαταρίας</string>
-    <string name="battery_optimization_hint_message">Οι βελτιστοποιήσεις μπαταρίας είναι ενεργοποιημένες και μπορεί να εμποδίσουν την κανονική λειτουργία. Σκεφτείτε να τις απενεργοποιήσετε.</string>
     <string name="battery_optimization_fix_action">Απενεργοποίηση βελτιστοποιήσεων</string>
     <string name="android10_applaunch_hint_title">Άδεια εμφάνισης πάνω από εφαρμογές</string>
     <string name="android10_applaunch_hint_message">Android 10+ χρειάζεται ειδική άδεια για να ενεργοποιήσει εφαρμογές, να εμφανίσει την αρχική οθόνη ή να ενεργοποιήσει την οθόνη από το παρασκήνιο κατά τη σύνδεση. Χορήγησε την άδεια \"Εμφάνιση πάνω από άλλες εφαρμογές\".</string>

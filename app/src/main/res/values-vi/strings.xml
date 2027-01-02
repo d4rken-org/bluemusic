@@ -312,7 +312,6 @@ TheNothingGuy</string>
     <string name="general_progress_loading">Đang tải…</string>
     <string name="general_configure_action">Cấu hình</string>
     <string name="battery_optimization_hint_title">Tối ưu hóa pin</string>
-    <string name="battery_optimization_hint_message">Tối ưu hóa pin đang bật và có thể ngăn cản hoạt động bình thường. Hãy cân nhắc tắt chúng.</string>
     <string name="battery_optimization_fix_action">Tắt tối ưu hóa</string>
     <string name="android10_applaunch_hint_title">Quyền hiển thị trên ứng dụng khác</string>
     <string name="android10_applaunch_hint_message">Android 10+ cần một quyền đặc biệt để khởi chạy ứng dụng, hiển thị màn hình chính hoặc đánh thức màn hình từ nền khi kết nối. Cấp quyền \"Hiển thị trên ứng dụng khác\".</string>

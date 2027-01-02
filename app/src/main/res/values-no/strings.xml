@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Laster…</string>
     <string name="general_configure_action">Konfigurer</string>
     <string name="battery_optimization_hint_title">Batterioptimalisering</string>
-    <string name="battery_optimization_hint_message">Batterioptimaliseringer er aktivert og kan forhindre riktig drift. Vurder å deaktivere dem.</string>
     <string name="battery_optimization_fix_action">Deaktiver optimaliseringer</string>
     <string name="android10_applaunch_hint_title">Tillatelse for å vise over apper</string>
     <string name="android10_applaunch_hint_message">Android 10+ trenger en spesiell tillatelse for å starte apper, vise startskjermen eller vekke skjermen fra bakgrunnen når en enhet kobles til. Gi tillatelsen \"Vis over andre apper\".</string>

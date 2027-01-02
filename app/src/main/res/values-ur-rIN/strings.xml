@@ -314,7 +314,6 @@
     <string name="general_progress_loading">لوڈ ہو رہا ہے…</string>
     <string name="general_configure_action">ترتیب دیں</string>
     <string name="battery_optimization_hint_title">بیٹری آپٹیمائزیشن</string>
-    <string name="battery_optimization_hint_message">بیٹری آپٹیمائزیشنز فعال ہیں اور صحیح کام کاج روک سکتی ہیں۔ انہیں بند کرنے کی کوشش کریں۔</string>
     <string name="battery_optimization_fix_action">آپٹیمائزیشنز بند کریں</string>
     <string name="android10_applaunch_hint_title">ایپس پر ڈسپلے کی اجازت</string>
     <string name="android10_applaunch_hint_message">Android 10+ کو ایپس شروع کرنے، ہوم اسکرین دکھانے، یا پس منظر سے منسلک ہونے پر اسکرین کو جگا کرنے کے لیے ایک خصوصی اجازت کی ضرورت ہے۔ \"دوسری ایپلیکیشنوں پر ڈسپلے\" کی اجازت دیں۔</string>

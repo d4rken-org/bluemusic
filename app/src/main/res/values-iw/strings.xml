@@ -318,7 +318,6 @@
     <string name="general_progress_loading">טוען…</string>
     <string name="general_configure_action">הגדר</string>
     <string name="battery_optimization_hint_title">אימוץ סוללה</string>
-    <string name="battery_optimization_hint_message">אימוצי סוללה מופעלים ועלולים למנוע פעילות תקינה. שקלו להשביתם.</string>
     <string name="battery_optimization_fix_action">השבת אימוצים</string>
     <string name="android10_applaunch_hint_title">הרשאת הצגה מעל אפליקציות</string>
     <string name="android10_applaunch_hint_message">Android 10 ומעלה דורש הרשאה מיוחדת כדי להפעיל אפליקציות, להציג את מסך הבית או להעיר את המסך מהרקע בעת התחברות. הענק את הרשאת \"הצגה מעל אפליקציות אחרות\".</string>

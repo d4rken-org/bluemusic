@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Kargatzen…</string>
     <string name="general_configure_action">Konfiguratu</string>
     <string name="battery_optimization_hint_title">Bateria optimizazioa</string>
-    <string name="battery_optimization_hint_message">Bateria optimizazioak gaituta daude eta funtzionamendu egokia eragotzi dezakete. Kontuan hartu desgaitzea.</string>
     <string name="battery_optimization_fix_action">Desgaitu optimizazioak</string>
     <string name="android10_applaunch_hint_title">Beste aplikazioen gainean bistaratzea baimena</string>
     <string name="android10_applaunch_hint_message">Android 10+ bertsioak baimena berezian behar du aplikazioak abiarazteko, hasierako pantaila erakusteko edo pantaila esnatzeko atzeko planoan konektatzearen ondoren. Eman \"Beste aplikazioen gainean bistaratzea\" baimena.</string>

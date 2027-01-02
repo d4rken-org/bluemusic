@@ -314,7 +314,6 @@
     <string name="general_progress_loading">පූරණය කරමින්…</string>
     <string name="general_configure_action">ව්‍යවස්ථාපනය</string>
     <string name="battery_optimization_hint_title">බැටරි ප්‍රශස්තකරණය</string>
-    <string name="battery_optimization_hint_message">බැටරි ප්‍රශස්තකරණ සබල කර ඇති අතර නිසි ක්‍රියාකාරිත්වය වළක්වා ගත හැකිය. ඒවා අක්‍රිය කිරීම සලකා බලන්න.</string>
     <string name="battery_optimization_fix_action">ප්‍රශස්තකරණ අක්‍රිය කරන්න</string>
     <string name="android10_applaunch_hint_title">යෙදුම් වලට වඩා පෙන්වන්න අවසරය</string>
     <string name="android10_applaunch_hint_message">Android 10+ ට යෙදුම් ආරම්භ කිරීම, මුල් තිරය පෙන්වීම, හෝ සංයොගයේදී පසුබිම මිට තිරය ජාග්‍රත් කිරීම සඳහා විශේෂ අවසරයක් අවශ්‍ය වේ. \"අනෙකුත් යෙදුම්ට වඩා ඉහළින් ප්‍රදර්ශනය\" අවසරය ලබා දෙන්න.</string>

@@ -310,7 +310,6 @@
     <string name="general_progress_loading">読み込み中…</string>
     <string name="general_configure_action">設定</string>
     <string name="battery_optimization_hint_title">バッテリー最適化</string>
-    <string name="battery_optimization_hint_message">バッテリー最適化が有効になっており、正常な動作を妨げる可能性があります。無効にすることを検討してください。</string>
     <string name="battery_optimization_fix_action">最適化を無効にする</string>
     <string name="android10_applaunch_hint_title">他のアプリの上に重ねて表示権限</string>
     <string name="android10_applaunch_hint_message">Android 10以降では、バックグラウンドからアプリを起動したり、ホーム画面を表示したり、画面をオンにするために特別な権限が必要です。「他のアプリの上に重ねて表示」権限を付与してください。</string>

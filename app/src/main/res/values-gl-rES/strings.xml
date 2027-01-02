@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Cargando…</string>
     <string name="general_configure_action">Configurar</string>
     <string name="battery_optimization_hint_title">Optimización da batería</string>
-    <string name="battery_optimization_hint_message">As optimizacións da batería están activadas e poden impedir o correcto funcionamento. Considera desactivalas.</string>
     <string name="battery_optimization_fix_action">Desactivar optimizacións</string>
     <string name="android10_applaunch_hint_title">Permiso para mostrar sobre outras aplicacións</string>
     <string name="android10_applaunch_hint_message">Android 10+ necesita un permiso especial para executar aplicacións, mostrar a pantalla principal ou espertar a pantalla desde segundo plano ao conectar un dispositivo. Concede o permiso \"Mostrar sobre outras aplicacións\".</string>

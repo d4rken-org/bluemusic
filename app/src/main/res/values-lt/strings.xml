@@ -322,7 +322,6 @@
     <string name="general_progress_loading">Įkeliama…</string>
     <string name="general_configure_action">Konfigūruoti</string>
     <string name="battery_optimization_hint_title">Baterijos optimizavimas</string>
-    <string name="battery_optimization_hint_message">Baterijos optimizavimas įjungtas ir gali trukdyti tinkamam veikimui. Apsvarstykite galimybę jį išjungti.</string>
     <string name="battery_optimization_fix_action">Išjungti optimizavimą</string>
     <string name="android10_applaunch_hint_title">Rodyti virš kitų programų leidimas</string>
     <string name="android10_applaunch_hint_message">Android 10+ reikalingas specialus leidimas paleisti programas, parodyti pagrindinį ekraną arba pažadinti ekraną iš fono, kai prijungiamas įrenginys. Suteikite „Rodyti virš kitų programų“ leidimą.</string>

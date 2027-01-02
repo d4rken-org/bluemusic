@@ -314,7 +314,6 @@
     <string name="general_progress_loading">লোড হচ্ছে…</string>
     <string name="general_configure_action">কনফিগার</string>
     <string name="battery_optimization_hint_title">ব্যাটারি অপ্টিমাইজেশন</string>
-    <string name="battery_optimization_hint_message">ব্যাটারি অপ্টিমাইজেশন সক্রিয় এবং সঠিক কার্যশীলতা বিঘ্নিত করতে পারে। নিষ্ক্রিয় করার কথা ভাবুন।</string>
     <string name="battery_optimization_fix_action">অপ্টিমাইজেশন নিষ্ক্রিয়</string>
     <string name="android10_applaunch_hint_title">অ্যাপের উপর প্রদর্শন অনুমতি</string>
     <string name="android10_applaunch_hint_message">Android 10+ এর জন্য অ্যাপ চালু করতে, হোম স্ক্রিন প্রদর্শন করতে বা পটভূমি থেকে স্ক্রিন জেগে তুলতে একটি বিশেষ অনুমতির প্রয়োজন। \"অন্যান্য অ্যাপের উপর প্রদর্শন\" অনুমতি প্রদান করুন।</string>

@@ -318,7 +318,6 @@
     <string name="general_progress_loading">Учитавање…</string>
     <string name="general_configure_action">Подеси</string>
     <string name="battery_optimization_hint_title">Оптимизација батерије</string>
-    <string name="battery_optimization_hint_message">Оптимизација батерије је омогућена и може спречити исправан рад. Размотри искључивање.</string>
     <string name="battery_optimization_fix_action">Онемогући оптимизације</string>
     <string name="android10_applaunch_hint_title">Дозвола за приказ преко апликација</string>
     <string name="android10_applaunch_hint_message">Андроид 10+ захтева посебну дозволу да би лансирао апликације, приказао почетни екран или пробудио екран из позадине при повезивању. Дајте дозволу „Приказ преко других апликација“.</string>

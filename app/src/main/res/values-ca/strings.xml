@@ -314,7 +314,6 @@
     <string name="general_progress_loading">S\'està carregant</string>
     <string name="general_configure_action">Configura</string>
     <string name="battery_optimization_hint_title">Optimització de la bateria</string>
-    <string name="battery_optimization_hint_message">Les optimitzacions de la bateria estan activades i poden impedir el funcionament correcte. Considera desactivar-les.</string>
     <string name="battery_optimization_fix_action">Desactiva les optimitzacions</string>
     <string name="android10_applaunch_hint_title">Permís de mostrar sobre altres aplicacions</string>
     <string name="android10_applaunch_hint_message">Android 10+ necessita un permís especial per llançar aplicacions, mostrar la pantalla d\'inici o despertar la pantalla des de segon pla quan es connecta un dispositiu. Concedeix el permís «Mostrar sobre altres aplicacions».</string>

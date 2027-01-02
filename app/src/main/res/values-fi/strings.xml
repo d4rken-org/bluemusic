@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Ladataan…</string>
     <string name="general_configure_action">Määritä</string>
     <string name="battery_optimization_hint_title">Akun optimointi</string>
-    <string name="battery_optimization_hint_message">Akun optimointi on käytössä ja saattaa estää oikean toiminnan. Harkitse niiden poistamista käytöstä.</string>
     <string name="battery_optimization_fix_action">Poista optimointi käytöstä</string>
     <string name="android10_applaunch_hint_title">Näyttö muiden sovellusten päällä -oikeus</string>
     <string name="android10_applaunch_hint_message">Android 10+ vaatii erityisen oikeuden sovellusten käynnistämiseen, kotinäytön näyttämiseen tai näytön herättämiseen taustalla yhteyden muodostuessa. Myönnä \"Näyttö muiden sovellusten päällä\" -oikeus.</string>

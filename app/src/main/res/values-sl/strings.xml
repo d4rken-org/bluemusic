@@ -322,7 +322,6 @@
     <string name="general_progress_loading">Nalaganje…</string>
     <string name="general_configure_action">Konfiguriraj</string>
     <string name="battery_optimization_hint_title">Optimizacija baterije</string>
-    <string name="battery_optimization_hint_message">Optimizacije baterije so omogočene in lahko preprečijo pravilno delovanje. Razmislite o njihovem onemogočanju.</string>
     <string name="battery_optimization_fix_action">Onemogoči optimizacije</string>
     <string name="android10_applaunch_hint_title">Dovoljenje za prikaz nad drugimi aplikacijami</string>
     <string name="android10_applaunch_hint_message">Android 10+ potrebuje posebno dovoljenje za zagon aplikacij, prikaz domačega zaslona ali prebujanje zaslona iz ozadja pri povezavi. Odobrite »Prikaz nad drugimi aplikacijami«.</string>

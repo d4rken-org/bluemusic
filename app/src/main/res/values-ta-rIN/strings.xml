@@ -314,7 +314,6 @@
     <string name="general_progress_loading">ஏற்றுகிறது…</string>
     <string name="general_configure_action">கட்டமை</string>
     <string name="battery_optimization_hint_title">பட்டரி மேம்பாடு</string>
-    <string name="battery_optimization_hint_message">பட்டரி மேம்பாடுகள் இயக்கப்பட்டுள்ளன மற்றும் சரியான இயக்கத்தைத் தடுக்கலாம். அவற்றை குறைக்கலாம்.</string>
     <string name="battery_optimization_fix_action">மேம்பாடுகளை குறைக்கு</string>
     <string name="android10_applaunch_hint_title">மற்ற ஆப்ஸ் மீது காண்பி அனுமதி</string>
     <string name="android10_applaunch_hint_message">Android 10+ ஆப்ஸ்களை தொடங்க, முகப்பு திரையைக் காட்ட, அல்லது பின்னணியிலிருந்து திரையை விழிக்க ஒரு சிறப்பு அனுமதி தேவை. \"மற்ற ஆப்ஸ் மீது காண்பி\" அனுமதியை வழங்கவும்.</string>

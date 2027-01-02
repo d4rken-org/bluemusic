@@ -310,7 +310,6 @@
     <string name="general_progress_loading">正在載入…</string>
     <string name="general_configure_action">設定</string>
     <string name="battery_optimization_hint_title">電池游淡優化</string>
-    <string name="battery_optimization_hint_message">電池游淡優化已啟用，可能影響正常運作。請考慮關閉。</string>
     <string name="battery_optimization_fix_action">關閉游淡優化</string>
     <string name="android10_applaunch_hint_title">在其他應用程式上層顯示權限</string>
     <string name="android10_applaunch_hint_message">Android 10 以上版本需要特殊權限才能啟動應用程式、顯示首頁或在背景連接時喚醒螢幕。請授予「在其他應用程式上層顯示」權限。</string>

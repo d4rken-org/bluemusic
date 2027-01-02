@@ -314,7 +314,6 @@
     <string name="general_progress_loading">लोड हो रहा है…</string>
     <string name="general_configure_action">कॉन्फिगर</string>
     <string name="battery_optimization_hint_title">बैटरी ओप्टिमाइजेशन</string>
-    <string name="battery_optimization_hint_message">बैटरी ओप्टिमाइजेशन सक्षम हैं और सही ऑपरेशन को रोक सकते हैं। इन्हें अक्षम करने पर विचार करें।</string>
     <string name="battery_optimization_fix_action">ओप्टिमाइजेशन अक्षम करें</string>
     <string name="android10_applaunch_hint_title">ऐप्स पर प्रदर्शित करने की अनुमति</string>
     <string name="android10_applaunch_hint_message">Android 10+ को ऐप्स लॉन्च करने, होम स्क्रीन दिखाने, या बैकग्राउंड से स्क्रीन जागृत करने के लिए एक विशेष अनुमति की आवश्यकता है। \"अन्य ऐप्स पर प्रदर्शित करें\" अनुमति दें।</string>

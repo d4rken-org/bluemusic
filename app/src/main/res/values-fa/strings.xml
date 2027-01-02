@@ -314,7 +314,6 @@
     <string name="general_progress_loading">بارگذاری…</string>
     <string name="general_configure_action">پیکربندی</string>
     <string name="battery_optimization_hint_title">بهینه‌سازی باتری</string>
-    <string name="battery_optimization_hint_message">بهینه‌سازی باتری فعال است و ممکن است عملکرد صحیح را مختل کند. غیرفعال کردن آن را بررسی کنید.</string>
     <string name="battery_optimization_fix_action">غیرفعال‌سازی بهینه‌سازی‌ها</string>
     <string name="android10_applaunch_hint_title">اجازه نمایش روی برنامه‌های دیگر</string>
     <string name="android10_applaunch_hint_message">اندروید ۱۰ به بعد نیاز به اجازه خاصی دارد تا برنامه‌ها را اجرا کند، صفحه‌ی خانه را نمایش دهد، یا صفحه را از پس‌زمینه بیدار کند هنگام اتصال. اجازه «نمایش روی برنامه‌های دیگر» را بدهید.</string>

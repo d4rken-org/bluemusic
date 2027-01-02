@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Naglo-load…</string>
     <string name="general_configure_action">I-configure</string>
     <string name="battery_optimization_hint_title">Pag-optimize ng baterya</string>
-    <string name="battery_optimization_hint_message">Naka-enable ang battery optimizations at maaaring pumigil sa tamang pagpapatakbo. Pag-isipang i-disable ang mga ito.</string>
     <string name="battery_optimization_fix_action">I-disable ang optimizations</string>
     <string name="android10_applaunch_hint_title">Pahintulot na ipakita sa ibabaw ng ibang apps</string>
     <string name="android10_applaunch_hint_message">Ang Android 10+ ay nangangailangan ng espesyal na pahintulot upang ilunsad ang mga app, ipakita ang home screen, o gisingin ang screen mula sa background kapag kumonekta. Ibigay ang pahintulot na \"Ipakita sa ibabaw ng ibang apps\".</string>

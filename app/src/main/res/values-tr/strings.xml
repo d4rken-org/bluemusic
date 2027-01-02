@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Yükleniyor…</string>
     <string name="general_configure_action">Yapılandır</string>
     <string name="battery_optimization_hint_title">Pil optimizasyonu</string>
-    <string name="battery_optimization_hint_message">Pil optimizasyonları etkin ve düzgün çalışmayı engelleyebilir. Bunları devre dışı bırakmayı düşün.</string>
     <string name="battery_optimization_fix_action">Optimizasyonları devre dışı bırak</string>
     <string name="android10_applaunch_hint_title">Diğer uygulamaların üzerinde göster izni</string>
     <string name="android10_applaunch_hint_message">Android 10+ uygulamaları başlatmak, ana ekranı göstermek veya arka planda ekranı uyandırmak için özel bir izin gerektirir. \"Diğer uygulamaların üzerinde göster\" iznini ver.</string>

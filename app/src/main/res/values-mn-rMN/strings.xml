@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Ачаалж байна…</string>
     <string name="general_configure_action">Тохируулах</string>
     <string name="battery_optimization_hint_title">Батарейн оптимчлал</string>
-    <string name="battery_optimization_hint_message">Батарейн оптимчлал идэвхүүлсэн бөгөөд зөв үйлажиллагахаас сэргийлж болно. Тэдгээгийг унтраахыг анхаарай.</string>
     <string name="battery_optimization_fix_action">Оптимчлалалтыг унтраах</string>
     <string name="android10_applaunch_hint_title">Бусад аппын дээр харуулах зөвшөөрөл</string>
     <string name="android10_applaunch_hint_message">Android 10+ нь апп нээх, үндсэн дэлгэцийг харуулах, эсвэл холбогдоход дэвсгэрээс дэлгэцийг сэрээхийн тулд тусгай зөвшөөрөл шаарддаг. \"Бусад аппын дээр харуулах\" зөвшөөрлийг өгнө үү.</string>

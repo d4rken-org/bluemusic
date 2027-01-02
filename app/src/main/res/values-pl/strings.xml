@@ -323,7 +323,6 @@ Karol Szastok (K4r0lSz);</string>
     <string name="general_progress_loading">Ładowanie…</string>
     <string name="general_configure_action">Konfiguruj</string>
     <string name="battery_optimization_hint_title">Optymalizacja baterii</string>
-    <string name="battery_optimization_hint_message">Optymalizacje baterii są włączone i mogą przeszkódzić w prawidłowym działaniu. Rozważ ich wyłączenie.</string>
     <string name="battery_optimization_fix_action">Wyłącz optymalizacje</string>
     <string name="android10_applaunch_hint_title">Uprawnienie do wyświetlania nad aplikacjami</string>
     <string name="android10_applaunch_hint_message">Android 10+ wymaga specjalnego uprawnienia do uruchamiania aplikacji, wyświetlania ekranu głównego lub włączania ekranu z tła po podłączeniu. Udziel uprawnienia „Wyświetlanie nad innymi aplikacjami”.</string>

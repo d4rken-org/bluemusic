@@ -310,7 +310,6 @@
     <string name="general_progress_loading">တင်နေပါသည်…</string>
     <string name="general_configure_action">ပြင်ဆင်မည်</string>
     <string name="battery_optimization_hint_title">ဘက်ထရီ ပိုမိုကောင်းမွန်အောင် ပြုလုပ်ခြင်း</string>
-    <string name="battery_optimization_hint_message">ဘက်ထရီ ပိုမိုကောင်းမွန်အောင် ပြုလုပ်ခြင်း ဖွင့်ထားပြီး မှန်ကန်သော လုပ်ဆောင်မှုကို တားဆီးနိုင်သည်။ ပိတ်ရန် စဉ်းစားပါ။</string>
     <string name="battery_optimization_fix_action">ပိုမိုကောင်းမွန်အောင် ပြုလုပ်ခြင်း ပိတ်မည်</string>
     <string name="android10_applaunch_hint_title">အခြားအက်ပ်များအပေါ်တွင်ပြသခွင့်ပြုချက်</string>
     <string name="android10_applaunch_hint_message">Android 10+ တွင်အက်ပ်များစတင်ခြင်း၊ပင်မမျက်နှာပြင်ကိုပြသခြင်းသို့မဟုတ်ချိတ်ဆက်စဉ်နောက်ခံမှမျက်နှာပြင်နိုးထားစေရန်အတွက်အထူးခွင့်ပြုချက်လိုအပ်သည်။ \"အခြားအက်ပ်များအပေါ်တွင်ပြသခွင့်ပြုချက်\" ကိုပေးအပ်ပါ။</string>

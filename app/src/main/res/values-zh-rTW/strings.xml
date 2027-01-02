@@ -310,7 +310,6 @@
     <string name="general_progress_loading">正在載入…</string>
     <string name="general_configure_action">設定</string>
     <string name="battery_optimization_hint_title">電池最佳化</string>
-    <string name="battery_optimization_hint_message">電池最佳化已啟用，可能會影響正常運作。請考慮停用它們。</string>
     <string name="battery_optimization_fix_action">停用最佳化</string>
     <string name="android10_applaunch_hint_title">顯示在應用程式上層的權限</string>
     <string name="android10_applaunch_hint_message">Android 10 以上版本需要特殊權限才能啟動應用程式、顯示主畫面或在背景連線時喚醒螢幕。請授予「顯示在其他應用程式上層」權限。</string>

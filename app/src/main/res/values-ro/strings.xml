@@ -318,7 +318,6 @@
     <string name="general_progress_loading">Se încarcă…</string>
     <string name="general_configure_action">Configurează</string>
     <string name="battery_optimization_hint_title">Optimizarea bateriei</string>
-    <string name="battery_optimization_hint_message">Optimizările de baterie sunt activate și pot preveni funcționarea corectă. Ia în considerare dezactivarea lor.</string>
     <string name="battery_optimization_fix_action">Dezactivează optimizările</string>
     <string name="android10_applaunch_hint_title">Permisiunea Afișare peste alte aplicații</string>
     <string name="android10_applaunch_hint_message">Android 10+ necesită o permisiune specială pentru a lansa aplicații, a arăta ecranul de start sau a trezi ecranul din fundal când se conectează un dispozitiv. Acordă permisiunea \"Afișare peste alte aplicații\".</string>

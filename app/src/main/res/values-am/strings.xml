@@ -314,7 +314,6 @@
     <string name="general_progress_loading">መጫን…</string>
     <string name="general_configure_action">አድርግ</string>
     <string name="battery_optimization_hint_title">የደም ያሌዅ አመ፥ት</string>
-    <string name="battery_optimization_hint_message">የደም ያሌዅ አመ፥ቶች ተፈንንዎል፥ ጀነታ ስራት እንዲያደርኑ እይዻይ።</string>
     <string name="battery_optimization_fix_action">አመ፥ት አታካል</string>
     <string name="android10_applaunch_hint_title">መተግበሪያ ላይ ጣቢያ ማሳያ ፍቃድ</string>
     <string name="android10_applaunch_hint_message">አንድሮይድ 10+ ወይም በላይ መተግበሪያ ለጀመር፣ መነሻ ስክሪን ለማሳየት፣ ወይም ተገናኙ በሚሆንበት ጊዜ ስክሪን ከስርዓተ ኃላፍ ለመነቅስ ልዩ ፍቃድ ይፈልጋል። \"መተግበሪያ ላይ ጣቢያ ማሳያ\" ፍቃድ ይስጡ።</string>

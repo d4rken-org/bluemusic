@@ -314,7 +314,6 @@
     <string name="general_progress_loading">Indlæser…</string>
     <string name="general_configure_action">Konfigurer</string>
     <string name="battery_optimization_hint_title">Batteri-optimering</string>
-    <string name="battery_optimization_hint_message">Batteri-optimering er aktiveret og kan forhindre korrekt drift. Overvej at deaktivere dem.</string>
     <string name="battery_optimization_fix_action">Deaktiver optimeringer</string>
     <string name="android10_applaunch_hint_title">Tilladelsen \"Vises over andre apps\"</string>
     <string name="android10_applaunch_hint_message">Android 10+ kræver en særlig tilladelse til at starte apps, vise startskærmen eller vække skærmen fra baggrunden, når en enhed forbindes. Giv tilladelsen \"Vises over andre apps\".</string>
