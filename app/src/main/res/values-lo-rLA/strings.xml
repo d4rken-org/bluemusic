@@ -299,7 +299,6 @@
     <string name="message_copied_to_clipboard">ຄັດລອກໄ1ປ່ clipboard ໄ1ລ້ວ</string>
     <string name="action_dismiss">ປະຕິເສດ</string>
     <string name="label_bluetooth_settings">ການຕັ້ງຄ່າ Bluetooth</string>
-    <string name="managed_devices_empty_message">ບໍ່ມີອຸປະກອນ Bluetooth ຖືກຕັ້ງຄ່າ.\nກດປົ່ມ + ໄ0ພື່ອໄ0ພີ່ມອຸປະກອນໄ1ລກຂອງທ່ານ.</string>
     <string name="label_pro_feature">ຟີໄ0ຈີພຣີໄ0ມີຍມ</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="other">ໄ0ວີຊັນຟຣີ: %1$d ໄ3ນ %2$d ອຸປະກອນ</item>
@@ -317,7 +316,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ ຕ້ອງການການອະນຸຍາດພິເສດເພື່ອເປີດແອັບ ສະແດງໜ້າຈໍຫຼັກ ຫຼືປຸກໜ້າຈໍຈາກພື້ນຫຼັງເມື່ອເຊື່ອມຕໍ່. ໃຫ້ການອະນຸຍາດ \"ສະແດງຜົນຢູ່ຕໍ່ໜ້າແອັບອື່ນໆ\".</string>
     <string name="android10_applaunch_oem_hint">ຜູ້ຜະລິດບາງລາຍຕ້ອງການສິດອະນຸຍາດເພີ່ມເຕີມນອກເໜືອຈາກອັນນີ້. ຖ້າຍັງໃຊ້ບໍ່ໄດ້ຫຼັງຈາກອະນຸຍາດແລ້ວ, ໃຫ້ຊອກຫາການຕັ້ງຄ່າປັອບອັບພື້ນຫຼັງ ຫຼື ການເປີດແອັບພື້ນຫຼັງໃນສິດອະນຸຍາດແອັບຂອງໂທລະສັບເຈົ້າ.</string>
     <string name="notification_permission_hint_title">ສິດທິ່ການແຈ້ງ</string>
-    <string name="notification_permission_hint_message">ມອບສິດທິ່ການແຈ້ງເພື່ອເຫັນການອັບເດດສະຖານະເມື່ອປັບລະດັບສຽງ.</string>
     <string name="dnd_access_hint_title">ການເຂົ້າເຖິງ Do Not Disturb</string>
     <string name="dnd_access_hint_message">ໂດຍບໍ່ມີການເຂົ້າເຖິງ Do Not Disturb, ການຕັ້ງຄ່າສຽງໂທລະສັບ, ການແຈ້ງເຕືອນ ແລະ ໂໝດ DND ບໍ່ສາມາດໃຊ້ໄດ້ເມື່ອອຸປະກອນຂອງທ່ານເຊື່ອມຕໍ່.</string>
     <string name="dnd_access_fix_action">ໃຫ້ການເຂົ້າເຖິງ</string>
@@ -327,7 +325,6 @@
     <string name="review_app_body">ທ່ານຈະໃຫ້ຄຳເຫັນໃຫ້ BVM ບໍ? ❤️</string>
     <string name="review_app_review_action">ຄຳເຫັນ</string>
     <string name="review_app_dismiss_action">ບາງທີພາຍຫຼັງ</string>
-    <string name="label_no_devices_title">ບໍ່ມີອຸປະກອນ</string>
     <string name="bluemusic_mascot_description">ໄອຄອນແອັບ</string>
     <string name="devices_app_selection_title">ໄ0ລືອກໄ1ອັບ</string>
     <string name="devices_app_selection_search_hint">ຄ້ນຫາໄ1ອັບ...</string>

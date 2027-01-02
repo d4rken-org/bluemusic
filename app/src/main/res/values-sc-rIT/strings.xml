@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Copiàdu in su clipboard</string>
     <string name="action_dismiss">Iscarta</string>
     <string name="label_bluetooth_settings">Impostatziones Bluetooth</string>
-    <string name="managed_devices_empty_message">Nessun dispositivu Bluetooth configuràdu.\nToca su butone + pro aggiunghere su primu dispositivu tuo.</string>
     <string name="label_pro_feature">Funtzionalidade premium</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Versione gratuita: %1$d de %2$d dispositivu</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ at bisongiu de una permissione speciale pro aviare apps, mustrare sa pantalla printzipale o ischidare sa schermida dae su background cando unu dispositivu si connectat. Cuncede sa permissione \"Mustrare subra de áteras apps\".</string>
     <string name="android10_applaunch_oem_hint">Calchunos costruttores de telemonus hanno bisognu de una segunda permissu in prus. Si non funtzionat ancora, circa pro una notìfica o cunfiguratzione de funde in is permissus de su telemoniu.</string>
     <string name="notification_permission_hint_title">Permissu de notìfigas</string>
-    <string name="notification_permission_hint_message">Contzèddi su permissu de notìfigas pro vìdere aggiornamentos de istadu cando si aggiùstant sos volumes.</string>
     <string name="dnd_access_hint_title">Acesetu Non disturbare</string>
     <string name="dnd_access_hint_message">Sena s\'acesetu Non disturbare, is impostatziones de soneria, notificatziones e modu Non disturbare no podent èssere aplicadas cando is tuos dispositivus si connetant.</string>
     <string name="dnd_access_fix_action">Cuncèdere s\'atzessu</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Boles làssare una revisione a BVM? ❤️</string>
     <string name="review_app_review_action">Revisione</string>
     <string name="review_app_dismiss_action">Forsis più in antis</string>
-    <string name="label_no_devices_title">Nessun dispositivu</string>
     <string name="bluemusic_mascot_description">Icona de s\'app</string>
     <string name="devices_app_selection_title">Selètziona Apps</string>
     <string name="devices_app_selection_search_hint">Cerca apps…</string>

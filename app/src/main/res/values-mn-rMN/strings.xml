@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Тахлуурд хуулагдсан</string>
     <string name="action_dismiss">Хаах</string>
     <string name="label_bluetooth_settings">Bluetooth тохиргуулалт</string>
-    <string name="managed_devices_empty_message">Bluetooth төхөөрөмжий тохиргоогүй.\nАнхны төхөөрөмжийгӝэ нэмж + товч дарна.</string>
     <string name="label_pro_feature">Премиум онцлог</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">үнэгүй хувилбар: %2$d төхөөрөмжийаас %1$d</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ нь апп нээх, үндсэн дэлгэцийг харуулах, эсвэл холбогдоход дэвсгэрээс дэлгэцийг сэрээхийн тулд тусгай зөвшөөрөл шаарддаг. \"Бусад аппын дээр харуулах\" зөвшөөрлийг өгнө үү.</string>
     <string name="android10_applaunch_oem_hint">Зарим үйлдвэрлэгчид энэ зөвшөөрлөөс гадна дахин нэг зөвшөөрөл шаарддаг. Зөвшөөрсний дараа ч ажиллахгүй бол утасныхаа апп-ын зөвшөөрлүүдээс дэвсгэр цонх эсвэл дэвсгэрт ажиллах тохиргоог хайж олоорой.</string>
     <string name="notification_permission_hint_title">Мэдэгдэлгэийн зөвшөөрөл</string>
-    <string name="notification_permission_hint_message">Дууг тохиргуулахад төлөвийн шинэчлэл үзэхийн тулд мэдэгдэлгэийн зөвшөөрөл олго.</string>
     <string name="dnd_access_hint_title">Тасалдахгүй горимт авах эрх</string>
     <string name="dnd_access_hint_message">Тасалдахгүй горимт авах эрхгүйгээр хүү звон, мэдэгдэлгээрийн цонхиу, ТӢГ төршлийн тохиргуултыг таны төхөөрөмжүүд холбогдоход ашиглана хэрэгжүй.</string>
     <string name="dnd_access_fix_action">Хандалт олгох</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Та BVM-д үнэлгээ үлдээхийг хүсч байна уу? ❤️</string>
     <string name="review_app_review_action">Үнэлгээ</string>
     <string name="review_app_dismiss_action">Дараа нь магадгүй</string>
-    <string name="label_no_devices_title">Төхөөрөмжий байхгүй</string>
     <string name="bluemusic_mascot_description">Аппын дүрс зураг</string>
     <string name="devices_app_selection_title">Апп сонгох</string>
     <string name="devices_app_selection_search_hint">Апп хайхах…</string>

@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది</string>
     <string name="action_dismiss">తీసివేయండి</string>
     <string name="label_bluetooth_settings">Bluetooth సెట్టింగ్‌లు</string>
-    <string name="managed_devices_empty_message">Bluetooth పరికరాలు కాన్ఫిగర్ చేయబడలేదు.\nమీ మొదటి పరికరాన్ని జోడించడానికి + బటన్‌ను నొక్కండి.</string>
     <string name="label_pro_feature">ప్రీమియం ఫీచర్</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">ఉచిత వెర్షన్: %2$d పరికరంలో %1$d</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ యాప్‌లను ప్రారంభించటానికి, హోమ్ స్క్రీన్‌ను చూపించటానికి, లేదా నేపథ్యం నుండి కనెక్ట్‌పై స్క్రీన్‌ను నిద్రలేపటానికి ఒక ప్రత్యేక అనుమతి అవసరం. \"ఇతర యాప్‌ల పైన ప్రదర్శన\" అనుమతిని ఇవ్వండి.</string>
     <string name="android10_applaunch_oem_hint">కొన్ని తయారీదారులకు ఇది పైన రెండవ అనుమతి అవసరం. ఇది ప్రదానం చేసిన తర్వాత ఇప్పటికీ పనిచేయకపోతే, మీ ఫోన్‌ యొక్క యాప్ అనుమతుల్లో నేపథ్య పాప్-అప్ లేదా నేపథ్య ప్రారంభ సెట్టింగ్‌ను చూడండి.</string>
     <string name="notification_permission_hint_title">నోటిఫికేషన్ అనుమతి</string>
-    <string name="notification_permission_hint_message">వాల్యూమ్‌లు సర్దుబాటు చేసేటప్పుడు స్టేటస్ అప్‌డేట్‌లు చూడడానికి నోటిఫికేషన్ అనుమతి మంజూరు చేయండి.</string>
     <string name="dnd_access_hint_title">డు నాట్ డిస్టర్బ్ యాక్సెస్</string>
     <string name="dnd_access_hint_message">డు నాట్ డిస్టర్బ్ యాక్సెస్ లేకుండా, మీ డివైస్‌లు కనెక్ట్ అయినప్పుడు రింగ్‌టోన్, నోటిఫికేషన్ మరియు DND మోడ్ సెట్టింగ్‌లు వర్తించవు.</string>
     <string name="dnd_access_fix_action">యాక్సెస్ మంజూరు చేయండి</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">మీరు BVM కోసం సమీక్ష వ్రాయాలనుకుంటారా?️ ❤️</string>
     <string name="review_app_review_action">సమీక్ష</string>
     <string name="review_app_dismiss_action">తరువాత ఆగామి</string>
-    <string name="label_no_devices_title">పరికరాలు లేవు</string>
     <string name="bluemusic_mascot_description">యాప్ చిహ్నం</string>
     <string name="devices_app_selection_title">యాప్‌లను ఎంచుకొండి</string>
     <string name="devices_app_selection_search_hint">యాప్‌లను శోధించండి…</string>

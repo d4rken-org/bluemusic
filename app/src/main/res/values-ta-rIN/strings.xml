@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">க்ளிப்போர்டில் நகலெடுக்கப்பட்டது</string>
     <string name="action_dismiss">நிராகரி</string>
     <string name="label_bluetooth_settings">Bluetooth அமைப்புகள்</string>
-    <string name="managed_devices_empty_message">Bluetooth சாதனங்கள் ஏதும் கட்டமைக்கப்படவில்லை.\nமுதல் சாதனத்தை சேர்க்க + பட்டனை தட்டும்.</string>
     <string name="label_pro_feature">ப்ரிமியம் சிறப்பிய்</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">இலவச பதிப்பு: %2$d சாதனத்தில் %1$d</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ ஆப்ஸ்களை தொடங்க, முகப்பு திரையைக் காட்ட, அல்லது பின்னணியிலிருந்து திரையை விழிக்க ஒரு சிறப்பு அனுமதி தேவை. \"மற்ற ஆப்ஸ் மீது காண்பி\" அனுமதியை வழங்கவும்.</string>
     <string name="android10_applaunch_oem_hint">சில உற்பத்தியாளர்களுக்கு இதைத் தவிர இரண்டாவது அனுமதியும் தேவைப்படும். அதை வழங்கிய பிறகும் இது வேலை செய்யவில்லை எனில், உங்கள் தொலைபேசியின் பயன்பாட்டு அனுமதிகளில் பின்னணி பாப்-அப் அல்லது பின்னணி தொடக்க அமைப்பைத் தேடவும்.</string>
     <string name="notification_permission_hint_title">அறிவிப்பு அனுமதி</string>
-    <string name="notification_permission_hint_message">ஒலி அளவுகளை சரிசெய்யும்போது நிலைமாற்றங்களைப் பார்க்க அறிவிப்பு அனுமதி வழங்கும்.</string>
     <string name="dnd_access_hint_title">தொந்தரவு செய்யாதீர்கள் அணுகல்</string>
     <string name="dnd_access_hint_message">தொந்தரவு செய்யாதீர்கள் அணுகல் இல்லாமல், உங்கள் சாதனங்கள் இணைக்கப்படும்போது ரிங்டோன், அறிவிப்பு மற்றும் DND முறை அமைப்புகளை பயன்படுத்த முடியாது.</string>
     <string name="dnd_access_fix_action">அணுகலை வழங்கு</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">நீங்கள் BVM க்கு மார்வை வழங்க விரும்புகிறீர்களா? ❤️</string>
     <string name="review_app_review_action">மார்வு</string>
     <string name="review_app_dismiss_action">பிறகு வேளையில்</string>
-    <string name="label_no_devices_title">சாதனங்கள் இல்லை</string>
     <string name="bluemusic_mascot_description">ஆப்் சின்னம்</string>
     <string name="devices_app_selection_title">ஆப்களைத் தேர்ந்தெடு</string>
     <string name="devices_app_selection_search_hint">ஆப்களை தேடும்…</string>

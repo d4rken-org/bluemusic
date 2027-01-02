@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Lövhəyə kopyalandı</string>
     <string name="action_dismiss">Rədd et</string>
     <string name="label_bluetooth_settings">Bluetooth tənzimləmələri</string>
-    <string name="managed_devices_empty_message">Heç bir Bluetooth cihazı konfiqurasiya edilməyib.\nİlk cihazınızı əlavə etmək üçün + düyməsinə toxunun.</string>
     <string name="label_pro_feature">Premium xüsusiyyət</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Pulsuz versiya: %2$d cihazdan %1$d</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ tətbiqləri başlatmaq, ana ekranı göstərmək və ya fonda cihaz qoşulduqda ekranı oyandırmaq üçün xüsusi icazə lazımdır. \"Digər tətbiqlərin üzərində göstəriş\" icazəsini verin.</string>
     <string name="android10_applaunch_oem_hint">Bəzi istehsalçılar buna əlavə ikinci icazə tələb edirlər. İcazə verdikdən sonra da işləməsə, telefonunuzun tətbiq icazələrində fon başlatma ilə bağlı popup-u və ya parametri axtarın.</string>
     <string name="notification_permission_hint_title">Bildiriş icazəsi</string>
-    <string name="notification_permission_hint_message">Səs tənzimləmələri zamanı vəziyyət yeniləmələrini görmək üçün bildiriş icazəsi ver.</string>
     <string name="dnd_access_hint_title">Narahat etməyin rejiminə giriş</string>
     <string name="dnd_access_hint_message">Narahat etmə rejiminə giriş olmadan, zəng çalğısı, bildiriş və Narahat etmə rejimi parametrləri cihazlarınız qoşulduqda tətbiq edilməyə bilər.</string>
     <string name="dnd_access_fix_action">Giriş icazəsi ver</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">BVM üçün rəy yazmaq istərdinmi? ❤️</string>
     <string name="review_app_review_action">Baxış</string>
     <string name="review_app_dismiss_action">Bəlkə sonra</string>
-    <string name="label_no_devices_title">Cihaz Yoxdur</string>
     <string name="bluemusic_mascot_description">Tətbiq ikonu</string>
     <string name="devices_app_selection_title">Tətbiqləri seçin</string>
     <string name="devices_app_selection_search_hint">Tətbiqləri axtarın…</string>

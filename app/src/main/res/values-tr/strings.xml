@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Panoya kopyalandı</string>
     <string name="action_dismiss">Reddet</string>
     <string name="label_bluetooth_settings">Bluetooth ayarları</string>
-    <string name="managed_devices_empty_message">Hiçbir Bluetooth cihazı yapılandırılmamış.\nİlk cihazını eklemek için + düğmesine dokun.</string>
     <string name="label_pro_feature">Premium özellik</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Ücretsiz sürüm: %2$d cihazın %1$d\'i</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ uygulamaları başlatmak, ana ekranı göstermek veya arka planda ekranı uyandırmak için özel bir izin gerektirir. \"Diğer uygulamaların üzerinde göster\" iznini ver.</string>
     <string name="android10_applaunch_oem_hint">Bazı üreticiler bunun üzerine ikinci bir izin daha ister. İzin verdikten sonra hâlâ çalışmıyorsa telefonunun uygulama izinlerinde arka planda açılır pencere veya arka planda başlatma ayarını ara.</string>
     <string name="notification_permission_hint_title">Bildirim izni</string>
-    <string name="notification_permission_hint_message">Ses ayarlanırken durum güncellemelerini görmek için bildirim iznini ver.</string>
     <string name="dnd_access_hint_title">Rahatsız Etme erişimi</string>
     <string name="dnd_access_hint_message">Rahatsız Etme erişimi olmadan, cihazlarınız bağlandığında zıl sesi, bildirim ve Rahatsız Etme modu ayarları uygulanamaz.</string>
     <string name="dnd_access_fix_action">Erişim izni ver</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">BVM\'e bir inceleme bırakmak ister misin? ❤️</string>
     <string name="review_app_review_action">Değerlendir</string>
     <string name="review_app_dismiss_action">Belki daha sonra</string>
-    <string name="label_no_devices_title">Cihaz Yok</string>
     <string name="bluemusic_mascot_description">Uygulama Simgesi</string>
     <string name="devices_app_selection_title">Uygulamaları Seç</string>
     <string name="devices_app_selection_search_hint">Uygulamaları ara…</string>

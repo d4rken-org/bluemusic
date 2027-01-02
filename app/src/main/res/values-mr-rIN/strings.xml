@@ -302,8 +302,6 @@
     <string name="message_copied_to_clipboard">क्लिपबोर्डवर कॉपी केले</string>
     <string name="action_dismiss">डिसमिस करा</string>
     <string name="label_bluetooth_settings">ब्लूटूथ सेटिंग्ज</string>
-    <string name="managed_devices_empty_message">कोणतेही ब्लूटूथ डिव्हाइस कॉन्फिगर केलेले नाही.
-+ बटण टॅप करा आणि तुमचे पहिले डिव्हाइस जोडा.</string>
     <string name="label_pro_feature">प्रीमियम वैशिष्ट्य</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">मोफत आवृत्ती: %2$d पैकी %1$d डिव्हाइस</item>
@@ -322,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ ला अ‍ॅप लॉन्च करणे, होम स्क्रीन दाखवणे किंवा पार्श्वभूमीतून डिव्हाइस जोडल्यावर स्क्रीन जागृत करण्यासाठी विशेष परवानगी आवश्यक आहे. \"अ‍ॅप्सच्या वर प्रदर्शित करा\" परवानगी द्या.</string>
     <string name="android10_applaunch_oem_hint">काही उत्पादकांना यासोबत आणखी एक परवानगी आवश्यक असते. परवानगी दिल्यानंतरही ते कार्य करत नसल्यास, तुमच्या फोनच्या ॲप परवानग्यांमध्ये बॅकग्राउंड पॉप-अप किंवा बॅकग्राउंड लाँच सेटिंग शोधा.</string>
     <string name="notification_permission_hint_title">सूचना परवानगी</string>
-    <string name="notification_permission_hint_message">व्हॉल्यूम समायोजित करताना स्थिती अपडेट्स पाहण्यासाठी सूचना परवानगी द्या.</string>
     <string name="dnd_access_hint_title">व्यत्यय मोड प्रवेश</string>
     <string name="dnd_access_hint_message">व्यत्यय मोड प्रवेशाशिवाय, रिंगटोन, सूचना आणि व्यत्यय मोड सेटिंग्ज तुमच्या डिव्हाइससह कनेक्ट होताना लागू केल्या जाऊ शकत नाहीत.</string>
     <string name="dnd_access_fix_action">प्रवेश मंजूर करा</string>
@@ -332,7 +329,6 @@
     <string name="review_app_body">BVM ला रिव्यू द्यायचे आहे का? ❤️</string>
     <string name="review_app_review_action">रिव्यू</string>
     <string name="review_app_dismiss_action">मग नंतर</string>
-    <string name="label_no_devices_title">कोणतेही डिव्हाइस नाही</string>
     <string name="bluemusic_mascot_description">अॅप अयकॉन</string>
     <string name="devices_app_selection_title">अॅप्स निवडा</string>
     <string name="devices_app_selection_search_hint">अॅप्स शोधा…</string>

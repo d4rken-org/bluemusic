@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Vaqtinchalik xotiraga nusxalandi</string>
     <string name="action_dismiss">Yopish</string>
     <string name="label_bluetooth_settings">Bluetooth sozlamalari</string>
-    <string name="managed_devices_empty_message">Bluetooth qurilmalar sozlanmagan.\nBirinchi qurilmangizni qo\'shish uchun + tugmasini bosing.</string>
     <string name="label_pro_feature">Premium funksiya</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Bepul versiya: %1$d tadan %2$d ta qurilma</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ ilovalarni ishga tushirish, bosh ekranni ko\'rsatish yoki orqa fondan ekranni uyg\'otish uchun maxsus ruxsatni talab qiladi. \"Boshqa ilovalar ustida ko\'rsatish\" ruxsatini bering.</string>
     <string name="android10_applaunch_oem_hint">Ba\'zi ishlab chiqaruvchilar bundan tashqari qo\'shimcha ruxsat talab qiladi. Ruxsat berilgandan keyin ham ishlamasa, telefoningizning ilova ruxsatlarida fon rejimida ochilish yoki fon oynasi sozlamasini qidiring.</string>
     <string name="notification_permission_hint_title">Bildirishnoma ruxsati</string>
-    <string name="notification_permission_hint_message">Ovoz sozlanayotganda holat yangilanishlarini ko\'rish uchun bildirishnoma ruxsatini bering.</string>
     <string name="dnd_access_hint_title">Bezovta qilmang rejimiga kirish</string>
     <string name="dnd_access_hint_message">Bezovta qilmang rejimsiz, qo\'ng\'iroq, bildirishnoma va DND rejimi sozlamalari qurilmalaringiz ulanganda qo\'llanilmaydi.</string>
     <string name="dnd_access_fix_action">Ruxsat berish</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">BVM ga sharh qoldirishni xohlaysizmi? ❤️</string>
     <string name="review_app_review_action">Ko\'rib chiqish</string>
     <string name="review_app_dismiss_action">Balki keyinroq</string>
-    <string name="label_no_devices_title">Qurilmalar yo\'q</string>
     <string name="bluemusic_mascot_description">Ilova belgisi</string>
     <string name="devices_app_selection_title">Ilovalarni tanlash</string>
     <string name="devices_app_selection_search_hint">Ilovalarni qidirish…</string>

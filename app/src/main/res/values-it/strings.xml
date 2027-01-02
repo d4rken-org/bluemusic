@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Copiato negli appunti</string>
     <string name="action_dismiss">Annulla</string>
     <string name="label_bluetooth_settings">Impostazioni Bluetooth</string>
-    <string name="managed_devices_empty_message">Nessun dispositivo Bluetooth configurato.\nTocca il pulsante + per aggiungere il tuo primo dispositivo.</string>
     <string name="label_pro_feature">Funzionalità premium</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Versione gratuita: %1$d di %2$d dispositivo</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ richiede un permesso speciale per avviare app, visualizzare la schermata home o riattivare lo schermo dal background al momento della connessione. Concedi il permesso \"Visualizzazione sopra altre app\".</string>
     <string name="android10_applaunch_oem_hint">Alcuni produttori necessitano di un\'autorizzazione aggiuntiva. Se continua a non funzionare dopo aver concesso, cerca un pop-up in background o un\'impostazione d\'avvio in background nelle autorizzazioni delle app del tuo telefono.</string>
     <string name="notification_permission_hint_title">Permesso notifiche</string>
-    <string name="notification_permission_hint_message">Concedi il permesso notifiche per vedere aggiornamenti di stato durante le regolazioni del volume.</string>
     <string name="dnd_access_hint_title">Accesso a Non disturbare</string>
     <string name="dnd_access_hint_message">Senza accesso a Non disturbare, le impostazioni di suoneria, notifiche e modalita Non disturbare non possono essere applicate quando i tuoi dispositivi si connettono.</string>
     <string name="dnd_access_fix_action">Consenti accesso</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Vuoi lasciare una recensione su BVM? ❤️</string>
     <string name="review_app_review_action">Recensione</string>
     <string name="review_app_dismiss_action">Forse più tardi</string>
-    <string name="label_no_devices_title">Nessun dispositivo</string>
     <string name="bluemusic_mascot_description">Icona App</string>
     <string name="devices_app_selection_title">Seleziona App</string>
     <string name="devices_app_selection_search_hint">Cerca app…</string>

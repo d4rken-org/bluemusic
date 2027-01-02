@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">ბუფერში დაკოპირდა</string>
     <string name="action_dismiss">გაუქმება</string>
     <string name="label_bluetooth_settings">Bluetooth-ის პარამეტრები</string>
-    <string name="managed_devices_empty_message">Bluetooth მოწყობილობები კონფიგურირებული არ არის.\nშეეხეთ + ღილაკს პირველი მოწყობილობის დასამატებლად.</string>
     <string name="label_pro_feature">პრემიუმ ფუნქცია</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">უფასო ვერსია: %1$d / %2$d მოწყობილობა</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+-ს სჭირდება სპეციალური ნებართვა აპლიკაციების გასაშვებად, მთავარი ეკრანის საჩვენებლად ან ფონიდან ეკრანის გასაღვიძებლად კავშირისას. მიანიჭე \"აპების თავზე ჩვენება\" ნებართვა.</string>
     <string name="android10_applaunch_oem_hint">ზოგიერთი მწარმოებელი ამ ზემოთ დამატებით ნებართვას მოითხოვს. თუ ის კვლავ არ მუშაობს ნებართვის მინიჭების შემდეგ, მოიძებნე ფონური pop-up ან ფონური გაშვების პარამეტრი თქვენი ტელეფონის აპლიკაციის ნებართვებში.</string>
     <string name="notification_permission_hint_title">შეტყობინებების ნებართვა</string>
-    <string name="notification_permission_hint_message">მიეცით შეტყობინებების ნებართვა სტატუსის განახლებების სანახავად ხმის რეგულირებისას.</string>
     <string name="dnd_access_hint_title">\"არ შეაწუხოთ\" წვდომა</string>
     <string name="dnd_access_hint_message">\"არ შეაწუხოთ\" წვდომის გარეშე, რეკვის სიგნალი, შეტყობინება და DND რეჯიმის პარამეტრები ვერ გამოყენებულ იქნება მოწყობილობების დაკავშირებისას.</string>
     <string name="dnd_access_fix_action">წვდომის მიცემა</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">გნებავთ დატოვოთ BVM-ს მიმოხილვა? ❤️</string>
     <string name="review_app_review_action">მიმოხილვა</string>
     <string name="review_app_dismiss_action">შესაძლოა მოგვიანებით</string>
-    <string name="label_no_devices_title">მოწყობილობები არ არის</string>
     <string name="bluemusic_mascot_description">აპის ხატულა</string>
     <string name="devices_app_selection_title">აპების არჩევა</string>
     <string name="devices_app_selection_search_hint">აპების ძებნა…</string>

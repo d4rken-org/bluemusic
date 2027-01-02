@@ -305,7 +305,6 @@
     <string name="message_copied_to_clipboard">Kopēts starplīktnī</string>
     <string name="action_dismiss">Noraidīt</string>
     <string name="label_bluetooth_settings">Bluetooth iestatījumi</string>
-    <string name="managed_devices_empty_message">Nav konfigurētu Bluetooth ierīču.\nPieskarieties pogai +, lai pievienotu savu pirmo ierīci.</string>
     <string name="label_pro_feature">Maksas funkcija</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="zero">Bezmaksas versija: %1$d no %2$d ierīcēm</item>
@@ -325,7 +324,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ nepieciešama īpaša atļauja, lai palaistu lietotnes, rādītu sākuma ekrānu vai pamodinātu ekrānu no fona, kad savienojas ierīce. Piešķiriet atļauju „Rādīšana virs citām lietotnēm“.</string>
     <string name="android10_applaunch_oem_hint">Dažiem ražotājiem papildus šai ir nepieciešama vēl viena atļauja. Ja pēc tās piešķiršanas joprojām nedarbojas, tālruņa lietotņu atļaujās meklē iestatījumu par uznirstošo logu vai palaišanu fonā.</string>
     <string name="notification_permission_hint_title">Paziņojumu atļauja</string>
-    <string name="notification_permission_hint_message">Piešķiriet paziņojumu atļauju, lai redzetu stāvokļa atjauninājumus, pielāgojot skaļumus.</string>
     <string name="dnd_access_hint_title">Netraukt piekļuves</string>
     <string name="dnd_access_hint_message">Bez Netraukt piekļuves, zvana signāla, paziņojumu un Netraukt režīma iestatījumus nevar lietot, kad jūsu ierīces piesledzas.</string>
     <string name="dnd_access_fix_action">Piešķirt piekļuvi</string>
@@ -335,7 +333,6 @@
     <string name="review_app_body">Vai gribi atstāt BVM atsauksmi? ❤️</string>
     <string name="review_app_review_action">Atsauksme</string>
     <string name="review_app_dismiss_action">Varbūt vēlāk</string>
-    <string name="label_no_devices_title">Nav ierīču</string>
     <string name="bluemusic_mascot_description">Lietotnes ikona</string>
     <string name="devices_app_selection_title">Izvēlēties lietotnes</string>
     <string name="devices_app_selection_search_hint">Meklēt lietotnes...</string>

@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">क्लिपबोर्डमा प्रतिलिपि गरियो</string>
     <string name="action_dismiss">बन्द गर्नुहोस्</string>
     <string name="label_bluetooth_settings">Bluetooth सेटिङहरू</string>
-    <string name="managed_devices_empty_message">कुनै Bluetooth उपकरण कन्फिगर गरिएको छैन।\nआफ्नो पहिलो उपकरण थप्न + बटन थिज्नुहोस्।</string>
     <string name="label_pro_feature">प्रिमियम सुविधा</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">निःशुल्क संस्करण: %2$d मध्ये %1$d उपकरण</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ लाई एपहरू सुरु गर्न, होम स्क्रिन देखाउन, वा जोडिएको बेला पृष्ठभूमिबाट स्क्रिन जगाउन विशेष अनुमति चाहिन्छ। \"अन्य एपहरूमाथि प्रदर्शन\" अनुमति दिनुहोस्।</string>
     <string name="android10_applaunch_oem_hint">केही निर्माताहरूलाई यसबाहेक अर्को अनुमति पनि चाहिन्छ। अनुमति दिइसक्दा पनि काम नगरे, तिम्रो फोनको एप अनुमतिहरूमा ब्याकग्राउन्ड पप-अप वा ब्याकग्राउन्ड लन्च सेटिङ खोज।</string>
     <string name="notification_permission_hint_title">सूचना अनुमति</string>
-    <string name="notification_permission_hint_message">भोल्युमहरू समायोजन गर्दा स्थिति अद्यावधिकहरू हेर्न सूचना अनुमति दिनुहोस्।</string>
     <string name="dnd_access_hint_title">बाधा नगर्नुहोस् पहुँच</string>
     <string name="dnd_access_hint_message">बाधा नगर्नुहोस् पहुँच बिना, तपाईंका यन्त्रहरू जडान हुँदा रिङटोन, सूचना, र DND मोड सेटिङहरू लागू गर्न सकिँदैन।</string>
     <string name="dnd_access_fix_action">पहुँच दिनुहोस्</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">के तपाईं BVM को लागि समीक्षा दिन चाहनुहुन्छ? ❤️</string>
     <string name="review_app_review_action">समीक्षा</string>
     <string name="review_app_dismiss_action">पछि गर्ने</string>
-    <string name="label_no_devices_title">कुनै उपकरण छैन</string>
     <string name="bluemusic_mascot_description">एप आइकन</string>
     <string name="devices_app_selection_title">एपहरू चयन गर्नुहोस्</string>
     <string name="devices_app_selection_search_hint">एपहरू खोज्नुहोस्…</string>

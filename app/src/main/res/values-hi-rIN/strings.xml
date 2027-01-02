@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">क्लिपबोर्ड पर प्रतिलिपि बनाई गई</string>
     <string name="action_dismiss">खारिज करें</string>
     <string name="label_bluetooth_settings">ब्लूटूथ सेटिंग्स</string>
-    <string name="managed_devices_empty_message">कोई ब्लूटूथ डिवाइस कॉन्फिगर नहीं किया गया।\nअपना पहला डिवाइस जोड़ने के लिए + बटन पर टैप करें।</string>
     <string name="label_pro_feature">प्रीमियम फीचर</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">मुफ्त संस्करण: %2$d में से %1$d डिवाइस</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ को ऐप्स लॉन्च करने, होम स्क्रीन दिखाने, या बैकग्राउंड से स्क्रीन जागृत करने के लिए एक विशेष अनुमति की आवश्यकता है। \"अन्य ऐप्स पर प्रदर्शित करें\" अनुमति दें।</string>
     <string name="android10_applaunch_oem_hint">कुछ निर्माताओं को इसके अलावा एक और अनुमति की भी ज़रूरत होती है। अनुमति देने के बाद भी काम न करे, तो अपने फ़ोन की ऐप अनुमतियों में बैकग्राउंड पॉप-अप या बैकग्राउंड लॉन्च सेटिंग देखें।</string>
     <string name="notification_permission_hint_title">अधिसूचना अनुमति</string>
-    <string name="notification_permission_hint_message">वॉल्यूम समायोजित करते समय स्थिति अपडेट देखने के लिए अधिसूचना अनुमति दें।</string>
     <string name="dnd_access_hint_title">डू नॉट डिस्टर्ब एक्सेस</string>
     <string name="dnd_access_hint_message">डू नॉट डिस्टर्ब एक्सेस के बिना, रिंगटोन, नोटिफ़िकेशन और DND मोड सेटिंग्स आपके डिवाइसेस कनेक्ट होने पर लागू नहीं हो सकतीं।</string>
     <string name="dnd_access_fix_action">पहुंच प्रदान करें</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">क्या आप BVM को एक समीक्षा देना चाहेंगे? ❤️</string>
     <string name="review_app_review_action">समीक्षा करें</string>
     <string name="review_app_dismiss_action">शायद बाद में</string>
-    <string name="label_no_devices_title">कोई डिवाइस नहीं</string>
     <string name="bluemusic_mascot_description">आप आइकन</string>
     <string name="devices_app_selection_title">ऐप्स चुनें</string>
     <string name="devices_app_selection_search_hint">ऐप्स खोजें…</string>

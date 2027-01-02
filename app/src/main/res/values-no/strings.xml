@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Kopiert til utklippstavlen</string>
     <string name="action_dismiss">Avvis</string>
     <string name="label_bluetooth_settings">Bluetooth-innstillinger</string>
-    <string name="managed_devices_empty_message">Ingen Bluetooth-enheter konfigurert.\nTrykk på +-knappen for å legge til din første enhet.</string>
     <string name="label_pro_feature">Premiumfunksjon</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Gratis versjon: %1$d av %2$d enhet</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ trenger en spesiell tillatelse for å starte apper, vise startskjermen eller vekke skjermen fra bakgrunnen når en enhet kobles til. Gi tillatelsen \"Vis over andre apper\".</string>
     <string name="android10_applaunch_oem_hint">Noen produsenter krever en ekstra tillatelse i tillegg til denne. Hvis det fortsatt ikke fungerer etter at du har gitt tillatelse, se etter en innstilling for sprettoppvinduer eller oppstart i bakgrunnen blant apptillatelsene på telefonen din.</string>
     <string name="notification_permission_hint_title">Varslingstillatelse</string>
-    <string name="notification_permission_hint_message">Gi varslingstillatelse for å se statusoppdateringer når volum justeres.</string>
     <string name="dnd_access_hint_title">Ikke forstyrr-tilgang</string>
     <string name="dnd_access_hint_message">Uten tilgang til Ikke forstyrr kan ikke ringetone-, varslings- og Ikke forstyrr-modusinnstillinger brukes når enhetene dine kobler til.</string>
     <string name="dnd_access_fix_action">Gi tilgang</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Vil du gi BVM en anmeldelse? ❤️</string>
     <string name="review_app_review_action">Anmeldelse</string>
     <string name="review_app_dismiss_action">Kanskje senere</string>
-    <string name="label_no_devices_title">Ingen enheter</string>
     <string name="bluemusic_mascot_description">App-ikon</string>
     <string name="devices_app_selection_title">Velg apper</string>
     <string name="devices_app_selection_search_hint">Søk etter apper…</string>

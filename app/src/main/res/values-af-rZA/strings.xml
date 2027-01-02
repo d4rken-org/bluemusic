@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Gekopieer na die Knipbord</string>
     <string name="action_dismiss">Verwerp</string>
     <string name="label_bluetooth_settings">Bluetooth-instellings</string>
-    <string name="managed_devices_empty_message">Geen Bluetooth-toestelle opgestel nie.\nTik die +-knoppie om jou eerste toestel by te voeg.</string>
     <string name="label_pro_feature">Premium kenmerk</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Gratis weergawe: %1$d van %2$d toestel</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ benodig \'n spesiale toestemming om toepassings te laai, die tuis-skerm te wys, of die skerm vanuit die agtergrond wakker te maak wanneer \'n toestel koppel. Ken die \"Vertoon oor ander toepassings\"-toestemming toe.</string>
     <string name="android10_applaunch_oem_hint">Sommige vervaardigers vereis \'n tweede toestemming bo-op hierdie een. As dit steeds nie werk nadat jy dit toegestaan het nie, soek na \'n agtergrond-opspring- of agtergrondlanseringsinstelling in jou foon se toepassingtoestemmings.</string>
     <string name="notification_permission_hint_title">Kennisgewing-toestemming</string>
-    <string name="notification_permission_hint_message">Verleen kennisgewing-toestemming om statusopdaterings te sien terwyl volumes aangepas word.</string>
     <string name="dnd_access_hint_title">Moenie Steur Nie-toegang</string>
     <string name="dnd_access_hint_message">Sonder Moenie Steur Nie-toegang kan luitoon-, kennisgewing- en MSN-moduusinstellings nie toegepas word wanneer jou toestelle koppel nie.</string>
     <string name="dnd_access_fix_action">Verleen toegang</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Wil jy graag vir BVM \'n hersiening los? ❤️</string>
     <string name="review_app_review_action">Hersien</string>
     <string name="review_app_dismiss_action">Miskien later</string>
-    <string name="label_no_devices_title">Geen toestelle</string>
     <string name="bluemusic_mascot_description">Program-ikoon</string>
     <string name="devices_app_selection_title">Kies Programme</string>
     <string name="devices_app_selection_search_hint">Soek programme…</string>

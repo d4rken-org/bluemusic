@@ -308,7 +308,6 @@
     <string name="message_copied_to_clipboard">Skopírované do schránky</string>
     <string name="action_dismiss">Zrušiť</string>
     <string name="label_bluetooth_settings">Nastavenia Bluetooth</string>
-    <string name="managed_devices_empty_message">Žiadne Bluetooth zariadenia nie sú nakonfigurované.\nKlepni na tlačidlo + a pridaj svoje prvé zariadenie.</string>
     <string name="label_pro_feature">Prémiová funkcia</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Bezplatná verzia: %1$d z %2$d zariadenia</item>
@@ -329,7 +328,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ potrebuje špeciálne povolenie na spustenie aplikácií, zobrazenie domovskej obrazovky alebo zobudenie obrazovky z pozadia pri pripojení. Udeľte povolenie „Zobrazovanie cez iné aplikácie“.</string>
     <string name="android10_applaunch_oem_hint">Niektorí výrobcovia potrebujú druhé povolenie navyše. Ak to stále nefunguje po udelení, hľadaj v popupe na pozadí alebo v nastavení spúšťania na pozadí v povoleniach aplikácií tvojho telefónu.</string>
     <string name="notification_permission_hint_title">Povolenie notifikácií</string>
-    <string name="notification_permission_hint_message">Udeľ povolenie notifikácií, aby si videl stavové aktualizácie počas úpravy hlasitosti.</string>
     <string name="dnd_access_hint_title">Prístup k režimu Nerušiť</string>
     <string name="dnd_access_hint_message">Bez prístupu k Nerušiť nie je možné použiť nastavenia zvonenia, upozornení a režimu Nerušiť pri pripojení vašich zariadení.</string>
     <string name="dnd_access_fix_action">Povoliť prístup</string>
@@ -339,7 +337,6 @@
     <string name="review_app_body">Chceli by ste zanechať recenziu BVM? ❤️</string>
     <string name="review_app_review_action">Ohodnotiť</string>
     <string name="review_app_dismiss_action">Možno pozdejšie</string>
-    <string name="label_no_devices_title">Žiadne zariadenia</string>
     <string name="bluemusic_mascot_description">Ikona aplikácie</string>
     <string name="devices_app_selection_title">Vyber aplikácie</string>
     <string name="devices_app_selection_search_hint">Hľadaj aplikácie…</string>

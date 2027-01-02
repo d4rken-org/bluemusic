@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">A été copié dans le presse-papiers</string>
     <string name="action_dismiss">Ignorer</string>
     <string name="label_bluetooth_settings">Paramètres Bluetooth</string>
-    <string name="managed_devices_empty_message">Aucun périphérique Bluetooth configuré.\nTouchez sur le bouton + pour ajouter votre premier périphérique.</string>
     <string name="label_pro_feature">Fonction payante</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Version gratuite : %1$d sur %2$d appareil</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ exige une autorisation spéciale pour lancer des applis, afficher l’écran d’accueil ou réactiver l’écran quand un appareil Bluetooth se connecte et que GVB fonctionne en arrière-plan. Accordez l’autorisation « Afficher par-dessus d’autres applis ».</string>
     <string name="android10_applaunch_oem_hint">Certains fabricants exigent une deuxième autorisation en plus de celle-ci. Si cela ne fonctionne toujours pas après l’avoir accordée, recherchez dans les autorisations de l’appli sur votre téléphone un réglage relatif aux fenêtres contextuelles en arrière-plan ou au lancement en arrière-plan.</string>
     <string name="notification_permission_hint_title">Permission de notification</string>
-    <string name="notification_permission_hint_message">Autorisez les notifications pour recevoir des indications sur les réglages de volume en cours.</string>
     <string name="dnd_access_hint_title">Accès Ne pas déranger</string>
     <string name="dnd_access_hint_message">Sans accès Ne pas déranger, les paramètres de sonnerie, de notification et de mode NPD ne peuvent pas être appliqués lors de la connexion de vos appareils.</string>
     <string name="dnd_access_fix_action">Accorder l’accès</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Voulez-vous évaluer GVB ? ❤️</string>
     <string name="review_app_review_action">Évaluation</string>
     <string name="review_app_dismiss_action">Plus tard, peut-être</string>
-    <string name="label_no_devices_title">Aucun périphérique</string>
     <string name="bluemusic_mascot_description">Icône de l\'application</string>
     <string name="devices_app_selection_title">Choisir les applis</string>
     <string name="devices_app_selection_search_hint">Rechercher des applis…</string>

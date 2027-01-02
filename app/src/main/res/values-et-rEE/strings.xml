@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Kopeeritud lõikelauale</string>
     <string name="action_dismiss">Loobu</string>
     <string name="label_bluetooth_settings">Bluetoothi ​​sätted</string>
-    <string name="managed_devices_empty_message">Ühtegi Bluetooth-seadet pole seadistatud.\nPuuduta nuppu +, et lisada oma esimene seade.</string>
     <string name="label_pro_feature">Tasuline funktsioon</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Tasuta versioon: %1$d/%2$d seade</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ nõuab rakenduste käivitamiseks, avalehe näitamiseks või ekraani äratamiseks taustast ühenduse ajal spetsiaalset luba. Andke \"Teiste rakenduste üle kuva\" luba.</string>
     <string name="android10_applaunch_oem_hint">Mõned tootjad vajavad selle kõrval veel teist luba. Kui see ikka ei toimi pärast loa andmist, otsi oma telefoni rakendusõiguste hulgast tausta hüpikakende või taustal käivitamise seadistust.</string>
     <string name="notification_permission_hint_title">Teavituse luba</string>
-    <string name="notification_permission_hint_message">Anna teavitusluba, et näha olekuuuendusi helitugevuse reguleerimisel.</string>
     <string name="dnd_access_hint_title">Mitte segada juurdepääs</string>
     <string name="dnd_access_hint_message">Ilma Mitte segada juurdepääsuta ei saa helina, teate ja DND-réžiimi seadeid rakendada, kui teie seadmed ühenduvad.</string>
     <string name="dnd_access_fix_action">Võimalda juurdepääs</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Tahate kommenteerida BVM? ❤️</string>
     <string name="review_app_review_action">Arvustus</string>
     <string name="review_app_dismiss_action">Võib-olla hiljem</string>
-    <string name="label_no_devices_title">Seadmeid pole</string>
     <string name="bluemusic_mascot_description">Rakenduse ikoon</string>
     <string name="devices_app_selection_title">Vali rakendused</string>
     <string name="devices_app_selection_search_hint">Otsi rakendusi…</string>

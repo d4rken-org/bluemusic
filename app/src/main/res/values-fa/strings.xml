@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">کپی شد</string>
     <string name="action_dismiss">نادیده گرفتن</string>
     <string name="label_bluetooth_settings">تنظیمات بلوتوث</string>
-    <string name="managed_devices_empty_message">هیچ دستگاه بلوتوثی تنظیم نشده.\nبرای افزودن اولین دستگاهت روی دکمه + ضربه بزنید.</string>
     <string name="label_pro_feature">ویژگی پریمیوم</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">نسخه رایگان: %1$d از %2$d دستگاه</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">اندروید ۱۰ به بعد نیاز به اجازه خاصی دارد تا برنامه‌ها را اجرا کند، صفحه‌ی خانه را نمایش دهد، یا صفحه را از پس‌زمینه بیدار کند هنگام اتصال. اجازه «نمایش روی برنامه‌های دیگر» را بدهید.</string>
     <string name="android10_applaunch_oem_hint">برخی سازندگان علاوه بر این مجوز، به یک مجوز دوم نیز نیاز دارند. اگر بعد از اعطای آن هنوز کار نمی‌کند، در تنظیمات مجوزهای برنامه‌های گوشی خود به دنبال گزینه‌ای برای پاپ‌آپ در پس‌زمینه یا اجرای در پس‌زمینه بگردید.</string>
     <string name="notification_permission_hint_title">مجوز اعلان</string>
-    <string name="notification_permission_hint_message">برای مشاهده به‌روزرسانی وضعیت حین تنظیم صدا، مجوز اعلان بدهید.</string>
     <string name="dnd_access_hint_title">دسترسی به مزاحم نشوید</string>
     <string name="dnd_access_hint_message">بدون دسترسی به «مزاحم نشوید»، تنظیمات زنگ، اعلان و حالت DND هنگام اتصال دستگاه‌هایتان اعمال نمی‌شوند.</string>
     <string name="dnd_access_fix_action">موافقت کردن با دسترسی</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">آیا می خواهید نظری برای BVM بگذارید؟ ❤️</string>
     <string name="review_app_review_action">مرور</string>
     <string name="review_app_dismiss_action">شاید بعداً</string>
-    <string name="label_no_devices_title">هیچ دستگاهی</string>
     <string name="bluemusic_mascot_description">آیکون برنامه</string>
     <string name="devices_app_selection_title">انتخاب برنامه‌ها</string>
     <string name="devices_app_selection_search_hint">جستجوی برنامه‌ها…</string>

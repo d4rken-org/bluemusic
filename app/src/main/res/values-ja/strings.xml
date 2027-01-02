@@ -299,7 +299,6 @@
     <string name="message_copied_to_clipboard">クリップボードにコピーしました</string>
     <string name="action_dismiss">閉じる</string>
     <string name="label_bluetooth_settings">Bluetooth 設定</string>
-    <string name="managed_devices_empty_message">Bluetoothデバイスが設定されていません。\n+ボタンをタップして最初のデバイスを追加してください。</string>
     <string name="label_pro_feature">プレミアム機能</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="other">無料版: %1$d / %2$d デバイス</item>
@@ -317,7 +316,6 @@
     <string name="android10_applaunch_hint_message">Android 10以降では、バックグラウンドからアプリを起動したり、ホーム画面を表示したり、画面をオンにするために特別な権限が必要です。「他のアプリの上に重ねて表示」権限を付与してください。</string>
     <string name="android10_applaunch_oem_hint">メーカーによっては、これに加えてもう一つの権限が必要な場合があります。許可してもまだ動作しない場合は、端末のアプリ権限内にあるバックグラウンドポップアップまたはバックグラウンド起動の設定を確認してください。</string>
     <string name="notification_permission_hint_title">通知許可</string>
-    <string name="notification_permission_hint_message">音量調整時に状態更新を見るために通知許可を与えてください。</string>
     <string name="dnd_access_hint_title">サイレントモードへのアクセス</string>
     <string name="dnd_access_hint_message">サイレントモードへのアクセスがないと、デバイスの接続時に着信音、通知、DND モードの設定が適用されません。</string>
     <string name="dnd_access_fix_action">アクセスを許可</string>
@@ -327,7 +325,6 @@
     <string name="review_app_body">BVMをレビューしませんか？ ❤️</string>
     <string name="review_app_review_action">レビュー</string>
     <string name="review_app_dismiss_action">また後で</string>
-    <string name="label_no_devices_title">デバイスなし</string>
     <string name="bluemusic_mascot_description">アプリアイコン</string>
     <string name="devices_app_selection_title">アプリを選択</string>
     <string name="devices_app_selection_search_hint">アプリを検索...</string>

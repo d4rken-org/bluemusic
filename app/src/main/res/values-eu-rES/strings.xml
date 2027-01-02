@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Arbelean kopiatu da</string>
     <string name="action_dismiss">Baztertu</string>
     <string name="label_bluetooth_settings">Bluetooth ezarpenak</string>
-    <string name="managed_devices_empty_message">Ez dago Bluetooth gailurik konfiguratuta.\nSakatu + botoia zure lehen gailua gehitzeko.</string>
     <string name="label_pro_feature">Premium ezaugarria</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Doako bertsioa: %2$d gailutatik %1$d</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ bertsioak baimena berezian behar du aplikazioak abiarazteko, hasierako pantaila erakusteko edo pantaila esnatzeko atzeko planoan konektatzearen ondoren. Eman \"Beste aplikazioen gainean bistaratzea\" baimena.</string>
     <string name="android10_applaunch_oem_hint">Fabrikatzaile batzuek baimena gehiago behar dute honetaz gainera. Baimena eman ondoren ez badago lanean, bilatu atzeko leihoa edo atzean abiaratzeko ezarpena zure telefonoaren aplikazioaren baimenetan.</string>
     <string name="notification_permission_hint_title">Jakinarazpen baimena</string>
-    <string name="notification_permission_hint_message">Eman jakinarazpen baimena egoera eguneraketak ikusteko bolumenak doitzen direnean.</string>
     <string name="dnd_access_hint_title">Ez molestatzeko sarbidea</string>
     <string name="dnd_access_hint_message">Ez molestatzeko sarbiderik gabe, ezin dira ezarri tonu-jotzailea, jakinarazpena eta Ez molestatu moduko ezarpenak zure gailuak konektatzen direnean.</string>
     <string name="dnd_access_fix_action">Sarbidea eman</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">BVMari berrikuspen bat utzi nahi zenuke? ❤️</string>
     <string name="review_app_review_action">Berrikuspen</string>
     <string name="review_app_dismiss_action">Agian geroago</string>
-    <string name="label_no_devices_title">Gailurik ez</string>
     <string name="bluemusic_mascot_description">Aplikazioaren ikonoa</string>
     <string name="devices_app_selection_title">Hautatu aplikazioak</string>
     <string name="devices_app_selection_search_hint">Bilatu aplikazioak…</string>

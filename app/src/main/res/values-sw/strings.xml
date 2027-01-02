@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Imenakiliwa kwenye ubao wa kunakili</string>
     <string name="action_dismiss">Ondoa</string>
     <string name="label_bluetooth_settings">Mipangilio ya Bluetooth</string>
-    <string name="managed_devices_empty_message">Hakuna vifaa vya Bluetooth vilivyosanidiwa.\nGonga kitufe cha + kuongeza kifaa chako cha kwanza.</string>
     <string name="label_pro_feature">Kipengele cha premium</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Toleo bure: %1$d ya %2$d kifaa</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ inahitaji ruhusa maalum kuzindua programu, kuonyesha skrini ya nyumbani, au kuamsha skrini kutoka mandharinyuma wakati wa uunganisho. Toa ruhusa ya \"Kuonyesha juu ya programu zingine\".</string>
     <string name="android10_applaunch_oem_hint">Baadhi ya watengenezaji wanahitaji ruhusa ya pili zaidi ya hii. Ikiwa bado haifanyi kazi baada ya kuruhusu, tafuta mpangilio wa dirisha ibukizi la chinichini au uzinduzi wa chinichini katika ruhusa za programu za simu yako.</string>
     <string name="notification_permission_hint_title">Ruhusa ya arifa</string>
-    <string name="notification_permission_hint_message">Toa ruhusa ya arifa kuona masasisho ya hali wakati wa kubadilisha sauti.</string>
     <string name="dnd_access_hint_title">Ufikiaji wa Usisumbue</string>
     <string name="dnd_access_hint_message">Bila ufikiaji wa Usisumbue, mipangilio ya sauti ya simu, arifa, na hali ya DND haiwezi kutumika wakati vifaa vyako vinapoungana.</string>
     <string name="dnd_access_fix_action">Ruhusu ufikiaji</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Je, ungependa kuacha mapitio ya BVM? ❤️</string>
     <string name="review_app_review_action">Mapitio</string>
     <string name="review_app_dismiss_action">Labda baadaye</string>
-    <string name="label_no_devices_title">Hakuna Vifaa</string>
     <string name="bluemusic_mascot_description">Ikoni ya Programu</string>
     <string name="devices_app_selection_title">Chagua Programu</string>
     <string name="devices_app_selection_search_hint">Tafuta programu…</string>

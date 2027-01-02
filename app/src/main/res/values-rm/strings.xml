@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Copià en il clipboard</string>
     <string name="action_dismiss">Serrar</string>
     <string name="label_bluetooth_settings">Parameters Bluetooth</string>
-    <string name="managed_devices_empty_message">Nagins apparats Bluetooth configurads.\nTuca il buttun + per agiuntar tiu emprim apparat.</string>
     <string name="label_pro_feature">Funcziún premium</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Versiun libra: %1$d da %2$d apparat</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ necessita ina permission speziala per pudair avrir apps, mussar la fanestra da start u svegliar l\'ecran dal fund cun ina connexiun. Permetta la permission «Visualisaziun davart otras apps».</string>
     <string name="android10_applaunch_oem_hint">Tscherts fabricants pretendan in\'autra autorisaziun ultra da questa. Sche quai na funcziuna anc adina betg suenter avair concedì l\'autorisaziun, tschercha en las autorisaziuns d\'applicaziun da tes telefon in parameter per finestras pop-up en fund u per lantschadas en fund.</string>
     <string name="notification_permission_hint_title">Permissiun da notificaziún</string>
-    <string name="notification_permission_hint_message">Conceder la permissiun da notificaziún per vair actualisaziuns da status cura ch\'ins adattescha ils volumes.</string>
     <string name="dnd_access_hint_title">Access a «Na disturbar»</string>
     <string name="dnd_access_hint_message">Senza access a «Na disturbar», las reglazions per sonnaria, notificaziuns ed il modus DND na pon betg vegnir applitgadas cur che vos apparats sa connectan.</string>
     <string name="dnd_access_fix_action">Conceder access</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Vuls tu laschar ina recenziun per BVM? ❤️</string>
     <string name="review_app_review_action">Recenziun</string>
     <string name="review_app_dismiss_action">Magari pli tard</string>
-    <string name="label_no_devices_title">Nagins apparats</string>
     <string name="bluemusic_mascot_description">Icona da l\'app</string>
     <string name="devices_app_selection_title">Tscherner apps</string>
     <string name="devices_app_selection_search_hint">Retscherchar apps…</string>

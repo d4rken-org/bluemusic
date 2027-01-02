@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Алмашуу буферине көчүрүлдү</string>
     <string name="action_dismiss">Жабуу</string>
     <string name="label_bluetooth_settings">Bluetooth жөндөөлөрү</string>
-    <string name="managed_devices_empty_message">Bluetooth түзмөктөрү конфигурацияланган эмес.\n+ баскычын таптап, биринчи түзмөгүңүздү кошуңуз.</string>
     <string name="label_pro_feature">Премиум функция</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Бепло нуска: %2$d түзмөктөн %1$d түзмөк</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ колдонмолорду иштетүү, үй экранын көрсөтүү же фондон экранды ояндап салуу үчүн атайын уруксат талап кылат. \"Башка колдонмолордун үстүнөн көрсөтүү\" уруксатын бер.</string>
     <string name="android10_applaunch_oem_hint">Кээ бир өндүрүүчүлөр буга кошумча дагы бир уруксатты талап кылат. Уруксат бергенден кийин деле иштебесе, телефонуңуздун колдонмо уруксаттарынан фондо калкыма терезе же фондо иштетүү жөндөөсүн издеңиз.</string>
     <string name="notification_permission_hint_title">Билдирме уруксаты</string>
-    <string name="notification_permission_hint_message">үн деңгелин өзгөртүүлөрдү көрүү үчүн билдирме уруксатын бериңиз.</string>
     <string name="dnd_access_hint_title">\"Тынчтыктыма тоскоол болбо\" мүмкүнчүлүгүнө уруксат</string>
     <string name="dnd_access_hint_message">\"Тынчтыктыма тоскоол болбо\" мүмкүнчүлүгүнсүз, шыңгыроо үнү, билдирүү жана DND режим жөндөөлөрү түзмөктөрүңүз туташканда колдонула албайт.</string>
     <string name="dnd_access_fix_action">Уруксат берүү</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">BVM үчүн рецензия жазасыңарбы? ❤️</string>
     <string name="review_app_review_action">Рецензия</string>
     <string name="review_app_dismiss_action">Кийин</string>
-    <string name="label_no_devices_title">Түзмөктөр жок</string>
     <string name="bluemusic_mascot_description">Колдонмо сүрөтү</string>
     <string name="devices_app_selection_title">Колдонмолорду тандоо</string>
     <string name="devices_app_selection_search_hint">Колдонмолорду издөө…</string>

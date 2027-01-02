@@ -308,7 +308,6 @@
     <string name="message_copied_to_clipboard">Nukopijuota į iškarpinę</string>
     <string name="action_dismiss">Atmesti</string>
     <string name="label_bluetooth_settings">Bluetooth nustatymai</string>
-    <string name="managed_devices_empty_message">Bluetooth įrenginiai nesukonfigūruoti.\nBakstelėkite mygtuką +, kad pridėtumėte pirmąjį įrenginį.</string>
     <string name="label_pro_feature">Premijinė funkcija</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Nemokama versija: %1$d iš %2$d įrenginio</item>
@@ -329,7 +328,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ reikalingas specialus leidimas paleisti programas, parodyti pagrindinį ekraną arba pažadinti ekraną iš fono, kai prijungiamas įrenginys. Suteikite „Rodyti virš kitų programų“ leidimą.</string>
     <string name="android10_applaunch_oem_hint">Kai kuriems gamintojams reikia dar vieno leidimo, be šio. Jei suteikus leidimą vis tiek neveikia, savo telefono programėlių leidimuose ieškok nustatymo, susijusio su iškylančiaisiais langais arba paleidimu fone.</string>
     <string name="notification_permission_hint_title">Pranešimų leidimas</string>
-    <string name="notification_permission_hint_message">Suteikite pranešimų leidimą, kad matytumėte būsenos atnaujinimus reguliuojant garsumus.</string>
     <string name="dnd_access_hint_title">Prieiga prie režimo Netrukdyti</string>
     <string name="dnd_access_hint_message">Be prieigos prie „Netrukdyti“, skambėjimo tono, pranešimų ir DND režimo nustatymai negali būti pritaikomi, kai jūsų įrenginiai prisijungia.</string>
     <string name="dnd_access_fix_action">Suteikti prieigą</string>
@@ -339,7 +337,6 @@
     <string name="review_app_body">Ar norėtum palikti BVM apžvalgą? ❤️</string>
     <string name="review_app_review_action">Apžvalga</string>
     <string name="review_app_dismiss_action">Galbūt vėliau</string>
-    <string name="label_no_devices_title">Nėra įrenginių</string>
     <string name="bluemusic_mascot_description">Programos piktograma</string>
     <string name="devices_app_selection_title">Pasirinkti programas</string>
     <string name="devices_app_selection_search_hint">Ieškoti programų…</string>

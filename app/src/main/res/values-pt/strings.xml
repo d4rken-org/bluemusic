@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Copiado para a área de transferência</string>
     <string name="action_dismiss">Dispensar</string>
     <string name="label_bluetooth_settings">Definições Bluetooth</string>
-    <string name="managed_devices_empty_message">Nenhum dispositivo Bluetooth configurado.\nToca no botão + para adicionar o teu primeiro dispositivo.</string>
     <string name="label_pro_feature">Funcionalidade premium</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Versão gratuita: %1$d de %2$d dispositivo</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ requer uma permissão especial para iniciar aplicações, mostrar o ecrã inicial ou acordar o ecrã a partir de segundo plano ao conectar. Conceda a permissão \"Sobreposição a outras apps\".</string>
     <string name="android10_applaunch_oem_hint">Alguns fabricantes exigem uma segunda permissão além desta. Se continuar sem funcionar depois de a conceder, procura uma definição de pop-up em segundo plano ou de início em segundo plano nas permissões de apps do teu telemóvel.</string>
     <string name="notification_permission_hint_title">Permissão de notificação</string>
-    <string name="notification_permission_hint_message">Concede permissão de notificação para veres atualizações de estado ao ajustar volumes.</string>
     <string name="dnd_access_hint_title">Acesso ao Não Incomodar</string>
     <string name="dnd_access_hint_message">Sem acesso ao Não Incomodar, as definições de toque, notificação e modo Não Incomodar não podem ser aplicadas quando os teus dispositivos se ligam.</string>
     <string name="dnd_access_fix_action">Conceder acesso</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Gostaria de avaliar o BVM? ❤️</string>
     <string name="review_app_review_action">Avaliar</string>
     <string name="review_app_dismiss_action">Talvez mais tarde</string>
-    <string name="label_no_devices_title">Nenhum Dispositivo</string>
     <string name="bluemusic_mascot_description">Ícone da Aplicação</string>
     <string name="devices_app_selection_title">Selecionar Aplicações</string>
     <string name="devices_app_selection_search_hint">Pesquisar aplicações…</string>

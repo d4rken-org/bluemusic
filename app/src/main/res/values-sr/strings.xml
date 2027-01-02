@@ -305,7 +305,6 @@
     <string name="message_copied_to_clipboard">Копирано у међуспремник</string>
     <string name="action_dismiss">Одбаци</string>
     <string name="label_bluetooth_settings">Bluetooth подешавања</string>
-    <string name="managed_devices_empty_message">Ниједан Bluetooth уређај није подешен.\nДодирни + да додаш свој први уређај.</string>
     <string name="label_pro_feature">Премијум функција</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Бесплатна верзија: %1$d од %2$d уређаја</item>
@@ -325,7 +324,6 @@
     <string name="android10_applaunch_hint_message">Андроид 10+ захтева посебну дозволу да би лансирао апликације, приказао почетни екран или пробудио екран из позадине при повезивању. Дајте дозволу „Приказ преко других апликација“.</string>
     <string name="android10_applaunch_oem_hint">Неки производачи захтевају другу дозволу поред ове. Ако и даље не ради после додељивања, потражи поп-ап у позадини или подешавање за покретање у позадини у дозволама апликација твог телефона.</string>
     <string name="notification_permission_hint_title">Дозвола за обавештења</string>
-    <string name="notification_permission_hint_message">Додели дозволу за обавештења да видиш ажурирања статуса приликом подешавања јачина.</string>
     <string name="dnd_access_hint_title">Приступ режиму Не узнемиравај</string>
     <string name="dnd_access_hint_message">Без приступа режиму „Не узнемирај“, подешавања звона, обавештења и DND режима не могу бити примењена када се твоји уређаји повежу.</string>
     <string name="dnd_access_fix_action">Додели приступ</string>
@@ -335,7 +333,6 @@
     <string name="review_app_body">Желиш ли оставити рецензију за BVM? ❤️</string>
     <string name="review_app_review_action">Оцени</string>
     <string name="review_app_dismiss_action">Можда касније</string>
-    <string name="label_no_devices_title">Нема уређаја</string>
     <string name="bluemusic_mascot_description">Икона апликације</string>
     <string name="devices_app_selection_title">Изабери апликације</string>
     <string name="devices_app_selection_search_hint">Претражи апликације…</string>

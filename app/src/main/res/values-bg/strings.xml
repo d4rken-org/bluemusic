@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Копирано в клипборда</string>
     <string name="action_dismiss">Затвори</string>
     <string name="label_bluetooth_settings">Bluetooth настройки</string>
-    <string name="managed_devices_empty_message">Няма конфигурирани Bluetooth устройства.\nНатисни бутона +, за да добавиш първото си устройство.</string>
     <string name="label_pro_feature">Премиум функция</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Безплатна версия: %1$d от %2$d устройство</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ изисква специално разрешение за стартиране на приложения, показване на началния екран или събуждане на екрана от фона при свързване. Дайте разрешението \"Показване над други приложения\".</string>
     <string name="android10_applaunch_oem_hint">Някои производители изискват второ разрешение в допълнение към това. Ако все още не работи, след като го предоставиш, потърси настройка за изскачащи прозорци или стартиране на фона в разрешенията на приложенията на твоя телефон.</string>
     <string name="notification_permission_hint_title">Разрешение за известия</string>
-    <string name="notification_permission_hint_message">Предостави разрешение за известия, за да виждаш актуализации на статуса при настройване на звука.</string>
     <string name="dnd_access_hint_title">Достъп до режим Не пречи</string>
     <string name="dnd_access_hint_message">Без достъп до режим Не пречи, настройките за звънец, уведомления и режим БзП не могат да се прилагат, когато устройствата ти се свържат.</string>
     <string name="dnd_access_fix_action">Даване на достъп</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Бихте ли искали да оставите на BVM оценка? ❤️</string>
     <string name="review_app_review_action">Преглед</string>
     <string name="review_app_dismiss_action">Може би по-късно</string>
-    <string name="label_no_devices_title">Няма устройства</string>
     <string name="bluemusic_mascot_description">Икона на приложението</string>
     <string name="devices_app_selection_title">Избери приложения</string>
     <string name="devices_app_selection_search_hint">Търси приложения…</string>

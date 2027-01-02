@@ -309,7 +309,6 @@ Karol Szastok (K4r0lSz);</string>
     <string name="message_copied_to_clipboard">Skopiowano do schowka</string>
     <string name="action_dismiss">Odrzuć</string>
     <string name="label_bluetooth_settings">Ustawienia Bluetooth</string>
-    <string name="managed_devices_empty_message">Brak skonfigurowanych urządzeń Bluetooth.\nDotknij przycisk +, aby dodać swoje pierwsze urządzenie.</string>
     <string name="label_pro_feature">Funkcja premium</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Wersja darmowa: %1$d z %2$d urządzenia</item>
@@ -330,7 +329,6 @@ Karol Szastok (K4r0lSz);</string>
     <string name="android10_applaunch_hint_message">Android 10+ wymaga specjalnego uprawnienia do uruchamiania aplikacji, wyświetlania ekranu głównego lub włączania ekranu z tła po podłączeniu. Udziel uprawnienia „Wyświetlanie nad innymi aplikacjami”.</string>
     <string name="android10_applaunch_oem_hint">Niektórzy producenci wymagają dodatkowego uprawnienia oprócz tego. Jeśli nadal nie działa po jego przyznaniu, poszukaj ustawienia wyskakujących okienek w tle lub uruchamiania w tle w uprawnieniach aplikacji swojego telefonu.</string>
     <string name="notification_permission_hint_title">Uprawnienie do powiadomień</string>
-    <string name="notification_permission_hint_message">Przyznaj uprawnienie do powiadomień, aby widzieć aktualizacje stanu podczas dostosowywania głośności.</string>
     <string name="dnd_access_hint_title">Dostęp do trybu Nie przeszkadzać</string>
     <string name="dnd_access_hint_message">Bez dostępu do trybu Nie przeszkadzać nie można zastosować ustawień dzwonka, powiadomień i trybu DND podczas łączenia urządzeń.</string>
     <string name="dnd_access_fix_action">Udziel dostępu</string>
@@ -340,7 +338,6 @@ Karol Szastok (K4r0lSz);</string>
     <string name="review_app_body">Wystawisz opinię dla BVM? ❤️</string>
     <string name="review_app_review_action">Oceń</string>
     <string name="review_app_dismiss_action">Może później</string>
-    <string name="label_no_devices_title">Brak urządzeń</string>
     <string name="bluemusic_mascot_description">Ikona aplikacji</string>
     <string name="devices_app_selection_title">Wybierz aplikacje</string>
     <string name="devices_app_selection_search_hint">Szukaj aplikacji…</string>

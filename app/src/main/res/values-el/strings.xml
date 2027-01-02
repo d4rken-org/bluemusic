@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Αντιγράφηκε στο πρόχειρο</string>
     <string name="action_dismiss">Παράβλεψη</string>
     <string name="label_bluetooth_settings">Ρυθμίσεις Bluetooth</string>
-    <string name="managed_devices_empty_message">Δεν έχουν ρυθμιστεί συσκευές Bluetooth.\nΠατήστε το κουμπί + για να προσθέσετε την πρώτη συσκευή σας.</string>
     <string name="label_pro_feature">Λειτουργία premium</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Δωρεάν έκδοση: %1$d από %2$d συσκευή</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ χρειάζεται ειδική άδεια για να ενεργοποιήσει εφαρμογές, να εμφανίσει την αρχική οθόνη ή να ενεργοποιήσει την οθόνη από το παρασκήνιο κατά τη σύνδεση. Χορήγησε την άδεια \"Εμφάνιση πάνω από άλλες εφαρμογές\".</string>
     <string name="android10_applaunch_oem_hint">Ορισμένοι κατασκευαστές χρειάζονται μια δεύτερη άδεια επιπλέον αυτής. Εάν δεν λειτουργεί ακόμα μετά την παραχώρηση, ψάξε για ένα αναδυόμενο παράθυρο στο παρασκήνιο ή ρύθμιση εκκίνησης στο παρασκήνιο στις άδειες της εφαρμογής.</string>
     <string name="notification_permission_hint_title">Άδεια ειδοποιήσεων</string>
-    <string name="notification_permission_hint_message">Χορηγήστε άδεια ειδοποιήσεων για να βλέπετε ενημερώσεις κατάστασης κατά τη ρύθμιση εντάσεων.</string>
     <string name="dnd_access_hint_title">Πρόσβαση «Μην ενοχλείτε»</string>
     <string name="dnd_access_hint_message">Χωρίς πρόσβαση «Μην ενοχλείτε», οι ρυθμίσεις ήχου κλήσης, ειδοποιήσεων και λειτουργίας ΜΕ δεν μπορούν να εφαρμοστούν όταν συνδέονται οι συσκευές σας.</string>
     <string name="dnd_access_fix_action">Παραχώρηση πρόσβασης</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Θα ήθελες να αφήσεις μια αξιολόγηση για το BVM; ❤️</string>
     <string name="review_app_review_action">Αξιολόγηση</string>
     <string name="review_app_dismiss_action">Ίσως αργότερα</string>
-    <string name="label_no_devices_title">Καμία Συσκευή</string>
     <string name="bluemusic_mascot_description">Εικονίδιο Εφαρμογής</string>
     <string name="devices_app_selection_title">Επιλογή Εφαρμογών</string>
     <string name="devices_app_selection_search_hint">Αναζήτηση εφαρμογών…</string>

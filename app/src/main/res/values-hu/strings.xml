@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Vágólapra másolva</string>
     <string name="action_dismiss">Bezárás</string>
     <string name="label_bluetooth_settings">Bluetooth beállítások</string>
-    <string name="managed_devices_empty_message">Nincsenek Bluetooth eszközök konfigurálva.\nKoppints a + gombra az első eszköz hozzáadásához.</string>
     <string name="label_pro_feature">Prémium funkció</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Ingyenes verzió: %1$d / %2$d eszköz</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Az Android 10+ verzióhoz speciális engedély szükséges az alkalmazások indításához, a kezdőképernyő megjelenítéséhez vagy a képernyő felébresztéséhez háttérből csatlakozáskor. Add meg a \"Megjelenítés más alkalmazások felett\" engedélyt.</string>
     <string name="android10_applaunch_oem_hint">Egyes gyártók ezen felül egy második engedélyt igényelnek. Ha még az engedély megadása után sem működik, keress a telefonod alkalmazásengedélyei között egy felugró ablakra vagy háttérben történő indítási beállításra.</string>
     <string name="notification_permission_hint_title">Értesítési engedély</string>
-    <string name="notification_permission_hint_message">Add meg az értesítési engedélyt az állapotfrissítések látásához hangerőbeállításkor.</string>
     <string name="dnd_access_hint_title">Ne zavarj hozzáférés</string>
     <string name="dnd_access_hint_message">Ne zavarj hozzáférés nélkül a csengőhang, az értesítés és a Ne zavarj módus beállításai nem alkalmazhatók, amikor az eszközeid csatlakoznak.</string>
     <string name="dnd_access_fix_action">Hozzáférés megadása</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Szeretnél véleményt hagyni a BVM-ről? ❤️</string>
     <string name="review_app_review_action">Áttekintés</string>
     <string name="review_app_dismiss_action">Talán később</string>
-    <string name="label_no_devices_title">Nincsenek eszközök</string>
     <string name="bluemusic_mascot_description">Alkalmazás ikon</string>
     <string name="devices_app_selection_title">Alkalmazások kiválasztása</string>
     <string name="devices_app_selection_search_hint">Alkalmazások keresése…</string>

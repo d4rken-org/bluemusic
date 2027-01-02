@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Copiado al portapapeles</string>
     <string name="action_dismiss">Descartar</string>
     <string name="label_bluetooth_settings">Configuración de Bluetooth</string>
-    <string name="managed_devices_empty_message">No hay dispositivos Bluetooth configurados.\nTapá el botón + para agregar tu primer dispositivo.</string>
     <string name="label_pro_feature">Función premium</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Versión gratuita: %1$d de %2$d dispositivo</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ requiere un permiso especial para lanzar aplicaciones, mostrar la pantalla de inicio o despertar la pantalla desde segundo plano al conectar. Otorga el permiso \"Mostrar sobre otras apps\".</string>
     <string name="android10_applaunch_oem_hint">Algunos fabricantes requieren un segundo permiso además de este. Si sigue sin funcionar después de otorgarlo, buscá una configuración de ventanas emergentes en segundo plano o inicio en segundo plano en los permisos de apps de tu teléfono.</string>
     <string name="notification_permission_hint_title">Permiso de notificación</string>
-    <string name="notification_permission_hint_message">Concede permiso de notificación para ver actualizaciones de estado al ajustar los volúmenes.</string>
     <string name="dnd_access_hint_title">Acceso a No molestar</string>
     <string name="dnd_access_hint_message">Sin acceso a No molestar, no se pueden aplicar las configuraciones de tono de llamada, notificaciones y modo No molestar cuando se conectan tus dispositivos.</string>
     <string name="dnd_access_fix_action">Otorgar acceso</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">¿Te gustaría dejar una reseña de BVM? ❤️</string>
     <string name="review_app_review_action">Reseña</string>
     <string name="review_app_dismiss_action">Quizás más tarde</string>
-    <string name="label_no_devices_title">Sin dispositivos</string>
     <string name="bluemusic_mascot_description">Ícono de app</string>
     <string name="devices_app_selection_title">Seleccionar apps</string>
     <string name="devices_app_selection_search_hint">Buscar apps…</string>
