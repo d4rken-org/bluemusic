@@ -29,6 +29,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -47,6 +48,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import eu.darken.bluemusic.R
 import eu.darken.bluemusic.bluetooth.core.MockDevice
 import eu.darken.bluemusic.bluetooth.core.SourceDevice
+import eu.darken.bluemusic.bluetooth.core.speaker.FakeSpeakerDevice
+import eu.darken.bluemusic.common.compose.Preview2
 import eu.darken.bluemusic.common.compose.PreviewWrapper
 import eu.darken.bluemusic.common.compose.horizontalCutoutPadding
 import eu.darken.bluemusic.common.compose.navigationBarBottomPadding
@@ -54,6 +57,7 @@ import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.common.error.ErrorEventHandler
 import eu.darken.bluemusic.common.navigation.Nav
+import eu.darken.bluemusic.common.permissions.ui.startFirstOrToast
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
@@ -176,6 +180,7 @@ fun DiscoverScreen(
                     }
 
                     else -> {
+                        val context = LocalContext.current
                         val navBarPadding = navigationBarBottomPadding()
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),
@@ -186,6 +191,25 @@ fun DiscoverScreen(
                                     device = device,
                                     onClick = { onDeviceSelected(device) }
                                 )
+                            }
+                            if (state.devices.none { it.deviceType != SourceDevice.Type.PHONE_SPEAKER }) {
+                                item {
+                                    OutlinedButton(
+                                        onClick = {
+                                            context.startFirstOrToast(
+                                                listOf(
+                                                    Intent(Settings.ACTION_BLUETOOTH_SETTINGS),
+                                                    Intent(Settings.ACTION_SETTINGS),
+                                                )
+                                            )
+                                        },
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(start = 16.dp, top = 16.dp, end = 16.dp),
+                                    ) {
+                                        Text(stringResource(R.string.discover_pair_new_device_action))
+                                    }
+                                }
                             }
                         }
                     }
@@ -243,6 +267,23 @@ private fun DiscoverScreenPreview() {
                     MockDevice(),
                     MockDevice(),
                     MockDevice(),
+                )
+            ),
+            onDeviceSelected = {},
+            onNavigateBack = {},
+            onNavigateToUpgrade = {}
+        )
+    }
+}
+
+@Preview2
+@Composable
+private fun DiscoverScreenSpeakerOnlyPreview() {
+    PreviewWrapper {
+        DiscoverScreen(
+            state = DiscoverViewModel.State(
+                devices = listOf(
+                    FakeSpeakerDevice(label = "Device speaker (Pixel 7)", isConnected = true),
                 )
             ),
             onDeviceSelected = {},
