@@ -261,6 +261,30 @@ class DeviceRepoTest {
     }
 
     @Test
+    fun `stored configs count even when bluetooth can't list their devices`() = runTest(UnconfinedTestDispatcher()) {
+        storeBoth()
+        val offState = btState(devices = emptySet(), bondedAddresses = null, isEnabled = false)
+        repo(MutableStateFlow(offState)).snapshots.first().let { snapshot ->
+            snapshot.devices shouldBe emptyList()
+            snapshot.unpaired shouldBe emptyList()
+            snapshot.hasStoredConfigs shouldBe true
+        }
+    }
+
+    @Test
+    fun `stored configs count without bluetooth permission`() = runTest(UnconfinedTestDispatcher()) {
+        storeBoth()
+        val noPermission = btState(devices = emptySet(), bondedAddresses = null, hasPermission = false)
+
+        repo(MutableStateFlow(noPermission)).snapshots.first().hasStoredConfigs shouldBe true
+    }
+
+    @Test
+    fun `no stored configs means none are reported`() = runTest(UnconfinedTestDispatcher()) {
+        repo(MutableStateFlow(btState())).snapshots.first().hasStoredConfigs shouldBe false
+    }
+
+    @Test
     fun `deleting an unpaired config removes it`() = runTest(UnconfinedTestDispatcher()) {
         storeBoth()
         val repo = repo(MutableStateFlow(btState()))
