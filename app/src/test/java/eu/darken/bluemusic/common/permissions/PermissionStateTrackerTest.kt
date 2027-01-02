@@ -15,9 +15,12 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
 import io.mockk.unmockkObject
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
@@ -53,11 +56,11 @@ class PermissionStateTrackerTest : BaseTest() {
         unmockkObject(BuildWrap.VERSION)
     }
 
-    private fun TestScope.tracker() = PermissionStateTracker(
+    private fun TestScope.tracker(appScope: CoroutineScope = backgroundScope) = PermissionStateTracker(
         context = mockk(),
         permissionHelper = permissionHelper,
         requestHistory = history,
-        appScope = backgroundScope,
+        appScope = appScope,
     )
 
     private class Observed(val states: List<PermissionState>, val job: Job) {
@@ -321,6 +324,100 @@ class PermissionStateTrackerTest : BaseTest() {
 
         observed.job.isActive shouldBe true
         observed.states shouldContainExactly listOf(CAN_ASK, CAN_ASK_RATIONALE, GRANTED)
+    }
+
+    @Test
+    fun `denials without rationale end BLOCKED when every history write fails`() = runTest {
+        dataStore.failWrites = true
+        val tracker = tracker()
+        tracker.updateRationale(BLUETOOTH, false)
+        val observed = observe(tracker, BLUETOOTH)
+
+        tracker.onRequestLaunched(BLUETOOTH)
+        tracker.onRequestResult(BLUETOOTH, granted = false, showRationale = true)
+        runCurrent()
+        observed.last shouldBe CAN_ASK_RATIONALE
+
+        tracker.updateRationale(BLUETOOTH, true)
+        tracker.onRequestLaunched(BLUETOOTH)
+        tracker.onRequestResult(BLUETOOTH, granted = false, showRationale = false)
+        runCurrent()
+        advanceTimeBy(3_000)
+        runCurrent()
+
+        dataStore.writeAttempts shouldBe 2
+        stored(BLUETOOTH) shouldBe null
+        observed.states shouldContainExactly listOf(CAN_ASK, CAN_ASK_RATIONALE, BLOCKED)
+    }
+
+    @Test
+    fun `denial is reflected before the history write runs`() = runTest {
+        val writes = CoroutineScope(StandardTestDispatcher(TestCoroutineScheduler()))
+        val tracker = tracker(appScope = writes)
+        tracker.updateRationale(BLUETOOTH, false)
+        val observed = observe(tracker, BLUETOOTH)
+
+        tracker.onRequestLaunched(BLUETOOTH)
+        tracker.onRequestResult(BLUETOOTH, granted = false, showRationale = true)
+        runCurrent()
+        observed.last shouldBe CAN_ASK_RATIONALE
+
+        tracker.updateRationale(BLUETOOTH, true)
+        tracker.onRequestLaunched(BLUETOOTH)
+        tracker.onRequestResult(BLUETOOTH, granted = false, showRationale = false)
+        runCurrent()
+
+        dataStore.writeAttempts shouldBe 0
+        observed.states shouldContainExactly listOf(CAN_ASK, CAN_ASK_RATIONALE, BLOCKED)
+    }
+
+    @Test
+    fun `grant seen after a denial clears the in-memory asked-once`() = runTest {
+        dataStore.failWrites = true
+        val tracker = tracker()
+        tracker.updateRationale(BLUETOOTH, false)
+        val observed = observe(tracker, BLUETOOTH)
+
+        tracker.onRequestLaunched(BLUETOOTH)
+        tracker.onRequestResult(BLUETOOTH, granted = false, showRationale = false)
+        runCurrent()
+        observed.last shouldBe BLOCKED
+
+        granted += Manifest.permission.BLUETOOTH_CONNECT
+        advanceTimeBy(1_001)
+        runCurrent()
+        observed.last shouldBe GRANTED
+
+        granted -= Manifest.permission.BLUETOOTH_CONNECT
+        advanceTimeBy(1_001)
+        runCurrent()
+
+        observed.states shouldContainExactly listOf(CAN_ASK, BLOCKED, GRANTED, CAN_ASK)
+    }
+
+    @Test
+    fun `granted result after a denial clears the in-memory asked-once`() = runTest {
+        dataStore.failWrites = true
+        val tracker = tracker()
+        tracker.updateRationale(BLUETOOTH, false)
+        val observed = observe(tracker, BLUETOOTH)
+
+        tracker.onRequestLaunched(BLUETOOTH)
+        tracker.onRequestResult(BLUETOOTH, granted = false, showRationale = false)
+        runCurrent()
+        observed.last shouldBe BLOCKED
+
+        tracker.onRequestLaunched(BLUETOOTH)
+        granted += Manifest.permission.BLUETOOTH_CONNECT
+        tracker.onRequestResult(BLUETOOTH, granted = true, showRationale = false)
+        runCurrent()
+        observed.last shouldBe GRANTED
+
+        granted -= Manifest.permission.BLUETOOTH_CONNECT
+        advanceTimeBy(1_001)
+        runCurrent()
+
+        observed.states shouldContainExactly listOf(CAN_ASK, BLOCKED, GRANTED, CAN_ASK)
     }
 
     @Test
