@@ -68,6 +68,7 @@ fun ManagedDeviceItem(
     volumeBands: Map<AudioStream.Type, VolumeBand> = emptyMap(),
     onLinkCompanion: (() -> Unit)? = null,
     isCompanionLinkRequired: Boolean = false,
+    onFixConnectActions: (() -> Unit)? = null,
 ) {
     var expanded by remember { mutableStateOf(device.isActive || isOnlyDevice) }
 
@@ -181,6 +182,13 @@ fun ManagedDeviceItem(
                     } else {
                         { onDeviceAction(DashboardAction.DismissCompanionLink(device.address)) }
                     },
+                    modifier = Modifier.padding(top = 16.dp),
+                )
+            }
+
+            if (onFixConnectActions != null) {
+                ConnectActionsBlockedBanner(
+                    onClick = onFixConnectActions,
                     modifier = Modifier.padding(top = 16.dp),
                 )
             }
@@ -346,6 +354,20 @@ private fun ManagedDeviceItemLinkNeededPreview() {
             onDeviceAction = {},
             onNavigateToConfig = {},
             onLinkCompanion = {},
+        )
+    }
+}
+
+@Preview2
+@Composable
+private fun ManagedDeviceItemConnectActionsBlockedPreview() {
+    PreviewWrapper {
+        ManagedDeviceItem(
+            device = MockDevice().toManagedDevice(isConnected = true),
+            onDeviceAction = {},
+            onNavigateToConfig = {},
+            onLinkCompanion = {},
+            onFixConnectActions = {},
         )
     }
 }
