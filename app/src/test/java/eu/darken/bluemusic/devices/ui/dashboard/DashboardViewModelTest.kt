@@ -1310,6 +1310,21 @@ class DashboardViewModelTest : BaseTest() {
     }
 
     @Test
+    fun `battery hint waits for a device on phones that can't link`() = runTest(UnconfinedTestDispatcher()) {
+        devicesFlow.value = emptyList()
+
+        batteryHintDismissedArg() shouldBe true
+    }
+
+    @Test
+    fun `battery hint stays hidden on phones that can't link while every device is disabled`() =
+        runTest(UnconfinedTestDispatcher()) {
+            devicesFlow.value = listOf(disabledDevice())
+
+            batteryHintDismissedArg() shouldBe true
+        }
+
+    @Test
     fun `battery hint shows while an enabled bluetooth device is unlinked`() = runTest(UnconfinedTestDispatcher()) {
         every { companionAudioAccess.isSupported } returns true
         linksSynced.value = true

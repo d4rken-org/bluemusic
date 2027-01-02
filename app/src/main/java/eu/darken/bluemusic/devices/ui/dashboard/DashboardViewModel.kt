@@ -118,14 +118,15 @@ class DashboardViewModel @Inject constructor(
 
     /**
      * Linking gets BlueMusic the system's own exemption while the device is around, so the optional hint stays only
-     * while an enabled Bluetooth device is unlinked, or on phones that can't link. Unknown before the first sync.
+     * while an enabled Bluetooth device is unlinked, or on phones that can't link once any device is enabled.
+     * Unknown before the first sync.
      */
     private fun batteryHintRelevant(
         devices: List<ManagedDevice>,
         linkStates: Map<DeviceAddr, CompanionLinkState>,
         isSynced: Boolean,
     ): Boolean {
-        if (!companionAudioAccess.isSupported) return true
+        if (!companionAudioAccess.isSupported) return devices.any { it.isEnabled }
         if (!isSynced) return false
         return devices.any { device ->
             device.isEnabled && device.type != SourceDevice.Type.PHONE_SPEAKER && linkStates[device.address].needsLink
