@@ -55,7 +55,9 @@ class PermissionStateTracker @Inject constructor(
 
     /** Wins over the stored asked-once for the process lifetime, so a failed history write can't hide a denial. */
     private val askedOverlay = MutableStateFlow<Map<RuntimePermission, Boolean>>(emptyMap())
-    private val clearing = ConcurrentHashMap.newKeySet<RuntimePermission>()
+
+    /** Held from a clear write until it fails or a denial sets asked-once again, so a grant clears storage once. */
+    private val cleared = ConcurrentHashMap.newKeySet<RuntimePermission>()
 
     /** The manifest permission to request, or null where none is needed (then the state is always GRANTED). */
     fun manifestPermission(permission: RuntimePermission): String? = when (permission) {
@@ -87,7 +89,7 @@ class PermissionStateTracker @Inject constructor(
         ) { _, storedAskedOnce, rationales, pending, overlay ->
             val granted = permissionHelper.hasPermission(manifest)
             if (granted) {
-                if (overlay[permission] != false) askedOverlay.update { it + (permission to false) }
+                if (overlay[permission] == true) askedOverlay.update { it + (permission to false) }
                 if (storedAskedOnce) clearAskedOnce(permission)
             }
             derive(
@@ -126,6 +128,7 @@ class PermissionStateTracker @Inject constructor(
         rationales.update { it + (permission to showRationale) }
         askedOverlay.update { it + (permission to !granted) }
         pending.update { it - permission }
+        if (!granted) cleared.remove(permission)
         writeAskedOnce(permission, !granted)
     }
 
@@ -157,19 +160,25 @@ class PermissionStateTracker @Inject constructor(
         }
 
     private fun clearAskedOnce(permission: RuntimePermission) {
-        if (!clearing.add(permission)) return
+        if (!cleared.add(permission)) return
         log(TAG) { "$permission is granted, clearing asked-once" }
-        writeAskedOnce(permission, false).invokeOnCompletion { clearing.remove(permission) }
+        appScope.launch {
+            if (!persistAskedOnce(permission, false)) cleared.remove(permission)
+        }
     }
 
-    private fun writeAskedOnce(permission: RuntimePermission, asked: Boolean) = appScope.launch {
-        try {
-            requestHistory.askedOnce(permission).value(asked)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            log(TAG, WARN) { "Failed to write asked-once=$asked for $permission: ${e.asLog()}" }
-        }
+    private fun writeAskedOnce(permission: RuntimePermission, asked: Boolean) {
+        appScope.launch { persistAskedOnce(permission, asked) }
+    }
+
+    private suspend fun persistAskedOnce(permission: RuntimePermission, asked: Boolean): Boolean = try {
+        requestHistory.askedOnce(permission).value(asked)
+        true
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        log(TAG, WARN) { "Failed to write asked-once=$asked for $permission: ${e.asLog()}" }
+        false
     }
 
     private fun derive(

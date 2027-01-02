@@ -155,6 +155,56 @@ class PermissionStateTrackerTest : BaseTest() {
     }
 
     @Test
+    fun `failed clear-on-grant is retried on a later tick`() = runTest {
+        granted += Manifest.permission.BLUETOOTH_CONNECT
+        setStored(BLUETOOTH, true)
+        dataStore.failWrites = true
+        val tracker = tracker()
+
+        observe(tracker, BLUETOOTH)
+        dataStore.writeAttempts shouldBe 1
+        stored(BLUETOOTH) shouldBe true
+
+        dataStore.failWrites = false
+        advanceTimeBy(1_001)
+        runCurrent()
+        dataStore.writeAttempts shouldBe 2
+        stored(BLUETOOTH) shouldBe false
+
+        advanceTimeBy(3_000)
+        runCurrent()
+        dataStore.writeAttempts shouldBe 2
+    }
+
+    @Test
+    fun `grant after a later denial clears asked-once again`() = runTest {
+        granted += Manifest.permission.BLUETOOTH_CONNECT
+        setStored(BLUETOOTH, true)
+        val tracker = tracker()
+        tracker.updateRationale(BLUETOOTH, false)
+        val observed = observe(tracker, BLUETOOTH)
+        dataStore.writeAttempts shouldBe 1
+        stored(BLUETOOTH) shouldBe false
+
+        granted -= Manifest.permission.BLUETOOTH_CONNECT
+        advanceTimeBy(1_001)
+        runCurrent()
+        tracker.onRequestLaunched(BLUETOOTH)
+        tracker.onRequestResult(BLUETOOTH, granted = false, showRationale = false)
+        runCurrent()
+        dataStore.writeAttempts shouldBe 2
+        stored(BLUETOOTH) shouldBe true
+
+        granted += Manifest.permission.BLUETOOTH_CONNECT
+        advanceTimeBy(1_001)
+        runCurrent()
+
+        dataStore.writeAttempts shouldBe 3
+        stored(BLUETOOTH) shouldBe false
+        observed.states shouldContainExactly listOf(GRANTED, CAN_ASK, BLOCKED, GRANTED)
+    }
+
+    @Test
     fun `granted in system settings shows up on the next tick`() = runTest {
         setStored(BLUETOOTH, true)
         val tracker = tracker()
