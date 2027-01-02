@@ -71,7 +71,6 @@ internal fun DashboardContent() {
             onDeviceAction = {},
             onNavigateToSettings = {},
             onNavigateToUpgrade = {},
-            onRequestBluetoothPermission = {},
         )
     }
 }

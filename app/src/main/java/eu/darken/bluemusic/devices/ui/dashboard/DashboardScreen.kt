@@ -19,6 +19,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -45,6 +46,7 @@ import androidx.compose.material.icons.twotone.Stars
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -74,20 +76,25 @@ import eu.darken.bluemusic.common.compose.Preview2
 import eu.darken.bluemusic.common.compose.PreviewWrapper
 import eu.darken.bluemusic.common.compose.horizontalCutoutPadding
 import eu.darken.bluemusic.common.compose.navigationBarBottomPadding
-import eu.darken.bluemusic.common.debug.logging.Logging.Priority.INFO
 import eu.darken.bluemusic.common.debug.logging.log
 import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.common.error.ErrorEventHandler
 import eu.darken.bluemusic.common.navigation.Nav
+import eu.darken.bluemusic.common.permissions.PermissionState
+import eu.darken.bluemusic.common.permissions.RuntimePermission
+import eu.darken.bluemusic.common.permissions.ui.rememberPermissionRequester
+import eu.darken.bluemusic.common.permissions.ui.startFirstOrToast
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.devices.ui.config.dialogs.DeleteDeviceDialog
+import eu.darken.bluemusic.devices.ui.dashboard.rows.AddFirstDeviceMode
 import eu.darken.bluemusic.devices.ui.dashboard.rows.Android10AppLaunchHintCard
 import eu.darken.bluemusic.devices.ui.dashboard.rows.BatteryOptimizationHintCard
 import eu.darken.bluemusic.devices.ui.dashboard.rows.DeviceSpeakerHintCard
 import eu.darken.bluemusic.devices.ui.dashboard.rows.DndAccessHintCard
 import eu.darken.bluemusic.devices.ui.dashboard.rows.EmptyDevicesCard
 import eu.darken.bluemusic.devices.ui.dashboard.rows.NotificationPermissionHintCard
+import eu.darken.bluemusic.devices.ui.dashboard.rows.PermissionSettingsPath
 import eu.darken.bluemusic.devices.ui.dashboard.rows.ReviewCard
 import eu.darken.bluemusic.devices.ui.dashboard.rows.UnpairedDeviceItem
 import eu.darken.bluemusic.devices.ui.dashboard.rows.UnpairedDevicesHeader
@@ -102,13 +109,15 @@ fun DevicesScreenHost(vm: DashboardViewModel = hiltViewModel()) {
 
     ErrorEventHandler(vm)
 
-    val activity = LocalContext.current as? android.app.Activity
+    val context = LocalContext.current
+    val activity = context as? android.app.Activity
 
-    val permissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
-    ) { isGranted ->
-        log(vm.tag, INFO) { "Permission granted: $isGranted" }
-    }
+    val permissionRequester = rememberPermissionRequester(
+        permissions = remember { setOf(RuntimePermission.BLUETOOTH, RuntimePermission.NOTIFICATIONS) },
+        manifestPermission = vm::manifestPermission,
+        onRationale = vm::onPermissionRationale,
+        onResult = vm::onPermissionResult,
+    )
 
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -133,9 +142,9 @@ fun DevicesScreenHost(vm: DashboardViewModel = hiltViewModel()) {
     LaunchedEffect(Unit) {
         vm.events.collect { event ->
             when (event) {
-                is DashboardEvent.RequestPermission -> {
-                    permissionLauncher.launch(event.permission)
-                }
+                is DashboardEvent.RequestPermission -> permissionRequester.request(event.permission)
+
+                is DashboardEvent.OpenSettings -> context.startFirstOrToast(event.intents)
 
                 is DashboardEvent.LaunchCompanionConsent -> {
                     pendingLinkRequestId = event.consent.requestId
@@ -164,9 +173,6 @@ fun DevicesScreenHost(vm: DashboardViewModel = hiltViewModel()) {
             onDeviceAction = { vm.action(it) },
             onNavigateToSettings = { vm.navTo(Nav.Main.SettingsIndex) },
             onNavigateToUpgrade = { vm.onUpgradeClicked() },
-            onRequestBluetoothPermission = {
-                vm.action(DashboardAction.RequestBluetoothPermission)
-            },
             onReview = activity?.let { { vm.reviewNow(it) } },
             onReviewDismiss = { vm.reviewDismiss() },
         )
@@ -182,7 +188,6 @@ fun DevicesScreen(
     onDeviceAction: (DashboardAction) -> Unit,
     onNavigateToSettings: () -> Unit,
     onNavigateToUpgrade: () -> Unit,
-    onRequestBluetoothPermission: () -> Unit,
     onReview: (() -> Unit)? = null,
     onReviewDismiss: () -> Unit = {},
 ) {
@@ -268,18 +273,42 @@ fun DevicesScreen(
             }
 
             // Critical permission/state cards - these block normal functionality
-            if (!state.hasBluetoothPermission) {
-                item {
-                    BluetoothPermissionCard(
-                        onRequestPermission = onRequestBluetoothPermission
+            val requestBluetooth = { onDeviceAction(DashboardAction.RequestPermission(RuntimePermission.BLUETOOTH)) }
+            val bluetoothSettings = {
+                onDeviceAction(DashboardAction.OpenPermissionSettings(RuntimePermission.BLUETOOTH))
+            }
+            when (val topCard = state.topCard) {
+                is DashboardViewModel.TopCard.AddFirstDevicePermission -> item {
+                    EmptyDevicesCard(
+                        mode = AddFirstDeviceMode.Permission(topCard.state),
+                        onRequestPermission = requestBluetooth,
+                        onOpenSettings = bluetoothSettings,
+                        onAddDevice = onAddDevice,
                     )
                 }
-            }
 
-            if (state.hasBluetoothPermission && !state.isBluetoothEnabled) {
-                item {
+                DashboardViewModel.TopCard.AddFirstDeviceBluetoothOff -> item {
+                    EmptyDevicesCard(
+                        mode = AddFirstDeviceMode.BluetoothOff,
+                        onRequestPermission = requestBluetooth,
+                        onOpenSettings = bluetoothSettings,
+                        onAddDevice = onAddDevice,
+                    )
+                }
+
+                is DashboardViewModel.TopCard.BluetoothPermission -> item {
+                    BluetoothPermissionCard(
+                        permission = topCard.state,
+                        onRequest = requestBluetooth,
+                        onOpenSettings = bluetoothSettings,
+                    )
+                }
+
+                DashboardViewModel.TopCard.BluetoothDisabled -> item {
                     BluetoothDisabledCard()
                 }
+
+                null -> Unit
             }
 
             if (state.showBatteryOptimizationHint && state.batteryOptimizationIntent != null) {
@@ -313,7 +342,13 @@ fun DevicesScreen(
             if (state.showNotificationPermissionHint) {
                 item {
                     NotificationPermissionHintCard(
-                        onRequestPermission = { onDeviceAction(DashboardAction.RequestNotificationPermission) },
+                        permission = state.notificationPermission,
+                        onRequestPermission = {
+                            onDeviceAction(DashboardAction.RequestPermission(RuntimePermission.NOTIFICATIONS))
+                        },
+                        onOpenSettings = {
+                            onDeviceAction(DashboardAction.OpenPermissionSettings(RuntimePermission.NOTIFICATIONS))
+                        },
                         onDismiss = { onDeviceAction(DashboardAction.DismissNotificationPermissionHint) }
                     )
                 }
@@ -339,8 +374,28 @@ fun DevicesScreen(
 
             if (state.hasBluetoothPermission && state.isBluetoothEnabled) {
                 if (state.devicesWithApps.isEmpty() && state.unpairedConfigs.isEmpty() && !state.isLoading) {
-                    item {
-                        EmptyDevicesCard(onAddDevice = onAddDevice)
+                    when (state.emptySlot) {
+                        DashboardViewModel.EmptySlot.AddFirstDeviceReady -> item {
+                            EmptyDevicesCard(
+                                mode = AddFirstDeviceMode.Ready,
+                                onRequestPermission = requestBluetooth,
+                                onOpenSettings = bluetoothSettings,
+                                onAddDevice = onAddDevice,
+                            )
+                        }
+
+                        DashboardViewModel.EmptySlot.Loading -> item {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 24.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                CircularProgressIndicator()
+                            }
+                        }
+
+                        null -> Unit
                     }
                 } else {
                     items(
@@ -584,8 +639,12 @@ private fun BluetoothDisabledCard() {
 
 @Composable
 private fun BluetoothPermissionCard(
-    onRequestPermission: () -> Unit
+    permission: PermissionState,
+    onRequest: () -> Unit,
+    onOpenSettings: () -> Unit,
 ) {
+    val isBlocked = permission == PermissionState.BLOCKED
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -614,19 +673,36 @@ private fun BluetoothPermissionCard(
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = stringResource(R.string.description_bluetooth_permission_required),
+                text = stringResource(
+                    when (permission) {
+                        PermissionState.CAN_ASK_RATIONALE -> R.string.bluetooth_permission_rationale_message
+                        PermissionState.BLOCKED -> R.string.permission_blocked_settings_message
+                        PermissionState.CAN_ASK, PermissionState.GRANTED -> R.string.description_bluetooth_permission_required
+                    }
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onErrorContainer,
                 textAlign = TextAlign.Center
             )
+            if (isBlocked) {
+                Spacer(modifier = Modifier.height(8.dp))
+                PermissionSettingsPath(
+                    text = stringResource(R.string.bluetooth_permission_settings_path),
+                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                )
+            }
             Spacer(modifier = Modifier.height(16.dp))
             Button(
-                onClick = onRequestPermission,
+                onClick = if (isBlocked) onOpenSettings else onRequest,
                 colors = androidx.compose.material3.ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.error
                 )
             ) {
-                Text(stringResource(R.string.action_grant_permission))
+                Text(
+                    stringResource(
+                        if (isBlocked) R.string.action_open_app_settings else R.string.action_grant_permission
+                    )
+                )
             }
         }
     }
@@ -653,7 +729,6 @@ private fun DevicesScreenPreview() {
             onDeviceAction = {},
             onNavigateToSettings = {},
             onNavigateToUpgrade = {},
-            onRequestBluetoothPermission = {},
         )
     }
 }
@@ -676,7 +751,6 @@ private fun DevicesScreenSpeakerHintPreview() {
             onDeviceAction = {},
             onNavigateToSettings = {},
             onNavigateToUpgrade = {},
-            onRequestBluetoothPermission = {},
         )
     }
 }
@@ -703,7 +777,6 @@ private fun DevicesScreenUnpairedPreview() {
             onDeviceAction = {},
             onNavigateToSettings = {},
             onNavigateToUpgrade = {},
-            onRequestBluetoothPermission = {},
         )
     }
 }
@@ -723,7 +796,6 @@ private fun DevicesScreenEmptyPreview() {
             onDeviceAction = {},
             onNavigateToSettings = {},
             onNavigateToUpgrade = {},
-            onRequestBluetoothPermission = {},
         )
     }
 }
@@ -743,7 +815,18 @@ private fun ManagedDevicesScreenPermissionPreview() {
             onDeviceAction = {},
             onNavigateToSettings = {},
             onNavigateToUpgrade = {},
-            onRequestBluetoothPermission = {},
+        )
+    }
+}
+
+@Preview2
+@Composable
+private fun BluetoothPermissionCardBlockedPreview() {
+    PreviewWrapper {
+        BluetoothPermissionCard(
+            permission = PermissionState.BLOCKED,
+            onRequest = {},
+            onOpenSettings = {},
         )
     }
 }

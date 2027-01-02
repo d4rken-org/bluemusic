@@ -15,6 +15,9 @@ import eu.darken.bluemusic.common.debug.logging.logTag
 import eu.darken.bluemusic.common.navigation.Nav
 import eu.darken.bluemusic.common.navigation.NavigationController
 import eu.darken.bluemusic.common.permissions.PermissionHelper
+import eu.darken.bluemusic.common.permissions.PermissionState
+import eu.darken.bluemusic.common.permissions.PermissionStateTracker
+import eu.darken.bluemusic.common.permissions.RuntimePermission
 import eu.darken.bluemusic.common.review.ReviewTool
 import eu.darken.bluemusic.common.ui.ViewModel4
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
@@ -66,6 +69,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @HiltViewModel
 class DashboardViewModel @Inject constructor(
     private val permissionHelper: PermissionHelper,
+    private val permissionTracker: PermissionStateTracker,
     private val deviceRepo: DeviceRepo,
     private val volumeModeTool: VolumeModeTool,
     private val limitEnforcer: VolumeLimitEnforcer,
@@ -177,17 +181,17 @@ class DashboardViewModel @Inject constructor(
         hint
     }
 
-    private val notificationPermissionHintFlow = combine(
-        flow {
-            while (true) {
-                emit(System.currentTimeMillis())
-                delay(1000)
-            }
-        },
-        generalSettings.isNotificationPermissionHintDismissed.flow
-    ) { _, isDismissed ->
-        permissionHelper.getNotificationPermissionHint(isDismissed)
+    private val notificationHintFlow = combine(
+        permissionTracker.state(RuntimePermission.NOTIFICATIONS),
+        generalSettings.isNotificationPermissionHintDismissed.flow,
+    ) { permission, isDismissed ->
+        NotificationHint(permission = permission, isDismissed = isDismissed)
     }
+
+    private data class NotificationHint(
+        val permission: PermissionState,
+        val isDismissed: Boolean,
+    )
 
     private val dndAccessHintFlow = combine(
         flow {
@@ -277,12 +281,14 @@ class DashboardViewModel @Inject constructor(
                     lastConnected = Instant.ofEpochMilli(config.lastConnected),
                 )
             },
+            hasStoredConfigs = snapshot.hasStoredConfigs,
         )
     }
 
     private data class DeviceLists(
         val devicesWithApps: List<DeviceWithApps>,
         val unpairedConfigs: List<UnpairedConfig>,
+        val hasStoredConfigs: Boolean,
     )
 
     val state = eu.darken.bluemusic.common.flow.combine(
@@ -291,7 +297,8 @@ class DashboardViewModel @Inject constructor(
         deviceListsFlow,
         batteryOptimizationHintFlow,
         overlayPermissionHintFlow,
-        notificationPermissionHintFlow,
+        notificationHintFlow,
+        permissionTracker.state(RuntimePermission.BLUETOOTH),
         dndAccessHintFlow,
         devicesSettings.lockedDevices.flow,
         generalSettings.isSpeakerHintDismissed.flow,
@@ -305,24 +312,31 @@ class DashboardViewModel @Inject constructor(
         // dashboard itself.
         eqStatusFlow.onStart { emit(null) },
         devicesSettings.isEnabled.flow,
-    ) { upgradeInfo, bluetoothState, deviceLists, batteryHint, overlayHint, notificationHint, dndHint, lockedDevices, speakerHintDismissed, review, eqStatus, isMonitoringEnabled ->
+    ) { upgradeInfo, bluetoothState, deviceLists, batteryHint, overlayHint, notificationHint, bluetoothPermission, dndHint, lockedDevices, speakerHintDismissed, review, eqStatus, isMonitoringEnabled ->
         val devicesWithApps = deviceLists.devicesWithApps
         val showSpeakerHint = !speakerHintDismissed &&
             devicesWithApps.any { it.device.type != SourceDevice.Type.PHONE_SPEAKER } &&
             devicesWithApps.none { it.device.type == SourceDevice.Type.PHONE_SPEAKER }
+        // Waits for a paired device, so a new user's first card is the add-first-device card.
+        val showNotificationHint = notificationHint.permission != PermissionState.GRANTED &&
+            !notificationHint.isDismissed &&
+            devicesWithApps.isNotEmpty()
         State(
             isProVersion = upgradeInfo.isPro,
             isBluetoothEnabled = bluetoothState.isEnabled,
             hasBluetoothPermission = bluetoothState.hasPermission,
             devicesWithApps = devicesWithApps,
             unpairedConfigs = deviceLists.unpairedConfigs,
+            hasStoredConfigs = deviceLists.hasStoredConfigs,
+            bluetoothPermission = bluetoothPermission,
+            notificationPermission = notificationHint.permission,
             lockedDevices = lockedDevices,
             showBatteryOptimizationHint = batteryHint.hint.shouldShow,
             batteryOptimizationIntent = batteryHint.hint.intent,
             isBatteryOptimizationRequired = batteryHint.isRequired,
             showAndroid10AppLaunchHint = overlayHint.shouldShow,
             android10AppLaunchIntent = overlayHint.intent,
-            showNotificationPermissionHint = notificationHint.shouldShow,
+            showNotificationPermissionHint = showNotificationHint,
             showDndAccessHint = dndHint.shouldShow,
             dndAccessIntent = dndHint.intent,
             showSpeakerHint = showSpeakerHint,
@@ -335,7 +349,7 @@ class DashboardViewModel @Inject constructor(
                 !batteryHint.hint.shouldShow &&
                 !overlayHint.shouldShow &&
                 !dndHint.shouldShow &&
-                !notificationHint.shouldShow &&
+                !showNotificationHint &&
                 !showSpeakerHint &&
                 devicesWithApps.isNotEmpty(),
             eqStatus = eqStatus,
@@ -368,12 +382,40 @@ class DashboardViewModel @Inject constructor(
         val status: EqStatus,
     )
 
+    /** The blocking card above the hints. */
+    sealed interface TopCard {
+        /** Nothing stored: the add-first-device card in a permission mode. */
+        data class AddFirstDevicePermission(val state: PermissionState) : TopCard
+
+        /** Nothing stored, permission ok, Bluetooth off. */
+        data object AddFirstDeviceBluetoothOff : TopCard
+
+        /** Configs stored, no permission: the standalone permission card. */
+        data class BluetoothPermission(val state: PermissionState) : TopCard
+
+        /** Configs stored, permission ok, Bluetooth off. */
+        data object BluetoothDisabled : TopCard
+    }
+
+    /** What stands in for the device lists while both are empty. */
+    sealed interface EmptySlot {
+        /** Nothing stored: the add-first-device card, ready to pick a device. */
+        data object AddFirstDeviceReady : EmptySlot
+
+        /** Configs stored but neither list has them yet. */
+        data object Loading : EmptySlot
+    }
+
     data class State(
         val isProVersion: Boolean = false,
         val isBluetoothEnabled: Boolean = false,
         val hasBluetoothPermission: Boolean = true,
+        val bluetoothPermission: PermissionState = PermissionState.GRANTED,
+        val notificationPermission: PermissionState = PermissionState.GRANTED,
         val devicesWithApps: List<DeviceWithApps> = emptyList(),
         val unpairedConfigs: List<UnpairedConfig> = emptyList(),
+        /** Any config is stored, including ones neither list shows because Bluetooth can't list their device. */
+        val hasStoredConfigs: Boolean = false,
         val lockedDevices: Set<DeviceAddr> = emptySet(),
         val isLoading: Boolean = false,
         val showBatteryOptimizationHint: Boolean = false,
@@ -391,6 +433,27 @@ class DashboardViewModel @Inject constructor(
     ) {
         // Convenience property for backwards compatibility
         val devices: List<ManagedDevice> get() = devicesWithApps.map { it.device }
+
+        val topCard: TopCard?
+            get() = when {
+                !hasBluetoothPermission && !hasStoredConfigs -> TopCard.AddFirstDevicePermission(cardPermission)
+                !hasBluetoothPermission -> TopCard.BluetoothPermission(cardPermission)
+                !isBluetoothEnabled && !hasStoredConfigs -> TopCard.AddFirstDeviceBluetoothOff
+                !isBluetoothEnabled -> TopCard.BluetoothDisabled
+                else -> null
+            }
+
+        val emptySlot: EmptySlot?
+            get() = when {
+                !hasBluetoothPermission || !isBluetoothEnabled -> null
+                devicesWithApps.isNotEmpty() || unpairedConfigs.isNotEmpty() || isLoading -> null
+                hasStoredConfigs -> EmptySlot.Loading
+                else -> EmptySlot.AddFirstDeviceReady
+            }
+
+        // hasBluetoothPermission decides whether a permission card shows; a lagging GRANTED from the tracker reads as CAN_ASK.
+        private val cardPermission: PermissionState
+            get() = bluetoothPermission.takeIf { it != PermissionState.GRANTED } ?: PermissionState.CAN_ASK
     }
 
     // The upgrade icon is rendered off the passively collected state, which reports non-Pro while
@@ -420,6 +483,14 @@ class DashboardViewModel @Inject constructor(
         companionAudioAccess.refresh()
     }
 
+    fun manifestPermission(permission: RuntimePermission): String? = permissionTracker.manifestPermission(permission)
+
+    fun onPermissionRationale(permission: RuntimePermission, showRationale: Boolean) =
+        permissionTracker.updateRationale(permission, showRationale)
+
+    fun onPermissionResult(permission: RuntimePermission, granted: Boolean, showRationale: Boolean) =
+        permissionTracker.onRequestResult(permission, granted, showRationale)
+
     fun reviewDismiss() = launch {
         log(tag) { "reviewDismiss()" }
         reviewTool.dismiss()
@@ -432,20 +503,13 @@ class DashboardViewModel @Inject constructor(
                 devicesSettings.setEnabled(true)
             }
 
-            is DashboardAction.RequestBluetoothPermission -> {
-                launch {
-                    val permission = permissionHelper.getBluetoothPermission()
-                    eventChannel.send(DashboardEvent.RequestPermission(permission))
-                }
+            is DashboardAction.RequestPermission -> {
+                permissionTracker.onRequestLaunched(action.permission)
+                eventChannel.send(DashboardEvent.RequestPermission(action.permission))
             }
 
-            is DashboardAction.RequestNotificationPermission -> {
-                launch {
-                    val permission = permissionHelper.getNotificationPermission()
-                    if (permission != null) {
-                        eventChannel.send(DashboardEvent.RequestPermission(permission))
-                    }
-                }
+            is DashboardAction.OpenPermissionSettings -> {
+                eventChannel.send(DashboardEvent.OpenSettings(permissionTracker.settingsIntents(action.permission)))
             }
 
             is DashboardAction.LinkCompanion -> {

@@ -101,7 +101,6 @@ class DashboardScreenReviewTest : BaseComposeRobolectricTest() {
             onDeviceAction = {},
             onNavigateToSettings = {},
             onNavigateToUpgrade = {},
-            onRequestBluetoothPermission = {},
             onReview = onReview,
             onReviewDismiss = onReviewDismiss,
         )

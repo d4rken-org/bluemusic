@@ -35,26 +35,12 @@ class PermissionHelper @Inject constructor(
         hasPermission(Manifest.permission.BLUETOOTH)
     }
 
-    fun getBluetoothPermission(): String = if (hasApiLevel(Build.VERSION_CODES.S)) {
-        @SuppressLint("NewApi")
-        Manifest.permission.BLUETOOTH_CONNECT
-    } else {
-        Manifest.permission.BLUETOOTH
-    }
-
     fun hasNotificationPermission(): Boolean = if (hasApiLevel(Build.VERSION_CODES.TIRAMISU)) {
         @SuppressLint("NewApi")
         hasPermission(Manifest.permission.POST_NOTIFICATIONS)
     } else {
         // Prior to Android 13, notification permission is granted by default
         true
-    }
-
-    fun getNotificationPermission(): String? = if (hasApiLevel(Build.VERSION_CODES.TIRAMISU)) {
-        @SuppressLint("NewApi")
-        Manifest.permission.POST_NOTIFICATIONS
-    } else {
-        null
     }
 
     fun hasPermission(permission: String): Boolean =
@@ -109,13 +95,6 @@ class PermissionHelper @Inject constructor(
         } else {
             PermissionHint(shouldShow = false)
         }
-    }
-
-    fun getNotificationPermissionHint(isDismissed: Boolean): PermissionHint {
-        val shouldShow = hasApiLevel(Build.VERSION_CODES.TIRAMISU) &&
-                !hasNotificationPermission() &&
-                !isDismissed
-        return PermissionHint(shouldShow = shouldShow)
     }
 
     fun hasNotificationPolicyAccess(): Boolean = if (hasApiLevel(Build.VERSION_CODES.M)) {

@@ -89,7 +89,6 @@ class DashboardScreenMonitoringTest : BaseComposeRobolectricTest() {
             onDeviceAction = onDeviceAction,
             onNavigateToSettings = {},
             onNavigateToUpgrade = {},
-            onRequestBluetoothPermission = {},
         )
     }
 }

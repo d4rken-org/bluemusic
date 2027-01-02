@@ -1,6 +1,7 @@
 package eu.darken.bluemusic.devices.ui.dashboard
 
 import android.app.Activity
+import android.content.Intent
 import android.media.AudioManager
 import eu.darken.bluemusic.bluetooth.core.BluetoothRepo
 import eu.darken.bluemusic.bluetooth.core.SourceDevice
@@ -11,6 +12,9 @@ import eu.darken.bluemusic.common.datastore.DataStoreValue
 import eu.darken.bluemusic.common.navigation.Nav
 import eu.darken.bluemusic.common.navigation.NavigationController
 import eu.darken.bluemusic.common.permissions.PermissionHelper
+import eu.darken.bluemusic.common.permissions.PermissionState
+import eu.darken.bluemusic.common.permissions.PermissionStateTracker
+import eu.darken.bluemusic.common.permissions.RuntimePermission
 import eu.darken.bluemusic.common.review.ReviewTool
 import eu.darken.bluemusic.common.upgrade.UpgradeRepo
 import eu.darken.bluemusic.devices.core.DeviceAddr
@@ -43,6 +47,7 @@ import io.mockk.coEvery
 import io.mockk.coJustRun
 import io.mockk.coVerify
 import io.mockk.every
+import io.mockk.justRun
 import io.mockk.mockk
 import io.mockk.slot
 import io.mockk.verify
@@ -72,9 +77,14 @@ import testhelpers.upgrade.fakeUpgradeInfos
 class DashboardViewModelTest : BaseTest() {
 
     private lateinit var permissionHelper: PermissionHelper
+    private lateinit var permissionTracker: PermissionStateTracker
+    private lateinit var btPermission: MutableStateFlow<PermissionState>
+    private lateinit var notifPermission: MutableStateFlow<PermissionState>
     private lateinit var deviceRepo: DeviceRepo
     private lateinit var devicesFlow: MutableStateFlow<List<ManagedDevice>>
     private lateinit var unpairedFlow: MutableStateFlow<List<DeviceConfigEntity>>
+    /** Null: stored configs exist exactly when a list has one. Set it for configs neither list shows. */
+    private lateinit var storedOverride: MutableStateFlow<Boolean?>
     private lateinit var upgradeRepo: UpgradeRepo
     private lateinit var upgradeInfos: MutableStateFlow<UpgradeRepo.Info>
     private lateinit var bluetoothRepo: BluetoothRepo
@@ -99,6 +109,7 @@ class DashboardViewModelTest : BaseTest() {
     private lateinit var batteryHintDismissed: DataStoreValue<Boolean>
     private lateinit var android10HintDismissed: DataStoreValue<Boolean>
     private lateinit var notificationHintDismissed: DataStoreValue<Boolean>
+    private lateinit var notificationDismissedFlow: MutableStateFlow<Boolean>
     private lateinit var dndHintDismissed: DataStoreValue<Boolean>
     private lateinit var speakerHintDismissed: DataStoreValue<Boolean>
     private lateinit var lockedDevices: DataStoreValue<Set<DeviceAddr>>
@@ -122,6 +133,20 @@ class DashboardViewModelTest : BaseTest() {
         linksSynced = MutableStateFlow(false)
         every { companionAudioAccess.isSynced } returns linksSynced
         permissionHelper = mockk(relaxed = true)
+
+        // Explicit, never relaxed: a relaxed tracker's state flow never emits and would hang every state test.
+        btPermission = MutableStateFlow(PermissionState.GRANTED)
+        notifPermission = MutableStateFlow(PermissionState.GRANTED)
+        permissionTracker = mockk<PermissionStateTracker>().apply {
+            every { state(RuntimePermission.BLUETOOTH) } returns btPermission
+            every { state(RuntimePermission.NOTIFICATIONS) } returns notifPermission
+            coJustRun { onRequestLaunched(any()) }
+            justRun { updateRationale(any(), any()) }
+            justRun { onRequestResult(any(), any(), any()) }
+            every { settingsIntents(any()) } returns listOf(mockk(relaxed = true))
+            every { manifestPermission(any()) } returns "x"
+        }
+
         deviceRepo = mockk(relaxed = true)
         upgradeRepo = mockk(relaxed = true)
         bluetoothRepo = mockk(relaxed = true)
@@ -162,9 +187,19 @@ class DashboardViewModelTest : BaseTest() {
 
         devicesFlow = MutableStateFlow(emptyList())
         unpairedFlow = MutableStateFlow(emptyList())
+        storedOverride = MutableStateFlow(null)
         every { deviceRepo.devices } returns devicesFlow
-        every { deviceRepo.snapshots } returns combine(devicesFlow, unpairedFlow) { devices, unpaired ->
-            DeviceRepo.DevicesSnapshot(devices, isProSettled = true, unpaired = unpaired)
+        every { deviceRepo.snapshots } returns combine(
+            devicesFlow,
+            unpairedFlow,
+            storedOverride,
+        ) { devices, unpaired, stored ->
+            DeviceRepo.DevicesSnapshot(
+                devices,
+                isProSettled = true,
+                unpaired = unpaired,
+                hasStoredConfigs = stored ?: (devices.isNotEmpty() || unpaired.isNotEmpty()),
+            )
         }
 
         upgradeInfos = fakeUpgradeInfos()
@@ -177,6 +212,8 @@ class DashboardViewModelTest : BaseTest() {
         batteryHintDismissed = stubBoolValue(true)
         android10HintDismissed = stubBoolValue(false)
         notificationHintDismissed = stubBoolValue(true)
+        notificationDismissedFlow = MutableStateFlow(true)
+        every { notificationHintDismissed.flow } returns notificationDismissedFlow
         dndHintDismissed = stubBoolValue(true)
         speakerHintDismissed = stubBoolValue(false)
         lockedDevices = stubSetValue(emptySet())
@@ -194,8 +231,6 @@ class DashboardViewModelTest : BaseTest() {
 
         // Default: hint helpers report shouldShow=false unless test sets up otherwise.
         every { permissionHelper.getBatteryOptimizationHint(any()) } returns
-                PermissionHelper.PermissionHint(shouldShow = false)
-        every { permissionHelper.getNotificationPermissionHint(any()) } returns
                 PermissionHelper.PermissionHint(shouldShow = false)
         every { permissionHelper.getDndAccessHint(any(), any()) } returns
                 PermissionHelper.PermissionHint(shouldShow = false)
@@ -217,6 +252,7 @@ class DashboardViewModelTest : BaseTest() {
 
     private fun TestScope.viewModel() = DashboardViewModel(
         permissionHelper = permissionHelper,
+        permissionTracker = permissionTracker,
         deviceRepo = deviceRepo,
         volumeModeTool = volumeModeTool,
         limitEnforcer = limitEnforcer,
@@ -482,8 +518,7 @@ class DashboardViewModelTest : BaseTest() {
                 PermissionHelper.PermissionHint(shouldShow = false)
         every { permissionHelper.getOverlayPermissionHint(any(), any()) } returns
                 PermissionHelper.PermissionHint(shouldShow = false)
-        every { permissionHelper.getNotificationPermissionHint(any()) } returns
-                PermissionHelper.PermissionHint(shouldShow = false)
+        notifPermission.value = PermissionState.GRANTED
         every { permissionHelper.getDndAccessHint(any(), any()) } returns
                 PermissionHelper.PermissionHint(shouldShow = false)
         // The shared fixture leaves the speaker hint active as soon as a device exists.
@@ -502,10 +537,13 @@ class DashboardViewModelTest : BaseTest() {
     @Test
     fun `the review card yields to a permission hint`() = runTest(UnconfinedTestDispatcher()) {
         quietDashboard()
-        every { permissionHelper.getNotificationPermissionHint(any()) } returns
-                PermissionHelper.PermissionHint(shouldShow = true)
+        notifPermission.value = PermissionState.CAN_ASK
+        notificationDismissedFlow.value = false
 
-        viewModel().state.filterNotNull().first().showReviewCard shouldBe false
+        val state = viewModel().state.filterNotNull().first()
+
+        state.showNotificationPermissionHint shouldBe true
+        state.showReviewCard shouldBe false
     }
 
     @Test
@@ -555,6 +593,199 @@ class DashboardViewModelTest : BaseTest() {
         coVerify { reviewTool.reviewNow(capture(activitySlot)) }
         activitySlot.captured shouldBe activity
     }
+
+    // region permission and empty states
+
+    private fun bluetooth(isEnabled: Boolean = true, hasPermission: Boolean = true) {
+        every { bluetoothRepo.state } returns MutableStateFlow(
+            BluetoothRepo.State(isEnabled = isEnabled, hasPermission = hasPermission, devices = emptySet())
+        )
+    }
+
+    private suspend fun TestScope.firstState(): DashboardViewModel.State = viewModel().state.filterNotNull().first()
+
+    @Test
+    fun `no permission and nothing stored - the add-first-device card takes the tracker state`() =
+        runTest(UnconfinedTestDispatcher()) {
+            bluetooth(hasPermission = false)
+
+            listOf(
+                PermissionState.CAN_ASK,
+                PermissionState.CAN_ASK_RATIONALE,
+                PermissionState.BLOCKED,
+            ).forEach { permission ->
+                btPermission.value = permission
+                firstState().topCard shouldBe DashboardViewModel.TopCard.AddFirstDevicePermission(permission)
+            }
+        }
+
+    @Test
+    fun `no permission with a stored config - the standalone permission card`() = runTest(UnconfinedTestDispatcher()) {
+        bluetooth(hasPermission = false)
+        btPermission.value = PermissionState.BLOCKED
+        storedOverride.value = true
+
+        firstState().topCard shouldBe DashboardViewModel.TopCard.BluetoothPermission(PermissionState.BLOCKED)
+    }
+
+    @Test
+    fun `no permission with only the speaker stored - the standalone permission card`() =
+        runTest(UnconfinedTestDispatcher()) {
+            bluetooth(hasPermission = false)
+            btPermission.value = PermissionState.CAN_ASK
+            devicesFlow.value = listOf(speakerDevice())
+
+            firstState().topCard shouldBe DashboardViewModel.TopCard.BluetoothPermission(PermissionState.CAN_ASK)
+        }
+
+    @Test
+    fun `a tracker still reporting granted without permission reads as can ask`() = runTest(UnconfinedTestDispatcher()) {
+        bluetooth(hasPermission = false)
+        btPermission.value = PermissionState.GRANTED
+
+        firstState().topCard shouldBe DashboardViewModel.TopCard.AddFirstDevicePermission(PermissionState.CAN_ASK)
+
+        storedOverride.value = true
+        firstState().topCard shouldBe DashboardViewModel.TopCard.BluetoothPermission(PermissionState.CAN_ASK)
+    }
+
+    @Test
+    fun `bluetooth off and nothing stored - the add-first-device card asks to turn it on`() =
+        runTest(UnconfinedTestDispatcher()) {
+            bluetooth(isEnabled = false)
+
+            firstState().topCard shouldBe DashboardViewModel.TopCard.AddFirstDeviceBluetoothOff
+        }
+
+    @Test
+    fun `bluetooth off with a stored config - the bluetooth disabled card`() = runTest(UnconfinedTestDispatcher()) {
+        bluetooth(isEnabled = false)
+        storedOverride.value = true
+
+        firstState().topCard shouldBe DashboardViewModel.TopCard.BluetoothDisabled
+    }
+
+    @Test
+    fun `permission and bluetooth ok - no top card`() = runTest(UnconfinedTestDispatcher()) {
+        firstState().topCard shouldBe null
+
+        devicesFlow.value = listOf(device())
+        firstState().topCard shouldBe null
+    }
+
+    @Test
+    fun `nothing stored - the empty slot offers the first device`() = runTest(UnconfinedTestDispatcher()) {
+        firstState().emptySlot shouldBe DashboardViewModel.EmptySlot.AddFirstDeviceReady
+    }
+
+    @Test
+    fun `stored configs with both lists empty - the empty slot is loading`() = runTest(UnconfinedTestDispatcher()) {
+        storedOverride.value = true
+
+        firstState().emptySlot shouldBe DashboardViewModel.EmptySlot.Loading
+    }
+
+    @Test
+    fun `unpaired configs only - no empty slot`() = runTest(UnconfinedTestDispatcher()) {
+        unpairedFlow.value = listOf(DeviceConfigEntity(address = "11:11:11:11:11:11"))
+
+        firstState().emptySlot shouldBe null
+    }
+
+    @Test
+    fun `a paired device - no empty slot`() = runTest(UnconfinedTestDispatcher()) {
+        devicesFlow.value = listOf(device())
+
+        firstState().emptySlot shouldBe null
+    }
+
+    @Test
+    fun `the notification card waits for a paired device`() = runTest(UnconfinedTestDispatcher()) {
+        notifPermission.value = PermissionState.CAN_ASK
+        notificationDismissedFlow.value = false
+
+        firstState().showNotificationPermissionHint shouldBe false
+
+        unpairedFlow.value = listOf(DeviceConfigEntity(address = "11:11:11:11:11:11"))
+        firstState().showNotificationPermissionHint shouldBe false
+
+        devicesFlow.value = listOf(device())
+        firstState().showNotificationPermissionHint shouldBe true
+    }
+
+    @Test
+    fun `the notification card stays hidden once dismissed`() = runTest(UnconfinedTestDispatcher()) {
+        notifPermission.value = PermissionState.CAN_ASK
+        notificationDismissedFlow.value = true
+        devicesFlow.value = listOf(device())
+
+        firstState().showNotificationPermissionHint shouldBe false
+    }
+
+    @Test
+    fun `the notification card follows the permission and the devices live`() = runTest(UnconfinedTestDispatcher()) {
+        notifPermission.value = PermissionState.CAN_ASK
+        notificationDismissedFlow.value = false
+        devicesFlow.value = listOf(device())
+
+        val vm = viewModel()
+        backgroundScope.launch { vm.state.collect { } }
+        runCurrent()
+        vm.state.value!!.showNotificationPermissionHint shouldBe true
+
+        notifPermission.value = PermissionState.GRANTED
+        runCurrent()
+        vm.state.value!!.showNotificationPermissionHint shouldBe false
+
+        notifPermission.value = PermissionState.BLOCKED
+        runCurrent()
+        vm.state.value!!.showNotificationPermissionHint shouldBe true
+
+        devicesFlow.value = emptyList()
+        runCurrent()
+        vm.state.value!!.showNotificationPermissionHint shouldBe false
+    }
+
+    @Test
+    fun `the notification permission passes through to the state`() = runTest(UnconfinedTestDispatcher()) {
+        notifPermission.value = PermissionState.BLOCKED
+
+        firstState().notificationPermission shouldBe PermissionState.BLOCKED
+    }
+
+    @Test
+    fun `requesting a permission marks it launched before the request goes out`() = runTest(UnconfinedTestDispatcher()) {
+        val calls = mutableListOf<Any>()
+        coEvery { permissionTracker.onRequestLaunched(any()) } coAnswers {
+            calls.add("launched:${firstArg<RuntimePermission>()}")
+        }
+        val vm = viewModel()
+        backgroundScope.launch { vm.events.collect { calls.add(it) } }
+
+        vm.action(DashboardAction.RequestPermission(RuntimePermission.BLUETOOTH))
+        advanceUntilIdle()
+
+        calls shouldBe listOf(
+            "launched:${RuntimePermission.BLUETOOTH}",
+            DashboardEvent.RequestPermission(RuntimePermission.BLUETOOTH),
+        )
+    }
+
+    @Test
+    fun `opening permission settings hands out the tracker's intents`() = runTest(UnconfinedTestDispatcher()) {
+        val intents = listOf(mockk<Intent>(relaxed = true), mockk<Intent>(relaxed = true))
+        every { permissionTracker.settingsIntents(RuntimePermission.NOTIFICATIONS) } returns intents
+        val vm = viewModel()
+        val events = mutableListOf<DashboardEvent>()
+        backgroundScope.launch { vm.events.collect { events.add(it) } }
+
+        vm.action(DashboardAction.OpenPermissionSettings(RuntimePermission.NOTIFICATIONS))
+        advanceUntilIdle()
+
+        events shouldBe listOf(DashboardEvent.OpenSettings(intents))
+    }
+
+    // endregion
 
     // region equalizer status
 
