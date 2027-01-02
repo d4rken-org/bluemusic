@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">مدير صوت البلوتوث لا يحتوي على إعلانات ولا يبيع بيانات المستخدمين (إنه مفتوح المصدر أيضاً). خصوصيتك مهمة بالنسبة لي.</string>
     <string name="onboarding_privacy_read_action">قراءة سياسة الخصوصية</string>
     <string name="onboarding_privacy_action">قبول</string>
-    <string name="onboarding_rewrite_title">إعادة كتابة التطبيق!</string>
-    <string name="onboarding_rewrite_message">لقد قمت بإعادة بناء مدير صوت البلوتوث بالكامل من البداية بسبب تغييرات أندرويد ومتطلبات جوجل لضمان استمرار عمل التطبيق بشكل موثوق.</string>
-    <string name="onboarding_rewrite_features">قد تكون بعض إعدادات الجهاز قد تم إعادة تعيينها أثناء هذا التحديث. يرجى فحص إعدادات جهازك.</string>
-    <string name="onboarding_rewrite_action">متابعة</string>
     <string name="discover_all_devices_managed_msg">جميع أجهزتك المقترنة مُدارة! هل تحتاج لجهاز جديد؟</string>
     <string name="discover_pair_new_device_action">اقتران جهاز جديد</string>
     <string name="discover_device_speaker_desc">مكبر الصوت الخاص بهذا الهاتف. يتم تطبيق مستويات الصوت الخاصة به عندما ينتقل الصوت مرة أخرى إلى الهاتف، على سبيل المثال بعد قطع اتصال جهاز Bluetooth الخاص بك.</string>

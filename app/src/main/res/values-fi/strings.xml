@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Managerissa ei ole mainoksia eikä se myy käyttäjätietoja (se on jopa avoimen lähdekoodin sovellus). Yksityisyytesi on minulle tärkeää.</string>
     <string name="onboarding_privacy_read_action">Lue tietosuojakäytäntö</string>
     <string name="onboarding_privacy_action">Hyväksy</string>
-    <string name="onboarding_rewrite_title">Sovellus modernisoitu!</string>
-    <string name="onboarding_rewrite_message">Minun piti kirjoittaa sovellus uudelleen pysyäkseni Android-muutosten ja Google-vaatimusten mukana. Olen modernisoinut sovelluksen mahdollisuuksien mukaan varmistaakseni, että se toimii luotettavasti.</string>
-    <string name="onboarding_rewrite_features">Jotkut ominaisuudet ovat muuttuneet päivityksen aikana. Tarkista laiteasetuksesi varmistaaksesi, että kaikki on määritetty oikein.</string>
-    <string name="onboarding_rewrite_action">Jatka</string>
     <string name="discover_all_devices_managed_msg">Kaikki paritetut laitteesi on hallittu! Tarvitsetko uuden?</string>
     <string name="discover_pair_new_device_action">Parита uusi laite</string>
     <string name="discover_device_speaker_desc">Tämän puhelimen oma kaiutin. Sen äänenvoimakkuuksia käytetään, kun ääni vaihtuu takaisin puhelimeen, esim. Bluetooth-laitteen irrottamisen jälkeen.</string>

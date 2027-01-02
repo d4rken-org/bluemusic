@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">مدیر صدای بلوتوث هیچ تبلیغاتی ندارد و اطلاعات کاربر را نمی‌فروشد (حتی متن‌باز است). حریم خصوصی شما برای من مهم است.</string>
     <string name="onboarding_privacy_read_action">خواندن سیاست حریم خصوصی</string>
     <string name="onboarding_privacy_action">قبول</string>
-    <string name="onboarding_rewrite_title">برنامه بازنویسی شد</string>
-    <string name="onboarding_rewrite_message">مجبور شدم برنامه را برای سازگاری با تغییرات اندروید و الزامات گوگل بازنویسی کنم. تا جایی که ممکن بود برنامه را مدرن کردم تا عملکرد پایداری داشته باشد.</string>
-    <string name="onboarding_rewrite_features">برخی ویژگی‌ها در طول به‌روزرسانی تغییر کرده‌اند. لطفاً تنظیمات دستگاه خود را بررسی کنید تا همه چیز درست پیکربندی شده باشد.</string>
-    <string name="onboarding_rewrite_action">ادامه</string>
     <string name="discover_all_devices_managed_msg">همه دستگاه‌های جفت‌شده شما مدیریت می‌شوند! به یکی جدید نیاز دارید؟</string>
     <string name="discover_pair_new_device_action">جفت کردن دستگاه جدید</string>
     <string name="discover_device_speaker_desc">بلندگوی خود این تلفن. صدای آن زمانی اعمال می‌شود که صدا به تلفن بازگردد، مثلاً بعد از قطع اتصال دستگاه بلوتوث شما.</string>

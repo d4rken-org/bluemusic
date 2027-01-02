@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager میں کوئی اشتہار نہیں ہے اور یہ صارف کا ڈیٹا فروخت نہیں کرتا (یہ اوپن سورس بھی ہے)۔ آپ کی رازداری میرے لیے اہم ہے۔</string>
     <string name="onboarding_privacy_read_action">رازداری پالیسی پڑھیں</string>
     <string name="onboarding_privacy_action">قبول کریں</string>
-    <string name="onboarding_rewrite_title">ایپ جدید بنائی گئی</string>
-    <string name="onboarding_rewrite_message">مجھے اینڈرائیڈ تبدیلیوں اور گوگل کی ضروریات کے ساتھ ہم آہنگ رہنے کے لیے ایپ کو دوبارہ لکھنا پڑا۔ میں نے ایپ کو جہاں ممکن ہو جدید بنایا ہے تاکہ یہ قابل اعتماد طریقے سے کام کرتی رہے۔</string>
-    <string name="onboarding_rewrite_features">اپڈیٹ کے دوران کچھ خصوصیات تبدیل ہو گئی ہیں۔ براہ کرم اپنی ڈیوائس کی ترتیبات چیک کریں تاکہ یقین ہو کہ سب کچھ درست طریقے سے ترتیب دیا گیا ہے۔</string>
-    <string name="onboarding_rewrite_action">جاری رکھیں</string>
     <string name="discover_all_devices_managed_msg">آپ کی تمام جوڑی گئی ڈیوائسیں منظم ہیں! کوئی نئی ڈیوائس چاہیے؟</string>
     <string name="discover_pair_new_device_action">نئی ڈیوائس جوڑیں</string>
     <string name="discover_device_speaker_desc">یہ فون کا اپنا اسپیکر۔ جب آڈیو فون پر واپس آتا ہے تو اس کے حجم کو لاگو کیا جاتا ہے، مثال کے طور پر آپ کے Bluetooth ڈیوائس کے منقطع ہونے کے بعد۔</string>

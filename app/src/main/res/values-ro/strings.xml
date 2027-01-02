@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager nu are reclame și nu vinde datele utilizatorilor (este chiar open-source). Confidențialitatea ta este importantă pentru mine.</string>
     <string name="onboarding_privacy_read_action">Citește Politica de Confidențialitate</string>
     <string name="onboarding_privacy_action">Acceptă</string>
-    <string name="onboarding_rewrite_title">Aplicație Rescrisă!</string>
-    <string name="onboarding_rewrite_message">Am reconstruit complet Bluetooth Volume Manager de la zero din cauza schimbărilor Android și a cerințelor Google pentru a mă asigura că aplicația continuă să funcționeze în mod fiabil.</string>
-    <string name="onboarding_rewrite_features">Unele setări ale dispozitivului s-ar putea să fi fost resetate în timpul acestei actualizări. Te rog să verifici configurațiile dispozitivelor tale.</string>
-    <string name="onboarding_rewrite_action">Continuă</string>
     <string name="discover_all_devices_managed_msg">Toate dispozitivele tale asociate sunt gestionate! Ai nevoie de unul nou?</string>
     <string name="discover_pair_new_device_action">Asociază dispozitiv nou</string>
     <string name="discover_device_speaker_desc">Difuzorul propriu al telefonului. Volumele sale sunt aplicate când audio se comută înapoi la telefon, de exemplu după ce dispozitivul Bluetooth se deconectează.</string>

@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager havas neniujn reklamojn kaj ne vendas uzantajn datumojn (ĝi eĉ estas malfermitkoda). Via privateco estas grava por mi.</string>
     <string name="onboarding_privacy_read_action">Legi Privatecan Politikon</string>
     <string name="onboarding_privacy_action">Akcepti</string>
-    <string name="onboarding_rewrite_title">Apo Modernigita</string>
-    <string name="onboarding_rewrite_message">Mi devis reskribi la apon por konserviĝi kun Android-ŝanĝoj kaj Google-postuloj. Mi modernigis la apon kie eble por certigi ke ĝi daŭras funkcii fidinde.</string>
-    <string name="onboarding_rewrite_features">Kelkaj funkcioj ŝanĝiĝis dum la ĝisdatigo. Bonvolu kontroli viajn aparatajn agordojn por certigi ke ĉio estas ĝjuste agordita.</string>
-    <string name="onboarding_rewrite_action">Daŭrigi</string>
     <string name="discover_all_devices_managed_msg">Ĉiuj viaj parigitaj aparatoj estas administrataj! Bezonas novan?</string>
     <string name="discover_pair_new_device_action">Pari novan aparaton</string>
     <string name="discover_device_speaker_desc">La propra son-aparato de ĉi tiu telefono. Ĝia sonlaŭto estas aplikata kiam la sono revenas al la telefono, ekz. post kiam via Bluetooth-aparato malkonektiĝas.</string>

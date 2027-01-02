@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager không có quảng cáo và không bán dữ liệu người dùng (thậm chí còn mở nguồn). Quyền riêng tư của bạn rất quan trọng với tôi.</string>
     <string name="onboarding_privacy_read_action">Đọc Chính sách Quyền riêng tư</string>
     <string name="onboarding_privacy_action">Đồng ý</string>
-    <string name="onboarding_rewrite_title">Ứng dụng đã được viết lại!</string>
-    <string name="onboarding_rewrite_message">Tôi đã xây dựng lại hoàn toàn Bluetooth Volume Manager từ đầu do những thay đổi của Android và yêu cầu của Google để đảm bảo ứng dụng tiếp tục hoạt động ổn định.</string>
-    <string name="onboarding_rewrite_features">Một số cài đặt thiết bị có thể đã được đặt lại trong quá trình cập nhật này. Vui lòng kiểm tra cấu hình thiết bị của bạn.</string>
-    <string name="onboarding_rewrite_action">Tiếp tục</string>
     <string name="discover_all_devices_managed_msg">Tất cả thiết bị đã ghép nối đều được quản lý! Cần thiết bị mới?</string>
     <string name="discover_pair_new_device_action">Ghép nối thiết bị mới</string>
     <string name="discover_device_speaker_desc">Loa của chính chiếc điện thoại này. Âm lượng của nó được áp dụng khi âm thanh chuyển trở lại điện thoại, ví dụ như sau khi thiết bị Bluetooth của bạn ngắt kết nối.</string>

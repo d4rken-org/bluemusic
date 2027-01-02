@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager-ը գովազդ չի ցուցադրում և օգտատերի տվյալներ չի վաճառում (այն նույնիսկ բաց կոդով է): Ձեր գաղտնիությունը կարևոր է ինձ համար:</string>
     <string name="onboarding_privacy_read_action">Կարդալ գաղտնիության քաղաքականությունը</string>
     <string name="onboarding_privacy_action">Ընդունել</string>
-    <string name="onboarding_rewrite_title">Հավելվածը արդիականացված է</string>
-    <string name="onboarding_rewrite_message">Ստիպված էի վերաշարադրել հավելվածը՝ Android-ի փոփոխություններին և Google-ի պահանջներին համապատասխանելու համար: Հնարավոր տեղերում արդիականացրել եմ հավելվածը՝ ապահովելու համար, որ այն շարունակի հուսալիորեն աշխատել:</string>
-    <string name="onboarding_rewrite_features">Թարմացման ընթացքում որոշ հնարավորություններ փոխվել են: Խնդրում ենք ստուգել ձեր սարքի կարգավորումները՝ համոզվելու, որ ամեն ինչ ճիշտ է կարգաբերված:</string>
-    <string name="onboarding_rewrite_action">Շարունակել</string>
     <string name="discover_all_devices_managed_msg">Ձեր բոլոր զուգակցված սարքերը կառավարվում են: Ուզո՞ւմ եք ավելացնել նոր:</string>
     <string name="discover_pair_new_device_action">Զուգակցել նոր սարք</string>
     <string name="discover_device_speaker_desc">Այս հեռախոսի սեփական բարձրախոս։ Դրա ծավալները կիրառվում են, երբ աուդիոն վերադառնում է հեռախոսին, օր.՞ Bluetooth սարքի անջատվելուց հետո։</string>

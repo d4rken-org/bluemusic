@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Menadżer głośności Bluetooth nie zawiera reklam i nie sprzedaje danych użytkowników (jest nawet open-source). Twoja prywatność jest dla mnie ważna.</string>
     <string name="onboarding_privacy_read_action">Przeczytaj politykę prywatności</string>
     <string name="onboarding_privacy_action">Akceptuj</string>
-    <string name="onboarding_rewrite_title">Przepisana aplikacja!</string>
-    <string name="onboarding_rewrite_message">Całkowicie przebudowałem Menadżera głośności Bluetooth od podstaw ze względu na zmiany w Androidzie i wymagania Google, aby zapewnić niezawodne działanie aplikacji.</string>
-    <string name="onboarding_rewrite_features">Niektóre ustawienia urządzeń mogły zostać zresetowane podczas tej aktualizacji. Sprawdź konfiguracje swoich urządzeń.</string>
-    <string name="onboarding_rewrite_action">Kontynuuj</string>
     <string name="discover_all_devices_managed_msg">Wszystkie twoje sparowane urządzenia są już zarządzane! Potrzebujesz nowego?</string>
     <string name="discover_pair_new_device_action">Sparuj nowe urządzenie</string>
     <string name="discover_device_speaker_desc">Wbudowany głośnik telefonu. Jego głośności są stosowane, gdy dźwięk wraca do telefonu, np. po rozłączeniu urządzenia Bluetooth.</string>

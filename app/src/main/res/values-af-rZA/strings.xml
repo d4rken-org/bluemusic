@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager het geen advertensies nie en verkoop nie gebruikersdata nie (dit is selfs oopbron). Jou privaatheid is vir my belangrik.</string>
     <string name="onboarding_privacy_read_action">Lees Privaatheidsbeleid</string>
     <string name="onboarding_privacy_action">Aanvaar</string>
-    <string name="onboarding_rewrite_title">App Gemoderniseer</string>
-    <string name="onboarding_rewrite_message">Ek moes die app herskryf om tred te hou met Android-veranderinge en Google-vereistes. Ek het die app waar moontlik gemoderniseer om te verseker dit werk steeds betroubaar.</string>
-    <string name="onboarding_rewrite_features">Sommige funksies het tydens die opdatering verander. Kontroleer asseblief jou toestelinstelling om te verseker alles korrek opgestel is.</string>
-    <string name="onboarding_rewrite_action">Voortgaan</string>
     <string name="discover_all_devices_managed_msg">Al jou gekoppelde toestelle word bestuur! Het jy \'n nuwe een nodig?</string>
     <string name="discover_pair_new_device_action">Koppel nuwe toestel</string>
     <string name="discover_device_speaker_desc">Hierdie selfoon se eie spreker. Die volumes daarvan word toegepas wanneer oudio terugskakel na die selfoon, bv. nadat jou Bluetooth-toestel ontkoppel.</string>

@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager не мае рэкламы і не прадае даныя карыстальнікаў (ён нават з адкрытым зыходным кодам). Ваша прыватнасць важная для мяне.</string>
     <string name="onboarding_privacy_read_action">Прачытаць палітыку прыватнасці</string>
     <string name="onboarding_privacy_action">Прыняць</string>
-    <string name="onboarding_rewrite_title">Дадатак абноўлены</string>
-    <string name="onboarding_rewrite_message">Мне давялося перапісаць дадатак, каб паспець за зменамі Android і патрабаваннямі Google. Я мадэрнізаваў дадатак там, дзе гэта магчыма, каб ён працягваў надзейна працаваць.</string>
-    <string name="onboarding_rewrite_features">Некаторыя функцыі змяніліся пад час абнаўлення. Калі ласка, праверце налады прылады, каб пераканацца, што ўсё настроена правільна.</string>
-    <string name="onboarding_rewrite_action">Працягнуць</string>
     <string name="discover_all_devices_managed_msg">Усе вашы спалучаныя прылады кіруюцца! Патрэбна новая?</string>
     <string name="discover_pair_new_device_action">Спалучыць новую прыладу</string>
     <string name="discover_device_speaker_desc">Дынамік тэлефона. Яго гучнасці прымяняюцца, калі аўдыё вяртаецца да тэлефона, напр. пасля адключэння вашай прылады Bluetooth.</string>

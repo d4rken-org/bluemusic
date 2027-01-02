@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager-ek ez du iragarkirik eta ez du erabiltzailearen daturik saltzen (kode irekikoa ere bada). Zure pribatutasuna garrantzitsua da niretzat.</string>
     <string name="onboarding_privacy_read_action">Irakurri pribatutasun politika</string>
     <string name="onboarding_privacy_action">Onartu</string>
-    <string name="onboarding_rewrite_title">Aplikazioa modernizatua</string>
-    <string name="onboarding_rewrite_message">Aplikazioa berriro idatzi behar izan nuen Android aldaketekin eta Googleren eskakizunekin jarraitzeko. Aplikazioa modernizatu dut posible den tokietan, fidagarritasunez funtzionatzen jarraitu dezan.</string>
-    <string name="onboarding_rewrite_features">Zenbait ezaugarri aldatu dira eguneratzean. Mesedez, egiaztatu zure gailuaren ezarpenak dena behar bezala konfiguratuta dagoela ziurtatzeko.</string>
-    <string name="onboarding_rewrite_action">Jarraitu</string>
     <string name="discover_all_devices_managed_msg">Zure emparejatutako gailu guztiak kudeatuta daude! Berri bat behar duzu?</string>
     <string name="discover_pair_new_device_action">Gailu berria emparejatu</string>
     <string name="discover_device_speaker_desc">Telefonoaren besteriko altabotzaile. Bere bolumenak aplikatzen dira entzungarria telefonora itzultzen denean, adibidez Bluetooth gailua deskonektatzen denean.</string>

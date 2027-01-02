@@ -68,7 +68,6 @@ class OnboardingViewModel @Inject constructor(
 
         enum class Page {
             WELCOME,
-            REWRITE,
             BETA,
             PRIVACY,
             ;

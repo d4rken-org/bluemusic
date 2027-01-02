@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth-Lautstärke-Manager hat keine Werbung und verkauft keine Benutzerdaten (es ist sogar Open-Source). Deine Privatsphäre ist mir wichtig.</string>
     <string name="onboarding_privacy_read_action">Datenschutzerklärung lesen</string>
     <string name="onboarding_privacy_action">Akzeptieren</string>
-    <string name="onboarding_rewrite_title">App modernisiert</string>
-    <string name="onboarding_rewrite_message">Ich musste die App neu schreiben, um mit Android-Änderungen und Google-Anforderungen Schritt zu halten. Ich habe die App, wo möglich modernisiert, um sicherzustellen, dass sie weiterhin zuverlässig funktioniert.</string>
-    <string name="onboarding_rewrite_features">Einige Funktionen haben sich während des Updates geändert. Bitte überprüfe deine Geräteeinstellungen, um sicherzustellen, dass alles korrekt konfiguriert ist.</string>
-    <string name="onboarding_rewrite_action">Weiter</string>
     <string name="discover_all_devices_managed_msg">Alle deine gekoppelten Geräte werden verwaltet! Brauchst du ein neues?</string>
     <string name="discover_pair_new_device_action">Neues Gerät koppeln</string>
     <string name="discover_device_speaker_desc">Der eigene Lautsprecher dieses Telefons. Seine Lautstärkeeinstellungen werden angewendet, wenn der Ton zum Telefon zurückschaltet, z. B. nachdem dein Bluetooth-Gerät getrennt wurde.</string>

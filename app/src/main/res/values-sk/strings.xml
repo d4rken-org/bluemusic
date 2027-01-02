@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager neobsahuje reklamy a nepredáva údaje používateľov (je dokonca open-source). Tvoje súkromie je pre mňa dôležité.</string>
     <string name="onboarding_privacy_read_action">Prečítať zásady ochrany osobných údajov</string>
     <string name="onboarding_privacy_action">Prijať</string>
-    <string name="onboarding_rewrite_title">Aplikácia prepísaná!</string>
-    <string name="onboarding_rewrite_message">Bluetooth Volume Manager som úplne prepísal od základu kvôli zmenám v Androide a požiadavkám Google, aby aplikácia naďalej spoľahlivo fungovala.</string>
-    <string name="onboarding_rewrite_features">Niektoré nastavenia zariadení mohli byť počas tejto aktualizácie resetované. Skontroluj konfigurácie svojich zariadení.</string>
-    <string name="onboarding_rewrite_action">Pokračovať</string>
     <string name="discover_all_devices_managed_msg">Všetky spárované zariadenia sú spravované! Potrebuješ nové?</string>
     <string name="discover_pair_new_device_action">Spárovať nové zariadenie</string>
     <string name="discover_device_speaker_desc">Vlastný reproduktor telefónu. Jeho hlasitosti sa aplikujú, keď sa zvuk prepne späť na telefón, napr. po odpojení zariadenia Bluetooth.</string>

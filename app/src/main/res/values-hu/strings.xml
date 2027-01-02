@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">A Bluetooth Volume Manager nem tartalmaz hirdetéseket és nem árul felhasználói adatokat (még nyílt forráskódú is). Az adatvédelem fontos nekem.</string>
     <string name="onboarding_privacy_read_action">Adatvédelmi irányelvek olvasása</string>
     <string name="onboarding_privacy_action">Elfogadom</string>
-    <string name="onboarding_rewrite_title">Alkalmazás újraírás!</string>
-    <string name="onboarding_rewrite_message">Teljesen újraépítettem a Bluetooth Volume Managert az Android változások és Google követelmények miatt, hogy biztosítsam az alkalmazás megbízható működését.</string>
-    <string name="onboarding_rewrite_features">Néhány eszközbeállítás visszaállítódhatott a frissítés során. Kérlek ellenőrizd az eszközkonfigurációkat.</string>
-    <string name="onboarding_rewrite_action">Folytatás</string>
     <string name="discover_all_devices_managed_msg">Minden párosított eszközöd kezelt! Kell egy új?</string>
     <string name="discover_pair_new_device_action">Új eszköz párosítása</string>
     <string name="discover_device_speaker_desc">A telefon beépített hangszórója. Hangereje akkor érvényesül, amikor a hang visszakapcsolódik a telefonra, például a Bluetooth-eszköz lecsatlakozása után.</string>

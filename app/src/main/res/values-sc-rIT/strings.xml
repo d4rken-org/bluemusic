@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager non tenet pubblicidade e non vèndet datos de sos utentes (est fintzas open-source). Sa tua privatesa est importante pro me.</string>
     <string name="onboarding_privacy_read_action">Lège sa Política de Privatesa</string>
     <string name="onboarding_privacy_action">Accètta</string>
-    <string name="onboarding_rewrite_title">App modernizàda</string>
-    <string name="onboarding_rewrite_message">Appo dèvidu riscrìere s\'app pro stare a pàssu cun sos cambios de Android e sos rechisitos de Google. Appo modernizàdu s\'app addú est pòssibile pro assicurare chi còntinuat a funtzionare in manera affidàbbile.</string>
-    <string name="onboarding_rewrite_features">Calicuna funtzionalidade est cambiàda durante s\'aggiornamentu. Controlla sos configuraziònis de su dispositivu tuo pro assicurare chi totu siat configuràdu bene.</string>
-    <string name="onboarding_rewrite_action">Còntinuat</string>
     <string name="discover_all_devices_managed_msg">Totu sos dispositivos accoppiàdos tuos sunt gestidos! Bi cheres unu nou?</string>
     <string name="discover_pair_new_device_action">Accòppia nou dispositivu</string>
     <string name="discover_device_speaker_desc">Su parlante de sa tua telefonada. Sos volmenes sunt aplicados cuan su sonu cambiat in sa telefonada, p.e. dae su disconnect de su tuo dispositivu Bluetooth.</string>

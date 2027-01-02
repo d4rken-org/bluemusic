@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">藍牙音量管理員沒有廣告，也不會販賣使用者資料（甚至是開源的）。您的隱私對我們很重要。</string>
     <string name="onboarding_privacy_read_action">閱讀隱私權政策</string>
     <string name="onboarding_privacy_action">接受</string>
-    <string name="onboarding_rewrite_title">應用程式重新改寫！</string>
-    <string name="onboarding_rewrite_message">I had to rewrite the app to keep up with Android changes and Google requirements. I\'ve modernized the app where possible to ensure it continues working reliably.</string>
-    <string name="onboarding_rewrite_features">在此次更新過程中，某些裝置設定可能已被重設。請檢查您的裝置設定。</string>
-    <string name="onboarding_rewrite_action">繼續</string>
     <string name="discover_all_devices_managed_msg">您的所有配對裝置都已管理！需要配對新裝置嗎？</string>
     <string name="discover_pair_new_device_action">配對新裝置</string>
     <string name="discover_device_speaker_desc">此手機的揚聲器。當音訊切換回手機時（例如藍牙設備斷開連接後），會應用其音量。</string>

@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">מנהל עוצמת בלוטוס ללא פרסומות ולא מוכר נתוני משתמשים (היא אף קוד פתוח). הפרטיות שלכם חשובה לי.</string>
     <string name="onboarding_privacy_read_action">קרא מדיניות פרטיות</string>
     <string name="onboarding_privacy_action">אשר</string>
-    <string name="onboarding_rewrite_title">שיפור האפליקציה!</string>
-    <string name="onboarding_rewrite_message">בניתי מחדש לחלוטין את מנהל עוצמת בלוטוס מהיסוד בעקבות שינויים באנדרואיד ודרישות גוגל כדי לוודא שהאפליקציה ממשיכה לעבוד באופן אמין.</string>
-    <string name="onboarding_rewrite_features">חלק מהגדרות המכשיר עשויות להיאנץ במהלך העדכון. אנא בדקו את תצורות המכשירים שלכם.</string>
-    <string name="onboarding_rewrite_action">המשך</string>
     <string name="discover_all_devices_managed_msg">כל המכשירים המצומדים שלכם מנוהלים! צריכים חדש?</string>
     <string name="discover_pair_new_device_action">צמד מכשיר חדש</string>
     <string name="discover_device_speaker_desc">הרמקול של הטלפון הזה. עוצמות הקול שלו מוחלות כאשר האודיו חוזר לטלפון, למשל לאחר ניתוק מכשיר ה-Bluetooth שלך.</string>

@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volumbehandler har ingen reklame og selger ikke brukerdata (den er til og med åpen kildekode). Ditt personvern er viktig for meg.</string>
     <string name="onboarding_privacy_read_action">Les personvernregler</string>
     <string name="onboarding_privacy_action">Godta</string>
-    <string name="onboarding_rewrite_title">App omskrivning!</string>
-    <string name="onboarding_rewrite_message">Jeg har fullstendig bygd om Bluetooth Volumbehandler fra bunnen av på grunn av Android-endringer og Google-krav for å sikre at appen fortsetter å fungere pålitelig.</string>
-    <string name="onboarding_rewrite_features">Noen enhetsinnstillinger kan ha blitt tilbakestilt under denne oppdateringen. Sjekk enhetskonfigurasjonene dine.</string>
-    <string name="onboarding_rewrite_action">Fortsett</string>
     <string name="discover_all_devices_managed_msg">Alle de parkoblede enhetene dine håndteres allerede! Trenger du en ny en?</string>
     <string name="discover_pair_new_device_action">Koble til ny enhet</string>
     <string name="discover_device_speaker_desc">Denne telefonens egen høyttaler. Volumene brukes når lyden byttes tilbake til telefonen, f.eks. etter at Bluetooth-enheten din kobles fra.</string>

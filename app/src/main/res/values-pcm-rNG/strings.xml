@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager no get advertisement and dem no dey sell user data (e even dey open-source). Your privacy important to me.</string>
     <string name="onboarding_privacy_read_action">Read Privacy Policy</string>
     <string name="onboarding_privacy_action">Accept</string>
-    <string name="onboarding_rewrite_title">App Don Upgrade</string>
-    <string name="onboarding_rewrite_message">I don rewrite di app to follow Android changes and Google requirements. I don upgrade di app where possible so e go continue dey work well well.</string>
-    <string name="onboarding_rewrite_features">Some features don change during di update. Abeg check your device settings to make sure everything set correctly.</string>
-    <string name="onboarding_rewrite_action">Continue</string>
     <string name="discover_all_devices_managed_msg">All your paired devices dey managed! You need new one?</string>
     <string name="discover_pair_new_device_action">Pair new device</string>
     <string name="discover_device_speaker_desc">Di phone speaker. E apply di volumes when audio switch back to phone, like afta your Bluetooth device disconnect.</string>

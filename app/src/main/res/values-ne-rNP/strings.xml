@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager मा कुनै विज्ञापन छैन र प्रयोगकर्ता डेटा बिक्री गर्दैन (यो खुला स्रोत पनि हो)। तपाईंको गोपनीयता मेरो लागि महत्त्वपूर्ण छ।</string>
     <string name="onboarding_privacy_read_action">गोपनीयता नीति पढ्नुहोस्</string>
     <string name="onboarding_privacy_action">स्वीकार गर्नुहोस्</string>
-    <string name="onboarding_rewrite_title">एप आधुनिकीकरण भयो</string>
-    <string name="onboarding_rewrite_message">Android परिवर्तनहरू र Google आवश्यकताहरूसँग तालमेल राख्नको लागि मैले एपलाई पुनर्लेखन गर्नु पर्यो। एप भरोसेमंद रूपमा काम गर्न जारी राखोस् भनेर मैले जहाँ सम्भव भयो आधुनिकीकरण गरेको छु।</string>
-    <string name="onboarding_rewrite_features">अपडेटको क्रममा केही सुविधाहरू परिवर्तन भएका छन्। सबै कुरा सही रूपमा कन्फिगर भएको छ भनी सुनिश्चित गर्न कृपया आफ्नो उपकरण सेटिङहरू जाँच गर्नुहोस्।</string>
-    <string name="onboarding_rewrite_action">जारी राख्नुहोस्</string>
     <string name="discover_all_devices_managed_msg">तपाईंका सबै जोडिएका उपकरणहरू व्यवस्थित छन्! नयाँ चाहिन्छ?</string>
     <string name="discover_pair_new_device_action">नयाँ उपकरण जोड्नुहोस्</string>
     <string name="discover_device_speaker_desc">यो फोनको आफ्नो स्पिकर। यसको भलिउमहरू लागू हुन्छन् जब अडियो फोनमा फेरि स्विच हुन्छ, उदाहरणार्थ आपको Bluetooth उपकरण काट हुन्छ पछि।</string>

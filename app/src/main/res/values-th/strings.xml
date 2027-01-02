@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager ไม่มีโฆษณาและไม่ขายข้อมูลผู้ใช้ (เป็น open-source ด้วย) ความเป็นส่วนตัวของคุณสำคัญสำหรับผม</string>
     <string name="onboarding_privacy_read_action">อ่านนโยบายความเป็นส่วนตัว</string>
     <string name="onboarding_privacy_action">ยอมรับ</string>
-    <string name="onboarding_rewrite_title">แอปใหม่หมด!</string>
-    <string name="onboarding_rewrite_message">ผมได้สร้าง Bluetooth Volume Manager ขึ้นใหม่ทั้งหมดเพราะการเปลี่ยนแปลงของ Android และข้อกำหนดของ Google เพื่อให้แอปทำงานได้อย่างน่าเชื่อถือต่อไป</string>
-    <string name="onboarding_rewrite_features">การตั้งค่าอุปกรณ์บางตัวอาจถูกรีเซ็ตระหว่างการอัปเดต โปรดตรวจสอบการกำหนดค่าอุปกรณ์ของคุณ</string>
-    <string name="onboarding_rewrite_action">ดำเนินการต่อ</string>
     <string name="discover_all_devices_managed_msg">อุปกรณ์ที่จับคู่ทั้งหมดถูกจัดการแล้ว! ต้องการอันใหม่มั้ย?</string>
     <string name="discover_pair_new_device_action">จับคู่อุปกรณ์ใหม่</string>
     <string name="discover_device_speaker_desc">ลำโพงของโทรศัพท์เครื่องนี้ ระดับเสียงจะถูกนำไปใช้เมื่อเสียงสลับกลับไปยังโทรศัพท์ เช่น หลังจากอุปกรณ์ Bluetooth ของคุณตัดการเชื่อมต่อ</string>

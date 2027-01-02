@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager не содержит рекламы и не продает пользовательские данные (это даже открытый исходный код). Твоя конфиденциальность важна для меня.</string>
     <string name="onboarding_privacy_read_action">Читать политику конфиденциальности</string>
     <string name="onboarding_privacy_action">Принять</string>
-    <string name="onboarding_rewrite_title">Приложение переписано!</string>
-    <string name="onboarding_rewrite_message">Я полностью перестроил Bluetooth Volume Manager с нуля из-за изменений Android и требований Google, чтобы обеспечить надежную работу приложения.</string>
-    <string name="onboarding_rewrite_features">Некоторые настройки устройств могли быть сброшены во время этого обновления. Пожалуйста, проверьте конфигурации ваших устройств.</string>
-    <string name="onboarding_rewrite_action">Продолжить</string>
     <string name="discover_all_devices_managed_msg">Все твои подключенные устройства уже управляются! Нужно новое?</string>
     <string name="discover_pair_new_device_action">Подключить новое устройство</string>
     <string name="discover_device_speaker_desc">Встроенный динамик телефона. Его громкость применяется, когда звук переключается обратно на телефон, например, после отключения устройства Bluetooth.</string>

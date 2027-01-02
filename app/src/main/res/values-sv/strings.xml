@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager har ingen reklam och säljer inte användardata (den är till och med öppen källkod). Din integritet är viktig för mig.</string>
     <string name="onboarding_privacy_read_action">Läs integritetspolicy</string>
     <string name="onboarding_privacy_action">Acceptera</string>
-    <string name="onboarding_rewrite_title">App omskriven!</string>
-    <string name="onboarding_rewrite_message">Jag har helt ombyggt Bluetooth Volume Manager från grunden på grund av Android-förändringar och Googles krav för att säkerställa att appen fortsätter fungera pålitligt.</string>
-    <string name="onboarding_rewrite_features">Vissa enhetsinställningar kan ha återställts under denna uppdatering. Kontrollera dina enhetskonfigurationer.</string>
-    <string name="onboarding_rewrite_action">Fortsätt</string>
     <string name="discover_all_devices_managed_msg">Alla dina parade enheter hanteras redan! Behöver du en ny?</string>
     <string name="discover_pair_new_device_action">Para ny enhet</string>
     <string name="discover_device_speaker_desc">Telefonens egen högtalare. Dess volymer tillämpas när ljud växlar tillbaka till telefonen, t.ex. efter att din Bluetooth-enhet kopplas från.</string>

@@ -20,7 +20,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.darken.bluemusic.main.ui.onboarding.OnboardingViewModel.State.Page
 import eu.darken.bluemusic.main.ui.onboarding.pages.BetaPage
 import eu.darken.bluemusic.main.ui.onboarding.pages.PrivacyPage
-import eu.darken.bluemusic.main.ui.onboarding.pages.RewritePage
 import eu.darken.bluemusic.main.ui.onboarding.pages.WelcomePage
 import kotlinx.coroutines.launch
 
@@ -73,15 +72,6 @@ private fun OnboardingScreen(
             when (state.pages.getOrNull(page)) {
                 Page.WELCOME ->
                     WelcomePage(
-                        onContinue = {
-                            scope.launch {
-                                pagerState.animateScrollToPage(pagerState.currentPage + 1)
-                            }
-                        }
-                    )
-
-                Page.REWRITE ->
-                    RewritePage(
                         onContinue = {
                             scope.launch {
                                 pagerState.animateScrollToPage(pagerState.currentPage + 1)

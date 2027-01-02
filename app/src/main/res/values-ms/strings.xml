@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Pengurus Volum Bluetooth tiada iklan dan tidak menjual data pengguna (malah sumber terbuka). Privasi anda penting bagi saya.</string>
     <string name="onboarding_privacy_read_action">Baca Dasar Privasi</string>
     <string name="onboarding_privacy_action">Terima</string>
-    <string name="onboarding_rewrite_title">Apl Ditulis Semula!</string>
-    <string name="onboarding_rewrite_message">Saya telah membina semula Pengurus Volum Bluetooth dari awal kerana perubahan Android dan keperluan Google untuk memastikan apl terus berfungsi dengan baik.</string>
-    <string name="onboarding_rewrite_features">Sesetengah tetapan peranti mungkin telah diset semula semasa kemas kini ini. Sila periksa konfigurasi peranti anda.</string>
-    <string name="onboarding_rewrite_action">Teruskan</string>
     <string name="discover_all_devices_managed_msg">Semua peranti berpasangan anda diurus! Perlukan yang baru?</string>
     <string name="discover_pair_new_device_action">Pasangkan peranti baru</string>
     <string name="discover_device_speaker_desc">Pembesar suara milik telefon ini. Volumnya digunakan apabila audio beralih kembali ke telefon, cth. selepas peranti Bluetooth anda terputus.</string>

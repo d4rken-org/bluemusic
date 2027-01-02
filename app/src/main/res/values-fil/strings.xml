@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Ang Bluetooth Volume Manager ay walang mga advertisement at hindi nagbebenta ng data ng user (open-source pa ito). Mahalaga sa akin ang iyong privacy.</string>
     <string name="onboarding_privacy_read_action">Basahin ang Privacy Policy</string>
     <string name="onboarding_privacy_action">Tanggapin</string>
-    <string name="onboarding_rewrite_title">Na-modernize na ang App</string>
-    <string name="onboarding_rewrite_message">Kinailangan kong i-rewrite ang app para makaagapay sa mga pagbabago ng Android at mga kinakailangan ng Google. Pina-modernize ko ang app hangga\'t maaari upang matiyak na patuloy itong gagana nang maaasahan.</string>
-    <string name="onboarding_rewrite_features">Nagbago ang ilang feature sa panahon ng update. Pakisuri ang iyong mga setting ng device para matiyak na tama ang lahat ng configuration.</string>
-    <string name="onboarding_rewrite_action">Ituloy</string>
     <string name="discover_all_devices_managed_msg">Lahat ng iyong paired na device ay pinamamahalaan na! Kailangan ng bago?</string>
     <string name="discover_pair_new_device_action">Mag-pair ng bagong device</string>
     <string name="discover_device_speaker_desc">Ang sariling speaker ng phone na ito. Ang mga volume nito ay inilalapat kapag bumalik ang audio sa phone, hal. pagkatapos ang iyong Bluetooth device ay nag-disconnect.</string>

@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager no té publicitat i no ven dades d\'usuari (fins i tot és de codi obert). La teva privadesa és important per a mi.</string>
     <string name="onboarding_privacy_read_action">Llegeix la política de privadesa</string>
     <string name="onboarding_privacy_action">Accepta</string>
-    <string name="onboarding_rewrite_title">App modernitzada</string>
-    <string name="onboarding_rewrite_message">He hagut de reescriure l\'aplicació per adaptar-me als canvis d\'Android i als requisits de Google. He modernitzat l\'aplicació on ha estat possible per assegurar que continua funcionant de manera fiable.</string>
-    <string name="onboarding_rewrite_features">Algunes funcions han canviat durant l\'actualització. Comprova la configuració del dispositiu per assegurar-te que tot estigui ben configurat.</string>
-    <string name="onboarding_rewrite_action">Continua</string>
     <string name="discover_all_devices_managed_msg">Tots els dispositius emparellats estan gestionats! En necessites un de nou?</string>
     <string name="discover_pair_new_device_action">Emparella un dispositiu nou</string>
     <string name="discover_device_speaker_desc">L\'altaveu propi del telèfon. Els seus volums s\'apliquen quan l\'àudio canvia de nou al telèfon, per exemple, després que es desconnecti el dispositiu Bluetooth.</string>

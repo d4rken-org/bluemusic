@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager ບໍ່ມີໂຄສະນາ ແລະ ບໍ່ຂາຍຂໍ້ມູນຜູ້ໃຊ້ (ມັນຍັງເປັນ open-source ອີກດ້ວຍ). ຄວາມເປັນສ່ວນຕົວຂອງທ່ານສຳຄັນສຳລັບຂ້ອຍ.</string>
     <string name="onboarding_privacy_read_action">ອ່ານນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ</string>
     <string name="onboarding_privacy_action">ຍອມຮັບ</string>
-    <string name="onboarding_rewrite_title">ແອັບໄດ້ຮັບການປັບປຸງໃໝ່</string>
-    <string name="onboarding_rewrite_message">ຂ້ອຍຕ້ອງຂຽນແອັບໃໝ່ເພື່ອຮອງຮັບການປ່ຽນແປງຂອງ Android ແລະ ຂໍ້ກຳນົດຂອງ Google. ຂ້ອຍໄດ້ປັບໃຫ້ທັນສະໄໝທຸກຈຸດທີ່ເປັນໄປໄດ້ ເພື່ອໃຫ້ແອັບຍັງໃຊ້ງານໄດ້ຢ່າງໝັ້ນໃຈ.</string>
-    <string name="onboarding_rewrite_features">ບາງຟີເຈີໄດ້ປ່ຽນແປງໃນລະຫວ່າງການອັບເດດ. ກະລຸນາກວດສອບການຕັ້ງຄ່າອຸປະກອນຂອງທ່ານເພື່ອໃຫ້ທຸກຢ່າງຖືກຕັ້ງຄ່າຢ່າງຖືກຕ້ອງ.</string>
-    <string name="onboarding_rewrite_action">ສືບຕໍ່</string>
     <string name="discover_all_devices_managed_msg">ອຸປະກອນທີ່ຈັບຄູ່ທັງໝົດຂອງທ່ານຖືກຈັດການແລ້ວ! ຕ້ອງການໃໝ່ບໍ?</string>
     <string name="discover_pair_new_device_action">ຈັບຄູ່ອຸປະກອນໃໝ່</string>
     <string name="discover_device_speaker_desc">ລຳໂພງຂອງໂທລະສັບນີ້ເອງ. ລະດັບສຽງຂອງມັນຖືກໃຊ້ໃນເວລາທີ່ສຽງກັບຄືນສູ່ໂທລະສັບ, ຕົວຍ່າງ ໜຼັງຈາກທີ່ອຸປະກອນ Bluetooth ຂອງທ່ານຕັດການເຊື່ອມຕໍ່.</string>

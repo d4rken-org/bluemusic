@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager n\'ha naginas publicitads e na venda betg las datas dals utilisaders (el è uschè open-source). Tia privatesfera è impurtanta per mai.</string>
     <string name="onboarding_privacy_read_action">Leger la politica da privatesfera</string>
     <string name="onboarding_privacy_action">Acceptar</string>
-    <string name="onboarding_rewrite_title">App modernisada</string>
-    <string name="onboarding_rewrite_message">Jau ha stuì scriver da nov l\'app per adeguar als midaments d\'Android e las pretensiuns da Google. Jau hai modernisà l\'app ubain pussaivel per garantir ch\'ella functiuneschia fidablamain.</string>
-    <string name="onboarding_rewrite_features">Pliras funcziuns han midà durant l\'actualisaziun. Controlleschai per plaschair ils parameters da tiu apparat per s\'assicurar che tut saja configurà correctamain.</string>
-    <string name="onboarding_rewrite_action">Cuntinuar</string>
     <string name="discover_all_devices_managed_msg">Tuts tes apparats accopplads èn administrads! Dovras in nov?</string>
     <string name="discover_pair_new_device_action">Accopplar nov apparat</string>
     <string name="discover_device_speaker_desc">La proprisa lavaglia dal telefon. Sias volumen vegn applitgada tgidoñ che l\'audio cuntrescha novamain ala lavaglia dal telefon, p.ex. sdraa che tia apparail Bluetooth sa deconnecta.</string>

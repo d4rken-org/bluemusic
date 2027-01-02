@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">O Controle de Volume Bluetooth não tem publicidade e não vende dados do usuário (é até código aberto). Sua privacidade é importante para mim.</string>
     <string name="onboarding_privacy_read_action">Ler Política de Privacidade</string>
     <string name="onboarding_privacy_action">Aceitar</string>
-    <string name="onboarding_rewrite_title">App Reescrito!</string>
-    <string name="onboarding_rewrite_message">Reconstruí completamente o Bluetooth Volume Manager do zero devido às mudanças do Android e requisitos do Google para garantir que o aplicativo continue funcionando de forma confiável.</string>
-    <string name="onboarding_rewrite_features">Algumas configurações de dispositivos podem ter sido redefinidas durante esta atualização. Por favor, verifique suas configurações de dispositivos.</string>
-    <string name="onboarding_rewrite_action">Continuar</string>
     <string name="discover_all_devices_managed_msg">Todos os seus dispositivos pareados já estão gerenciados! Precisa de um novo?</string>
     <string name="discover_pair_new_device_action">Parear novo dispositivo</string>
     <string name="discover_device_speaker_desc">O próprio alto-falante do telefone. Seus volumes são aplicados quando o áudio volta ao telefone, por ex. após seu dispositivo Bluetooth desconectar.</string>

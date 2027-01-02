@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager ምንም ማስታወቂያ የለውም፣ የተጠቃሚ ውሂብም አይሸጥም (ክፍት-ምንጭ ነው)። ግላዊነትዎ ለእኔ ጠቃሚ ነው።</string>
     <string name="onboarding_privacy_read_action">የግላዊነት በዓይነት አንበብ</string>
     <string name="onboarding_privacy_action">አክቅለም</string>
-    <string name="onboarding_rewrite_title">አፕሊኬሰን ታድሱ቏ል</string>
-    <string name="onboarding_rewrite_message">ክን የAndroid ለውጦችን እና የGoogle ስሬዎችን ለመጔሰብ አፕሊኬሰንውን ቅጀረስ ቋቋል። ቀጥልንስ በተቃነ ሁኔተት አፕሊኬስብል አድሯና በየምንም ሁኔተት ለመስራት ያስችልበታለኁ።</string>
-    <string name="onboarding_rewrite_features">አንድንድ ባ⁚ሯ በጕነት ስሪት ተቀይረዋል። ሁሉም ተገቃንነትያቸው እንዲደረገሰበት የመጡ ቅንበሮን ስሪቲዎን ይጀክሙ።</string>
-    <string name="onboarding_rewrite_action">ቀጥል</string>
     <string name="discover_all_devices_managed_msg">የተጀረዱ መሣሪያዎችዋበት ሁሉም ይተቀቀላሉ። አዲስጀሩ? </string>
     <string name="discover_pair_new_device_action">አዲስ መሣሪያ አወች</string>
     <string name="discover_device_speaker_desc">ይህ ስልክ ራሱ ተናጋሪ. ጎን ድምጽ ተግባር ስልክ, e.g. ከ Bluetooth መሳሪያ ስልክ ሊብ ወድ ድምጽ ተግባር.</string>

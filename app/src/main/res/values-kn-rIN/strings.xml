@@ -18,10 +18,6 @@
     <string name="onboarding_privacy_message">Bluetooth Volume Manager ಜಾಹೀರಾತುಗಳಿಲ್ಲ ಮತ್ತು ಬಳಕೆದಾರರ ಡೇಟಾ ಮಾರಾಟ ಮಾಡುವುದಿಲ್ಲ (ಇದು ಓಪನ್-ಸೋರ್ಸ್ ಕೂಡ). ನಿಮ್ಮ ಗೌಪ್ಯತೆ ನನಗೆ ಮುಖ್ಯ.</string>
     <string name="onboarding_privacy_read_action">ಗೌಪ್ಯತಾ ನೀತಿ ಓದಿ</string>
     <string name="onboarding_privacy_action">ಒಪ್ಪಿಕೊಳ್ಳಿ</string>
-    <string name="onboarding_rewrite_title">ಅಪ್ಲಿಕೇಶನ್ ಆಧುನೀಕರಣ</string>
-    <string name="onboarding_rewrite_message">Android ಬದಲಾವಣೆಗಳು ಮತ್ತು Google ಅವಶ್ಯಕತೆಗಳಿಗೆ ಅನುಗುಣವಾಗಿ ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಮರು-ಬರೆಯಬೇಕಾಯಿತು. ಸಾಧ್ಯವಿದ್ದ ಕಡೆ ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಆಧುನೀಕರಿಸಿದ್ದೇನೆ, ಇದು ವಿಶ್ವಾಸಾರ್ಹವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವಂತೆ ಖಾತ್ರಿಪಡಿಸಿಕೊಳ್ಳಲು.</string>
-    <string name="onboarding_rewrite_features">ಅಪ್‌ಡೇಟ್ ಸಮಯದಲ್ಲಿ ಕೆಲವು ವೈಶಿಷ್ಟ್ಯಗಳು ಬದಲಾಗಿವೆ. ಎಲ್ಲವೂ ಸರಿಯಾಗಿ ಹೊಂದಿಸಲಾಗಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು ನಿಮ್ಮ ಸಾಧನದ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
-    <string name="onboarding_rewrite_action">ಮುಂದುವರಿಸಿ</string>
     <string name="discover_all_devices_managed_msg">ನಿಮ್ಮ ಎಲ್ಲಾ ಜೋಡಿಯಾದ ಸಾಧನಗಳು ನಿರ್ವಹಿಸಲ್ಪಡುತ್ತಿವೆ! ಹೊಸದು ಬೇಕೇ?</string>
     <string name="discover_pair_new_device_action">ಹೊಸ ಸಾಧನ ಜೋಡಿಸಿ</string>
     <string name="discover_device_speaker_desc">ಈ ಫೋನ್‌ನ ಸ್ವಂತ ಸ್ಪೀಕರ್. ಆಡಿಯೋ ಫೋನ್‌ಗೆ ಮತ್ತೆ ಬದಲಾಗಿದಾಗ ಅದರ ವಾಲ್ಯೂಮ್‌ಗಳನ್ನು ಅನ್ವಯ ಮಾಡಲಾಗುತ್ತದೆ, ಉದಾ. ನಿಮ್ಮ Bluetooth ಸಾಧನ ಸಂಪರ್ಕ ಕಡಿತವಾದ ನಂತರ.</string>
