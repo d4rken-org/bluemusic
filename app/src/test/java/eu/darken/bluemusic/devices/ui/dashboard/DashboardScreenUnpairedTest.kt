@@ -58,8 +58,7 @@ class DashboardScreenUnpairedTest : BaseComposeRobolectricTest() {
                     onDeviceAction = onDeviceAction,
                     onNavigateToSettings = {},
                     onNavigateToUpgrade = {},
-                    onRequestBluetoothPermission = {},
-                )
+                        )
             }
         }
     }
@@ -73,7 +72,7 @@ class DashboardScreenUnpairedTest : BaseComposeRobolectricTest() {
 
         composeRule.onNodeWithText(context.getString(R.string.devices_unpaired_section_title)).assertIsDisplayed()
         composeRule.onNodeWithText("Car stereo").assertIsDisplayed()
-        composeRule.onNodeWithText(context.getString(R.string.label_no_devices_title)).assertDoesNotExist()
+        composeRule.onNodeWithText(context.getString(R.string.dashboard_add_device_title)).assertDoesNotExist()
         composeRule.onNodeWithContentDescription(context.getString(R.string.label_add_device)).assertIsDisplayed()
     }
 

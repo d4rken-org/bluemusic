@@ -1,5 +1,6 @@
 package eu.darken.bluemusic.devices.ui.dashboard
 
+import eu.darken.bluemusic.common.permissions.RuntimePermission
 import eu.darken.bluemusic.devices.core.DeviceAddr
 import eu.darken.bluemusic.monitor.core.audio.AudioStream
 import eu.darken.bluemusic.monitor.core.audio.VolumeMode
@@ -14,9 +15,9 @@ sealed interface DashboardAction {
 
     data object EnableMonitoring : DashboardAction
 
-    data object RequestBluetoothPermission : DashboardAction
+    data class RequestPermission(val permission: RuntimePermission) : DashboardAction
 
-    data object RequestNotificationPermission : DashboardAction
+    data class OpenPermissionSettings(val permission: RuntimePermission) : DashboardAction
 
     data object DismissBatteryOptimizationHint : DashboardAction
 

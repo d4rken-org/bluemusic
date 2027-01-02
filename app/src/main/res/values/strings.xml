@@ -361,6 +361,11 @@
     <string name="title_bluetooth_permission_required">Bluetooth Permission Required</string>
     <string name="description_bluetooth_permission_required">This app needs Bluetooth permission to manage your device volumes.</string>
     <string name="action_grant_permission">Grant Permission</string>
+    <string name="action_grant_bluetooth_access">Grant Bluetooth access</string>
+    <string name="bluetooth_permission_rationale_message">Without Bluetooth access, BlueMusic can\'t see your paired devices or notice when they connect.</string>
+    <string name="permission_blocked_settings_message">Android won\'t ask again. Allow it in the app settings:</string>
+    <string name="bluetooth_permission_settings_path">Permissions &gt; Nearby devices &gt; Allow</string>
+    <string name="action_open_app_settings">Open app settings</string>
     <string name="action_exit">Exit</string>
 
     <string name="label_device_speaker">Device speaker</string>
@@ -369,7 +374,10 @@
 
     <string name="action_dismiss">Dismiss</string>
     <string name="label_bluetooth_settings">Bluetooth settings</string>
-    <string name="managed_devices_empty_message">No Bluetooth devices configured.\nTap the + button to add your first device.</string>
+    <string name="dashboard_add_device_title">Add your first device</string>
+    <string name="dashboard_add_device_ready_message">Pick one of your paired Bluetooth devices to set its volumes.</string>
+    <string name="dashboard_add_device_permission_message">BlueMusic needs access to nearby devices to see your paired headphones and speakers.</string>
+    <string name="dashboard_add_device_bluetooth_off_message">Turn on Bluetooth to see your paired devices.</string>
     <string name="label_pro_feature">Premium feature</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Free version: %1$d of %2$d device</item>
@@ -406,7 +414,9 @@
     <string name="android10_applaunch_hint_message">Android 10+ needs a special permission to launch apps, show the home screen, or wake the screen from the background on connect. Grant "Display over other apps" permission.</string>
     <string name="android10_applaunch_oem_hint">Some manufacturers need a second permission on top of this one. If it still doesn\'t work after granting, look for a background pop-up or background launch setting in your phone\'s app permissions.</string>
     <string name="notification_permission_hint_title">Notification permission</string>
-    <string name="notification_permission_hint_message">Grant notification permission to see status updates when adjusting volumes.</string>
+    <string name="notification_permission_hint_reason">BlueMusic uses notifications to warn you when something stops it from working, for example when Android blocks an app launch.</string>
+    <string name="notification_permission_blocked_message">Android won\'t ask again. Turn on notifications in the app settings.</string>
+    <string name="action_open_notification_settings">Open notification settings</string>
     <string name="dnd_access_hint_title">Do Not Disturb access</string>
     <string name="dnd_access_hint_message">Without Do Not Disturb access, ringtone, notification, and DND mode settings can\'t be applied when your devices connect.</string>
     <string name="dnd_access_fix_action">Grant access</string>
@@ -418,8 +428,6 @@
     <string name="review_app_dismiss_action">Maybe later</string>
 
     <!-- IAP Error Messages -->
-
-    <string name="label_no_devices_title">No Devices</string>
 
     <string name="bluemusic_mascot_description">App Icon</string>
 

@@ -27,12 +27,17 @@ import androidx.compose.ui.unit.dp
 import eu.darken.bluemusic.R
 import eu.darken.bluemusic.common.compose.Preview2
 import eu.darken.bluemusic.common.compose.PreviewWrapper
+import eu.darken.bluemusic.common.permissions.PermissionState
 
 @Composable
 fun NotificationPermissionHintCard(
+    permission: PermissionState,
     onRequestPermission: () -> Unit,
+    onOpenSettings: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    val isBlocked = permission == PermissionState.BLOCKED
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -65,10 +70,18 @@ fun NotificationPermissionHintCard(
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = stringResource(R.string.notification_permission_hint_message),
+                text = stringResource(R.string.notification_permission_hint_reason),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSecondaryContainer
             )
+            if (isBlocked) {
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(
+                    text = stringResource(R.string.notification_permission_blocked_message),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                )
+            }
             Spacer(modifier = Modifier.height(12.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -78,12 +91,16 @@ fun NotificationPermissionHintCard(
                     Text(stringResource(R.string.action_dismiss))
                 }
                 Button(
-                    onClick = onRequestPermission,
+                    onClick = if (isBlocked) onOpenSettings else onRequestPermission,
                     colors = androidx.compose.material3.ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.primary
                     )
                 ) {
-                    Text(stringResource(R.string.action_grant_permission))
+                    Text(
+                        stringResource(
+                            if (isBlocked) R.string.action_open_notification_settings else R.string.action_grant_permission
+                        )
+                    )
                 }
             }
         }
@@ -95,7 +112,22 @@ fun NotificationPermissionHintCard(
 fun NotificationPermissionHintCardPreview() {
     PreviewWrapper {
         NotificationPermissionHintCard(
+            permission = PermissionState.CAN_ASK,
             onRequestPermission = {},
+            onOpenSettings = {},
+            onDismiss = {}
+        )
+    }
+}
+
+@Preview2
+@Composable
+fun NotificationPermissionHintCardBlockedPreview() {
+    PreviewWrapper {
+        NotificationPermissionHintCard(
+            permission = PermissionState.BLOCKED,
+            onRequestPermission = {},
+            onOpenSettings = {},
             onDismiss = {}
         )
     }
