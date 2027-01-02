@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">ক্লিপবোর্ডে কপি হয়েছে</string>
     <string name="action_dismiss">খারিজ করুন</string>
     <string name="label_bluetooth_settings">ব্লুটুথ সেটিংস</string>
-    <string name="managed_devices_empty_message">কোনো ব্লুটুথ ডিভাইস কনফিগার নেই।\nপ্রথম ডিভাইস যোগ করতে + বাটন ট্যাপ করুন।</string>
     <string name="label_pro_feature">প্রিমিয়াম ফিচার</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">ফ্রি সংস্করণ: %1$d / %2$dটি ডিভাইস</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ এর জন্য অ্যাপ চালু করতে, হোম স্ক্রিন প্রদর্শন করতে বা পটভূমি থেকে স্ক্রিন জেগে তুলতে একটি বিশেষ অনুমতির প্রয়োজন। \"অন্যান্য অ্যাপের উপর প্রদর্শন\" অনুমতি প্রদান করুন।</string>
     <string name="android10_applaunch_oem_hint">কিছু নির্মাতার এটির উপরে একটি দ্বিতীয় অনুমতির প্রয়োজন। অনুমতি প্রদান করার পরেও যদি এটি কাজ না করে, তবে আপনার ফোনের অ্যাপ অনুমতিতে একটি পটভূমি পপ-আপ বা পটভূমি লঞ্চ সেটিং খুঁজুন।</string>
     <string name="notification_permission_hint_title">নোটিফিকেশন অনুমতি</string>
-    <string name="notification_permission_hint_message">ভলিউম সমন্বয়ের সময় অবস্থা আপডেট দেখতে নোটিফিকেশন অনুমতি দিন।</string>
     <string name="dnd_access_hint_title">বিরক্ত করবেন না অ্যাক্সেস</string>
     <string name="dnd_access_hint_message">বিরক্ত করবেন না অ্যাক্সেস ছাড়া, আপনার ডিভাইস সংযুক্ত হলে রিংটোন, নোটিফিকেশন এবং DND মোড সেটিংস প্রয়োগ হবে না।</string>
     <string name="dnd_access_fix_action">অ্যাক্সেস অনুমোদন করুন</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">আপনি কি BVM-কে একটি পর্যালোচনা দিতে চান? ❤️</string>
     <string name="review_app_review_action">পর্যালোচনা করুন</string>
     <string name="review_app_dismiss_action">হয়তো পরে</string>
-    <string name="label_no_devices_title">কোনো ডিভাইস নেই</string>
     <string name="bluemusic_mascot_description">অ্যাপ আইকন</string>
     <string name="devices_app_selection_title">অ্যাপ নির্বাচন করুন</string>
     <string name="devices_app_selection_search_hint">অ্যাপ খুঁজুন…</string>

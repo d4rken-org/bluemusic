@@ -301,7 +301,6 @@
     <string name="message_copied_to_clipboard">ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി</string>
     <string name="action_dismiss">തള്ളിക്കളയുക</string>
     <string name="label_bluetooth_settings">Bluetooth ക്രമീകരണങ്ങൾ</string>
-    <string name="managed_devices_empty_message">യാതൊരു Bluetooth ഉപകരണവും ക്രമീകരിക്കപ്പെട്ടിട്ടില്ല.\nഫസ്റ്റ് ഉപകരണം ചേർക്കാൻ + ബട്ടൻ ടാപ് ചെയ്യുക.</string>
     <string name="label_pro_feature">പ്രീമിയം ഫീച്ചർ</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">സ്വതന്ത്ര പതിപ്പ്: %2$d ഉപകരണത്തിൽ %1$d</item>
@@ -320,7 +319,6 @@
     <string name="android10_applaunch_hint_message">ആപ്പുകൾ സമാരംഭിക്കാനോ, ഹോം സ്ക്രീൻ കാണിക്കാനോ, അല്ലെങ്കിൽ കണക്റ്റ് ചെയ്യുമ്പോൾ പശ്ചാത്തലത്തിൽ നിന്ന് സ്ക്രീൻ ഉണർത്താനോ Android 10+ ന് പ്രത്യേക അനുമതി ആവശ്യമാണ്. \"മറ്റ് ആപ്പുകൾക്കു മുകളിൽ പ്രദർശിപ്പിക്കുക\" അനുമതി നൽകുക.</string>
     <string name="android10_applaunch_oem_hint">ചില നിർമ്മാതാക്കൾക്ക് ഇതിനു പുറമെ രണ്ടാമത്തെ അനുമതി കൂടി വേണ്ടിവരും. അനുവദിച്ചതിനു ശേഷവും ഇത് പ്രവർത്തിക്കുന്നില്ലെങ്കിൽ, നിങ്ങളുടെ ഫോണിന്റെ ആപ്പ് അനുമതികളിൽ ബാക്ഗ്രൗണ്ട് പോപ്പ്-അപ്പ് അല്ലെങ്കിൽ ബാക്ഗ്രൗണ്ട് ലോഞ്ച് സെറ്റിംഗ് പരിശോധിക്കുക.</string>
     <string name="notification_permission_hint_title">അധിസൂചന അനുമതി</string>
-    <string name="notification_permission_hint_message">വോള്യം ക്രമീകരിക്കുമ്പോൾ സ്റ്റേറ്റസ് അപ്ഡേറ്റുകൾ കാണാൻ അധിസൂചന അനുമതി നൽകുക.</string>
     <string name="dnd_access_hint_title">സ്ക്രീൻ കിളയ്ക്കൾ മറക്കീ അക്സെസ് (Do Not Disturb)</string>
     <string name="dnd_access_hint_message">Do Not Disturb ആക്സെസ് ഇല്ലാതെ, താങ്കളുടെ ഉപകരണങ്ങൾ കണക്‍റ്റ് ചെയ്യുമ്പോൾ രിംഗ്ടോണ്‍, നോടിഫിക്കേഷൻ, DND മോഡ് ക്രമീകരണങ്ങൾ പ്രയോഗിക്കാൻ കഴിയുകയില്ല.</string>
     <string name="dnd_access_fix_action">Grant access</string>
@@ -330,7 +328,6 @@
     <string name="review_app_body">BVM-നെ കുറിച്ച് ഒരു നിരൂപണം നൽകാൻ ഇഷ്ടമുണ്ടോ? ❤️</string>
     <string name="review_app_review_action">നിരൂപണം</string>
     <string name="review_app_dismiss_action">പിന്നീട്</string>
-    <string name="label_no_devices_title">ഉപകരണങ്ങളില്ല</string>
     <string name="bluemusic_mascot_description">ആപ്പ് ഐകോൻ</string>
     <string name="devices_app_selection_title">ആപ്പുകൾ തിരഞ്ഞെടുക്കുക</string>
     <string name="devices_app_selection_search_hint">ആപ്പുകൾ താൽക്കാൻ…</string>

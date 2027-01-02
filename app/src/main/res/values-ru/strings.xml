@@ -308,7 +308,6 @@
     <string name="message_copied_to_clipboard">Скопировано в буфер</string>
     <string name="action_dismiss">Отклонить</string>
     <string name="label_bluetooth_settings">Настройки Bluetooth</string>
-    <string name="managed_devices_empty_message">Нет настроенных Bluetooth-устройств.\nНажми кнопку +, чтобы добавить первое устройство.</string>
     <string name="label_pro_feature">Премиум-функция</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Бесплатная версия: %1$d из %2$d устройства</item>
@@ -329,7 +328,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ требует специального разрешения для запуска приложений, отображения главного экрана или пробуждения экрана из фона при подключении. Выдай разрешение «Поверх других приложений».</string>
     <string name="android10_applaunch_oem_hint">Некоторым производителям требуется ещё одно разрешение в дополнение к этому. Если после его предоставления всё ещё не работает, поищи в настройках приложений телефона параметр всплывающих окон или запуска в фоне.</string>
     <string name="notification_permission_hint_title">Разрешение на уведомления</string>
-    <string name="notification_permission_hint_message">Предоставь разрешение на уведомления, чтобы видеть обновления статуса при настройке громкости.</string>
     <string name="dnd_access_hint_title">Доступ к режиму «Не беспокоить»</string>
     <string name="dnd_access_hint_message">Без доступа к режиму «Не беспокоить» нельзя применить настройки звонка, уведомлений и режима «Не беспокоить» при подключении устройств.</string>
     <string name="dnd_access_fix_action">Предоставить доступ</string>
@@ -339,7 +337,6 @@
     <string name="review_app_body">Вы хотите оставить отзыв для BVM? ❤️</string>
     <string name="review_app_review_action">Отзыв</string>
     <string name="review_app_dismiss_action">Возможно, позже</string>
-    <string name="label_no_devices_title">Нет устройств</string>
     <string name="bluemusic_mascot_description">Иконка приложения</string>
     <string name="devices_app_selection_title">Выбрать приложения</string>
     <string name="devices_app_selection_search_hint">Поиск приложений…</string>

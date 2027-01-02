@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Պատկենվածն բուֆեր բերված է</string>
     <string name="action_dismiss">Մերժել</string>
     <string name="label_bluetooth_settings">Bluetooth կարգավորումներ</string>
-    <string name="managed_devices_empty_message">Bluetooth սարքեր կարգավայրված չկան։\nՍեխմեկ + կնոպը առաջին սարքը ավելացնելու համար։</string>
     <string name="label_pro_feature">Ռազմավար գործալիթյուն</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Անվար տարբերակ: %1$d/%2$d սարք</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+-ին անհրաժեշտ է հատուկ թույլտվություն՝ հավելվածներ գործարկելու, գլխավոր էկրանը ցույց տալու կամ միանալիս էկրանը ֆոնից արթնացնելու համար: Տրամադրեք «Այլ հավելվածների վրա ցուցադրվել» թույլտվությունը:</string>
     <string name="android10_applaunch_oem_hint">Որոշ արտադրողներ պահանջում են երկրորդ թույլտվություն՝ սրանից բացի: Եթե տրամադրելուց հետո դեռ չի աշխատում, հեռախոսի հավելվածների թույլտվություններում փնտրեք ֆոնային պատուհանների կամ ֆոնային գործարկման կարգավորում:</string>
     <string name="notification_permission_hint_title">Ծաբելությունների թույլտվություն</string>
-    <string name="notification_permission_hint_message">Տրամադրել ծաբելությունների թույլտվությունը բակածական ելքնի կարգավորում կատարելիս կարգավիչակի ստացումներին տեսնելու։</string>
     <string name="dnd_access_hint_title">«Մի անհանգստացրեք» հասանելիություն</string>
     <string name="dnd_access_hint_message">Առանց «Մի անհանգստացրեք» հասանելիության, զնգակի, ծանուցման և DND ռեժիմի կարգավորումները հնարավոր չի լինի կիրառել, երբ ձեր սարքերը միանան:</string>
     <string name="dnd_access_fix_action">Մուտք տալ</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Ցանկանա՞ք գնահատական թողնել BVM-ի համար? ❤️</string>
     <string name="review_app_review_action">Գնահատական</string>
     <string name="review_app_dismiss_action">Գուցե ավելի ուշ</string>
-    <string name="label_no_devices_title">Սարքեր չկան</string>
     <string name="bluemusic_mascot_description">Հավելվախի պատկեր</string>
     <string name="devices_app_selection_title">Ընտրել կիրառություններ</string>
     <string name="devices_app_selection_search_hint">Գտնել կիրառություններ…</string>

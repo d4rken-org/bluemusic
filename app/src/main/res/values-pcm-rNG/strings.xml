@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Copied to clipboard</string>
     <string name="action_dismiss">Dismiss</string>
     <string name="label_bluetooth_settings">Bluetooth settings</string>
-    <string name="managed_devices_empty_message">No Bluetooth devices configured.\nTap di + button to add your first device.</string>
     <string name="label_pro_feature">Premium feature</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Free version: %1$d of %2$d device</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ need special permission to launch apps, show di home screen, or wake screen from background when device don connect. Give \"Display over other apps\" permission.</string>
     <string name="android10_applaunch_oem_hint">Some manufacturers dey need another permission on top dis one. If e still no work after you grant am, check for background pop-up or background launch setting for your phone app permissions.</string>
     <string name="notification_permission_hint_title">Notification permission</string>
-    <string name="notification_permission_hint_message">Grant notification permission to see status updates when dem dey adjust volumes.</string>
     <string name="dnd_access_hint_title">Do Not Disturb access</string>
     <string name="dnd_access_hint_message">Without Do Not Disturb access, ringtone, notification, and DND mode settings no go fit work wen your devices connect.</string>
     <string name="dnd_access_fix_action">Give access</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">You go like leave BVM review? ❤️</string>
     <string name="review_app_review_action">Review</string>
     <string name="review_app_dismiss_action">Later nau</string>
-    <string name="label_no_devices_title">No Devices</string>
     <string name="bluemusic_mascot_description">App Icon</string>
     <string name="devices_app_selection_title">Select Apps</string>
     <string name="devices_app_selection_search_hint">Search apps...</string>

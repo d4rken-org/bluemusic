@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Kopioitu leikepöydälle</string>
     <string name="action_dismiss">Pois</string>
     <string name="label_bluetooth_settings">Bluetooth asetukset</string>
-    <string name="managed_devices_empty_message">Bluetooth-laitteita ei ole määritetty.\nNapauta + painiketta lisätäksesi ensimmäisen laitteesi.</string>
     <string name="label_pro_feature">Premium-ominaisuus</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Ilmainen versio: %1$d/%2$d laite</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ vaatii erityisen oikeuden sovellusten käynnistämiseen, kotinäytön näyttämiseen tai näytön herättämiseen taustalla yhteyden muodostuessa. Myönnä \"Näyttö muiden sovellusten päällä\" -oikeus.</string>
     <string name="android10_applaunch_oem_hint">Jotkin valmistajat vaativat tämän lisäksi toisen luvan. Jos se ei toimi vieläkään luvan myöntämisen jälkeen, etsi puhelimesi sovellusluvista taustalla näkyvien ponnahdusikkunoiden tai taustakäynnistyksen asetusta.</string>
     <string name="notification_permission_hint_title">Ilmoituskäyttöoikeus</string>
-    <string name="notification_permission_hint_message">Myönnä ilmoituskäyttöoikeus nähdäksesi tilatuspäivitykset äänenvoimakkuuksia säädettäessä.</string>
     <string name="dnd_access_hint_title">Älä häiritse -käyttöoikeus</string>
     <string name="dnd_access_hint_message">Ilman Älä häiritse -käyttöoikeutta soittoääni-, ilmoitus- ja Älä häiritse -tila-asetuksia ei voi soveltaa, kun laitteet yhdistävät.</string>
     <string name="dnd_access_fix_action">Myönnä käyttöoikeus</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Haluaisitko jättää BVMlle arvostelun? ❤️</string>
     <string name="review_app_review_action">Arvostele</string>
     <string name="review_app_dismiss_action">Ehkä myöhemmin</string>
-    <string name="label_no_devices_title">Ei laitteita</string>
     <string name="bluemusic_mascot_description">Sovelluskuvake</string>
     <string name="devices_app_selection_title">Valitse sovellukset</string>
     <string name="devices_app_selection_search_hint">Hae sovelluksia…</string>

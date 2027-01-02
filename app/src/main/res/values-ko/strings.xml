@@ -299,7 +299,6 @@
     <string name="message_copied_to_clipboard">클립보드로 복사됨</string>
     <string name="action_dismiss">취소</string>
     <string name="label_bluetooth_settings">블루투스 설정</string>
-    <string name="managed_devices_empty_message">설정된 블루투스 디바이스가 없습니다.\n+ 버튼을 눌러 첫 번째 디바이스를 추가하세요.</string>
     <string name="label_pro_feature">프리미엄 기능</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="other">무료 버전: %1$d / %2$d 기기</item>
@@ -317,7 +316,6 @@
     <string name="android10_applaunch_hint_message">Android 10 이상에서는 앱을 실행하거나 홈 화면을 표시하거나 백그라운드에서 화면을 깨우기 위한 특별한 권한이 필요합니다. \"다른 앱 위에 표시\" 권한을 허용하세요.</string>
     <string name="android10_applaunch_oem_hint">일부 제조업체는 이 권한 외에 추가 권한이 필요해요. 권한을 부여한 후에도 작동하지 않으면 휴대폰의 앱 권한에서 백그라운드 팝업 또는 백그라운드 실행 설정을 찾아보세요.</string>
     <string name="notification_permission_hint_title">알림 권한</string>
-    <string name="notification_permission_hint_message">음량 조절 시 상태 업데이트를 보려면 알림 권한을 허용하세요.</string>
     <string name="dnd_access_hint_title">방해 금지 접근 권한</string>
     <string name="dnd_access_hint_message">방해 금지 접근 권한이 없으면 기기가 연결될 때 벨소리, 알림, 방해 금지 모드 설정을 적용할 수 없습니다.</string>
     <string name="dnd_access_fix_action">접근 권한 부여</string>
@@ -327,7 +325,6 @@
     <string name="review_app_body">BVM 리뷰를 남겨주시겠어요? ❤️</string>
     <string name="review_app_review_action">리뷰</string>
     <string name="review_app_dismiss_action">다음에 해요</string>
-    <string name="label_no_devices_title">디바이스 없음</string>
     <string name="bluemusic_mascot_description">앱 아이콘</string>
     <string name="devices_app_selection_title">앱 선택</string>
     <string name="devices_app_selection_search_hint">앱 검색…</string>

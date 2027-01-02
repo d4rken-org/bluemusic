@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Gekopieerd naar klipbord</string>
     <string name="action_dismiss">Afwijzen</string>
     <string name="label_bluetooth_settings">Bluetooth-instellingen</string>
-    <string name="managed_devices_empty_message">Geen Bluetooth-apparaten geconfigureerd.\nTik op de + knop om je eerste apparaat toe te voegen.</string>
     <string name="label_pro_feature">Premiumfunctie</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Gratis versie: %1$d van %2$d apparaat</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ heeft een speciale toestemming nodig om apps te starten, het startscherm weer te geven of het scherm vanuit de achtergrond in te schakelen wanneer een apparaat verbinding maakt. Verleen de \"Weergeven over andere apps\"-toestemming.</string>
     <string name="android10_applaunch_oem_hint">Sommige fabrikanten vereisen een aanvullende toestemming. Controleer na toekenning de app-permissies van je telefoon op achtergrond pop-ups of achtergrondstartinstellingen.</string>
     <string name="notification_permission_hint_title">Meldingstoestemming</string>
-    <string name="notification_permission_hint_message">Geef meldingstoestemming om statusupdates te zien bij het aanpassen van volumes.</string>
     <string name="dnd_access_hint_title">Niet storen-toegang</string>
     <string name="dnd_access_hint_message">Zonder Niet storen-toegang kunnen beltoon-, meldings- en Niet storen-instellingen niet worden toegepast wanneer je apparaten verbinding maken.</string>
     <string name="dnd_access_fix_action">Toegang verlenen</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Wil je BVM een beoordeling achterlaten? ❤️</string>
     <string name="review_app_review_action">Beoordeling</string>
     <string name="review_app_dismiss_action">Misschien later</string>
-    <string name="label_no_devices_title">Geen Apparaten</string>
     <string name="bluemusic_mascot_description">App-pictogram</string>
     <string name="devices_app_selection_title">Apps selecteren</string>
     <string name="devices_app_selection_search_hint">Zoek apps…</string>

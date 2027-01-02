@@ -301,7 +301,6 @@
     <string name="message_copied_to_clipboard">Ji panberê hate kop kirin</string>
     <string name="action_dismiss">Berde</string>
     <string name="label_bluetooth_settings">Mîhengên Bluetooth</string>
-    <string name="managed_devices_empty_message">Ti cîhaz Bluetooth nehatîn mîheng kirin.</string>
     <string name="label_pro_feature">Taybetmenda premium</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Guhertoya belaş: %1$d ji %2$d cîhaz</item>
@@ -320,7 +319,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ destûrek taybet pêwist dike ji bo ku sepanan veke, ekrana malê nîşan bide, an jî ekranê di paşerojê de hişyar bike dema girêdanê. Destûra \"Nîşandana li ser sepanan\" bide.</string>
     <string name="android10_applaunch_oem_hint">Hin hilberîner ji bilî vê mafê hîn mafek din jî hewce dikin. Heke piştî dayîna wê jî hîn nexebite, li mîhengên sepanan ên têlefona xwe li mîhenga \'derketina di paşxanê de\' an \'destpêkirina di paşxanê de\' binêre.</string>
     <string name="notification_permission_hint_title">Destvîrîna agahdar</string>
-    <string name="notification_permission_hint_message">Destvîrîna agahdar bide da zabanîn dema deng tê rastkar kirin bibîne.</string>
     <string name="dnd_access_hint_title">Destresa Nexwazîna Acizkarî</string>
     <string name="dnd_access_hint_message">Bê destresa Nexwazîna Acizkarî, mîhengên dengê zengilê, agahdarî, û moda Nexwazîna Acizkarî nikarin were sepandin gava cihazên te ve dibin.</string>
     <string name="dnd_access_fix_action">Destresê bide</string>
@@ -330,7 +328,6 @@
     <string name="review_app_body">Tu dixwazî ji bo BVM-ê vê pîrsguhekê tu bikî? ❤️</string>
     <string name="review_app_review_action">Pîrsguhek</string>
     <string name="review_app_dismiss_action">Paşê dibe</string>
-    <string name="label_no_devices_title">Ti Cîhaz</string>
     <string name="bluemusic_mascot_description">Nîşana Bernameê</string>
     <string name="devices_app_selection_title">Bernameyan Hilbijerin</string>
     <string name="devices_app_selection_search_hint">Bernameyan bigerin…</string>

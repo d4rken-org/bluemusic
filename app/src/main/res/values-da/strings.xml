@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Kopieret til udklipsholderen</string>
     <string name="action_dismiss">Afvis</string>
     <string name="label_bluetooth_settings">Bluetooth-indstillinger</string>
-    <string name="managed_devices_empty_message">Ingen Bluetooth-enheder konfigureret.\nTryk på + knappen for at tilføje din første enhed.</string>
     <string name="label_pro_feature">Premium-funktion</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Gratis version: %1$d af %2$d enhed</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ kræver en særlig tilladelse til at starte apps, vise startskærmen eller vække skærmen fra baggrunden, når en enhed forbindes. Giv tilladelsen \"Vises over andre apps\".</string>
     <string name="android10_applaunch_oem_hint">Nogle producenter kræver en ekstra tilladelse ud over denne. Hvis det stadig ikke virker, efter du har givet tilladelsen, kan du kigge efter en indstilling for pop op eller start i baggrunden under telefonens appindstillinger.</string>
     <string name="notification_permission_hint_title">Notifikationstilladelse</string>
-    <string name="notification_permission_hint_message">Giv notifikationstilladelse for at se statusopdateringer når lydstyrker justeres.</string>
     <string name="dnd_access_hint_title">Forstyr ikke-adgang</string>
     <string name="dnd_access_hint_message">Uden Forstyr ikke-adgang kan indstillinger for ringetone, notifikation og Forstyr ikke-tilstand ikke anvendes, når dine enheder tilsluttes.</string>
     <string name="dnd_access_fix_action">Giv adgang</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Har du lyst til at give BVM en anmeldelse? ❤️</string>
     <string name="review_app_review_action">Bedøm</string>
     <string name="review_app_dismiss_action">Måske senere</string>
-    <string name="label_no_devices_title">Ingen enheder</string>
     <string name="bluemusic_mascot_description">App-ikon</string>
     <string name="devices_app_selection_title">Vælg Apps</string>
     <string name="devices_app_selection_search_hint">Søg apps…</string>

@@ -299,7 +299,6 @@
     <string name="message_copied_to_clipboard">Clipboard သို့ ကူးယူပြီး</string>
     <string name="action_dismiss">ပိတ်မည်</string>
     <string name="label_bluetooth_settings">Bluetooth ဆက်တင်များ</string>
-    <string name="managed_devices_empty_message">Bluetooth ကိရိယာ မသတ်မှတ်ရသေး။\nပထမဆုံး ကိရိယာ ထည့်ရန် + ခလုတ် နှိပ်ပါ။</string>
     <string name="label_pro_feature">Premium လုပ်ဆောင်ချက်</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="other">အခမဲ့ မျိုးကွဲ: %1$d / %2$d ကိရိယာ</item>
@@ -317,7 +316,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ တွင်အက်ပ်များစတင်ခြင်း၊ပင်မမျက်နှာပြင်ကိုပြသခြင်းသို့မဟုတ်ချိတ်ဆက်စဉ်နောက်ခံမှမျက်နှာပြင်နိုးထားစေရန်အတွက်အထူးခွင့်ပြုချက်လိုအပ်သည်။ \"အခြားအက်ပ်များအပေါ်တွင်ပြသခွင့်ပြုချက်\" ကိုပေးအပ်ပါ။</string>
     <string name="android10_applaunch_oem_hint">အချို့ထုတ်လုပ်သူများသည် ဒုတိယခွင့်ပြုချက် လိုအပ်ပါသည်။ ခွင့်ပြုချက်ပေးပြီးနောက်လည်း အလုပ်မလုပ်ပါကျ အကျအောင်စက်၏ အက်ပ်ခွင့်ပြုချက်များတွင် နောက်ခံပပ်အပ်ပ်သို့မဟုတ် နောက်ခံစတင်ခွင့်ပြုချက်ကိုရှာဖွေပါ။</string>
     <string name="notification_permission_hint_title">အကြောင်းကြားချက် ခွင့်ပြုချက်</string>
-    <string name="notification_permission_hint_message">အသံ ချိန်ညှိမှု ပြုလုပ်စဉ် အခြေအနေ မွမ်းမံချက်များ ကြည့်ရှုရန် အကြောင်းကြားချက် ခွင့်ပြုချက် ပေးပါ။</string>
     <string name="dnd_access_hint_title">မနှောင့်ယှက်ရ ဝင်ရောက်ခွင့်</string>
     <string name="dnd_access_hint_message">မနှောင့်ယှက်ရ ဝင်ရောက်ခွင့်မရှိဘဲ၊ သင့်စက်ပစ္စည်းများ ချိတ်ဆက်သည့်အခါ ဖုန်းမြည်သံ၊ အကြောင်းကြားချက်နှင့် DND မုဒ် ဆက်တင်များကို သုံးစွဲ၍မရနိုင်ပါ။</string>
     <string name="dnd_access_fix_action">အသုံးပြုခွင့်ပေးပါ</string>
@@ -327,7 +325,6 @@
     <string name="review_app_body">BVM အတွက် သုံးသပ်ချက် ချန်ထားလိုပါသလား။ ❤️</string>
     <string name="review_app_review_action">သုံးသပ်ချက် ပေးရန်</string>
     <string name="review_app_dismiss_action">နောက်ပိုင်းမှ</string>
-    <string name="label_no_devices_title">ကိရိယာ မရှိ</string>
     <string name="bluemusic_mascot_description">အပ် အိုင်ကွန်</string>
     <string name="devices_app_selection_title">အပ်များ ရွေးချယ်ပါ</string>
     <string name="devices_app_selection_search_hint">အပ်များ ရှာဖွေ…</string>

@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Скапіравана ў буфер абмену</string>
     <string name="action_dismiss">Адхіліць</string>
     <string name="label_bluetooth_settings">Налады Bluetooth</string>
-    <string name="managed_devices_empty_message">Прылады Bluetooth не наладжаны.\nНацісніце кнопку +, каб дадаць першую прыладу.</string>
     <string name="label_pro_feature">Прэміум-функцыя</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Бясплатная версія: %1$d з %2$d прылады</item>
@@ -322,7 +321,6 @@
     <string name="android10_applaunch_hint_title">Дазвол паказваць над дадаткамі</string>
     <string name="android10_applaunch_hint_message">Android 10+ патрабуе адмысловы дазвол для запуску дадаткаў, паказу галоўнага экрана альбо абуджэння экрана з фону пры падлучэнні. Дайце дазвол «Паказвацца над іншымі дадаткамі».</string>
     <string name="notification_permission_hint_title">Дазвол на апавяшчэнні</string>
-    <string name="notification_permission_hint_message">Дайце дазвол на апавяшчэнні, каб бачыць абнаўленні стану пры рэгуляванні гучнасці.</string>
     <string name="dnd_access_hint_title">Доступ да рэжыму «Не турбаваць»</string>
     <string name="dnd_access_hint_message">Без доступу да рэжыму «Не турбаваць» налады звонку, апавяшчэнняў і рэжым «Не турбаваць» нельга адасобіць пры падключэнні вашых прылад.</string>
     <string name="dnd_access_fix_action">Даць доступ</string>
@@ -332,7 +330,6 @@
     <string name="review_app_body">Ці ты хочаш пакінуць водгук на BVM? ❤️</string>
     <string name="review_app_review_action">Водгук</string>
     <string name="review_app_dismiss_action">Магчыма пазней</string>
-    <string name="label_no_devices_title">Няма прылад</string>
     <string name="bluemusic_mascot_description">Значок праграмы</string>
     <string name="devices_app_selection_title">Выбраць праграмы</string>
     <string name="devices_app_selection_search_hint">Пошук праграм…</string>

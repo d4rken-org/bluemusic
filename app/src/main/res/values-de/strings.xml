@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">In die Zwischenablage kopiert</string>
     <string name="action_dismiss">Verwerfen</string>
     <string name="label_bluetooth_settings">Bluetooth-Einstellungen</string>
-    <string name="managed_devices_empty_message">Keine Bluetooth-Geräte konfiguriert.\nTippe auf +, um Dein erstes Gerät hinzuzufügen.</string>
     <string name="label_pro_feature">Premium-Funktion</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Kostenlose Version: %1$d von %2$d Gerät</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ benötigt eine spezielle Berechtigung, um Apps zu starten, den Startbildschirm anzuzeigen oder den Bildschirm beim Verbinden aus dem Hintergrund aufzuwecken. Gewähre die Berechtigung „Über anderen Apps anzeigen“.</string>
     <string name="android10_applaunch_oem_hint">Manche Hersteller benötigen zusätzlich zu dieser noch eine weitere Berechtigung. Falls es nach der Freigabe immer noch nicht funktioniert, suche in den App-Berechtigungen deines Smartphones nach einer Einstellung für Pop-ups oder Starts im Hintergrund.</string>
     <string name="notification_permission_hint_title">Benachrichtigungsberechtigung</string>
-    <string name="notification_permission_hint_message">Erteile die Benachrichtigungsberechtigung, um Statusaktualisierungen beim Anpassen der Lautstärke zu sehen.</string>
     <string name="dnd_access_hint_title">Zugriff auf „Nicht stören“</string>
     <string name="dnd_access_hint_message">Ohne Zugriff auf „Nicht stören“ können Klingelton-, Benachrichtigungs- und DND-Einstellungen nicht angewendet werden, wenn deine Geräte verbunden werden.</string>
     <string name="dnd_access_fix_action">Zugriff gewähren</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Möchtest du BVM bewerten? ❤️</string>
     <string name="review_app_review_action">Bewerten</string>
     <string name="review_app_dismiss_action">Vielleicht später</string>
-    <string name="label_no_devices_title">Keine Geräte</string>
     <string name="bluemusic_mascot_description">App-Symbol</string>
     <string name="devices_app_selection_title">Apps auswählen</string>
     <string name="devices_app_selection_search_hint">Apps suchen…</string>

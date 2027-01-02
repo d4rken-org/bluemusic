@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Afritað á klippiborgð</string>
     <string name="action_dismiss">Hafna</string>
     <string name="label_bluetooth_settings">Bluetooth stillingar</string>
-    <string name="managed_devices_empty_message">Engin Bluetooth tæki stillt.\nYttu á + hnappin til að bæta við fyrsta tækinu þinnu.</string>
     <string name="label_pro_feature">Íbuðar eiginleiki</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">ókeypis útgáfa: %1$d af %2$d tæki</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ þarf sérstaka heimild til að ræsa öpp, sýna heimaskjáinn eða vekja skjáinn úr bakgrunni þegar tæki tengist. Veittu „Birta yfir öðrum öppum“ heimild.</string>
     <string name="android10_applaunch_oem_hint">Sumir framleiðendur þurfa aukalega heimild til viðbótar við þessa. Ef þetta virkar samt ekki eftir að hafa veitt heimildina skaltu leita að stillingu fyrir sprettiglugga í bakgrunni eða ræsingu í bakgrunni í heimildum forrita í símanum þínum.</string>
     <string name="notification_permission_hint_title">Tilkynningaleyfi</string>
-    <string name="notification_permission_hint_message">Veittu tilkynningaleyfi til að sjá stöðuuppfærslur þgar hljóðstyrkar eru stilltir.</string>
     <string name="dnd_access_hint_title">Aðgangur að „Trufla ekki“</string>
     <string name="dnd_access_hint_message">Án aðgangs að „Trufla ekki“ er ekki hægt að nota stillingar fyrir hringitón, tilkynningar og „Trufla ekki“-stillingar þegar tækin þín tengjast.</string>
     <string name="dnd_access_fix_action">Veita aðgang</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Viltu skilja eftir umsögn um BVM? ❤️</string>
     <string name="review_app_review_action">Umsögn</string>
     <string name="review_app_dismiss_action">Kannski síðar</string>
-    <string name="label_no_devices_title">Engin tæki</string>
     <string name="bluemusic_mascot_description">Forritsmerki</string>
     <string name="devices_app_selection_title">Velja forrit</string>
     <string name="devices_app_selection_search_hint">Leita í forritum…</string>

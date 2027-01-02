@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Kopjuar në clipboard</string>
     <string name="action_dismiss">Përjasho</string>
     <string name="label_bluetooth_settings">Cilësimet e Bluetooth</string>
-    <string name="managed_devices_empty_message">Nuk ka paisje Bluetooth të konfiguruar.\nPrekni butonin + për të shtuar pajisjen tuaj të parë.</string>
     <string name="label_pro_feature">Veçori premium</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Versioni falas: %1$d nga %2$d pajisje</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ kërkon një leje të veçantë për të nisur aplikacione, për të shfaqur ekranin bazë, ose për të zgjuar ekranin nga sfondi kur lidhet një pajisje. Jepni lejen \"Shfaq mbi aplikacione të tjera\".</string>
     <string name="android10_applaunch_oem_hint">Disa prodhues kërkojnë një leje të dytë përveç kësaj. Nëse ende nuk funksionon pas dhënies së saj, kërko një cilësim për dritare kërcyese në sfond ose nisje në sfond te lejet e aplikacioneve në telefonin tënd.</string>
     <string name="notification_permission_hint_title">Leja për njoftimet</string>
-    <string name="notification_permission_hint_message">Jepeni lejën e njoftimit për të parë përditësimet e statusit kur përshtatni volumet.</string>
     <string name="dnd_access_hint_title">Qasja në \"Mos shqetëso\"</string>
     <string name="dnd_access_hint_message">Pa qasje në \"Mos shqetëso\", cilësimet e ziles, njoftimeve dhe modalitetit DND nuk mund të aplikohen kur pajisjet tuaja lidhen.</string>
     <string name="dnd_access_fix_action">Lejo qasje</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Dëshironi t\'i lini një koment BVM? ❤️</string>
     <string name="review_app_review_action">Rishikimi</string>
     <string name="review_app_dismiss_action">Ndoshta më vonë</string>
-    <string name="label_no_devices_title">Nuk ka Paisjesh</string>
     <string name="bluemusic_mascot_description">Ikona e aplikacionit</string>
     <string name="devices_app_selection_title">Zgjidh Aplikacionet</string>
     <string name="devices_app_selection_search_hint">Kërkoni aplikacionet…</string>

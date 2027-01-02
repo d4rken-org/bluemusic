@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Kopierat till urklipp</string>
     <string name="action_dismiss">Avfärda</string>
     <string name="label_bluetooth_settings">Bluetooth-inställningar</string>
-    <string name="managed_devices_empty_message">Inga Bluetooth-enheter konfigurerade.\nTryck på +-knappen för att lägga till din första enhet.</string>
     <string name="label_pro_feature">Premiumfunktion</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Gratisversion: %1$d av %2$d enhet</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ kräver en särskild behörighet för att starta appar, visa hemskärmen eller väcka skärmen från bakgrunden när en enhet ansluts. Ge behörigheten \"Visa över andra appar\".</string>
     <string name="android10_applaunch_oem_hint">Vissa tillverkare kräver ytterligare en behörighet utöver den här. Om det fortfarande inte fungerar efter att du gett behörigheten, leta efter en inställning för popup i bakgrunden eller start i bakgrunden bland telefonens appbehörigheter.</string>
     <string name="notification_permission_hint_title">Aviseringsbehörighet</string>
-    <string name="notification_permission_hint_message">Bevilja aviseringsbehörighet för att se statusuppdateringar när volymer justeras.</string>
     <string name="dnd_access_hint_title">Åtkomst till Stör ej</string>
     <string name="dnd_access_hint_message">Utan Stör ej-åtkomst kan inställningar för ringsignal, aviseringar och Stör ej-läge inte tillämpas när dina enheter ansluter.</string>
     <string name="dnd_access_fix_action">Ge tillgång</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Skulle du vilja lämna BVM en recension? ❤️</string>
     <string name="review_app_review_action">Recensera</string>
     <string name="review_app_dismiss_action">Kanske senare</string>
-    <string name="label_no_devices_title">Inga enheter</string>
     <string name="bluemusic_mascot_description">Appikon</string>
     <string name="devices_app_selection_title">Välj appar</string>
     <string name="devices_app_selection_search_hint">Sök appar…</string>

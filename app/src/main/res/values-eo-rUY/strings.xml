@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Kopiita al tondujo</string>
     <string name="action_dismiss">Ignori</string>
     <string name="label_bluetooth_settings">Bluetooth-agordoj</string>
-    <string name="managed_devices_empty_message">Neniuj Bluetooth-aparatoj agordita.\nTuŝu la +-butonon por aldoni vian unuan aparaton.</string>
     <string name="label_pro_feature">Premiumfunkcio</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Senpaga versio: %1$d el %2$d aparato</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ necesas specialan permeson por lanĉi aplikaĵojn, montri la ĉefekranon aŭ veki la ekranon el la fono dum konektado. Donu la permeson \"Montri super aliaj aplikaĵoj\".</string>
     <string name="android10_applaunch_oem_hint">Iuj fabrikintoj bezonas duan permeson krom ĉi tiu. Se ĝi ankoraŭ ne funkcias post doninte, serĉu fon-pop-upojn aŭ fonajn agordojn en la aplikaj permesoj de via telefono.</string>
     <string name="notification_permission_hint_title">Sciiga permeso</string>
-    <string name="notification_permission_hint_message">Donu sciigan permeson por vidi statajn ĝisdatigojn dum ĝustigado de volumenoj.</string>
     <string name="dnd_access_hint_title">Ne-Ĝeni aliro</string>
     <string name="dnd_access_hint_message">Sen Ne-Ĝeni aliro, sonorilo, sciigo, kaj DND-reĝim-agordoj ne povas esti aplikataj kiam viaj aparatoj konektas.</string>
     <string name="dnd_access_fix_action">Doni aliron</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Ĉu vi ŝatus lasi al BVM recenzon? ❤️</string>
     <string name="review_app_review_action">Recenzo</string>
     <string name="review_app_dismiss_action">Eble poste</string>
-    <string name="label_no_devices_title">Neniuj Aparatoj</string>
     <string name="bluemusic_mascot_description">Apo-Ikono</string>
     <string name="devices_app_selection_title">Elekti Apojn</string>
     <string name="devices_app_selection_search_hint">Serĉi apojn…</string>

@@ -299,7 +299,6 @@
     <string name="message_copied_to_clipboard">คัดลอกไปยังคลิปบอร์ด</string>
     <string name="action_dismiss">ปิด</string>
     <string name="label_bluetooth_settings">การตั้งค่า Bluetooth</string>
-    <string name="managed_devices_empty_message">ไม่ได้ตั้งค่าอุปกรณ์บลูทูธ\nแตะปุ่ม + เพื่อเพิ่มอุปกรณ์แรกของคุณ</string>
     <string name="label_pro_feature">ฟีเจอร์พรีเมี่ยม</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="other">เวอร์ชันฟรี: %1$d จาก %2$d อุปกรณ์</item>
@@ -317,7 +316,6 @@
     <string name="android10_applaunch_hint_message">Android 10 ขึ้นไปต้องใช้สิทธิ์พิเศษเพื่อเปิดแอป แสดงหน้าจอหลัก หรือปลุกหน้าจอจากพื้นหลังเมื่อเชื่อมต่อ โปรดให้สิทธิ์ \"แสดงผลบนแอปอื่น\"</string>
     <string name="android10_applaunch_oem_hint">ผู้ผลิตบางรายต้องการสิทธิ์เพิ่มเติมนอกเหนือจากสิทธิ์นี้ หากยังไม่ทำงานหลังจากให้สิทธิ์แล้ว ให้มองหาการตั้งค่าป๊อปอัปพื้นหลังหรือการเปิดใช้งานพื้นหลังในสิทธิ์แอปของโทรศัพท์</string>
     <string name="notification_permission_hint_title">สิทธิ์การแจ้งเตือน</string>
-    <string name="notification_permission_hint_message">อนุญาตสิทธิ์การแจ้งเตือนเพื่อดูการอัปเดตสถานะเมื่อปรับระดับเสียง</string>
     <string name="dnd_access_hint_title">การเข้าถึง Do Not Disturb</string>
     <string name="dnd_access_hint_message">หากไม่มีการเข้าถึง Do Not Disturb การตั้งค่าเสียงเรียกเข้า การแจ้งเตือน และโหมด DND จะไม่ถูกใช้งานเมื่ออุปกรณ์ของคุณเชื่อมต่อ</string>
     <string name="dnd_access_fix_action">ให้สิทธิ์การเข้าถึง</string>
@@ -327,7 +325,6 @@
     <string name="review_app_body">คุณต้องการให้คะแนน BVM หรือไม่? ❤️</string>
     <string name="review_app_review_action">รีวิว</string>
     <string name="review_app_dismiss_action">อาจในคราวหน้า</string>
-    <string name="label_no_devices_title">ไม่มีอุปกรณ์</string>
     <string name="bluemusic_mascot_description">ไอคอนแอป</string>
     <string name="devices_app_selection_title">เลือกแอป</string>
     <string name="devices_app_selection_search_hint">ค้นหาแอป…</string>

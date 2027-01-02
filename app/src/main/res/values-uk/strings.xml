@@ -308,7 +308,6 @@
     <string name="message_copied_to_clipboard">Збережено у буфері</string>
     <string name="action_dismiss">Приховати</string>
     <string name="label_bluetooth_settings">Налаштування Bluetooth</string>
-    <string name="managed_devices_empty_message">Немає налаштованих Bluetooth-пристроїв.\nНатисні кнопку +, щоб додати перший пристрій.</string>
     <string name="label_pro_feature">Преміум функція</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Безкоштовна версія: %1$d з %2$d пристрою</item>
@@ -329,7 +328,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ потребує спеціального дозволу для запуску програм, відображення домашнього екрана або пробудження екрана з тла при підключенні. Надайте дозвіл «Поверх інших додатків».</string>
     <string name="android10_applaunch_oem_hint">Деякі виробники потребують додаткового дозволу. Якщо це не допоможе, в дозволах програм свого телефону шукай налаштування для фонового запуску або спливаючого вікна.</string>
     <string name="notification_permission_hint_title">Дозвіл на сповіщення</string>
-    <string name="notification_permission_hint_message">Надай дозвіл на сповіщення, щоб бачити оновлення стану при регулюванні гучності.</string>
     <string name="dnd_access_hint_title">Доступ до режиму «Не турбувати»</string>
     <string name="dnd_access_hint_message">Без доступу до режиму «Не турбувати» неможливо застосувати налаштування дзвінка, сповіщень і режиму DND під час підключення ваших пристроїв.</string>
     <string name="dnd_access_fix_action">Надати доступ</string>
@@ -339,7 +337,6 @@
     <string name="review_app_body">Бажаєш залишити відгук про BVM? ❤️</string>
     <string name="review_app_review_action">Огляд</string>
     <string name="review_app_dismiss_action">Можливо пізніше</string>
-    <string name="label_no_devices_title">Немає пристроїв</string>
     <string name="bluemusic_mascot_description">Іконка додатку</string>
     <string name="devices_app_selection_title">Вибрати додатки</string>
     <string name="devices_app_selection_search_hint">Пошук додатків…</string>

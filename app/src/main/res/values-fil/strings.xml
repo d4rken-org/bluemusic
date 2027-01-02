@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Nakopya sa clipboard</string>
     <string name="action_dismiss">I-dismiss</string>
     <string name="label_bluetooth_settings">Mga Bluetooth setting</string>
-    <string name="managed_devices_empty_message">Walang Bluetooth device na na-configure.\nI-tap ang button na + para idagdag ang iyong unang device.</string>
     <string name="label_pro_feature">Premium na feature</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Libreng bersyon: %1$d sa %2$d device</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Ang Android 10+ ay nangangailangan ng espesyal na pahintulot upang ilunsad ang mga app, ipakita ang home screen, o gisingin ang screen mula sa background kapag kumonekta. Ibigay ang pahintulot na \"Ipakita sa ibabaw ng ibang apps\".</string>
     <string name="android10_applaunch_oem_hint">May mga manufacturer na nangangailangan ng pangalawang permiso bukod dito. Kung hindi pa rin gumagana pagkatapos payagan, hanapin ang setting para sa background pop-up o background launch sa mga permiso ng app sa iyong telepono.</string>
     <string name="notification_permission_hint_title">Permiso sa notification</string>
-    <string name="notification_permission_hint_message">Bigyan ng notification permission para makita ang mga update sa katayuan kapag nagbabago ng volume.</string>
     <string name="dnd_access_hint_title">Access sa Do Not Disturb</string>
     <string name="dnd_access_hint_message">Kung wala ang access sa Do Not Disturb, hindi mailalapat ang mga setting ng ringtone, notification, at DND mode kapag kumonekta ang iyong mga device.</string>
     <string name="dnd_access_fix_action">Magbigay-pahintulot</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Gusto ba ninyong mag-iwan ng review para sa BVM? ❤️</string>
     <string name="review_app_review_action">Pagsusuri</string>
     <string name="review_app_dismiss_action">Siguro mamaya</string>
-    <string name="label_no_devices_title">Walang Device</string>
     <string name="bluemusic_mascot_description">Icon ng App</string>
     <string name="devices_app_selection_title">Piliin ang mga App</string>
     <string name="devices_app_selection_search_hint">Maghanap ng mga app…</string>

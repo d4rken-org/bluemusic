@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Ikhophelwe ku-clipboard</string>
     <string name="action_dismiss">Lahla</string>
     <string name="label_bluetooth_settings">Izilungiselelo ze-Bluetooth</string>
-    <string name="managed_devices_empty_message">Azikho izidivayisi ze-Bluetooth ezilungiselwe.\nThepha inkinobho + ukwengeza idivayisi yakho yokuqala.</string>
     <string name="label_pro_feature">Isici se-premium</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Inguqulo yamahhala: %1$d of %2$d idivayisi</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">I-Android 10+ idinga imvume ekhethekile ukuvula izinhlelo zokusebenza, ukubonisa ikhasi lasekhaya, noma ukuvusa isikrini lisuka ngemuva uma idivayisi ixhumeka. Nikeza imvume \"Bonisa phezu kwezinye izinhlelo\".</string>
     <string name="android10_applaunch_oem_hint">Eminye imikhiqizo idinga imvume yesibili ngaphezu yaleno. Uma kusadingeka emva kokunika imvume, anela ipophu engasemundeni noma ukulungiselela ukuqalwa kwensizindalwazi ngasemundeni kumvume yezinhlelo zakho.</string>
     <string name="notification_permission_hint_title">Imvume yesaziso</string>
-    <string name="notification_permission_hint_message">Nikeza imvume yesaziso ukubona izibuyekezo zesimo uma uhlela amavolumu.</string>
     <string name="dnd_access_hint_title">Ukufinyelela kwe-Do Not Disturb</string>
     <string name="dnd_access_hint_message">Ngaphandle kokufinyelela kwe-Do Not Disturb, izilungiselelo zeringithoni, isaziso, kanye ne-DND mode azikwazi ukusetshenziswana lapho amadivayisi akho exhuma.</string>
     <string name="dnd_access_fix_action">Nikeza ukufinyelela</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Ungathanda ukushiyela i-BVM ukubuyekeza? ❤️</string>
     <string name="review_app_review_action">Buyekeza</string>
     <string name="review_app_dismiss_action">Mhlawumbe kamuva</string>
-    <string name="label_no_devices_title">Azikho Izidivayisi</string>
     <string name="bluemusic_mascot_description">Isithonjana Sohlelo</string>
     <string name="devices_app_selection_title">Khetha Izinhlelo</string>
     <string name="devices_app_selection_search_hint">Sesha izinhlelo...</string>

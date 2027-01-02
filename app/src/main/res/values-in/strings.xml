@@ -299,7 +299,6 @@
     <string name="message_copied_to_clipboard">Salin ke Papan Klip</string>
     <string name="action_dismiss">Singkirkan</string>
     <string name="label_bluetooth_settings">Pengaturan bluetooth</string>
-    <string name="managed_devices_empty_message">Tidak ada perangkat Bluetooth yang dikonfigurasi.\nKetuk tombol + untuk menambahkan perangkat pertamamu.</string>
     <string name="label_pro_feature">Fitur premium</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="other">Versi gratis: %1$d dari %2$d perangkat</item>
@@ -317,7 +316,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ memerlukan izin khusus untuk meluncurkan aplikasi, menampilkan layar utama, atau membangunkan layar dari latar belakang saat perangkat terhubung. Berikan izin \"Tampilkan di atas aplikasi lain\".</string>
     <string name="android10_applaunch_oem_hint">Beberapa produsen memerlukan izin tambahan selain yang ini. Jika masih tidak berfungsi setelah memberikan izin, cari pop-up latar belakang atau pengaturan peluncuran latar belakang di izin aplikasi ponsel.</string>
     <string name="notification_permission_hint_title">Izin notifikasi</string>
-    <string name="notification_permission_hint_message">Berikan izin notifikasi untuk melihat update status saat menyesuaikan volume.</string>
     <string name="dnd_access_hint_title">Akses Jangan Ganggu</string>
     <string name="dnd_access_hint_message">Tanpa akses Jangan Ganggu, pengaturan nada dering, notifikasi, dan mode JG tidak dapat diterapkan saat perangkat Anda terhubung.</string>
     <string name="dnd_access_fix_action">Berikan akses</string>
@@ -327,7 +325,6 @@
     <string name="review_app_body">Bersediakah Anda menulis ulasan untuk BVM? ❤️</string>
     <string name="review_app_review_action">Ulasan</string>
     <string name="review_app_dismiss_action">Lain kali</string>
-    <string name="label_no_devices_title">Tidak Ada Perangkat</string>
     <string name="bluemusic_mascot_description">Ikon Aplikasi</string>
     <string name="devices_app_selection_title">Pilih Aplikasi</string>
     <string name="devices_app_selection_search_hint">Cari aplikasi…</string>

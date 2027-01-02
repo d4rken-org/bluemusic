@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">کلپ بورڈ پر کاپی ہو گئی</string>
     <string name="action_dismiss">بار کریں</string>
     <string name="label_bluetooth_settings">بلوٹوتھ ترتیبات</string>
-    <string name="managed_devices_empty_message">کوئی بلوٹوتھ ڈیوائس ترتیب نہیں۔\nاپنی پہلی ڈیوائس شامل کرنے کے لیے + بٹن ٹیپ کریں۔</string>
     <string name="label_pro_feature">پریمیم فیچر</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">مفت ورژن: %2$d میں سے %1$d ڈیوائس</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ کو ایپس شروع کرنے، ہوم اسکرین دکھانے، یا پس منظر سے منسلک ہونے پر اسکرین کو جگا کرنے کے لیے ایک خصوصی اجازت کی ضرورت ہے۔ \"دوسری ایپلیکیشنوں پر ڈسپلے\" کی اجازت دیں۔</string>
     <string name="android10_applaunch_oem_hint">کچھ موبائل فیکٹریز کو اس کے علاوہ ایک دوسری اجازت کی ضرورت ہے۔ اجازت دینے کے بعد بھی اگر کام نہ کرے تو اپنے فون کی ایپ کی اجازتوں میں پس منظر کے پاپ اپ یا لانچ کی سیٹنگ تلاش کریں۔</string>
     <string name="notification_permission_hint_title">نوٹیفیکیشن کی اجازت</string>
-    <string name="notification_permission_hint_message">والیوم ایڈجسٹ کرتے وقت سٹیٹس اپڈیٹس دیکھنے کے لیے نوٹیفیکیشن کی اجازت دیں۔</string>
     <string name="dnd_access_hint_title">ڈو ناٹ ڈسٹرب رسائی</string>
     <string name="dnd_access_hint_message">ڈو ناٹ ڈسٹرب رسائی کے بغیر، آپ کے ڈیوائسز سے کنیکٹ ہونے پر رنگ، اطلاع اور ڈی این ڈی موڈ کی سیٹنگز لاگو نہیں ہو سکتیں۔</string>
     <string name="dnd_access_fix_action">رسائی فراہم کریں</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">کیا آپ BVM کے لیے ریویو چھوڑنا چاہیں گے؟️ ❤️</string>
     <string name="review_app_review_action">ریویو</string>
     <string name="review_app_dismiss_action">شاید بعد میں</string>
-    <string name="label_no_devices_title">کوئی ڈیوائس نہیں</string>
     <string name="bluemusic_mascot_description">ایپ آئیکن</string>
     <string name="devices_app_selection_title">ایپس منتخب کریں</string>
     <string name="devices_app_selection_search_hint">ایپس تلاش کریں…</string>

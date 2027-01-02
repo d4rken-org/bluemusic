@@ -308,7 +308,6 @@
     <string name="message_copied_to_clipboard">Kopirano v odločišče</string>
     <string name="action_dismiss">Opusti</string>
     <string name="label_bluetooth_settings">Nastavitve Bluetooth</string>
-    <string name="managed_devices_empty_message">Ni konfiguriranih naprav Bluetooth.\nTapnite gumb +, da dodate svojo prvo napravo.</string>
     <string name="label_pro_feature">Premium funkcija</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Brezplačna različica: %1$d od %2$d naprave</item>
@@ -329,7 +328,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ potrebuje posebno dovoljenje za zagon aplikacij, prikaz domačega zaslona ali prebujanje zaslona iz ozadja pri povezavi. Odobrite »Prikaz nad drugimi aplikacijami«.</string>
     <string name="android10_applaunch_oem_hint">Nekateri proizvajalci zahtevajo še eno dodatno dovoljenje poleg tega. Če po odobritvi še vedno ne deluje, poiščite nastavitev za pojavna okna v ozadju ali zagon v ozadju med dovoljenji aplikacij na telefonu.</string>
     <string name="notification_permission_hint_title">Dovoljenje za obvestila</string>
-    <string name="notification_permission_hint_message">Podeli dovoljenje za obvestila, da vidite posodobitve stanja med prilagajanjem glasnosti.</string>
     <string name="dnd_access_hint_title">Dostop do »Ne moti«</string>
     <string name="dnd_access_hint_message">Brez dostopa do »Ne moti« nastavitve zvonca, obvestil in načina »Ne moti« ne morejo biti uporabljene ob povezavi vaših naprav.</string>
     <string name="dnd_access_fix_action">Odobri dostop</string>
@@ -339,7 +337,6 @@
     <string name="review_app_body">Bi radi ocenili BVM? ❤️</string>
     <string name="review_app_review_action">Oceni</string>
     <string name="review_app_dismiss_action">Morda kasneje</string>
-    <string name="label_no_devices_title">Ni naprav</string>
     <string name="bluemusic_mascot_description">Ikona aplikacije</string>
     <string name="devices_app_selection_title">Izberi aplikacije</string>
     <string name="devices_app_selection_search_hint">Poišči aplikacije…</string>

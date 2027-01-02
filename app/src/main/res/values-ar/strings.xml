@@ -314,7 +314,6 @@
     <string name="message_copied_to_clipboard">نسخت إلى الحافظة</string>
     <string name="action_dismiss">تجاهل</string>
     <string name="label_bluetooth_settings">إعدادات البلوتوث</string>
-    <string name="managed_devices_empty_message">لا توجد أجهزة بلوتوث مكوّنة.\nاضغط على زر + لإضافة جهازك الأول.</string>
     <string name="label_pro_feature">ميزة مميزة</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="zero">النسخة المجانية: %1$d من %2$d جهاز</item>
@@ -337,7 +336,6 @@
     <string name="android10_applaunch_hint_message">Android 10 والإصدارات الأحدث بحاجة إلى إذن خاص لتشغيل التطبيقات أو عرض الشاشة الرئيسية أو إيقاظ الشاشة من الخلفية عند الاتصال. امنح إذن \"العرض فوق التطبيقات الأخرى\".</string>
     <string name="android10_applaunch_oem_hint">تحتاج بعض الشركات المصنّعة إلى إذن إضافي بجانب هذا الإذن. إذا استمرت المشكلة بعد منح الإذن، ابحث عن إعداد النوافذ المنبثقة في الخلفية أو التشغيل في الخلفية ضمن أذونات التطبيقات في هاتفك.</string>
     <string name="notification_permission_hint_title">إذن الإشعارات</string>
-    <string name="notification_permission_hint_message">امنح إذن الإشعارات لرؤية تحديثات الحالة عند ضبط مستويات الصوت.</string>
     <string name="dnd_access_hint_title">وصول وضع عدم الإزعاج</string>
     <string name="dnd_access_hint_message">بدون وصول وضع عدم الإزعاج، لا يمكن تطبيق إعدادات نغمة الرنين والإشعارات ووضع عدم الإزعاج عند اتصال أجهزتك.</string>
     <string name="dnd_access_fix_action">السماح بالوصول</string>
@@ -347,7 +345,6 @@
     <string name="review_app_body">هل ترغب في ترك تعليق لـ BVM؟ ❤️</string>
     <string name="review_app_review_action">مراجعة</string>
     <string name="review_app_dismiss_action">ربما لاحقًا</string>
-    <string name="label_no_devices_title">لا توجد أجهزة</string>
     <string name="bluemusic_mascot_description">أيقونة التطبيق</string>
     <string name="devices_app_selection_title">اختيار التطبيقات</string>
     <string name="devices_app_selection_search_hint">البحث عن التطبيقات…</string>

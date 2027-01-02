@@ -299,7 +299,6 @@
     <string name="message_copied_to_clipboard">បានចម្លងតៅក្តារតម្បឹតខ្តាស់</string>
     <string name="action_dismiss">បដិសេធ</string>
     <string name="label_bluetooth_settings">ការកំណត់ Bluetooth</string>
-    <string name="managed_devices_empty_message">គ្មានឧបករណ៍ Bluetooth ត្រូវបានកំណត់។\nចុចប៊ួតុង + ដើម្បីបន្ថែមឧបករណ៍ដំបូងរបស់អ្នក។</string>
     <string name="label_pro_feature">មុខងារពិសេស</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="other">កំណែឥតគិតថ្លែ: %1$d ក្នុងចំណង %2$d ឧបករណ៍</item>
@@ -317,7 +316,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ ត្រូវការ​ការ​អនុញ្ញាត​ពិសេស​ដើម្បី​បើក​កម្មវិធី បង្ហាញ​អេក្រង់​ដើម ឬ​ដាស់​អេក្រង់​ពី​ផ្ទៃ​ខាងក្រោយ​នៅ​ពេល​តភ្ជាប់។ ផ្តល់​ការ​អនុញ្ញាត \"បង្ហាញ​លើ​កម្មវិធី​ផ្សេង​ទៀត\"។</string>
     <string name="android10_applaunch_oem_hint">ក្រុមហ៊ុនផលិតខ្លះត្រូវការសិទ្ធិទីពីរបន្ថែមលើសិទ្ធិនេះ។ ប្រសិនបើវានៅតែមិនដំណើរការទេ បន្ទាប់ពីផ្តល់សិទ្ធិ សូមស្វែងរកការកំណត់អំពីផុសក្រោយឆាក ឬការចាប់ផ្តើមក្រោយឆាកនៅក្នុងសិទ្ធិកម្មវិធីទូរស័ព្ទរបស់អ្នក។</string>
     <string name="notification_permission_hint_title">ការអនុញ្ញាតការជូនដំណឹង</string>
-    <string name="notification_permission_hint_message">ផ្ដល់ការអនុញ្ញាតការជូនដំណឹងដើម្បីមើលការអាប់ដេតស្ថានភាពពេលកំណត់កម្រិតសំឡេង។</string>
     <string name="dnd_access_hint_title">ការចូលប្រើ​ \"កុំរំខាន\"</string>
     <string name="dnd_access_hint_message">បើរគ្មានការចូលប្រើ​ \"កុំរំខាន\" តែ ការកំណត់សំលេងរោតើ ការជូនដំណឺង និងរប័យ DND មិនអាចអនុវត្តបាននៅពេលឧបករណ៍របស់អនកភ្ជាប់តែ។</string>
     <string name="dnd_access_fix_action">ផ្តល់សិទ្ធិចូលប្រើ</string>
@@ -327,7 +325,6 @@
     <string name="review_app_body">តើ​អ្នក​ចង់​វាយតម្លៃ BVM មែនទេ? ❤️</string>
     <string name="review_app_review_action">វាយតម្លៃ</string>
     <string name="review_app_dismiss_action">ប្រហែលពេលក្រោយ</string>
-    <string name="label_no_devices_title">គ្មានឧបករណ៍</string>
     <string name="bluemusic_mascot_description">រូបតំណាងកម្មវិធី</string>
     <string name="devices_app_selection_title">ជ្រើសរើសកម្មវិធី</string>
     <string name="devices_app_selection_search_hint">ស្វែងរកកម្មវិធី…</string>

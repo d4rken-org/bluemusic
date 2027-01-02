@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Copiat al porta-retalls</string>
     <string name="action_dismiss">Ignora</string>
     <string name="label_bluetooth_settings">Configuració del Bluetooth</string>
-    <string name="managed_devices_empty_message">No hi ha dispositius Bluetooth configurats.\nToca el botó + per afegir el teu primer dispositiu.</string>
     <string name="label_pro_feature">Funció premium</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Versió gratuïta: %1$d de %2$d dispositiu</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ necessita un permís especial per llançar aplicacions, mostrar la pantalla d\'inici o despertar la pantalla des de segon pla quan es connecta un dispositiu. Concedeix el permís «Mostrar sobre altres aplicacions».</string>
     <string name="android10_applaunch_oem_hint">Alguns fabricants requereixen un permís addicional. Si segueix sense funcionar després de concedir-lo, busca una finestra emergent de fons o una configuració de llançament en segon pla als permisos de l\'aplicació del telèfon.</string>
     <string name="notification_permission_hint_title">Permís de notificació</string>
-    <string name="notification_permission_hint_message">Concedeix el permís de notificació per veure actualitzacions d\'estat quan s\'ajusten els volums.</string>
     <string name="dnd_access_hint_title">Accés a No molestar</string>
     <string name="dnd_access_hint_message">Sense accés a No molestar, no es poden aplicar els paràmetres de to de trucada, notificació i mode No molestar quan es connecten els teus dispositius.</string>
     <string name="dnd_access_fix_action">Permet l\'accés</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Voleu deixar una ressenya de BVM? ❤️</string>
     <string name="review_app_review_action">Revisió</string>
     <string name="review_app_dismiss_action">Potser més tard</string>
-    <string name="label_no_devices_title">Cap dispositiu</string>
     <string name="bluemusic_mascot_description">Icona de l\'aplicació</string>
     <string name="devices_app_selection_title">Selecciona aplicacions</string>
     <string name="devices_app_selection_search_hint">Cerca aplicacions…</string>

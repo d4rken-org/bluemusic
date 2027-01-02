@@ -299,7 +299,6 @@
     <string name="message_copied_to_clipboard">Disalin ke papan klip</string>
     <string name="action_dismiss">Bubar</string>
     <string name="label_bluetooth_settings">Tetapan bluetooth</string>
-    <string name="managed_devices_empty_message">Tiada peranti Bluetooth dikonfigurasi.\nKetik butang + untuk tambah peranti pertama anda.</string>
     <string name="label_pro_feature">Ciri premium</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="other">Versi percuma: %1$d daripada %2$d peranti</item>
@@ -317,7 +316,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ memerlukan kebenaran istimewa untuk melancarkan apl, menunjukkan skrin utama, atau membangunkan skrin dari latar belakang apabila peranti tersambung. Berikan kebenaran \"Paparkan di atas apl lain\".</string>
     <string name="android10_applaunch_oem_hint">Sesetengah pengeluar memerlukan kebenaran kedua selain kebenaran ini. Jika masih tidak berfungsi selepas diberikan, cari tetapan pop timbul latar belakang atau pelancaran latar belakang dalam kebenaran apl telefon kamu.</string>
     <string name="notification_permission_hint_title">Kebenaran pemberitahuan</string>
-    <string name="notification_permission_hint_message">Beri kebenaran pemberitahuan untuk lihat kemas kini status semasa melaraskan volum.</string>
     <string name="dnd_access_hint_title">Akses Jangan Ganggu</string>
     <string name="dnd_access_hint_message">Tanpa akses Jangan Ganggu, tetapan nada dering, pemberitahuan, dan mod JG tidak dapat diterapkan apabila peranti anda disambungkan.</string>
     <string name="dnd_access_fix_action">Berikan akses</string>
@@ -327,7 +325,6 @@
     <string name="review_app_body">Ingin meninggalkan ulasan untuk BVM? ❤️</string>
     <string name="review_app_review_action">Ulas aplikasi</string>
     <string name="review_app_dismiss_action">Tidak, terima kasih</string>
-    <string name="label_no_devices_title">Tiada Peranti</string>
     <string name="bluemusic_mascot_description">Ikon Apl</string>
     <string name="devices_app_selection_title">Pilih Apl</string>
     <string name="devices_app_selection_search_hint">Cari apl…</string>

@@ -302,8 +302,6 @@
     <string name="message_copied_to_clipboard">ಕ್ಲಿಪ್ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಯಿತು</string>
     <string name="action_dismiss">ವಜಾ ಮಾಡು</string>
     <string name="label_bluetooth_settings">ಬ್ಲೂಟೂತ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
-    <string name="managed_devices_empty_message">ಯಾವುದೇ ಬ್ಲೂಟೂತ್ ಸಾಧನಗಳು ಕಾನ್ಫಿಗರ್ ಮಾಡಾಗಿಲ್ಲ.
-ನಿಮ್ಮ ಮೊದಲ ಸಾಧನವನ್ನು ಸೇರಿಸಲು + ಬಟನನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
     <string name="label_pro_feature">ಪ್ರಿಮಿಯಂ ವೈಶಿಷ್ಟ್ಯ</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">ಉಚಿತ ಆವೃತ್ತಿ: %2$d ಸಾಧನಗಳಲ್ಲಿ %1$d</item>
@@ -322,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ ಗೆ ಆ್ಯಪ್‌ಗಳನ್ನು ಪ್ರಾರಂಭಿಸಲು, ಮುಖಪುಟವನ್ನು ತೋರಿಸಲು ಅಥವಾ ಸಂಪರ್ಕವಾದಾಗ ಹಿನ್ನೆಲೆಯಿಂದ ಪರದೆಯನ್ನು ಜಾಗೃತಗೊಳಿಸಲು ವಿಶೇಷ ಅನುಮತಿ ಅಗತ್ಯ. \"ಇತರ ಆ್ಯಪ್‌ಗಳ ಮೇಲೆ ಪ್ರದರ್ಶನ\" ಅನುಮತಿ ನೀಡಿ.</string>
     <string name="android10_applaunch_oem_hint">ಕೆಲವು ತಯಾರಕರು ಇದರ ಮೇಲೆ ಎರಡನೇ ಅನುಮತಿಯ ಅಗತ್ಯವಿದೆ. ನೀಡಿದ ನಂತರವೂ ಇದು ಕೆಲಸ ಮಾಡದಿದ್ದರೆ, ನಿಮ್ಮ ಫೋನ್‌ನ ಅಪ್ಲಿಕೇಶನ್ ಅನುಮತಿಗಳಲ್ಲಿ ಹಿನ್ನೆಲೆ ಪಾಪ್-ಅಪ್ ಅಥವಾ ಹಿನ್ನೆಲೆ ಪ್ರಾರಂಭ ಸೆಟ್ಟಿಂಗ್‌ನೊಂದಿಗೆ ಹುಡುಕಿ.</string>
     <string name="notification_permission_hint_title">ಅಧಿಸೂಚನೆ ಅನುಮತಿ</string>
-    <string name="notification_permission_hint_message">ವಾಲ್ಯೂಮ್ ಸರಿಯಾಸುವಾಗ ಸ್ಟೇಟಸ್ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ನೋಡಲು ಅಧಿಸೂಚನೆ ಅನುಮತಿ ನೀಡಿ</string>
     <string name="dnd_access_hint_title">ಡೂ ನಾಟ್ ಡಿಸ್ಟರ್ಬ್ ಪ್ರವೇಶ</string>
     <string name="dnd_access_hint_message">ಡೂ ನಾಟ್ ಡಿಸ್ಟರ್ಬ್ ಪ್ರವೇಶವಿಲ್ಲದೆ, ನಿಮ್ಮ ಸಾಧನಗಳು ಸಂಪರ್ಕಗೊಂಡಾಗ ರಿಂಗ್‌ಟೋನ್, ಅಧಿಸೂಚನೆ ಮತ್ತು DND ಮೋಡ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಅನ್ವಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
     <string name="dnd_access_fix_action">ಪ್ರವೇಶ ನೀಡಿ</string>
@@ -332,7 +329,6 @@
     <string name="review_app_body">ನೀವು BVM ಗೆ ವಿಮರ್ಶೆ ಬಿಡಲು ಬಯಸುತ್ತೀರಾ? ❤️</string>
     <string name="review_app_review_action">ವಿಮರ್ಶೆ</string>
     <string name="review_app_dismiss_action">ಬೇಕಾದರೆ ನಂತರ</string>
-    <string name="label_no_devices_title">ಸಾಧನಗಳಿಲ್ಲ</string>
     <string name="bluemusic_mascot_description">ಅಪ್ ಐಕಾನ್</string>
     <string name="devices_app_selection_title">ಅಪ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="devices_app_selection_search_hint">ಅಪ್‌ಗಳನ್ನು ಹುಡುಕಿರಿ…</string>

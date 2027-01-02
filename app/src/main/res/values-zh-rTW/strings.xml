@@ -299,7 +299,6 @@
     <string name="message_copied_to_clipboard">已複製到剪貼簿</string>
     <string name="action_dismiss">忽略</string>
     <string name="label_bluetooth_settings">藍牙設定</string>
-    <string name="managed_devices_empty_message">沒有設定藍牙裝置。\n點擊 + 按鈕來新增您的第一個裝置。</string>
     <string name="label_pro_feature">付費功能</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="other">免費版：%1$d / %2$d 個裝置</item>
@@ -317,7 +316,6 @@
     <string name="android10_applaunch_hint_message">Android 10 以上版本需要特殊權限才能啟動應用程式、顯示主畫面或在背景連線時喚醒螢幕。請授予「顯示在其他應用程式上層」權限。</string>
     <string name="android10_applaunch_oem_hint">部分製造商需要在此權限之外額外授予第二項權限。如果授予後仍無效，請在手機的應用程式權限中尋找「背景彈出視窗」或「背景啟動」的設定。</string>
     <string name="notification_permission_hint_title">通知權限</string>
-    <string name="notification_permission_hint_message">授予通知權限以在調整音量時查看狀態更新。</string>
     <string name="dnd_access_hint_title">請勿打擾存取權限</string>
     <string name="dnd_access_hint_message">若未取得「請勿打擾」存取權限，當您的裝置連接時，將無法套用鈴聲、通知及「請勿打擾」模式設定。</string>
     <string name="dnd_access_fix_action">授予存取權</string>
@@ -327,7 +325,6 @@
     <string name="review_app_body">你想為 BVM 留下評論嗎？❤️</string>
     <string name="review_app_review_action">評論</string>
     <string name="review_app_dismiss_action">稍後再說</string>
-    <string name="label_no_devices_title">沒有裝置</string>
     <string name="bluemusic_mascot_description">應用程式圖示</string>
     <string name="devices_app_selection_title">選擇應用程式</string>
     <string name="devices_app_selection_search_hint">搜尋應用程式…</string>

@@ -305,7 +305,6 @@
     <string name="message_copied_to_clipboard">הועתק ללוח הגזירות</string>
     <string name="action_dismiss">דחה</string>
     <string name="label_bluetooth_settings">הגדרות בלוטוס</string>
-    <string name="managed_devices_empty_message">לא הוגדרו מכשירי בלוטוס.\nלחץ על כפתור + כדי להוסיף את המכשיר הראשון.</string>
     <string name="label_pro_feature">תכונה פרימיום</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">גרסה חינמית: %1$d מתוך %2$d מכשיר</item>
@@ -325,7 +324,6 @@
     <string name="android10_applaunch_hint_message">Android 10 ומעלה דורש הרשאה מיוחדת כדי להפעיל אפליקציות, להציג את מסך הבית או להעיר את המסך מהרקע בעת התחברות. הענק את הרשאת \"הצגה מעל אפליקציות אחרות\".</string>
     <string name="android10_applaunch_oem_hint">חלק מהיצרנים דורשים הרשאה נוספת מעבר לזו. אם זה עדיין לא עובד לאחר האישור, חפש הגדרת חלון קופץ ברקע או הפעלה ברקע בהרשאות האפליקציה בטלפון שלך.</string>
     <string name="notification_permission_hint_title">הרשאת התראות</string>
-    <string name="notification_permission_hint_message">העניקו הרשאת התראות כדי לראות עדכוני מצב כאשר מתאימים עוצמות.</string>
     <string name="dnd_access_hint_title">גישה למצב \"נא לא להפריע\"</string>
     <string name="dnd_access_hint_message">ללא גישה למצב אל תפריע, לא ניתן להחיל הגדרות צלצול, התראות ומצב DND כאשר המכשירים שלך מתחברים.</string>
     <string name="dnd_access_fix_action">אשר גישה</string>
@@ -335,7 +333,6 @@
     <string name="review_app_body">האם תרצה להשאיר ביקורת ל-BVM? ❤️</string>
     <string name="review_app_review_action">סקירה</string>
     <string name="review_app_dismiss_action">אולי מאוחר יותר</string>
-    <string name="label_no_devices_title">אין מכשירים</string>
     <string name="bluemusic_mascot_description">איקון אפליקציה</string>
     <string name="devices_app_selection_title">בחר אפליקציות</string>
     <string name="devices_app_selection_search_hint">חפש אפליקציות…</string>

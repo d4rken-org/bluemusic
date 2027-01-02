@@ -301,7 +301,6 @@ TheNothingGuy</string>
     <string name="message_copied_to_clipboard">Chép vào bộ nhớ tạm</string>
     <string name="action_dismiss">Bỏ qua</string>
     <string name="label_bluetooth_settings">Cài đặt Bluetooth</string>
-    <string name="managed_devices_empty_message">Chưa có thiết bị Bluetooth nào được cấu hình.\nNhấn nút + để thêm thiết bị đầu tiên.</string>
     <string name="label_pro_feature">Tính năng trả phí</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="other">Phiên bản miễn phí: %1$d trong %2$d thiết bị</item>
@@ -319,7 +318,6 @@ TheNothingGuy</string>
     <string name="android10_applaunch_hint_message">Android 10+ cần một quyền đặc biệt để khởi chạy ứng dụng, hiển thị màn hình chính hoặc đánh thức màn hình từ nền khi kết nối. Cấp quyền \"Hiển thị trên ứng dụng khác\".</string>
     <string name="android10_applaunch_oem_hint">Một số nhà sản xuất cần thêm một quyền nữa. Nếu vẫn không hoạt động sau khi cấp quyền, hãy tìm kiếm cửa sổ bật lên ở chế độ nền hoặc cài đặt khởi chạy ở chế độ nền trong quyền ứng dụng của điện thoại bạn.</string>
     <string name="notification_permission_hint_title">Quyền thông báo</string>
-    <string name="notification_permission_hint_message">Cấp quyền thông báo để xem cập nhật trạng thái khi điều chỉnh âm lượng.</string>
     <string name="dnd_access_hint_title">Quyền truy cập Không làm phiền</string>
     <string name="dnd_access_hint_message">Nếu không có quyền truy cập Không làm phiền, cài đặt nhạc chuông, thông báo và chế độ DND sẽ không được áp dụng khi thiết bị của bạn kết nối.</string>
     <string name="dnd_access_fix_action">Cấp quyền truy cập</string>
@@ -329,7 +327,6 @@ TheNothingGuy</string>
     <string name="review_app_body">Bạn có muốn để lại đánh giá cho BVM không? ❤️</string>
     <string name="review_app_review_action">Đánh giá</string>
     <string name="review_app_dismiss_action">Để sau</string>
-    <string name="label_no_devices_title">Không có thiết bị</string>
     <string name="bluemusic_mascot_description">Biểu tượng ứng dụng</string>
     <string name="devices_app_selection_title">Chọn ứng dụng</string>
     <string name="devices_app_selection_search_hint">Tìm kiếm ứng dụng…</string>

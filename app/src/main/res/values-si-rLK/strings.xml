@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">ක්ලිප්බෝඩ් වලට පිටපත් කළා</string>
     <string name="action_dismiss">ඉවතලන්න</string>
     <string name="label_bluetooth_settings">බ්ලූටූත් සැකසුම්</string>
-    <string name="managed_devices_empty_message">Bluetooth උපාංග ව්‍යවස්ථාපිත නැත.\nඔබේ පළමු උපාංගය එකතු කිරීමට + බොත්තම ස්පර්ශ කරන්න.</string>
     <string name="label_pro_feature">Premium ලක්ෂණය</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">නොමිලේ අනුවාදය: %1$d / %2$d උපාංගය</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ ට යෙදුම් ආරම්භ කිරීම, මුල් තිරය පෙන්වීම, හෝ සංයොගයේදී පසුබිම මිට තිරය ජාග්‍රත් කිරීම සඳහා විශේෂ අවසරයක් අවශ්‍ය වේ. \"අනෙකුත් යෙදුම්ට වඩා ඉහළින් ප්‍රදර්ශනය\" අවසරය ලබා දෙන්න.</string>
     <string name="android10_applaunch_oem_hint">සමහර නිෂ්පාදකයන් මෙයට අමතරව දෙවන අවසරයක් අවශ්‍ය කරයි. එය ලබා දුන් පසුවත් ක්‍රියා නොකරන්නේ නම්, ඔබේ දුරකථනයේ යෙදුම් අවසර තුළ පසුබිම් උත්පතන හෝ පසුබිම් දියත් කිරීමේ සැකසුමක් සොයන්න.</string>
     <string name="notification_permission_hint_title">දැනුම්දීම් අවසරය</string>
-    <string name="notification_permission_hint_message">හඩ සකසීමේදී තත්ව යාවත්කාලීන දැකීමට දැනුම්දීම් අවසරය ලබා දෙන්න.</string>
     <string name="dnd_access_hint_title">බාධා නොකරන්න ප්‍රවේශය</string>
     <string name="dnd_access_hint_message">බාධා නොකරන්න ප්‍රවේශය නොමැතිව, ඔබේ උපාංග සම්බන්ධ වූ විට රිං ශබ්දය, දැනුම්දීම් සහ DND මාදිලි සැකසුම් යෙදිය නොහැකිය.</string>
     <string name="dnd_access_fix_action">ප්‍රවේශය ලබාදෙන්න</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">ඔබ BVM සඳහා සමාලෝචනයක් ලිවීමට කැමතිද?️ ❤️</string>
     <string name="review_app_review_action">සමාලෝචනය</string>
     <string name="review_app_dismiss_action">පසුව සමහර විට</string>
-    <string name="label_no_devices_title">උපාංග නැත</string>
     <string name="bluemusic_mascot_description">යෙදුම් අයිකනය</string>
     <string name="devices_app_selection_title">යෙදුම් තෝරන්න</string>
     <string name="devices_app_selection_search_hint">යෙදුම් සොයන්න…</string>

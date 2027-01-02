@@ -302,8 +302,6 @@
     <string name="message_copied_to_clipboard">ወደ ክልረስ-ሰሩድ ተቃለገበ፡</string>
     <string name="action_dismiss">አስወግድ</string>
     <string name="label_bluetooth_settings">የBluetooth ስሬቶች</string>
-    <string name="managed_devices_empty_message">ምንም የBluetooth መሣሪያዎች አልተዋቀሉም።
-በምርፕ ብቱን + ከል መጀሬያ መሣሪያዌን ለማክበቢ።</string>
     <string name="label_pro_feature">የዘመን ባ⁚ራ</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">የነፅ ስሪት: %1$d ከ %2$d መሣሪያ</item>
@@ -322,7 +320,6 @@
     <string name="android10_applaunch_hint_message">አንድሮይድ 10+ ወይም በላይ መተግበሪያ ለጀመር፣ መነሻ ስክሪን ለማሳየት፣ ወይም ተገናኙ በሚሆንበት ጊዜ ስክሪን ከስርዓተ ኃላፍ ለመነቅስ ልዩ ፍቃድ ይፈልጋል። \"መተግበሪያ ላይ ጣቢያ ማሳያ\" ፍቃድ ይስጡ።</string>
     <string name="android10_applaunch_oem_hint">አንዳንድ አምራቾች ከዚህ በተጨማሪ ሁለተኛ ፈቃድ ይፈልጋሉ። ከሰጡ በኋላም የማይሰራ ከሆነ፣ በስልክዎ የመተግበሪያ ፈቃዶች ውስጥ ስለ ጀርባ ብቅ ባይ ወይም ስለ ጀርባ ማስጀመሪያ ቅንብር ይመልከቱ።</string>
     <string name="notification_permission_hint_title">የክርዘት እዋዀ</string>
-    <string name="notification_permission_hint_message">ድምጣዎችን በሚካካልበት ሁኔተት ለማወቀት የክርዘት እዋዀ ክርድ ይስጀዘ።</string>
     <string name="dnd_access_hint_title">አትረብሽ ፍቃድ</string>
     <string name="dnd_access_hint_message">የ\'አትረብሽ\' ፍቃድ ሳይኖር፣ የደወል፣ ማሳወቂያ እና DND ሁነታ ቅንብሮች መሳሪያዎችዎ ሲገናኙ ሊተገበሩ አይችሉም።</string>
     <string name="dnd_access_fix_action">መዳረሻ ስጥ</string>
@@ -332,7 +329,6 @@
     <string name="review_app_body">ለBVM ግምገማ ማስቀመጥ ይፈልጋሉ? ❤️</string>
     <string name="review_app_review_action">ግምገማ</string>
     <string name="review_app_dismiss_action">ምናልባት በኋላ</string>
-    <string name="label_no_devices_title">ምንም መሣሪያዎች ይለም</string>
     <string name="bluemusic_mascot_description">የአፕሊኬስን አዮታ</string>
     <string name="devices_app_selection_title">አፕሊኬስዎችን ይምረጥ</string>
     <string name="devices_app_selection_search_hint">አፕሊኬስዎችን ይስናል።</string>

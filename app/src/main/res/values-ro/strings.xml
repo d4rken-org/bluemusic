@@ -305,7 +305,6 @@
     <string name="message_copied_to_clipboard">Copiat în clipboard</string>
     <string name="action_dismiss">Respinge</string>
     <string name="label_bluetooth_settings">Setări Bluetooth</string>
-    <string name="managed_devices_empty_message">Niciun dispozitiv Bluetooth configurat.\nAtinge butonul + pentru a adăuga primul tău dispozitiv.</string>
     <string name="label_pro_feature">Funcționalitate premium</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Versiune gratuită: %1$d din %2$d dispozitiv</item>
@@ -325,7 +324,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ necesită o permisiune specială pentru a lansa aplicații, a arăta ecranul de start sau a trezi ecranul din fundal când se conectează un dispozitiv. Acordă permisiunea \"Afișare peste alte aplicații\".</string>
     <string name="android10_applaunch_oem_hint">Unii producători necesită o a doua permisiune pe lângă aceasta. Dacă tot nu funcționează după acordare, caută o setare pentru pop-up-uri sau pornire în fundal în permisiunile aplicațiilor telefonului tău.</string>
     <string name="notification_permission_hint_title">Permisiune notificări</string>
-    <string name="notification_permission_hint_message">Acordă permisiunea pentru notificări pentru a vedea actualizări de stare când se ajustează volumele.</string>
     <string name="dnd_access_hint_title">Acces la Nu deranja</string>
     <string name="dnd_access_hint_message">Fără acces la Nu deranja, setările pentru ton de apel, notificări și modul Nu deranja nu pot fi aplicate când dispozitivele tale se conectează.</string>
     <string name="dnd_access_fix_action">Acordă accesul</string>
@@ -335,7 +333,6 @@
     <string name="review_app_body">Doriți să lăsați aplicației BVM o recenzie? ❤️</string>
     <string name="review_app_review_action">Revizuire</string>
     <string name="review_app_dismiss_action">Poate mai târziu</string>
-    <string name="label_no_devices_title">Niciun Dispozitiv</string>
     <string name="bluemusic_mascot_description">Icona Aplicației</string>
     <string name="devices_app_selection_title">Selectează aplicații</string>
     <string name="devices_app_selection_search_hint">Caută aplicații…</string>

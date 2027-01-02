@@ -308,7 +308,6 @@
     <string name="message_copied_to_clipboard">Zkopírováno do schránky</string>
     <string name="action_dismiss">Zrušit</string>
     <string name="label_bluetooth_settings">Nastavení Bluetooth</string>
-    <string name="managed_devices_empty_message">Není nakonfigurováno žádné zařízení Bluetooth.\nKlepnutím na tlačítko + přidejte své první zařízení.</string>
     <string name="label_pro_feature">Prémiová funkce</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Bezplatná verze: %1$d z %2$d zařízení</item>
@@ -329,7 +328,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ vyžaduje zvláštní oprávnění ke spuštění aplikací, zobrazení domovské obrazovky nebo probuzení obrazovky z pozadí při připojení. Udělte oprávnění \"Zobrazit přes ostatní aplikace\".</string>
     <string name="android10_applaunch_oem_hint">Někteří výrobci vyžadují další oprávnění navíc k tomuto. Pokud to stále nefunguje po udělení oprávnění, hledejte v oprávněních aplikací vašeho telefonu nastavení pro pop-up na pozadí nebo spouštění na pozadí.</string>
     <string name="notification_permission_hint_title">Oprávnění pro oznámení</string>
-    <string name="notification_permission_hint_message">Udělte oprávnění k zobrazování aktualizací stavu při nastavování hlasitosti.</string>
     <string name="dnd_access_hint_title">Přístup k režimu Nerušit</string>
     <string name="dnd_access_hint_message">Bez přístupu k režimu Nerušit nelze při připojení zařízení použít nastavení vyzvánění, upozornění ani režimu Nerušit.</string>
     <string name="dnd_access_fix_action">Udělit přístup</string>
@@ -339,7 +337,6 @@
     <string name="review_app_body">Chcete ohodnotit BVM? ❤️</string>
     <string name="review_app_review_action">Posoudit</string>
     <string name="review_app_dismiss_action">Možná později</string>
-    <string name="label_no_devices_title">Žádná zařízení</string>
     <string name="bluemusic_mascot_description">Ikona aplikace</string>
     <string name="devices_app_selection_title">Vybrat aplikace</string>
     <string name="devices_app_selection_search_hint">Hledat aplikace…</string>

@@ -302,7 +302,6 @@
     <string name="message_copied_to_clipboard">Копирано на таблата со исечоци</string>
     <string name="action_dismiss">Отфрли</string>
     <string name="label_bluetooth_settings">Bluetooth поставки</string>
-    <string name="managed_devices_empty_message">Нема конфигурирани Bluetooth уреди.\nДопри го копчето + за да го додадеш твојот прв уред.</string>
     <string name="label_pro_feature">Премиум функција</string>
     <plurals name="discover_device_limit_banner">
         <item quantity="one">Бесплатна верзија: %1$d од %2$d уред</item>
@@ -321,7 +320,6 @@
     <string name="android10_applaunch_hint_message">Android 10+ бара специјална дозвола за да ги стартува апликациите, да го прикаже почетниот екран или да го разбуди екранот од позадина при поврзување. Доделете ја дозволата „Приказ преку други апликации“.</string>
     <string name="android10_applaunch_oem_hint">Некои производители бараат уште една дозвола покрај оваа. Ако сепак не работи откако ќе ја дадеш, побарај поставка за скокачки прозорци во заднина или стартување во заднина во дозволите за апликации на телефонот.</string>
     <string name="notification_permission_hint_title">Дозвола за известувања</string>
-    <string name="notification_permission_hint_message">Дај дозвола за известувања за да гледаш ажурирања на статусот при прилагодување на јачината на звукот.</string>
     <string name="dnd_access_hint_title">Пристап до Не вознемирувај</string>
     <string name="dnd_access_hint_message">Без пристап до Не вознемирувај, поставките за ѕвонење, известување и режимот Не вознемирувај не можат да се применат кога вашите уреди се поврзуваат.</string>
     <string name="dnd_access_fix_action">Дозволи пристап</string>
@@ -331,7 +329,6 @@
     <string name="review_app_body">Сакаш ли да напишеш преглед на BVM? ❤️</string>
     <string name="review_app_review_action">Преглед</string>
     <string name="review_app_dismiss_action">Можеби подоцна</string>
-    <string name="label_no_devices_title">Нема уреди</string>
     <string name="bluemusic_mascot_description">Икона на апликацијата</string>
     <string name="devices_app_selection_title">Избери апликации</string>
     <string name="devices_app_selection_search_hint">Барај апликации…</string>
