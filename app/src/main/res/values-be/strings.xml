@@ -8,7 +8,6 @@
     <string name="general_share_action">Падзяліцца</string>
     <string name="general_back_action">Назад</string>
     <string name="general_show_details_action">Паказаць падрабязнасці</string>
-    <string name="onboarding_welcome_title">Сласавіце ў BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager дазваляе вам аўтаматычна кіраваць гучнасцю прылад Bluetooth.</string>
     <string name="onboarding_welcome_action">Пачнём</string>
     <string name="onboarding_beta_title">Бэта-версія</string>

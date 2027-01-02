@@ -8,7 +8,6 @@
     <string name="general_share_action">Dividi</string>
     <string name="general_back_action">Reen</string>
     <string name="general_show_details_action">Montri detalojn</string>
-    <string name="onboarding_welcome_title">Bonvenon al BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager ebligas al vi administri Bluetooth-aparatajn volumojn aŭtomate.</string>
     <string name="onboarding_welcome_action">Ni iru</string>
     <string name="onboarding_beta_title">Beta versio</string>

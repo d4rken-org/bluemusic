@@ -8,7 +8,6 @@
     <string name="general_share_action">ভাগাভাগি করুন</string>
     <string name="general_back_action">পিছনে</string>
     <string name="general_show_details_action">বিস্তারিত প্রদর্শন</string>
-    <string name="onboarding_welcome_title">BVM-এ স্বাগতম</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager আপনাকে স্বয়ংক্রিয়ভাবে ব্লুটুথ ডিভাইসের ভলিউম পরিচালনা করতে দেয়।</string>
     <string name="onboarding_welcome_action">চলুন শুরু করি</string>
     <string name="onboarding_beta_title">বেটা সংস্করণ</string>

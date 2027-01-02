@@ -8,7 +8,6 @@
     <string name="general_share_action">Partekatu</string>
     <string name="general_back_action">Atzera</string>
     <string name="general_show_details_action">Xehetasunak erakutsi</string>
-    <string name="onboarding_welcome_title">Ongi etorri BVM-era</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager-ek Bluetooth gailuen bolumenak automatikoki kudeatzeko aukera ematen dizu.</string>
     <string name="onboarding_welcome_action">Goazen</string>
     <string name="onboarding_beta_title">Beta bertsioa</string>

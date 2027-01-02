@@ -8,7 +8,6 @@
     <string name="general_share_action">Deel</string>
     <string name="general_back_action">Terug</string>
     <string name="general_show_details_action">Wys besonderhede</string>
-    <string name="onboarding_welcome_title">Welkom by BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager laat jou toe om Bluetooth-toestelvolumes outomaties te bestuur.</string>
     <string name="onboarding_welcome_action">Kom ons gaan</string>
     <string name="onboarding_beta_title">Beta-weergawe</string>

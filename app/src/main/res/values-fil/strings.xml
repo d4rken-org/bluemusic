@@ -8,7 +8,6 @@
     <string name="general_share_action">Ibahagi</string>
     <string name="general_back_action">Bumalik</string>
     <string name="general_show_details_action">Ipakita ang detalye</string>
-    <string name="onboarding_welcome_title">Maligayang pagdating sa BVM</string>
     <string name="onboarding_welcome_message">Pinahihintulutan ka ng Bluetooth Volume Manager na awtomatikong pamahalaan ang mga volume ng iyong Bluetooth device.</string>
     <string name="onboarding_welcome_action">Tara na</string>
     <string name="onboarding_beta_title">Beta na bersyon</string>

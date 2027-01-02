@@ -8,7 +8,6 @@
     <string name="general_share_action">Partager</string>
     <string name="general_back_action">Retour</string>
     <string name="general_show_details_action">Afficher les détails</string>
-    <string name="onboarding_welcome_title">Bienvenue dans GVB</string>
     <string name="onboarding_welcome_message">Gestionnaire de volume Bluetooth vous permet de gérer automatiquement les volumes des périphériques Bluetooth.</string>
     <string name="onboarding_welcome_action">C\'est parti</string>
     <string name="onboarding_beta_title">Version bêta</string>

@@ -8,7 +8,6 @@
     <string name="general_share_action">分享</string>
     <string name="general_back_action">返回</string>
     <string name="general_show_details_action">显示详情</string>
-    <string name="onboarding_welcome_title">欢迎使用 BVM</string>
     <string name="onboarding_welcome_message">蓝牙音量管理器让你能够自动管理蓝牙设备的音量。</string>
     <string name="onboarding_welcome_action">开始使用</string>
     <string name="onboarding_beta_title">测试版本</string>

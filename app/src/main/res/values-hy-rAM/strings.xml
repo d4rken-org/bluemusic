@@ -8,7 +8,6 @@
     <string name="general_share_action">Կիսվել</string>
     <string name="general_back_action">Հետ</string>
     <string name="general_show_details_action">Ցույց տալ մանրամասները</string>
-    <string name="onboarding_welcome_title">Բարի գալուստ BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager-ը թույլ է տալիս ավտոմատ կարգավարել Bluetooth սարքերի ձայնի մակարդակը։</string>
     <string name="onboarding_welcome_action">Սկսենք</string>
     <string name="onboarding_beta_title">Բետա տարբերակ</string>

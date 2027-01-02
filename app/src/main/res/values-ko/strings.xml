@@ -8,7 +8,6 @@
     <string name="general_share_action">공유</string>
     <string name="general_back_action">뒤로</string>
     <string name="general_show_details_action">자세히 보기</string>
-    <string name="onboarding_welcome_title">BVM에 오신 것을 환영합니다</string>
     <string name="onboarding_welcome_message">블루투스 음량 매니저는 블루투스 디바이스 음량을 자동으로 관리할 수 있게 해줍니다.</string>
     <string name="onboarding_welcome_action">시작하기</string>
     <string name="onboarding_beta_title">베타 버전</string>

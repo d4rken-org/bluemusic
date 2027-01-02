@@ -8,7 +8,6 @@
     <string name="general_share_action">Dela</string>
     <string name="general_back_action">Tillbaka</string>
     <string name="general_show_details_action">Visa detaljer</string>
-    <string name="onboarding_welcome_title">Välkommen till BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager låter dig hantera Bluetooth-enhetsvolymer automatiskt.</string>
     <string name="onboarding_welcome_action">Kör igång</string>
     <string name="onboarding_beta_title">Beta-version</string>

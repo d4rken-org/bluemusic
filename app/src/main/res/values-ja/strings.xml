@@ -8,7 +8,6 @@
     <string name="general_share_action">共有</string>
     <string name="general_back_action">戻る</string>
     <string name="general_show_details_action">詳細を表示</string>
-    <string name="onboarding_welcome_title">BVMへようこそ</string>
     <string name="onboarding_welcome_message">Bluetooth音量マネージャは、Bluetoothデバイスの音量を自動的に管理できるようにします。</string>
     <string name="onboarding_welcome_action">はじめよう</string>
     <string name="onboarding_beta_title">ベータ版</string>

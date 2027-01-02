@@ -8,7 +8,6 @@
     <string name="general_share_action">ಹಂಚಿಕೊಳ್ಳಿ</string>
     <string name="general_back_action">ಹಿಂದೆ</string>
     <string name="general_show_details_action">ವಿವರಗಳನ್ನು ತೋರಿಸಿ</string>
-    <string name="onboarding_welcome_title">BVM ಗೆ ಸ್ವಾಗತ</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager ನಿಮ್ಮ Bluetooth ಸಾಧನಗಳ ವಾಲ್ಯೂಮ್ ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿರ್ವಹಿಸಲು ಅನುಮತಿಸುತ್ತದೆ.</string>
     <string name="onboarding_welcome_action">ಹೋಗೋಣ</string>
     <string name="onboarding_beta_title">ಬೀಟಾ ಆವೃತ್ತಿ</string>

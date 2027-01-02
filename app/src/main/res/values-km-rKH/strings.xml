@@ -8,7 +8,6 @@
     <string name="general_share_action">ចែករំលែក</string>
     <string name="general_back_action">ត្រឡប់ក្រោយ</string>
     <string name="general_show_details_action">បង្ហាញព័ត៌មានលម្អិត</string>
-    <string name="onboarding_welcome_title">សូមស្វាគមន៍មក BVM</string>
     <string name="onboarding_welcome_message">កម្មវិធីគ្រប់គ្រងកម្រិតសំឡេង Bluetooth អនុញ្ញាតឱ្យអ្នកគ្រប់គ្រងកម្រិតសំឡេងឧបករណ៍ Bluetooth ដោយស្វ័យប្រវត្តិ។</string>
     <string name="onboarding_welcome_action">តោះទៅ</string>
     <string name="onboarding_beta_title">កំណែសាកល្បង</string>

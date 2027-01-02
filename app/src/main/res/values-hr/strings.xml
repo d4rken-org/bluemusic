@@ -8,7 +8,6 @@
     <string name="general_share_action">Dijeli</string>
     <string name="general_back_action">Natrag</string>
     <string name="general_show_details_action">Prikaži detalje</string>
-    <string name="onboarding_welcome_title">Dobrodošli u BVM</string>
     <string name="onboarding_welcome_message">Bluetooth upravitelj glasnoće omogućava automatsko upravljanje glasnoćom Bluetooth uređaja.</string>
     <string name="onboarding_welcome_action">Počnimo</string>
     <string name="onboarding_beta_title">Beta verzija</string>

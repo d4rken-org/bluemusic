@@ -8,7 +8,6 @@
     <string name="general_share_action">Kongsi</string>
     <string name="general_back_action">Kembali</string>
     <string name="general_show_details_action">Tunjuk butiran</string>
-    <string name="onboarding_welcome_title">Selamat datang ke BVM</string>
     <string name="onboarding_welcome_message">Pengurus Volum Bluetooth membolehkan anda mengurus volum peranti Bluetooth secara automatik.</string>
     <string name="onboarding_welcome_action">Jom pergi</string>
     <string name="onboarding_beta_title">Versi beta</string>

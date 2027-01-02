@@ -8,7 +8,6 @@
     <string name="general_share_action">Shiriki</string>
     <string name="general_back_action">Rudi</string>
     <string name="general_show_details_action">Onyesha maelezo</string>
-    <string name="onboarding_welcome_title">Karibu BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager inakuruhusu kudhibiti sauti za vifaa vya Bluetooth kiotomatiki.</string>
     <string name="onboarding_welcome_action">Twende</string>
     <string name="onboarding_beta_title">Toleo la Beta</string>

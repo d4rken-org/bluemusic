@@ -8,7 +8,6 @@
     <string name="general_share_action">शेअर करा</string>
     <string name="general_back_action">मागे</string>
     <string name="general_show_details_action">तपशील दाखवा</string>
-    <string name="onboarding_welcome_title">BVM मध्ये आपले स्वागत आहे</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager आपल्याला Bluetooth डिव्हाइसचे व्हॉल्युम आपोआप व्यवस्थापित करण्याची परवानगी देतो.</string>
     <string name="onboarding_welcome_action">चला जाऊया</string>
     <string name="onboarding_beta_title">बीटा आवृत्ती</string>

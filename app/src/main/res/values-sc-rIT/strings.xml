@@ -8,7 +8,6 @@
     <string name="general_share_action">Condividi</string>
     <string name="general_back_action">Indietru</string>
     <string name="general_show_details_action">Amostra detàllios</string>
-    <string name="onboarding_welcome_title">Bènnidu in BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager ti permìttit de gestire automàticament su volume de sos dispositivos Bluetooth.</string>
     <string name="onboarding_welcome_action">Andamus</string>
     <string name="onboarding_beta_title">Versione beta</string>

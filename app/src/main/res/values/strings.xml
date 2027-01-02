@@ -13,7 +13,7 @@
     <string name="general_show_details_action">Show details</string>
 
     <!-- Onboarding-->
-    <string name="onboarding_welcome_title">Welcome to BVM</string>
+    <string name="onboarding_welcome_app_title">Welcome to Bluetooth Volume Manager</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager allows you to manage Bluetooth device volumes automatically.</string>
     <string name="onboarding_welcome_action">Let\'s go</string>
     <string name="onboarding_beta_title">Beta version</string>

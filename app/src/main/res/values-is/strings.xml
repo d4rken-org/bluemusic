@@ -8,7 +8,6 @@
     <string name="general_share_action">Deila</string>
     <string name="general_back_action">Til baka</string>
     <string name="general_show_details_action">Sýna smáatriði</string>
-    <string name="onboarding_welcome_title">Velkomin/n í BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager gerir þér kleift að stjórna hljóðstyrk Bluetooth tækja sjálfkrafa.</string>
     <string name="onboarding_welcome_action">Við skulum fara</string>
     <string name="onboarding_beta_title">Prufuútgáfa</string>

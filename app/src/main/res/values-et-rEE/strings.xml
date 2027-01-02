@@ -8,7 +8,6 @@
     <string name="general_share_action">Jaga</string>
     <string name="general_back_action">Tagasi</string>
     <string name="general_show_details_action">Näita üksikasju</string>
-    <string name="onboarding_welcome_title">Tere tulemast BVM-i</string>
     <string name="onboarding_welcome_message">Bluetooth Helitugevuse Haldaja võimaldab sul automaatselt hallata Bluetooth-seadmete helitugevust.</string>
     <string name="onboarding_welcome_action">Alustame</string>
     <string name="onboarding_beta_title">Beetaversioon</string>

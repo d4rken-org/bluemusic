@@ -8,7 +8,6 @@
     <string name="general_share_action">Deli</string>
     <string name="general_back_action">Nazaj</string>
     <string name="general_show_details_action">Prikaži podrobnosti</string>
-    <string name="onboarding_welcome_title">Dobrodošli v BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager vam omogoča samodejno upravljanje glasnosti naprav Bluetooth.</string>
     <string name="onboarding_welcome_action">Pojdimo</string>
     <string name="onboarding_beta_title">Beta različica</string>

@@ -8,7 +8,6 @@
     <string name="general_share_action">مشاركة</string>
     <string name="general_back_action">رجوع</string>
     <string name="general_show_details_action">عرض التفاصيل</string>
-    <string name="onboarding_welcome_title">مرحباً بك في BVM</string>
     <string name="onboarding_welcome_message">مدير صوت البلوتوث يسمح لك بإدارة مستويات صوت أجهزة البلوتوث تلقائياً.</string>
     <string name="onboarding_welcome_action">هيا بنا نبدأ</string>
     <string name="onboarding_beta_title">إصدار تجريبي</string>

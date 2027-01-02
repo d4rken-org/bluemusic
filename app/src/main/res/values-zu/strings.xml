@@ -8,7 +8,6 @@
     <string name="general_share_action">Yabelana</string>
     <string name="general_back_action">Emuva</string>
     <string name="general_show_details_action">Bonisa imininingwane</string>
-    <string name="onboarding_welcome_title">Wamukelwa ku-BVM</string>
     <string name="onboarding_welcome_message">I-Bluetooth Volume Manager ikuvumela ukuphatha amavolumu amadivayisi e-Bluetooth ngokuzenzakalelayo.</string>
     <string name="onboarding_welcome_action">Asiqale</string>
     <string name="onboarding_beta_title">Inguqulo ye-Beta</string>

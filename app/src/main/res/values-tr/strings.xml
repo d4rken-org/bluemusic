@@ -8,7 +8,6 @@
     <string name="general_share_action">Paylaş</string>
     <string name="general_back_action">Geri</string>
     <string name="general_show_details_action">Detayları göster</string>
-    <string name="onboarding_welcome_title">BVM\'e Hoş Geldin</string>
     <string name="onboarding_welcome_message">Bluetooth Ses Kontrolü, Bluetooth cihazlarının seslerini otomatik olarak yönetmeni sağlar.</string>
     <string name="onboarding_welcome_action">Hadi başlayalım</string>
     <string name="onboarding_beta_title">Beta sürümü</string>

@@ -8,7 +8,6 @@
     <string name="general_share_action">Compartir</string>
     <string name="general_back_action">Atrás</string>
     <string name="general_show_details_action">Mostrar detalles</string>
-    <string name="onboarding_welcome_title">Bienvenido a BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager te permite gestionar automáticamente el volumen de tus dispositivos Bluetooth.</string>
     <string name="onboarding_welcome_action">¡Vamos!</string>
     <string name="onboarding_beta_title">Versión beta</string>

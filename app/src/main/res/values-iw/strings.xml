@@ -8,7 +8,6 @@
     <string name="general_share_action">שיתוף</string>
     <string name="general_back_action">חזרה</string>
     <string name="general_show_details_action">הצג פרטים</string>
-    <string name="onboarding_welcome_title">ברוך הבא ל-BVM</string>
     <string name="onboarding_welcome_message">מנהל עוצמת בלוטוס מאפשר לך לנהל את עוצמת הקול של מכשירי בלוטוס באופן אוטומטי.</string>
     <string name="onboarding_welcome_action">בואו נתחיל</string>
     <string name="onboarding_beta_title">גרסת בטא</string>

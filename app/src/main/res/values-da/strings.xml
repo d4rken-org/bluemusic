@@ -8,7 +8,6 @@
     <string name="general_share_action">Del</string>
     <string name="general_back_action">Tilbage</string>
     <string name="general_show_details_action">Vis detaljer</string>
-    <string name="onboarding_welcome_title">Velkommen til BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager giver dig mulighed for automatisk at administrere lydstyrken på dine Bluetooth-enheder.</string>
     <string name="onboarding_welcome_action">Lad os komme i gang</string>
     <string name="onboarding_beta_title">Beta-version</string>

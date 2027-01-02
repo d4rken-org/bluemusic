@@ -8,7 +8,6 @@
     <string name="general_share_action">Dalintis</string>
     <string name="general_back_action">Atgal</string>
     <string name="general_show_details_action">Rodyti išsamią informaciją</string>
-    <string name="onboarding_welcome_title">Sveiki atvykę į BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager leidžia automatiškai valdyti Bluetooth įrenginių garsumą.</string>
     <string name="onboarding_welcome_action">Einam</string>
     <string name="onboarding_beta_title">Beta versija</string>

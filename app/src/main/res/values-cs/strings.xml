@@ -8,7 +8,6 @@
     <string name="general_share_action">Sdílet</string>
     <string name="general_back_action">Zpět</string>
     <string name="general_show_details_action">Zobrazit podrobnosti</string>
-    <string name="onboarding_welcome_title">Vítejte v BVM</string>
     <string name="onboarding_welcome_message">Bluetooth Volume Manager vám umožní automaticky spravovat hlasitost zařízení Bluetooth.</string>
     <string name="onboarding_welcome_action">Pojďme na to</string>
     <string name="onboarding_beta_title">Beta verze</string>

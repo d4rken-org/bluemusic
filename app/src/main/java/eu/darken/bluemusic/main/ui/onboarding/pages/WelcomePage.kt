@@ -49,7 +49,7 @@ internal fun WelcomePage(
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = stringResource(R.string.onboarding_welcome_title),
+                text = stringResource(R.string.onboarding_welcome_app_title),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
